@@ -1,0 +1,14 @@
+{
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.title": "The Directorate Report",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.description": "A sealed report from the Directorate waits on the desk. Every completed expedition has been logged, audited, and converted into authorization for one more Append Skill.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_MAGICCHARGE.title": "[Authorize] Mana Loading: start each combat with more NP Charge.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_EXTRAATTACK.title": "[Authorize] Extra Attack: Decrees deal more damage, beyond the cap.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_CRITICALSKILL.title": "[Authorize] Special Attack: critical damage up.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_SKILLRELOAD.title": "[Authorize] Skill Reload: your first conversion each combat refunds NP.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_ANTITHREAT.title": "[Authorize] Anti-Threat: more damage against Threats to Humanity.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.DECLINE.title": "[Leave] File it for later.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.DECLINE.description": "The points stay on the ledger.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.APPLIED.description": "Signed. The authorization takes effect immediately and stays on record for every future expedition.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.DECLINED.description": "The report goes back into the drawer, unsigned. Nothing is lost.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.UNAVAILABLE.description": "The ledger no longer covers this authorization."
+}

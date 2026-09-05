@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Meta;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 
 namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
@@ -49,7 +50,11 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
         return Math.Min(BonusCap, bonus);
     }
 
-    protected decimal TotalDamage() => DynamicVars.Damage.BaseValue + BonusDamage();
+    /// <summary>追撃技巧向上: +3/+6 POR ENCIMA del tope +15 (acta §6).</summary>
+    private int AppendBonus() =>
+        OlgaAppends.ExtraAttackBonus(OlgaAppends.Level(AppendPower.MaskOf(Owner.Creature), AppendKind.ExtraAttack));
+
+    protected decimal TotalDamage() => DynamicVars.Damage.BaseValue + BonusDamage() + AppendBonus();
 
     protected async Task HitAsync(PlayerChoiceContext context, Creature target, decimal amount, CardPlay cardPlay)
     {

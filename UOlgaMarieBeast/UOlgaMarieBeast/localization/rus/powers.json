@@ -25,5 +25,8 @@
   "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.smartDescription": "#If a *Threat to Humanity kills you, survive with 1 HP and rise as the *Guardian: permanent, /-10 Max HP, your *Evil powers are removed, and Backlight EX covers you.",
   "UOLGAMARIEBEAST-BACKLIGHT_POWER.title": "Backlight EX",
   "UOLGAMARIEBEAST-BACKLIGHT_POWER.description": "#Your Buster cards deal 2 more damage per hit. Decreases by 1 at the end of your turn.",
-  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#Your Buster cards deal 2 more damage per hit. Decreases by 1 at the end of your turn."
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#Your Buster cards deal 2 more damage per hit. Decreases by 1 at the end of your turn.",
+  "UOLGAMARIEBEAST-APPEND_POWER.title": "Append Skills",
+  "UOLGAMARIEBEAST-APPEND_POWER.description": "#Active Append Skills, earned between runs: Mana Loading (start with NP Charge), Extra Attack (Decrees hit harder, beyond the cap), Special Attack (critical damage up), Skill Reload (first conversion refunds NP) and Anti-Threat (more damage to Threats).",
+  "UOLGAMARIEBEAST-APPEND_POWER.smartDescription": "#Active Append Skills, earned between runs: Mana Loading (start with NP Charge), Extra Attack (Decrees hit harder, beyond the cap), Special Attack (critical damage up), Skill Reload (first conversion refunds NP) and Anti-Threat (more damage to Threats)."
 }

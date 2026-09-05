@@ -1,0 +1,14 @@
+{
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.title": "所长报告",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.description": "一份来自管理局的密封报告放在桌上。每一次完成的远征都已登记、审计，并转化为一项追加技能的授权。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_MAGICCHARGE.title": "[授权] 魔力装填：每场战斗以更多NP充能开始。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_EXTRAATTACK.title": "[授权] 追击技巧向上：决裁造成更多伤害，且超出上限。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_CRITICALSKILL.title": "[授权] 特攻技巧向上：暴击伤害提高。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_SKILLRELOAD.title": "[授权] 技能再装填：每场战斗的首次转换返还NP。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_ANTITHREAT.title": "[授权] 对威胁适性：对人类的威胁造成更多伤害。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.DECLINE.title": "[离开] 存档，以后再说。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.DECLINE.description": "点数留在账本上。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.APPLIED.description": "已签署。授权立即生效，并记录在案，适用于今后所有远征。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.DECLINED.description": "报告未经签署放回抽屉。什么都没有失去。",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.UNAVAILABLE.description": "账本已不再涵盖这项授权。"
+}

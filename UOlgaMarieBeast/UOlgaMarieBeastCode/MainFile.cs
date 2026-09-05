@@ -31,6 +31,7 @@ public partial class MainFile : Node
             Cards.Basic.GrandOrder,
             Cards.Rare.DelegatedAuthority>(ModId, "mana_reactor_core");
         new Harmony(ModId).PatchAll();
+        Meta.OlgaProgress.Register();
 
         // Pose estática de la ascensión 1 (Diosa Foránea) y de la 3 (Protectora); los pivotes se
         // calibran con el arte real en la fase de assets (WORKFLOW-FGO §3.4).

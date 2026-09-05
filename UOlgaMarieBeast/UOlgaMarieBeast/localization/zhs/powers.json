@@ -25,5 +25,8 @@
   "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.smartDescription": "#若*人类的威胁*杀死了你，以1点生命存活并作为*防人*站起：永久，生命上限/-10，移除你的*恶*能力，逆光 EX 将保护你。",
   "UOLGAMARIEBEAST-BACKLIGHT_POWER.title": "逆光 EX",
   "UOLGAMARIEBEAST-BACKLIGHT_POWER.description": "#你的Buster卡牌每次攻击额外造成2点伤害。你的回合结束时减少1。",
-  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#你的Buster卡牌每次攻击额外造成2点伤害。你的回合结束时减少1。"
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#你的Buster卡牌每次攻击额外造成2点伤害。你的回合结束时减少1。",
+  "UOLGAMARIEBEAST-APPEND_POWER.title": "追加技能",
+  "UOLGAMARIEBEAST-APPEND_POWER.description": "#已启用的追加技能，在多局之间获得：魔力装填（开局带NP充能）、追击技巧向上（决裁伤害提高，且超出上限）、特攻技巧向上（暴击伤害提高）、技能再装填（首次转换返还NP）与对威胁适性（对威胁伤害提高）。",
+  "UOLGAMARIEBEAST-APPEND_POWER.smartDescription": "#已启用的追加技能，在多局之间获得：魔力装填（开局带NP充能）、追击技巧向上（决裁伤害提高，且超出上限）、特攻技巧向上（暴击伤害提高）、技能再装填（首次转换返还NP）与对威胁适性（对威胁伤害提高）。"
 }

@@ -17,6 +17,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Threats;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Meta;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Rooms;
 
@@ -43,6 +44,25 @@ public class ManaReactorCore : OlgaRelic
         set { AssertMutable(); _transformed = value; }
     }
 
+    private int _appendMask = OlgaAppends.Unset;
+
+    /// <summary>
+    /// 追加技能 materializados como estado de run (acta §6.ii): se copian del perfil al obtener la
+    /// reliquia y nunca se vuelven a leer del JSON durante la run. -1 = todavía no materializado.
+    /// </summary>
+    [SavedProperty]
+    public int AppendMask
+    {
+        get => _appendMask;
+        set { AssertMutable(); _appendMask = value; }
+    }
+
+    public override async Task AfterObtained()
+    {
+        await base.AfterObtained();
+        if (AppendMask == OlgaAppends.Unset) AppendMask = OlgaProgress.CurrentMask();
+    }
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>()];
 
@@ -65,6 +85,7 @@ public class ManaReactorCore : OlgaRelic
         var creature = Owner.Creature;
         await CommandBonusPower.EnsureInstalled(creature);
         await ThreatMarking.MarkAsync(context, creature);
+        await InstallAppends(context, creature);
         if (Transformed)
         {
             await FormSwitch.Enter<GuardianFormPower>(null, creature, null);
@@ -73,6 +94,18 @@ public class ManaReactorCore : OlgaRelic
         {
             await PowerCmd.Apply<GuardianGutsPower>(context, creature, 1m, creature, null);
         }
+    }
+
+    /// <summary>追加技能: power visible con los appends activos + 魔力装填 (NP de arranque).</summary>
+    private async Task InstallAppends(PlayerChoiceContext context, Creature creature)
+    {
+        if (AppendMask == OlgaAppends.Unset) AppendMask = OlgaProgress.CurrentMask();
+        var active = OlgaAppends.ActiveCount(AppendMask);
+        if (active <= 0) return;
+        if (!creature.HasPower<AppendPower>())
+            await PowerCmd.Apply<AppendPower>(context, creature, active, creature, null, silent: true);
+        var np = OlgaAppends.MagicChargeNp(OlgaAppends.Level(AppendMask, AppendKind.MagicCharge));
+        if (np > 0) await NpCharge.Gain(context, creature, np, null);
     }
 
     public override Task AfterCombatEnd(CombatRoom room)
@@ -214,22 +247,28 @@ public sealed class GrailUnderCustody : OlgaRelic, ILimitBreaker
 internal static class ManaReactorCoreReplacementStatePatch
 {
     [HarmonyPrefix]
-    private static void CaptureTransformed(RelicModel original, RelicModel replace, out bool? __state)
+    private static void CaptureTransformed(RelicModel original, RelicModel replace, out (bool Transformed, int AppendMask)? __state)
     {
-        __state = original is ManaReactorCore source && replace is ManaReactorCore ? source.Transformed : null;
+        __state = original is ManaReactorCore source && replace is ManaReactorCore
+            ? (source.Transformed, source.AppendMask) : null;
     }
 
     [HarmonyPostfix]
-    private static void RestoreTransformed(ref Task<RelicModel> __result, bool? __state)
+    private static void RestoreTransformed(ref Task<RelicModel> __result, (bool Transformed, int AppendMask)? __state)
     {
-        if (__state is not { } transformed) return;
-        __result = AwaitAndRestore(__result, transformed);
+        if (__state is not { } state) return;
+        __result = AwaitAndRestore(__result, state);
     }
 
-    private static async Task<RelicModel> AwaitAndRestore(Task<RelicModel> replacementTask, bool transformed)
+    private static async Task<RelicModel> AwaitAndRestore(
+        Task<RelicModel> replacementTask, (bool Transformed, int AppendMask) state)
     {
         var replacement = await replacementTask;
-        if (replacement is ManaReactorCore target) target.Transformed = transformed;
+        if (replacement is ManaReactorCore target)
+        {
+            target.Transformed = state.Transformed;
+            target.AppendMask = state.AppendMask;
+        }
         return replacement;
     }
 }

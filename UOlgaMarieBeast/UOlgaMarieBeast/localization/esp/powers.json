@@ -25,5 +25,8 @@
   "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.smartDescription": "#Si una *Amenaza para la Humanidad te mata, sobrevives con 1 de Vida y te levantas como *Protectora: permanente, /-10 de Vida máxima, se quitan tus poderes *Mal y Contraluz EX te cubre.",
   "UOLGAMARIEBEAST-BACKLIGHT_POWER.title": "Contraluz EX",
   "UOLGAMARIEBEAST-BACKLIGHT_POWER.description": "#Tus cartas Buster infligen 2 de daño adicional por impacto. Se reduce en 1 al final de tu turno.",
-  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#Tus cartas Buster infligen 2 de daño adicional por impacto. Se reduce en 1 al final de tu turno."
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#Tus cartas Buster infligen 2 de daño adicional por impacto. Se reduce en 1 al final de tu turno.",
+  "UOLGAMARIEBEAST-APPEND_POWER.title": "Habilidades Adicionales",
+  "UOLGAMARIEBEAST-APPEND_POWER.description": "#追加技能 activas, ganadas entre partidas: Carga de Maná (empiezas con Carga NP), Ataque Extra (los Decretos pegan más, por encima del tope), Ataque Especial (daño crítico aumentado), Recarga de Habilidad (la primera conversión devuelve NP) y Anti-Amenaza (más daño a las Amenazas).",
+  "UOLGAMARIEBEAST-APPEND_POWER.smartDescription": "#追加技能 activas, ganadas entre partidas: Carga de Maná (empiezas con Carga NP), Ataque Extra (los Decretos pegan más, por encima del tope), Ataque Especial (daño crítico aumentado), Recarga de Habilidad (la primera conversión devuelve NP) y Anti-Amenaza (más daño a las Amenazas)."
 }

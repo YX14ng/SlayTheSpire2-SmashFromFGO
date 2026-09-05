@@ -1,0 +1,14 @@
+{
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.title": "El Informe de la Dirección",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.description": "Un informe sellado de la Dirección espera sobre el escritorio. Cada expedición completada quedó registrada, auditada y convertida en autorización para una Habilidad Adicional más.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_MAGICCHARGE.title": "[Autorizar] Carga de Maná: empieza cada combate con más Carga NP.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_EXTRAATTACK.title": "[Autorizar] Ataque Extra: los Decretos infligen más daño, por encima del tope.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_CRITICALSKILL.title": "[Autorizar] Ataque Especial: daño crítico aumentado.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_SKILLRELOAD.title": "[Autorizar] Recarga de Habilidad: tu primera conversión de cada combate devuelve NP.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.RAISE_ANTITHREAT.title": "[Autorizar] Anti-Amenaza: más daño contra las Amenazas para la Humanidad.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.DECLINE.title": "[Salir] Archivarlo para después.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.INITIAL.options.DECLINE.description": "Los puntos quedan en el libro.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.APPLIED.description": "Firmado. La autorización entra en vigor de inmediato y queda en el registro para todas las expediciones futuras.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.DECLINED.description": "El informe vuelve al cajón, sin firmar. No se pierde nada.",
+  "UOLGAMARIEBEAST-DIRECTORATE_REPORT.pages.UNAVAILABLE.description": "El libro ya no cubre esta autorización."
+}
