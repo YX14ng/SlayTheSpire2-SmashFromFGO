@@ -22,5 +22,7 @@
   "UOLGAMARIEBEAST-DECREE.title": "Decree",
   "UOLGAMARIEBEAST-DECREE.description": "#Deal !D! damage, plus your Decree bonuses, max !BonusCap!. Not an Attack.",
   "UOLGAMARIEBEAST-AREA_DECREE.title": "Decree",
-  "UOLGAMARIEBEAST-AREA_DECREE.description": "#Deal !D! damage, plus your Decree bonuses, max !BonusCap!, to ALL enemies: half each, full if alone. Not an Attack."
+  "UOLGAMARIEBEAST-AREA_DECREE.description": "#Deal !D! damage, plus your Decree bonuses, max !BonusCap!, to ALL enemies: half each, full if alone. Not an Attack.",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING_COMMAND.title": "Earth-Shattering B",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING_COMMAND.description": "#Pay unstoppable HP to fill your NP Charge: below !Threshold!, up to !Threshold! at 1 HP per 10 missing; at !Threshold! or more, /+!Step! at 1 HP per 5. Cannot be played if it would kill you."
 }

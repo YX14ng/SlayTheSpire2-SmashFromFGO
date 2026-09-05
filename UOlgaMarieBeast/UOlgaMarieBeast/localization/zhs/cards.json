@@ -22,5 +22,7 @@
   "UOLGAMARIEBEAST-DECREE.title": "决裁",
   "UOLGAMARIEBEAST-DECREE.description": "#造成!D!点伤害，外加你的决裁加成，最多!BonusCap!。不是攻击。",
   "UOLGAMARIEBEAST-AREA_DECREE.title": "决裁",
-  "UOLGAMARIEBEAST-AREA_DECREE.description": "#对所有敌人造成!D!点伤害，外加你的决裁加成，最多!BonusCap!：各受一半，单体时全额。不是攻击。"
+  "UOLGAMARIEBEAST-AREA_DECREE.description": "#对所有敌人造成!D!点伤害，外加你的决裁加成，最多!BonusCap!：各受一半，单体时全额。不是攻击。",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING_COMMAND.title": "惊天动地 B",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING_COMMAND.description": "#支付不可阻止的生命来填充NP充能：低于!Threshold!时填至!Threshold!，每缺10点付1点生命；达到!Threshold!及以上时/+!Step!，每5点付1点生命。若会致死则无法打出。"
 }

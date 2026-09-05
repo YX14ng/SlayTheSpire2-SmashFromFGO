@@ -22,5 +22,7 @@
   "UOLGAMARIEBEAST-DECREE.title": "Decreto",
   "UOLGAMARIEBEAST-DECREE.description": "#Inflige !D! de daño, más tus bonos al Decreto, máx. !BonusCap!. No es un Ataque.",
   "UOLGAMARIEBEAST-AREA_DECREE.title": "Decreto",
-  "UOLGAMARIEBEAST-AREA_DECREE.description": "#Inflige !D! de daño, más tus bonos al Decreto, máx. !BonusCap!, a TODOS los enemigos: la mitad cada uno, entero si está solo. No es un Ataque."
+  "UOLGAMARIEBEAST-AREA_DECREE.description": "#Inflige !D! de daño, más tus bonos al Decreto, máx. !BonusCap!, a TODOS los enemigos: la mitad cada uno, entero si está solo. No es un Ataque.",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING_COMMAND.title": "Conmoción de Cielo y Tierra B",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING_COMMAND.description": "#Paga Vida imparable para llenar tu Carga NP: por debajo de !Threshold!, hasta !Threshold! a 1 de Vida por cada 10 que falten; con !Threshold! o más, /+!Step! a 1 de Vida por cada 5. No se puede jugar si te mataría."
 }

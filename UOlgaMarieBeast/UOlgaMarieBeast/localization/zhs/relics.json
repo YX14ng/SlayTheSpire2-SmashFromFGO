@@ -16,5 +16,8 @@
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "由她亲自负责，严加保管。",
   "UOLGAMARIEBEAST-PERFORMANCE_BOND.title": "履约保证",
   "UOLGAMARIEBEAST-PERFORMANCE_BOND.description": "#每当你将NP充能转换为权能，每层获得!Block!点格挡，最多25。",
-  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "已签署，已盖章，已担保。"
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "已签署，已盖章，已担保。",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING.title": "惊天动地 B",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING.description": "#每场战斗一次，你的回合开始时一张指令进入手牌：支付不可阻止的生命来填满NP充能。低于!Threshold!时，填至!Threshold!，每缺10点付1点生命；达到!Threshold!及以上时，/+100，每5点付1点生命。如此支付的生命不会充能。",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING.flavor": "量表充满。身体付账。所长签字。"
 }

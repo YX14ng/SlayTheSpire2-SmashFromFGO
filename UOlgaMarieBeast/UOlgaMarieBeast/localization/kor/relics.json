@@ -16,5 +16,8 @@
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "Kept under strict custody, on her personal responsibility.",
   "UOLGAMARIEBEAST-PERFORMANCE_BOND.title": "Performance Bond",
   "UOLGAMARIEBEAST-PERFORMANCE_BOND.description": "#Whenever you convert NP Charge into Authority, gain !Block! Block per charge, max 25.",
-  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "Signed, sealed, and collateralized."
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "Signed, sealed, and collateralized.",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING.title": "Earth-Shattering B",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING.description": "#Once per combat, at the start of your turn a command comes to your hand: fill your NP Charge by paying unstoppable HP. Below !Threshold!, up to !Threshold! at 1 HP per 10 missing; at !Threshold! or more, +100 at 1 HP per 5. HP paid this way charges nothing.",
+  "UOLGAMARIEBEAST-EARTH_SHATTERING.flavor": "The gauge fills. The body pays. The Director signs."
 }
