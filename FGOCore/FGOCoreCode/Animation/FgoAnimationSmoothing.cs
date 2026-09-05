@@ -46,6 +46,7 @@ internal static class FgoAnimationSmoothing
         "res://KagetoraLancer/",
         "res://ShutenDouji/",
         "res://AstolfoRider/",
+        "res://UOlgaMarieBeast/",
     ];
 
     internal static T Prepare<T>(T root) where T : Node

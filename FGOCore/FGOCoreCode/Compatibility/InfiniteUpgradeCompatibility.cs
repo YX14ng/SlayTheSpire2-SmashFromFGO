@@ -26,7 +26,8 @@ internal static class InfiniteUpgradeCompatibility
         "TiamatBeast",
         "KagetoraLancer",
         "ShutenDouji",
-        "AstolfoRider"
+        "AstolfoRider",
+        "UOlgaMarieBeast"
     };
 
     private static void Prefix(CardModel __instance, out UpgradeState? __state)
