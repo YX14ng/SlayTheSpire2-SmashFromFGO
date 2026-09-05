@@ -13,5 +13,8 @@
   "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.flavor": "The system records everything. Even what the Director would rather forget.",
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.title": "Grail Under Custody",
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.description": "#Gain !MaxHp! Max HP. Repairs Independent Manifestation: Bond can reach level 12 and NP level can reach 6.",
-  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "Kept under strict custody, on her personal responsibility."
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "Kept under strict custody, on her personal responsibility.",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.title": "Performance Bond",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.description": "#Whenever you convert NP Charge into Authority, gain !Block! Block per charge, max 25.",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "Signed, sealed, and collateralized."
 }

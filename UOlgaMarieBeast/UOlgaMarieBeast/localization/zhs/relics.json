@@ -13,5 +13,8 @@
   "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.flavor": "系统记录一切。哪怕是所长宁愿忘记的事。",
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.title": "严加保管的圣杯",
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.description": "#获得!MaxHp!点生命上限。修复单独显现：羁绊可达12级，宝具可达6级。",
-  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "由她亲自负责，严加保管。"
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "由她亲自负责，严加保管。",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.title": "履约保证",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.description": "#每当你将NP充能转换为权能，每层获得!Block!点格挡，最多25。",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "已签署，已盖章，已担保。"
 }

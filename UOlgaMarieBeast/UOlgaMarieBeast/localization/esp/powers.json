@@ -10,5 +10,14 @@
   "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.smartDescription": "#Forma 3, permanente. Planta Atómica: obtén 10 de Carga NP al inicio de tu turno. Ultimate U: tus Decretos golpean a TODOS los enemigos (la mitad cada uno; entero si está solo). Tus poderes *Mal rinden en modo disminuido.",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.title": "Autoridad Delegada",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.description": "#Los Decretos infligen !Amount! de daño adicional.",
-  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#Los Decretos infligen !Amount! de daño adicional."
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#Los Decretos infligen !Amount! de daño adicional.",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.title": "Autoridad",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.description": "#Contador = Decretos pendientes. Al inicio de tu turno llega un Decreto a tu mano (máx. 1 por turno) durante 5 turnos; al agotarse cargas o turnos, los Decretos no jugados se agotan. Convertir de nuevo reemplaza la ventana.",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.smartDescription": "#Contador = Decretos pendientes. Al inicio de tu turno llega un Decreto a tu mano (máx. 1 por turno) durante 5 turnos; al agotarse cargas o turnos, los Decretos no jugados se agotan. Convertir de nuevo reemplaza la ventana.",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.title": "Pareja manifestada",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.description": "#Planet Olga Marie y la conversión ya llegaron en este pico.",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.smartDescription": "#Planet Olga Marie y la conversión ya llegaron en este pico.",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.title": "Anexo Pendiente",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.description": "#Tu próximo Decreto de este combate inflige esa cantidad de daño adicional.",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#Tu próximo Decreto de este combate inflige esa cantidad de daño adicional."
 }

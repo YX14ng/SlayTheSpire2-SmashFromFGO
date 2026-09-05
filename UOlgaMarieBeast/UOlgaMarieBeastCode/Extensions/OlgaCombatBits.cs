@@ -20,6 +20,9 @@ public static class OlgaTurnBits
     /// <summary>Procs de «Zona de Exclusión» este turno (0-2).</summary>
     public const int ExclusionZoneProcs = 4;
     public const int ExclusionZoneProcsWidth = 2;
+
+    /// <summary>Ya llegó un Decreto a la mano este turno (máximo 1 por turno).</summary>
+    public const int DecreeDelivered = 6;
 }
 
 public static class OlgaCombatBits

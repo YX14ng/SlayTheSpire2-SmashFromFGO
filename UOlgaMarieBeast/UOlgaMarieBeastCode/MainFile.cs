@@ -2,10 +2,15 @@ using FGOCore.FGOCoreCode.Forms;
 using FGOCore.FGOCoreCode.Ritsu;
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Character;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 
 namespace UOlgaMarieBeast.UOlgaMarieBeastCode;
 
@@ -33,7 +38,57 @@ public partial class MainFile : Node
             ($"{ResPath}/character/olga_frames.tres", 0f, 0f, 1f),
             ($"{ResPath}/character/guardian_frames.tres", 0f, 0f, 1f));
 
+        // La pareja manifestada (acta §2): al cruzar 100 llegan JUNTAS la carta-NP y la conversión;
+        // jugar una (el medidor cae) agota a la hermana (parche impl. 3). Marcador por pico, patrón Mash.
+        NpCharge.GaugeFilledWithContext += ManifestPair;
+        NpCharge.GaugeDroppedWithContext += DisarmAndExhaustSister;
+
         // Atributo canónico: Estrella (trait attributeStar de Atlas 4000100).
         FgoAttributes.RegisterOverride(ModelDb.GetId<Olga>(), FgoAttribute.Star);
+    }
+
+    public static async Task ManifestPair(PlayerChoiceContext context, Creature creature)
+    {
+        if (creature.Player?.Character is not Olga || creature.CombatState == null) return;
+        if (!NpCharge.IsOvercharged(creature)) return;
+        if (creature.HasPower<OlgaNpManifestedPower>()) return;
+
+        await PowerCmd.Apply<OlgaNpManifestedPower>(context, creature, 1m, creature, null, silent: true);
+        if (!HasLive<PlanetOlgaMarieUnleashed>(creature))
+            await ManifestCards.ManifestToHand<PlanetOlgaMarieUnleashed>(creature);
+        if (!HasLive<ConversionCard>(creature))
+        {
+            if (creature.HasPower<GuardianFormPower>())
+                await ManifestCards.ManifestToHand<UltimateUEx>(creature);
+            else
+                await ManifestCards.ManifestToHand<FlawlessnessEx>(creature);
+        }
+    }
+
+    public static Task ManifestPair(Creature creature) =>
+        ManifestPair(new BlockingPlayerChoiceContext(), creature);
+
+    private static async Task DisarmAndExhaustSister(PlayerChoiceContext context, Creature creature)
+    {
+        if (creature.Player?.Character is not Olga) return;
+        if (creature.GetPower<OlgaNpManifestedPower>() is { } marker) await PowerCmd.Remove(marker);
+        // La hermana no jugada se agota (silenciosa: la carta jugada todavía está resolviéndose).
+        if (creature.Player is not { } player) return;
+        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        {
+            foreach (var card in pile.GetPile(player).Cards
+                         .Where(card => card is PlanetOlgaMarieUnleashed or ConversionCard).ToList())
+            {
+                await CardCmdCompatibility.Exhaust(context, card, skipVisuals: true);
+            }
+        }
+    }
+
+    private static bool HasLive<T>(Creature creature) where T : CardModel
+    {
+        if (creature.Player is not { } player) return false;
+        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+            if (pile.GetPile(player).Cards.Any(card => card is T)) return true;
+        return false;
     }
 }

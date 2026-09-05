@@ -12,5 +12,15 @@
   "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.title": "The Calculation Checks Out",
   "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.description": "#Gain !B! Block and !NpCharge! NP Charge.",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.title": "Delegated Authority",
-  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#Your Decrees deal !Bonus! more damage. +Whenever you play a Decree, gain 10 Critical Stars.+"
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#Your Decrees deal !Bonus! more damage. +Whenever you play a Decree, gain 10 Critical Stars.+",
+  "UOLGAMARIEBEAST-PLANET_OLGA_MARIE_UNLEASHED.title": "Planet Olga Marie: Unleashed",
+  "UOLGAMARIEBEAST-PLANET_OLGA_MARIE_UNLEASHED.description": "#Consume ALL your NP Charge, min. !ChargeCost!. Deal !Base! damage, plus 2 per NP level and 1 per 100 Charge over the minimum, !Hits! times to ALL enemies. Against the *Man attribute: !ManBonus! more per hit.",
+  "UOLGAMARIEBEAST-FLAWLESSNESS_EX.title": "Flawlessness EX",
+  "UOLGAMARIEBEAST-FLAWLESSNESS_EX.description": "#Convert ALL your NP Charge, min. !ChargeCost!, into *Authority: 1 charge per !PerCharge! consumed, max !MaxCharges!.",
+  "UOLGAMARIEBEAST-ULTIMATE_U_EX.title": "Ultimate U EX",
+  "UOLGAMARIEBEAST-ULTIMATE_U_EX.description": "#Convert ALL your NP Charge, min. !ChargeCost!, into *Authority: 1 charge per !PerCharge! consumed, max !MaxCharges!.",
+  "UOLGAMARIEBEAST-DECREE.title": "Decree",
+  "UOLGAMARIEBEAST-DECREE.description": "#Deal !D! damage, plus your Decree bonuses, max !BonusCap!. Not an Attack.",
+  "UOLGAMARIEBEAST-AREA_DECREE.title": "Decree",
+  "UOLGAMARIEBEAST-AREA_DECREE.description": "#Deal !D! damage, plus your Decree bonuses, max !BonusCap!, to ALL enemies: half each, full if alone. Not an Attack."
 }

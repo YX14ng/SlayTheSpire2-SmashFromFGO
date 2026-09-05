@@ -10,5 +10,14 @@
   "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.smartDescription": "#第三形态，永久。核能设施：你的回合开始时获得10点NP充能。终极U：你的决裁打击所有敌人（各受一半；单体时全额）。你的*恶*能力以减弱模式生效。",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.title": "委任权能",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.description": "#决裁额外造成!Amount!点伤害。",
-  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#决裁额外造成!Amount!点伤害。"
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#决裁额外造成!Amount!点伤害。",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.title": "权能",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.description": "#计数=待发的决裁。你的回合开始时一张决裁进入手牌（每回合最多1张），持续5回合；层数或回合耗尽时，未打出的决裁消耗。再次转换会替换该窗口。",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.smartDescription": "#计数=待发的决裁。你的回合开始时一张决裁进入手牌（每回合最多1张），持续5回合；层数或回合耗尽时，未打出的决裁消耗。再次转换会替换该窗口。",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.title": "已显现的一对",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.description": "#本次峰值已显现既已过去的人理之终与转换。",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.smartDescription": "#本次峰值已显现既已过去的人理之终与转换。",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.title": "待办附件",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.description": "#你本场战斗的下一张决裁额外造成该数值的伤害。",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#你本场战斗的下一张决裁额外造成该数值的伤害。"
 }

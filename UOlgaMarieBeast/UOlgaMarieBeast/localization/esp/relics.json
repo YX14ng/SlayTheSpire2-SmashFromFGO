@@ -13,5 +13,8 @@
   "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.flavor": "El sistema lo registra todo. Incluso lo que la Directora preferiría olvidar.",
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.title": "Grial Bajo Custodia",
   "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.description": "#Obtén !MaxHp! de Vida máxima. Repara la Manifestación Independiente: el Vínculo puede llegar a nivel 12 y el NP a nivel 6.",
-  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "Bajo custodia estricta, con su responsabilidad personal."
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "Bajo custodia estricta, con su responsabilidad personal.",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.title": "Garantía de Cumplimiento",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.description": "#Cada vez que conviertes Carga NP en Autoridad, obtén !Block! de Bloqueo por carga, máx. 25.",
+  "UOLGAMARIEBEAST-PERFORMANCE_BOND.flavor": "Firmada, sellada y con garantía."
 }

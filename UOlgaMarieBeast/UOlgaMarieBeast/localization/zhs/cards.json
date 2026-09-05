@@ -12,5 +12,15 @@
   "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.title": "计算无误",
   "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.description": "#获得!B!点格挡和!NpCharge!点NP充能。",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.title": "委任权能",
-  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#你的决裁额外造成!Bonus!点伤害。+每当你打出决裁，获得10颗暴击星。+"
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#你的决裁额外造成!Bonus!点伤害。+每当你打出决裁，获得10颗暴击星。+",
+  "UOLGAMARIEBEAST-PLANET_OLGA_MARIE_UNLEASHED.title": "既已过去的人理之终·解放",
+  "UOLGAMARIEBEAST-PLANET_OLGA_MARIE_UNLEASHED.description": "#消耗你全部的NP充能，至少!ChargeCost!。对所有敌人造成!Hits!次!Base!点伤害，每宝具等级追加2点，每超出下限100点充能追加1点。对*人属性*：每次追加!ManBonus!点。",
+  "UOLGAMARIEBEAST-FLAWLESSNESS_EX.title": "天衣无缝 EX",
+  "UOLGAMARIEBEAST-FLAWLESSNESS_EX.description": "#将你全部的NP充能（至少!ChargeCost!）转换为*权能*：每消耗!PerCharge!点获得1层，最多!MaxCharges!层。",
+  "UOLGAMARIEBEAST-ULTIMATE_U_EX.title": "终极U EX",
+  "UOLGAMARIEBEAST-ULTIMATE_U_EX.description": "#将你全部的NP充能（至少!ChargeCost!）转换为*权能*：每消耗!PerCharge!点获得1层，最多!MaxCharges!层。",
+  "UOLGAMARIEBEAST-DECREE.title": "决裁",
+  "UOLGAMARIEBEAST-DECREE.description": "#造成!D!点伤害，外加你的决裁加成，最多!BonusCap!。不是攻击。",
+  "UOLGAMARIEBEAST-AREA_DECREE.title": "决裁",
+  "UOLGAMARIEBEAST-AREA_DECREE.description": "#对所有敌人造成!D!点伤害，外加你的决裁加成，最多!BonusCap!：各受一半，单体时全额。不是攻击。"
 }

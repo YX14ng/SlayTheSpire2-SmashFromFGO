@@ -23,13 +23,16 @@ public abstract class OlgaCard(int cost, CardType type, CardRarity rarity, Targe
         ? PortraitAsset : "res://FGOCore/images/card_portraits/card.png";
 
     // ---- Lecturas PURAS compartidas (preview-safe) --------------------------------------------
+    // `IsMutable &&` en todas: los getters de glow se consultan fuera de combate sobre el modelo
+    // canónico, donde `Owner` lanza CanonicalModelException (que ningún `?.` atrapa) — gotcha de
+    // KagetoraNpCard.
 
     /// <summary>Perdiste Vida este turno (marcador Expuesta).</summary>
-    protected bool Exposed => Owner?.Creature != null && OlgaExposure.LostHpThisTurn(Owner.Creature);
+    protected bool Exposed => IsMutable && Owner?.Creature != null && OlgaExposure.LostHpThisTurn(Owner.Creature);
 
     /// <summary>Hay al menos una Amenaza para la Humanidad viva en el combate.</summary>
     protected bool ThreatPresent =>
-        Owner?.Creature?.CombatState?.Enemies.Any(
+        IsMutable && Owner?.Creature?.CombatState?.Enemies.Any(
             enemy => !enemy.IsDead && enemy.HasPower<ThreatToHumanityPower>()) == true;
 
     /// <summary>El objetivo es una Amenaza.</summary>
@@ -37,7 +40,7 @@ public abstract class OlgaCard(int cost, CardType type, CardRarity rarity, Targe
         target != null && target.HasPower<ThreatToHumanityPower>();
 
     /// <summary>Estás jugando como Protectora del Orden Humano (Forma 3).</summary>
-    protected bool IsGuardian => Owner?.Creature != null && Owner.Creature.HasPower<GuardianFormPower>();
+    protected bool IsGuardian => IsMutable && Owner?.Creature != null && Owner.Creature.HasPower<GuardianFormPower>();
 }
 
 /// <summary>Carta con color de comando (Buster/Arts/Quick): activa <c>CommandBonusPower</c>.</summary>

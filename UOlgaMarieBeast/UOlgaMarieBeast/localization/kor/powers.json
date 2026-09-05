@@ -10,5 +10,14 @@
   "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.smartDescription": "#Form 3, permanent. Atomic Plant: gain 10 NP Charge at the start of your turn. Ultimate U: your Decrees hit ALL enemies (half each; full if alone). Your *Evil powers work in diminished mode.",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.title": "Delegated Authority",
   "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.description": "#Decrees deal !Amount! more damage.",
-  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#Decrees deal !Amount! more damage."
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#Decrees deal !Amount! more damage.",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.title": "Authority",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.description": "#Counter = pending Decrees. At the start of your turn a Decree comes to your hand (max 1 per turn) for 5 turns; when charges or turns run out, unplayed Decrees exhaust. Converting again replaces the window.",
+  "UOLGAMARIEBEAST-AUTHORITY_POWER.smartDescription": "#Counter = pending Decrees. At the start of your turn a Decree comes to your hand (max 1 per turn) for 5 turns; when charges or turns run out, unplayed Decrees exhaust. Converting again replaces the window.",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.title": "Manifested Pair",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.description": "#Planet Olga Marie and the conversion already came this peak.",
+  "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.smartDescription": "#Planet Olga Marie and the conversion already came this peak.",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.title": "Pending Annex",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.description": "#Your next Decree this combat deals that much more damage.",
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#Your next Decree this combat deals that much more damage."
 }
