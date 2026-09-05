@@ -14,7 +14,7 @@ offset_right = 137.0
 offset_bottom = 0.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(27.4, -294.5)
+position = Vector2(0.0, -181.0)
 scale = Vector2(1.004, 1.004)
 flip_h = true
 sprite_frames = ExtResource("frames")

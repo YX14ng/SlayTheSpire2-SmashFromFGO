@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Texture2D" path="res://UOlgaMarieBeast/character/select_bg_rheingold.png" id="bg"]
+[ext_resource type="Texture2D" path="res://UOlgaMarieBeast/character/select_bg_olga.png" id="bg"]
 
 [node name="OlgaSelectBg" type="Control"]
 anchors_preset = 15
