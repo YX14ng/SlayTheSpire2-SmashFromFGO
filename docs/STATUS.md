@@ -2,6 +2,63 @@
 
 Backlog canónico de futuros personajes: [`CHARACTER-TODO.md`](CHARACTER-TODO.md).
 
+## 2026-09-04/05 — U-Olga Marie: panel cerrado, FGOCore v0.1.28 e implementación completa del mod (sin arte de pool ni publish)
+
+**Diseño.** Corrió el juez 3 (fidelidad y legibilidad, [`PANEL-UOLGA-VEREDICTO-FIDELIDAD.md`](PANEL-UOLGA-VEREDICTO-FIDELIDAD.md):
+50 renombres, parches 29-47) y el usuario arbitró los tres choques con balance (Desdén Absoluto =
+Expuesta Y sin Bloqueo; ¡Nuevo Récord! = 50+★ al inicio de turno; Storm Border = Retener la carta). La
+síntesis final vive en [`DESIGN-UOLGA.md`](DESIGN-UOLGA.md) §9-§21 (pool 20/28/20, 12 reliquias, NP/
+conversión/Decreto, formas, appends, registro de los 50 parches) y fue refutada por tres lentes más una
+pasada de corrección. **Dos correcciones de hecho sobre los jueces:** el crítico del motor es ×1,5
+(`Criticals.cs:52`, el juez de balance asumió ×2 → pico recomputado: línea Mal 203, Protectora 195,
+appends ≈263, excepción registrada en DECISIONS) y `StackType.Single` NO reemplaza estado al re-aplicar
+(la conversión reescribe cargas/magnitud/turnos a mano). Decisiones del usuario: arte en Python/Pillow,
+Invencible y Bloqueo de Curación en FGOCore, 追加技能 en v0.1.0, ascensión 1 = Bestia / 3 = Protectora,
+desarrollo en Opus 5 y revisión de cierre en Fable 5.1.
+
+**Toolchain (esta máquina Linux).** MegaDot Linux **SÍ** exporta `.pck`: la nota del 09-02 estaba mal
+(prueba de humo con Siegfried: 1335 entradas idénticas por contenido al publicado, salvo el manifiesto
+bumpeado después). Referencia BETA **0.111.0 congelada** (`.compat/sts2-beta-0.111.0`, `BetaSts2Version`
+bumpeado) y las **13 fichas** llevadas a BaseLib 3.4.5+ y a sus versiones vigentes (auditor actualizado).
+El pipeline de arte `.ps1` usa System.Drawing y no corre acá → **portado a `tools/py/`** (Pillow;
+verificado contra assets publicados: outline idéntico, retratos equivalentes incl. el corrimiento de
+medio píxel de GdiPlus); soporta ids de 7 dígitos. `scaffold_fgo_character.ps1` portable a Linux.
+
+**FGOCore v0.1.28 (commiteado, SIN publicar; Workshop sigue en v0.1.27).** `InvinciblePower` (無敵: anula el
+próximo Ataque enemigo antes del Bloqueo, máx. 3) y `HealBlockPower` (×0 curación vía `IHealAmountModifier`
+de BaseLib, baja al cerrar el turno enemigo); alta de `UOlgaMarieBeast` en las **tres** listas hardcodeadas
+(`InfiniteUpgradeCompatibility`, `FgoAnimationSmoothing`, `SeaGlassCompatibility`). Cambio aditivo: la sonda
+resuelve los 12 DLL publicados contra MAIN 0.107.1, BETA 0.110.1 y BETA 0.111.0 (`Compatibility OK` ×3).
+
+**UOlgaMarieBeast v0.1.0 (todo commiteado, build 0/0, `choice_context_audit` 0, VFX OK, SimpleLoc 0).**
+Espina (personaje HP 70, mazo QAABB + Grand Order + Cálculo Correcto, starter Reactor de Maná con cap 3
+vía `FgoCombatState.IncrementTurn`, Ancient Salida Original con parche Orobas, Bond, NP store, Grial) ·
+pareja manifestada a 100 (Planet Olga Marie: Desatado 5 impactos + Perfección Absoluta EX / Ultimate U EX)
+· Decreto como **Habilidad** con daño horneado (`10 + Carga÷10`, tope 30, cap +15 interno, `Unpowered`) y
+`AuthorityPower` (1/turno, reloj 5, re-convertir reemplaza) · Amenaza (`ThreatMarking`: jefes, monstruos
+de assemblies ajenos = Estrella con `FgoAttributes.RegisterOverride` + limpieza en `AfterCombatEnd`, élites
+sólo si no hay modelos custom cargados) · `GuardianGutsPower` gateado por el atacante → `Guardian.Rise`
+(Forma 3 permanente, −10 MaxHP, quita `IMalPower`, Invencible, +30 NP, Contraluz EX 3 turnos, capstone
+del Bond) · 驚天動地 como carta manifestada con el bit `PayingUnstoppable` · 追加技能 (`ModDataStore`
+por perfil, `RunEndedEvent`, evento Informe de la Dirección en el Acto 1, `AppendMask` en la starter) ·
+**pool de 68 cartas, 15 powers y 6 reliquias** (4 escritores en paralelo + integrador, que además arregló
+una colisión de bits de turno entre reliquias y raras) · loc en 5 idiomas (kor/rus = eng) · poses estáticas
+(charaFigure asc. 1 y 3), charui, retratos de básicas/especiales, iconos oficiales de los 26 powers y 12
+reliquias · ficha de Workshop (7,4 KB, auditor OK).
+
+**Gotchas nuevos (reutilizables):** Expuesta se limpia al EMPEZAR el turno ENEMIGO (los bits de
+`FgoTurnState` se resetean al empezar TU turno y las lectoras necesitan el marcador después de la volea);
+`GaugeDropped` también dispara al gastar NP con espejos (sólo desarma el marcador; la hermana se agota desde
+el `OnPlay`); lecturas puras de glow con `IsMutable &&`; no existe `BeforeTurnStart`; `Flash()` es
+protegido; `CardType.Skill` que pega = patrón vanilla `CaptureSpirit`; el límite de sesión (reset 3:10 AR)
+mata subagentes en paralelo — inventariar antes de relanzar.
+
+**Pendiente:** retratos de las 66 cartas del pool (workflow `match-ce-art` en Opus corriendo),
+`patch_webp_imports`, `dotnet publish` (.pck) + `audit_pck_packages`, matriz MAIN/BETA completa,
+`audit_asset_coverage`/`audit_card_identity` (Python), revisión de diversión (Fable, corriendo) y la
+revisión de cierre con Fable, playtest del usuario (watch-list §19), **publish sólo a pedido** (FGOCore
+v0.1.28 + U-Olga v0.1.0, privado primero). Animación = v0.1.1 (FBX vía AssetStudio en Windows).
+
 ## 2026-09-02 — BETA 0.111.0 rompió `CardCmd.Exhaust`; baseline BaseLib a 3.4.5 y guard de Embark retirado
 
 **Auditoría de actualizaciones.** El BETA instalado pasó a **v0.111.0** (build `24724944`, commit
