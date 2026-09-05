@@ -5,7 +5,7 @@
 # El Character.cs queda clonado pero hay que reescribir su StartingDeck/StartingRelics.
 #
 # Uso:
-#   .\tools\scaffold_fgo_character.ps1 -NewId MordredSaber -NewShort Mordred -NewServant 100900 `
+#   pwsh tools/scaffold_fgo_character.ps1 -NewId MordredSaber -NewShort Mordred -NewServant 100900 `
 #       -NewName "Mordred - Knight of Treachery" -NewDesc "..."
 param(
   [Parameter(Mandatory)][string]$NewId,
@@ -13,7 +13,7 @@ param(
   [Parameter(Mandatory)][string]$NewServant,
   [string]$NewName = "",
   [string]$NewDesc = "",
-  [string]$Root = "f:\Programs\SlayTheSpire2-SmashFromFGO"
+  [string]$Root = (Split-Path $PSScriptRoot -Parent)
 )
 $ErrorActionPreference = 'Stop'
 $OldId = "SiegfriedSaber"; $OldShort = "Siegfried"; $OldServant = "100800"
@@ -22,8 +22,24 @@ $dst = Join-Path $Root $NewId
 if (Test-Path $dst) { throw "Ya existe $dst — borralo primero si queres re-scaffoldear." }
 
 Write-Output "== 1. Copiar $OldId -> $NewId (sin obj/bin/.godot/.git/.vs/.uid) =="
-robocopy $src $dst /E /XD obj bin .godot .git .vs .idea /XF *.uid *.user | Out-Null
-if ($LASTEXITCODE -ge 8) { throw "robocopy fallo ($LASTEXITCODE)" } else { $global:LASTEXITCODE = 0 }
+if (Get-Command robocopy -ErrorAction SilentlyContinue) {
+  robocopy $src $dst /E /XD obj bin .godot .git .vs .idea /XF *.uid *.user | Out-Null
+  if ($LASTEXITCODE -ge 8) { throw "robocopy fallo ($LASTEXITCODE)" } else { $global:LASTEXITCODE = 0 }
+} else {
+  # Linux/macOS (pwsh 7): copia recursiva portable con las mismas exclusiones que robocopy.
+  $excludeDirs = @('obj', 'bin', '.godot', '.git', '.vs', '.idea')
+  $srcFull = (Resolve-Path -LiteralPath $src).Path
+  Get-ChildItem -LiteralPath $srcFull -Recurse -File -Force | ForEach-Object {
+    $rel = $_.FullName.Substring($srcFull.Length).TrimStart([char[]]@('\', '/'))
+    $parts = $rel -split '[\\/]'
+    $dirParts = if ($parts.Length -gt 1) { $parts[0..($parts.Length - 2)] } else { @() }
+    if ($dirParts | Where-Object { $excludeDirs -contains $_ }) { return }
+    if ($_.Extension -in '.uid', '.user') { return }
+    $target = Join-Path $dst $rel
+    New-Item -ItemType Directory -Force -Path (Split-Path $target -Parent) | Out-Null
+    Copy-Item -LiteralPath $_.FullName -Destination $target -Force
+  }
+}
 
 Write-Output "== 2. Borrar contenido especifico de Siegfried (se reimplementa) =="
 # Cards: borrar todo menos la base MordredCard (ex SiegfriedCard) y Basic/Strike+Defend.
@@ -79,7 +95,7 @@ RenameLeaf (Join-Path $dst "$OldId.json") $OldId $NewId
 
 Write-Output "== 4. Reemplazar texto en archivos (.cs .csproj .json .tscn .tres .cfg .props .godot .gitignore .gitattributes) =="
 $exts = '*.cs','*.csproj','*.json','*.tscn','*.tres','*.cfg','*.props','*.godot','*.gitignore','*.gitattributes','*.md'
-$files = Get-ChildItem $dst -Recurse -Include $exts -File | Where-Object { $_.FullName -notmatch '\\(obj|bin|\.godot)\\' }
+$files = Get-ChildItem $dst -Recurse -Include $exts -File | Where-Object { $_.FullName -notmatch '[\\/](obj|bin|\.godot)[\\/]' }
 foreach ($f in $files) {
   $t = [System.IO.File]::ReadAllText($f.FullName, [System.Text.Encoding]::UTF8)
   $t = $t -creplace 'SIEGFRIEDSABER', ($NewId.ToUpper())
