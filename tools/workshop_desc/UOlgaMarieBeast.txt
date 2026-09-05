@@ -1,0 +1,115 @@
+[h1]U-Olga Marie — The Director Who Decrees[/h1]
+Every hit you take is budget. Fire it as Planet Olga Marie, or convert it into Authority and let the Decrees arrive. If a Threat to Humanity kills you, rise as the Guardian of the Human Order.
+
+[b]PLAYTEST BUILD — v0.1.0[/b]
+First public build. Battle poses are static official artwork; the animated model is planned.
+
+[h2]Core gameplay[/h2]
+[list]
+[*][b]Mana Reactor Core:[/b] every enemy Attack that costs you HP pays 10 NP Charge, up to 3 per turn. Block is a dial, not a button; the Exposed marker shows what you paid for.
+[*][b]The pair at 100:[/b] two cards manifest at once. Planet Olga Marie: Unleashed (5-hit Buster area NP, punishes Man-attribute enemies) or Flawlessness EX (convert ALL your Charge into Authority).
+[*][b]Decrees:[/b] 1 Authority per 50 Charge consumed, max 5. One Decree per turn for 5 turns: a Skill dealing 10 + Charge÷10 (max 30, up to +15 bonuses). Not an Attack: no crits, no NP, no Attack riders.
+[*][b]Threats and the Guardian:[/b] bosses, enemies from other mods and fallback elites arm Guts. If a Threat kills you, rise permanently as the Guardian: -10 Max HP, Evil powers removed, Backlight EX covers you.
+[*][b]Append Skills:[/b] the project's first between-runs progression, spent at the Directorate Report event and saved per profile.
+[/list]
+
+[h2]Content[/h2]
+[list]
+[*]68-card reward pool, 10-card starting deck, 2 manifested peak cards plus the Decree token
+[*]25 character powers and 12 relics
+[*]Official ascension artwork (static battle poses), card portraits, icons and character UI
+[*]Spanish, English and Simplified Chinese text; Korean and Russian use an English fallback
+[/list]
+
+[h2]Requirements and compatibility[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.28+[/url]
+[*]Built for MAIN 0.107.1 and public BETA 0.111.0
+[/list]
+
+[h2]Playtest status[/h2]
+Build, localization parity, artwork and package audits pass. Balance, save/load, multiplayer and the progression still need in-game testing.
+
+[url=https://github.com/YX14ng/SlayTheSpire2-SmashFromFGO]Source code and bug reports[/url]
+
+Unofficial fan-made mod. Not affiliated with TYPE-MOON, Lasengle or Mega Crit.
+
+[hr][/hr]
+[h1]ESPAÑOL[/h1]
+Cada golpe que recibís es presupuesto. Disparalo como Planet Olga Marie o convertilo en Autoridad y dejá que lleguen los Decretos. Si una Amenaza para la Humanidad te mata, levantate como Protectora del Orden Humano.
+
+[b]VERSIÓN DE PLAYTEST — v0.1.0[/b]
+Primera versión pública. Las poses de combate son arte oficial estático; el modelo animado está planificado.
+
+[h2]Mecánicas principales[/h2]
+[list]
+[*][b]Reactor de Maná:[/b] cada Ataque enemigo que te quita Vida paga 10 de Carga NP, hasta 3 por turno. El Bloqueo es un dial, no un botón; el marcador Expuesta muestra lo que cobraste.
+[*][b]La pareja a 100:[/b] se manifiestan dos cartas a la vez. Planet Olga Marie: Desatado (NP Buster de área, 5 impactos, castiga el atributo Humano) o Perfección Absoluta EX (convierte TODA tu Carga en Autoridad).
+[*][b]Decretos:[/b] 1 Autoridad por cada 50 de Carga consumida, máx. 5. Un Decreto por turno durante 5 turnos: una Habilidad de 10 + Carga÷10 de daño (máx. 30, hasta +15 de bonos). No es un Ataque: sin críticos, sin NP, sin riders de Ataque.
+[*][b]Amenazas y Protectora:[/b] jefes, enemigos de otros mods y élites de reserva arman el Alzarse. Si una Amenaza te mata, te levantás para siempre como Protectora: -10 de Vida máxima, sin poderes Mal, cubierta por Contraluz EX.
+[*][b]Habilidades Adicionales:[/b] la primera progresión entre partidas del proyecto, gastada en el evento Informe de la Dirección y guardada por perfil.
+[/list]
+
+[h2]Contenido[/h2]
+[list]
+[*]68 cartas de recompensa, mazo inicial de 10, 2 cartas manifestadas al pico más el token Decreto
+[*]25 poderes y 12 reliquias propias
+[*]Arte oficial de ascensión (poses estáticas), retratos, iconos e interfaz
+[*]Texto en español, inglés y chino simplificado; coreano y ruso usan fallback inglés
+[/list]
+
+[h2]Requisitos y compatibilidad[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.28+[/url]
+[*]Compatible con MAIN 0.107.1 y BETA pública 0.111.0
+[/list]
+
+[h2]Estado del playtest[/h2]
+Compilación, paridad de idiomas, arte y paquete aprobados. Faltan pruebas en juego de balance, guardado/carga, multijugador y progresión.
+
+[url=https://github.com/YX14ng/SlayTheSpire2-SmashFromFGO]Código fuente y reporte de errores[/url]
+
+Mod fan no oficial, sin afiliación con TYPE-MOON, Lasengle ni Mega Crit.
+
+[hr][/hr]
+[h1]简体中文[/h1]
+你受到的每一击都是预算。作为「既已过去的人理之终」发射，或转换为权能，让决裁到来。若人类的威胁杀死了你，就作为人理的防人站起。
+
+[b]测试版本 — v0.1.0[/b]
+首个公开版本。战斗姿势为官方静态立绘，动画模型已在计划中。
+
+[h2]核心机制[/h2]
+[list]
+[*][b]魔力炉心：[/b]每次使你损失生命的敌方攻击支付 10 点 NP 充能，每回合最多 3 次。格挡是旋钮而非按钮；「暴露」标记显示你收取了什么。
+[*][b]100 时的一对：[/b]同时显现两张牌。「既已过去的人理之终·解放」（5 段 Buster 群体宝具，惩罚人属性）或「天衣无缝 EX」（将全部充能转换为权能）。
+[*][b]决裁：[/b]每消耗 50 点充能获得 1 层权能，最多 5 层。5 回合内每回合一张决裁：造成 10 + 充能÷10 伤害的技能牌（最多 30，另加最多 +15）。它不是攻击：不暴击、不充能、不触发攻击效果。
+[*][b]威胁与防人：[/b]Boss、其他模组的敌人与备用精英会就绪毅力。若威胁杀死你，你将永久作为防人站起：生命上限 -10，移除「恶」能力，由逆光 EX 保护。
+[*][b]追加技能：[/b]本项目首个跨局成长，在「所长报告」事件中花费，按档案保存。
+[/list]
+
+[h2]内容[/h2]
+[list]
+[*]68 张奖励卡、10 张初始牌组、2 张峰值显现牌与决裁令牌
+[*]25 个角色能力与 12 件专属遗物
+[*]官方灵基立绘（静态战斗姿势）、卡牌肖像、图标与角色界面
+[*]西班牙语、英语与简体中文；韩语与俄语使用英语回退
+[/list]
+
+[h2]依赖与兼容性[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.28+[/url]
+[*]兼容正式版 0.107.1 与公开测试版 0.111.0
+[/list]
+
+[h2]测试状态[/h2]
+构建、语言一致性、美术及安装包检查已通过。平衡、存档、联机与跨局成长仍需游戏内测试。
+
+[url=https://github.com/YX14ng/SlayTheSpire2-SmashFromFGO]源代码与问题反馈[/url]
+
+本项目为非官方同人 Mod，与 TYPE-MOON、Lasengle 及 Mega Crit 无隶属关系。
