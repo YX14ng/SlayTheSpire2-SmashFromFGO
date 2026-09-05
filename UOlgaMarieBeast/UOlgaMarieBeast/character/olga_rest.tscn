@@ -15,7 +15,7 @@ offset_bottom = 0.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(0.0, -181.0)
-scale = Vector2(1.004, 1.004)
+scale = Vector2(0.753, 0.753)
 flip_h = true
 sprite_frames = ExtResource("frames")
 animation = &"idle"

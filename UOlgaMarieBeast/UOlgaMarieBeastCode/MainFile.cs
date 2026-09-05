@@ -33,11 +33,12 @@ public partial class MainFile : Node
         new Harmony(ModId).PatchAll();
         Meta.OlgaProgress.Register();
 
-        // Pose estática de la ascensión 1 (Diosa Foránea) y de la 3 (Protectora); los pivotes se
-        // calibran con el arte real en la fase de assets (WORKFLOW-FGO §3.4).
+        // Poses estáticas (charaFigure asc. 1 = Diosa Foránea, asc. 3 = Protectora), importadas con
+        // size_limit 1024 (viven en character/, no en character/frames): escala = 362 / (768 · 1024/ancho),
+        // pivote Y = −181 (WORKFLOW-FGO §3.4). Recalibrar si se cambia el lienzo.
         FormVisuals.RegisterFramesWithSpriteTransform(
-            ($"{ResPath}/character/olga_frames.tres", 0f, 0f, 1f),
-            ($"{ResPath}/character/guardian_frames.tres", 0f, 0f, 1f));
+            ($"{ResPath}/character/olga_frames.tres", 0f, -181.0f, 0.753f),
+            ($"{ResPath}/character/guardian_frames.tres", 0f, -181.0f, 0.835f));
 
         // La pareja manifestada (acta §2): al cruzar 100 llegan JUNTAS la carta-NP y la conversión;
         // jugar una (el medidor cae) agota a la hermana (parche impl. 3). Marcador por pico, patrón Mash.
