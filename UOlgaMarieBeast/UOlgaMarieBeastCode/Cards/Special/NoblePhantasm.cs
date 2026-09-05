@@ -64,6 +64,7 @@ public sealed class PlanetOlgaMarieUnleashed() : OlgaCard(
             }
         }
         await OlgaMeter.AfterConsumed(context, Owner.Creature, tier, this);
+        await MainFile.ExhaustSister(context, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

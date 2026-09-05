@@ -1,7 +1,7 @@
 {
   "UOLGAMARIEBEAST-EXPOSED_POWER.title": "Expuesta",
-  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#Perdiste Vida este turno. El contador son los golpes que te quitaron Vida (máx. 3): el Reactor de Maná cobra los 3 primeros Ataques enemigos. Se quita al empezar tu turno.",
-  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#Perdiste Vida este turno. El contador son los golpes que te quitaron Vida (máx. 3): el Reactor de Maná cobra los 3 primeros Ataques enemigos. Se quita al empezar tu turno.",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#Perdiste Vida desde que terminó tu último turno. El contador son los golpes que te quitaron Vida (máx. 3): el Reactor de Maná cobra los 3 primeros Ataques enemigos. Se quita al empezar el turno enemigo.",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#Perdiste Vida desde que terminó tu último turno. El contador son los golpes que te quitaron Vida (máx. 3): el Reactor de Maná cobra los 3 primeros Ataques enemigos. Se quita al empezar el turno enemigo.",
   "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.title": "Amenaza para la Humanidad",
   "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.description": "#Jefes y enemigos de otros mods; élites solo cuando la partida no tiene ninguno de aquellos. Las cartas «contra una Amenaza» leen esta marca. Si una Amenaza te mata con el Alzarse armado, te levantas como *Protectora.",
   "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.smartDescription": "#Jefes y enemigos de otros mods; élites solo cuando la partida no tiene ninguno de aquellos. Las cartas «contra una Amenaza» leen esta marca. Si una Amenaza te mata con el Alzarse armado, te levantas como *Protectora.",

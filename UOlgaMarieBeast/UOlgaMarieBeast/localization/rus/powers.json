@@ -1,7 +1,7 @@
 {
   "UOLGAMARIEBEAST-EXPOSED_POWER.title": "Exposed",
-  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#You lost HP this turn. The counter is the number of hits that cost you HP (max 3): the Mana Reactor Core charges the first 3 enemy Attacks. Removed at the start of your turn.",
-  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#You lost HP this turn. The counter is the number of hits that cost you HP (max 3): the Mana Reactor Core charges the first 3 enemy Attacks. Removed at the start of your turn.",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#You lost HP since your last turn ended. The counter is the number of hits that cost you HP (max 3): the Mana Reactor Core charges the first 3 enemy Attacks. Removed when the enemy turn begins.",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#You lost HP since your last turn ended. The counter is the number of hits that cost you HP (max 3): the Mana Reactor Core charges the first 3 enemy Attacks. Removed when the enemy turn begins.",
   "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.title": "Threat to Humanity",
   "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.description": "#Bosses and enemies from other mods; elites only when the run has none of those. Cards that say \"against a Threat\" read this mark. If a Threat kills you while Guts is armed, you rise as the *Guardian.",
   "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.smartDescription": "#Bosses and enemies from other mods; elites only when the run has none of those. Cards that say \"against a Threat\" read this mark. If a Threat kills you while Guts is armed, you rise as the *Guardian.",

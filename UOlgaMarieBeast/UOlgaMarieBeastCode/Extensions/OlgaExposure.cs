@@ -16,8 +16,9 @@ public static class OlgaExposure
     public const int StarterNpPerHit = 10;
     public const int StarterCapPerTurn = 3;
 
-    public static bool LostHpThisTurn(Creature owner) =>
-        FgoCombatState.GetTurn(owner, OlgaTurnBits.LostHp) == 1;
+    /// <summary>«Perdiste Vida este turno» = el marcador Expuesta está presente (se limpia al empezar
+    /// el turno enemigo, no el tuyo: ver <see cref="ExposedPower"/>).</summary>
+    public static bool LostHpThisTurn(Creature owner) => owner.HasPower<ExposedPower>();
 
     public static int StarterProcs(Creature owner) =>
         FgoCombatState.GetTurn(owner, OlgaTurnBits.StarterProcs, OlgaTurnBits.StarterProcsWidth);
@@ -34,7 +35,6 @@ public static class OlgaExposure
     {
         if (IsPayingUnstoppable(owner)) return false;
         var first = !LostHpThisTurn(owner);
-        if (first) await FgoCombatState.SetTurn(context, owner, OlgaTurnBits.LostHp, 1, source);
         await ExposedPower.Bump(context, owner, source);
         return first;
     }

@@ -69,17 +69,26 @@ public partial class MainFile : Node
     public static Task ManifestPair(Creature creature) =>
         ManifestPair(new BlockingPlayerChoiceContext(), creature);
 
+    // GaugeDropped también dispara cuando el medidor baja de 100 SIN jugar ninguna de las dos (p. ej.
+    // «Informe de Daños» gasta 50 NP): acá sólo se desarma el marcador (patrón Mash); la hermana se
+    // agota desde el OnPlay de la carta jugada (ExhaustSister).
     private static async Task DisarmAndExhaustSister(PlayerChoiceContext context, Creature creature)
     {
         if (creature.Player?.Character is not Olga) return;
         if (creature.GetPower<OlgaNpManifestedPower>() is { } marker) await PowerCmd.Remove(marker);
-        // La hermana no jugada se agota (silenciosa: la carta jugada todavía está resolviéndose).
+    }
+
+    /// <summary>Al jugar una de las dos cartas del pico, la otra se agota (silenciosa: la jugada
+    /// todavía está resolviéndose).</summary>
+    public static async Task ExhaustSister(PlayerChoiceContext context, Creature creature, CardModel played)
+    {
         if (creature.Player is not { } player) return;
         foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
         {
             foreach (var card in pile.GetPile(player).Cards
-                         .Where(card => card is PlanetOlgaMarieUnleashed or ConversionCard).ToList())
+                         .Where(card => card != played && card is PlanetOlgaMarieUnleashed or ConversionCard).ToList())
             {
+                if (card == played) continue;
                 await CardCmdCompatibility.Exhaust(context, card, skipVisuals: true);
             }
         }

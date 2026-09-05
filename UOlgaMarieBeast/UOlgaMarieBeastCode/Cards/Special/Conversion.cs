@@ -36,6 +36,7 @@ public abstract class ConversionCard() : OlgaCard(0, CardType.Skill, CardRarity.
         var tier = await NpCharge.ConsumeAllForNpCard(context, Owner.Creature, ChargeCost, this);
         await Authority.Open(context, Owner.Creature, tier, this);
         await OlgaMeter.AfterConsumed(context, Owner.Creature, tier, this);
+        await MainFile.ExhaustSister(context, Owner.Creature, this);
     }
 }
 

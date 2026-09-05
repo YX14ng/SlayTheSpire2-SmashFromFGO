@@ -11,8 +11,9 @@ public static class OlgaTurnBits
     public const int StarterProcs = 0;
     public const int StarterProcsWidth = 2;
 
-    /// <summary>Perdiste Vida este turno (cualquier origen salvo el pago imparable).</summary>
-    public const int LostHp = 2;
+    // (offset 2 libre: «perdiste Vida» vive en la presencia de ExposedPower, no en un bit de turno,
+    // porque FgoTurnState se resetea al empezar TU turno y las lectoras la necesitan después de la
+    // volea enemiga.)
 
     /// <summary>Pago de Vida imparable en curso (驚天動地): ningún lector factura.</summary>
     public const int PayingUnstoppable = 3;

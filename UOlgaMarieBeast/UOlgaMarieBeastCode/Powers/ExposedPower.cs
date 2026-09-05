@@ -11,7 +11,10 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 /// <summary>
 /// Expuesta (暴露) — el ÚNICO marcador visible de exposición (parche 34). Su presencia = «perdiste
 /// Vida este turno»; el contador = golpes que te quitaron Vida (tope visible 3, el cupo del Reactor).
-/// Se quita solo al empezar tu turno. Es recurso (no lo limpian los cleanse) y no escala en co-op.
+/// Se limpia al EMPEZAR el turno ENEMIGO (patrón FormPower.BlockedHitsThisTurn): los golpes ocurren en
+/// la volea enemiga N, tus cartas la leen en tu turno N+1 y los cierres de turno («al final de tu
+/// turno, si estás Expuesta») todavía la ven. Limpiarla al empezar tu turno dejaba a todas las
+/// lectoras leyendo 0 (objeción bloqueante del panel). Es recurso (no lo limpian los cleanse).
 /// </summary>
 public sealed class ExposedPower : OlgaPower, IResourcePower
 {
@@ -37,6 +40,6 @@ public sealed class ExposedPower : OlgaPower, IResourcePower
         PlayerChoiceContext context, CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (participants.Contains(Owner)) await PowerCmd.Remove(this);
+        if (side == CombatSide.Enemy) await PowerCmd.Remove(this);
     }
 }
