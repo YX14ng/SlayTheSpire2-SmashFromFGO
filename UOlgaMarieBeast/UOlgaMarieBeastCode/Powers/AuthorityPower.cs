@@ -1,9 +1,11 @@
+using BaseLib.Patches.Localization;
 using FGOCore.FGOCoreCode.Cleanse;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
@@ -24,7 +26,7 @@ public interface IAuthorityListener
 /// REEMPLAZA la ventana: <see cref="Authority.Open"/> reescribe los tres valores explícitamente
 /// (StackType.Single no lo hace solo — hecho verificado 2 del plan). Es recurso: no lo limpian los cleanse.
 /// </summary>
-public sealed class AuthorityPower : OlgaPower, IResourcePower
+public sealed class AuthorityPower : OlgaPower, IResourcePower, IAddDumbVariablesToPowerDescription
 {
     public const int ChargesPerTier = 50;
     public const int MaxCharges = 5;
@@ -43,6 +45,21 @@ public sealed class AuthorityPower : OlgaPower, IResourcePower
 
     /// <summary>Flash público para el helper estático (Flash es protegido en PowerModel).</summary>
     public void Announce() => Flash();
+
+    /// <summary>
+    /// P4: el reloj y la magnitud se imprimen en el tooltip. Va por
+    /// <c>IAddDumbVariablesToPowerDescription</c> de BaseLib (postfix sobre el
+    /// <c>AddDumbVariablesToDescription</c> privado de <c>PowerModel</c>, verificado en
+    /// <c>PowerModelLocPatch</c>): cubre las DOS ramas del tooltip, la smart y la plana, mientras
+    /// que <c>CanonicalVars</c> sólo llega a la smart. Sobre el modelo canónico (el tooltip que
+    /// cuelga de una carta fuera de la ventana) los campos valen 0, así que se cae al valor
+    /// impreso del diseño: 5 turnos y la magnitud mínima.
+    /// </summary>
+    public void AddDumbVariablesToPowerDescription(LocString description)
+    {
+        description.Add("Turns", IsMutable && TurnsLeft > 0 ? TurnsLeft : WindowTurns);
+        description.Add("Magnitude", DecreeCard.BaseDamage(IsMutable ? Tier : 0));
+    }
 
     public override async Task BeforeSideTurnStart(
         PlayerChoiceContext context, CombatSide side,
@@ -133,7 +150,9 @@ public static class Authority
         if (owner.Player is not { } player) return;
         foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
         {
-            foreach (var card in pile.GetPile(player).Cards.Where(card => card is DecreeCard).ToList())
+            // El Decreto de emergencia del Alzarse (P2) no es de la ventana: sobrevive al cierre.
+            foreach (var card in pile.GetPile(player).Cards
+                         .Where(card => card is DecreeCard { FromEmergency: false }).ToList())
             {
                 await CardCmdCompatibility.Exhaust(context, card, skipVisuals: true);
             }

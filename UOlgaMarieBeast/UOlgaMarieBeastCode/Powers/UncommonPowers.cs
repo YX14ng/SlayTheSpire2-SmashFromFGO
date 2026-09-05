@@ -28,29 +28,54 @@ internal static class UncommonPowerRules
 }
 
 /// <summary>
-/// Desdén Absoluto (§12.2 #1) — Poder *Mal. Al final de TU turno, si estás *Expuesta y te quedaste
-/// sin Bloqueo, cobrás !Amount! de Carga NP (como Protectora, <see cref="UncommonPowerRules.MalPenalty"/>
-/// menos). Las dos condiciones son la tesis del personaje: te dejaste pegar y no lo tapaste.
+/// Desdén Absoluto (§12.2 #1) — Poder *Mal. Al final de TU turno cobrás
+/// <see cref="PerExposure"/> de Carga NP **por cada golpe que te sacó Vida** (el contador de
+/// *Expuesta, 0-3), con tope !Amount! (como Protectora,
+/// <see cref="UncommonPowerRules.MalPenalty"/> menos).
+///
+/// **P3 (2026-09-05): la exposición se lee por CONTADOR, no por presencia.** Reemplaza el arbitraje
+/// A42 («Expuesta Y sin Bloqueo»): la cláusula del Bloqueo dejaba la carta en 0 disparos en 10
+/// turnos de playtest y peleaba con Guardia a Desgano y con la Garantía. Ahora bloquear un golpe de
+/// tres deja 2 y el multi-hit es la sala donde QUERÉS exponerte. Sigue sin ser el Trono del
+/// Observador de Gilgamesh (ése es «sin Bloqueo → ★ y NP fijos»).
+///
+/// Parche 35 respetado: <c>Amount</c> es el TOPE (el número que imprime la carta y el que baja como
+/// Protectora); el por-proc es constante por forma y lo hornea la carta al aplicar el Poder
+/// (mejorada = 20). El campo alcanza porque el combate no se serializa (FINDINGS), igual que
+/// <c>AuthorityPower.Tier</c>.
+///
 /// El cierre va en <c>AfterSideTurnEnd</c> con <c>participants.Contains(Owner)</c> (precedente
 /// <see cref="BacklightPower"/>): ahí el marcador Expuesta todavía está en juego, porque se limpia
 /// al empezar el turno ENEMIGO.
 /// </summary>
 public sealed class UtterDisdainPower : OlgaPower, IMalPower
 {
+    /// <summary>Carga NP por golpe cobrado. La carta mejorada lo sube a 20.</summary>
+    public const int NpPerExposure = 10;
+
+    private int _perExposure = NpPerExposure;
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override bool ShouldScaleInMultiplayer => false;
 
-    private int Effective => UncommonPowerRules.Diminished(Owner, Amount);
+    /// <summary>Por-proc horneado por la carta. Al apilar dos copias manda el mayor.</summary>
+    public int PerExposure
+    {
+        get => _perExposure;
+        set => _perExposure = Math.Max(_perExposure, value);
+    }
+
+    private int Cap => UncommonPowerRules.Diminished(Owner, Amount);
 
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (!participants.Contains(Owner) || Owner.IsDead) return;
-        if (!OlgaExposure.LostHpThisTurn(Owner) || Owner.Block > 0) return;
-        if (Effective <= 0) return;
+        var gain = Math.Min(Cap, PerExposure * OlgaExposure.Exposures(Owner));
+        if (gain <= 0) return;
         Flash();
-        await NpCharge.Gain(choiceContext, Owner, Effective, null);
+        await NpCharge.Gain(choiceContext, Owner, gain, null);
     }
 }
 

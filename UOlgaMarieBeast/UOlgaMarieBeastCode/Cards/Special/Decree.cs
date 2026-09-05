@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Meta;
@@ -11,14 +12,24 @@ using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 
 /// <summary>
-/// Decreto (決裁) — el token único de la Autoridad. **Habilidad** (no Ataque) que inflige daño en
+/// Decreto (決裁) — el token único de la Autoridad. **Habilidad** (no Ataque) que resuelve en
 /// <c>OnPlay</c>, patrón vanilla <c>CaptureSpirit</c>: por TIPO no critica ni consume Crítico Listo,
 /// no dispara riders de «jugaste un Ataque», no es <c>ICommandTyped</c> y no genera Carga NP —
-/// los tres candados del acta §2 salen gratis (parche impl. 1). Daño = <see cref="BaseDamage"/>
-/// (horneado al manifestarse: 10 + Carga consumida ÷ 10, tope 30) + bonos aditivos con tope +15
-/// (Autoridad Delegada, Anexo Pendiente, Fuerza), computados ACÁ (parche impl. 2) y con
-/// <c>ValueProp.Unpowered</c> para que el motor no re-sume la Fuerza. El Bloqueo enemigo sí aplica.
-/// 0⚡, Retener + Agotar; al cerrarse la ventana los no jugados se agotan solos.
+/// los tres candados del acta §2 salen gratis (parche impl. 1).
+///
+/// **P1 (2026-09-05): Decreto dual.** Al jugarlo elegís entre firmar el presupuesto como gasto
+/// (daño) o como reserva (<b>el mismo total</b> en Bloqueo). Dos cartas-opción Event por
+/// <c>CardSelectCmd.FromChooseACardScreen</c> (<see cref="OlgaChoiceCard"/>). Firmar Bloqueo muerde
+/// al Reactor: si no te pegan, no cobrás — el dial de exposición pasa a la mano del jugador.
+///
+/// **P4 (UI):** el daño impreso es el TOTAL previsto, no la base. La magnitud vive en un
+/// <see cref="CalculatedDamageVar"/> (patrón vanilla <c>PerfectedStrike</c>/<c>BodySlam</c>):
+/// <c>CalculationBase</c> = base horneada al manifestar (10 + Carga consumida ÷ 10, tope 30),
+/// <c>ExtraDamage</c> = 1 y el multiplicador = bonos con tope +15 + append 追撃技巧向上.
+/// <c>ValueProp.Unpowered</c> sigue puesto para que el motor no re-sume la Fuerza (el mismo
+/// <c>Hook.ModifyDamage</c> ya corría en preview con el <c>DamageVar</c> anterior: no cambia nada).
+/// El Bloqueo enemigo sí aplica. 0⚡, Retener + Agotar; al cerrarse la ventana los no jugados se
+/// agotan solos.
 /// </summary>
 public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill, CardRarity.Event, target)
 {
@@ -30,14 +41,35 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
 
+    /// <summary>
+    /// Decreto de emergencia del Alzarse (P2): no nació de la Autoridad, así que <c>Authority.Close</c>
+    /// y la re-conversión NO lo barren. Campo simple: el combate no se serializa (FINDINGS).
+    /// </summary>
+    public bool FromEmergency { get; set; }
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(FlatBase, ValueProp.Unpowered | ValueProp.Move), new DynamicVar("BonusCap", BonusCap)];
+    [
+        new CalculationBaseVar(FlatBase),
+        new ExtraDamageVar(1m),
+        new CalculatedDamageVar(ValueProp.Unpowered | ValueProp.Move)
+            .WithMultiplier(static (card, _) => card is DecreeCard decree ? decree.BonusPlusAppend() : 0m)
+    ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<AuthorityPower>()];
 
-    /// <summary>Hornea la magnitud del Decreto con la Carga NP consumida al convertir.</summary>
-    public void Bake(int tier) => DynamicVars.Damage.BaseValue = BaseDamage(tier);
+    /// <summary>
+    /// Hornea la magnitud del Decreto con la Carga NP consumida al convertir. Se escriben las DOS
+    /// variables: <c>CalculationBase</c> es el número real y <c>CalculatedDamage</c> es el que
+    /// compara el resaltado (<c>ToHighlightedString</c> mide preview contra base), así que el total
+    /// sólo sale en verde cuando de verdad hay bonos encima.
+    /// </summary>
+    public void Bake(int tier)
+    {
+        var baked = BaseDamage(tier);
+        DynamicVars.CalculationBase.BaseValue = baked;
+        DynamicVars.CalculatedDamage.BaseValue = baked;
+    }
 
     /// <summary>Bonos aditivos que nombran al Decreto + Fuerza, con tope +15 (lectura pura).</summary>
     protected int BonusDamage()
@@ -54,7 +86,38 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
     private int AppendBonus() =>
         OlgaAppends.ExtraAttackBonus(OlgaAppends.Level(AppendPower.MaskOf(Owner.Creature), AppendKind.ExtraAttack));
 
-    protected decimal TotalDamage() => DynamicVars.Damage.BaseValue + BonusDamage() + AppendBonus();
+    /// <summary>
+    /// Multiplicador del <see cref="CalculatedDamageVar"/>: todo lo que se suma a la base. El motor
+    /// exige que el delegado sea estático y sólo lo llama con el combate en curso
+    /// (<c>CalculatedVar.Calculate</c> devuelve 0 si <c>CombatState</c> es null), así que
+    /// <c>Owner</c> nunca se toca sobre el modelo canónico.
+    /// </summary>
+    private int BonusPlusAppend() => BonusDamage() + AppendBonus();
+
+    protected decimal TotalDamage() => DynamicVars.CalculationBase.BaseValue + BonusPlusAppend();
+
+    /// <summary>
+    /// P1: la Directora firma un presupuesto de gasto o uno de defensa. Devuelve <c>true</c> si eligió
+    /// Bloqueo. Si el selector devuelve null (sin combate, o el motor lo saltea) firma gasto.
+    /// </summary>
+    protected async Task<bool> ChooseBlockAsync(PlayerChoiceContext context)
+    {
+        var state = Owner.Creature.CombatState;
+        if (state == null) return false;
+        List<CardModel> options =
+        [
+            state.CreateCard(ModelDb.Card<DecreeDamageChoice>(), Owner),
+            state.CreateCard(ModelDb.Card<DecreeBlockChoice>(), Owner)
+        ];
+        return await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false) is DecreeBlockChoice;
+    }
+
+    /// <summary>
+    /// El mismo total, firmado como reserva (P1). Sin VFX propio: el Bloqueo del motor ya trae el
+    /// suyo y ningún otro mod del repo pinta uno encima.
+    /// </summary>
+    protected Task SignAsBlock(decimal amount, CardPlay cardPlay) =>
+        CreatureCmd.GainBlock(Owner.Creature, amount, ValueProp.Move, cardPlay);
 
     protected async Task HitAsync(PlayerChoiceContext context, Creature target, decimal amount, CardPlay cardPlay)
     {
@@ -74,20 +137,27 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
     }
 }
 
-/// <summary>Decreto a un solo enemigo (Formas 1-2).</summary>
+/// <summary>Decreto a un solo enemigo (Formas 1-2): !CD! de daño a uno, o !CD! de Bloqueo.</summary>
 public sealed class Decree() : DecreeCard(TargetType.AnyEnemy)
 {
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        await HitAsync(context, cardPlay.Target, TotalDamage(), cardPlay);
+        var total = TotalDamage();
+        if (await ChooseBlockAsync(context))
+        {
+            await SignAsBlock(total, cardPlay);
+        }
+        else if (cardPlay.Target is { } target)
+        {
+            await HitAsync(context, target, total, cardPlay);
+        }
         await AfterDecree(context);
     }
 }
 
 /// <summary>
 /// Decreto en área (アルテミット・Ｕ, Forma 3): golpea a TODOS los enemigos con la mitad del daño cada
-/// uno; entero si el enemigo es único (ley del acta §2).
+/// uno; entero si el enemigo es único (ley del acta §2). En modo reserva el Bloqueo es ENTERO (P1).
 /// </summary>
 public sealed class AreaDecree() : DecreeCard(TargetType.AllEnemies)
 {
@@ -95,12 +165,19 @@ public sealed class AreaDecree() : DecreeCard(TargetType.AllEnemies)
     {
         var state = Owner.Creature.CombatState;
         if (state == null) return;
-        var targets = state.HittableEnemies.Where(enemy => !enemy.IsDead).ToList();
         var total = TotalDamage();
-        var each = targets.Count > 1 ? Math.Floor(total / 2m) : total;
-        foreach (var target in targets)
+        if (await ChooseBlockAsync(context))
         {
-            await HitAsync(context, target, each, cardPlay);
+            await SignAsBlock(total, cardPlay);
+        }
+        else
+        {
+            var targets = state.HittableEnemies.Where(enemy => !enemy.IsDead).ToList();
+            var each = targets.Count > 1 ? Math.Floor(total / 2m) : total;
+            foreach (var target in targets)
+            {
+                await HitAsync(context, target, each, cardPlay);
+            }
         }
         await AfterDecree(context);
     }

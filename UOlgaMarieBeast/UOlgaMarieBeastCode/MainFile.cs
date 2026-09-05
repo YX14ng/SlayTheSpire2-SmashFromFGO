@@ -51,19 +51,25 @@ public partial class MainFile : Node
 
     public static async Task ManifestPair(PlayerChoiceContext context, Creature creature)
     {
-        if (creature.Player?.Character is not Olga || creature.CombatState == null) return;
+        if (creature.Player is not { Character: Olga } player || creature.CombatState is not { } state) return;
         if (!NpCharge.IsOvercharged(creature)) return;
         if (creature.HasPower<OlgaNpManifestedPower>()) return;
+        // P4: nada de manifestar la pareja sobre el cadáver del último enemigo. El marcador tampoco
+        // se arma, así que el próximo combate la entrega por el cruce normal (OlgaNpManifestedPower
+        // es IResourcePower y muere con el CombatState).
+        if (!state.HittableEnemies.Any(enemy => !enemy.IsDead)) return;
 
         await PowerCmd.Apply<OlgaNpManifestedPower>(context, creature, 1m, creature, null, silent: true);
         if (!HasLive<PlanetOlgaMarieUnleashed>(creature))
             await ManifestCards.ManifestToHand<PlanetOlgaMarieUnleashed>(creature);
         if (!HasLive<ConversionCard>(creature))
         {
-            if (creature.HasPower<GuardianFormPower>())
-                await ManifestCards.ManifestToHand<UltimateUEx>(creature);
-            else
-                await ManifestCards.ManifestToHand<FlawlessnessEx>(creature);
+            // Creada a mano (no ManifestToHand<T>) para hornearle el presupuesto antes de que entre.
+            var conversion = creature.HasPower<GuardianFormPower>()
+                ? state.CreateCard(ModelDb.Card<UltimateUEx>(), player)
+                : state.CreateCard(ModelDb.Card<FlawlessnessEx>(), player);
+            if (conversion is ConversionCard budget) budget.BakeBudget(creature);
+            await ManifestCards.ManifestToHand(creature, conversion);
         }
     }
 
@@ -79,8 +85,14 @@ public partial class MainFile : Node
         if (creature.GetPower<OlgaNpManifestedPower>() is { } marker) await PowerCmd.Remove(marker);
     }
 
-    /// <summary>Al jugar una de las dos cartas del pico, la otra se agota (silenciosa: la jugada
-    /// todavía está resolviéndose).</summary>
+    /// <summary>
+    /// Al jugar una de las dos cartas del pico, la otra se agota. **P4: CON visuales**
+    /// (<c>skipVisuals: false</c>, el default del motor) — que la hermana se vea irse a la pila de
+    /// agotadas y no desaparezca en silencio. Es seguro porque las dos llamadas viven en el ÚLTIMO
+    /// <c>await</c> del <c>OnPlay</c> de la carta jugada (<c>ConversionCard</c> y
+    /// <c>PlanetOlgaMarieUnleashed</c>): todos los efectos ya resolvieron. <c>skipVisuals</c> sólo
+    /// salta el tween a la pila y el humito (<c>CardPileCmd.RemoveFromCombat</c>), no cambia estado.
+    /// </summary>
     public static async Task ExhaustSister(PlayerChoiceContext context, Creature creature, CardModel played)
     {
         if (creature.Player is not { } player) return;
@@ -90,7 +102,7 @@ public partial class MainFile : Node
                          .Where(card => card != played && card is PlanetOlgaMarieUnleashed or ConversionCard).ToList())
             {
                 if (card == played) continue;
-                await CardCmdCompatibility.Exhaust(context, card, skipVisuals: true);
+                await CardCmdCompatibility.Exhaust(context, card);
             }
         }
     }

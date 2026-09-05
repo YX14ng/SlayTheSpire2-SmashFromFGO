@@ -30,6 +30,10 @@ public abstract class OlgaCard(int cost, CardType type, CardRarity rarity, Targe
     /// <summary>Perdiste Vida este turno (marcador Expuesta).</summary>
     protected bool Exposed => IsMutable && Owner?.Creature != null && OlgaExposure.LostHpThisTurn(Owner.Creature);
 
+    /// <summary>Contador de Expuesta: golpes que te quitaron Vida este turno enemigo (0-3, P3).</summary>
+    protected int Exposures =>
+        IsMutable && Owner?.Creature is { } creature ? OlgaExposure.Exposures(creature) : 0;
+
     /// <summary>Hay al menos una Amenaza para la Humanidad viva en el combate.</summary>
     protected bool ThreatPresent =>
         IsMutable && Owner?.Creature?.CombatState?.Enemies.Any(

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -13,6 +14,11 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 /// (1 carga por cada 50 consumidos, máx. 5; 1 Decreto por turno durante 5 turnos; re-convertir
 /// reemplaza la ventana). Como Protectora se manifiesta <see cref="UltimateUEx"/> (mismo efecto,
 /// nombre canónico de la Forma 3).
+///
+/// **P4 (UI del presupuesto):** la carta imprime lo que compra AHORA — <c>!Charges!</c> Decretos de
+/// <c>!Magnitude!</c> — con dos <see cref="MeterPreviewVar"/> que leen el medidor vivo. Se hornean
+/// al manifestarse (<see cref="BakeBudget"/>, llamado desde <c>MainFile.ManifestPair</c>) y se
+/// refrescan solas en cada preview, así que el número sigue subiendo mientras banca.
 /// </summary>
 public abstract class ConversionCard() : OlgaCard(0, CardType.Skill, CardRarity.Event, TargetType.Self)
 {
@@ -22,14 +28,24 @@ public abstract class ConversionCard() : OlgaCard(0, CardType.Skill, CardRarity.
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DynamicVar("ChargeCost", ChargeCost),
-        new DynamicVar("PerCharge", AuthorityPower.ChargesPerTier),
-        new DynamicVar("MaxCharges", AuthorityPower.MaxCharges),
-        new DynamicVar("Turns", AuthorityPower.WindowTurns)
+        new MeterPreviewVar("Charges", BudgetCharges),
+        new MeterPreviewVar("Magnitude", BudgetMagnitude)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<AuthorityPower>()];
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsMutable && IsPlayable;
+
+    private static int BudgetCharges(Creature creature) => Authority.ChargesFor(NpCharge.Current(creature));
+
+    private static int BudgetMagnitude(Creature creature) => DecreeCard.BaseDamage(NpCharge.Current(creature));
+
+    /// <summary>Hornea el presupuesto del momento en que la carta llega a la mano (P4).</summary>
+    public void BakeBudget(Creature creature)
+    {
+        ((MeterPreviewVar)DynamicVars["Charges"]).Bake(creature);
+        ((MeterPreviewVar)DynamicVars["Magnitude"]).Bake(creature);
+    }
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {

@@ -224,6 +224,22 @@ cada parche, está en §21. Todo lo marcado *(a confirmar)* no está verificado 
 `STS2-RitsuLib >= v0.5.10`, `FGOCore >= v0.1.28` (la versión de FGOCore que sale con los dos powers
 nuevos, §20).
 
+**Paquete de diversión aplicado el 2026-09-05 (P1-P5 de
+[PANEL-UOLGA-VEREDICTO-DIVERSION](PANEL-UOLGA-VEREDICTO-DIVERSION.md); P7 y P12 rechazados).** Cinco
+cambios cerrados por decisión del usuario, todos con build y auditorías en verde: **P1** el Decreto
+es dual («daño o Bloqueo por el mismo total», §14.3) y la Garantía de Cumplimiento pasa a +10★ por
+carga (§13 #11); **P2** el Alzarse deja 10 de Vida y trae un `AreaDecree` de emergencia horneado a
+Carga 100 (§16.2); **P3** la exposición se lee por CONTADOR y no por presencia en Desdén Absoluto,
+Redistribución Total y Parte de Batalla —el predicado «sin Bloqueo» de A42 queda reemplazado, la
+banda de magnitud se conserva— (§12.2 #1, #11, #16); **P4** la UI del presupuesto: la conversión
+imprime cuántos Decretos y de cuánto compra AHORA, el Decreto imprime el total previsto, la Autoridad
+imprime el reloj y la magnitud, la pareja no se manifiesta sobre el cadáver del último enemigo y la
+hermana agotada se ve irse (§14.3, §14.5, §15); **P5** Cálculo Correcto contiene su tesis como
+elección de dos mitades (§11.1). **P7** (regla «U-Olga sólo critica con Buster») fue **RECHAZADO**:
+el crítico sigue como el del resto del roster. **P12** (Amenaza = la criatura principal) **no se
+aplica**: `ThreatMarking` sigue marcando a todas las criaturas que califican. Los números que P1-P5
+no tocan quedan como estaban.
+
 ## 10. Identidad y recursos
 
 **Frase:** la Directora que decreta. Su medidor NP es presupuesto: cada vez que llega a 100 elige
@@ -269,7 +285,7 @@ Amenazas son el mapa; el Guts es el clímax; los appends (§17) son recompensa p
 | 1 | Quick | Quick | 绿卡 | `Quick` (básica) | Ataque Quick | 1 | 6 daño, +20★ propios (+10 del bonus de comando = 30★ totales; patrón Kagetora `DynamicVar("Stars", 20)` + `CritStars.Gain`) | 9, +30 propios |
 | 3 | Defensa | Defend | 防御 | `Defender` (básica; lo acuñó el scaffold, precedente Kagetora/Shuten/Astolfo; Gil/Mordred/Oberon/Okita/Siegfried usan `Defend`) *(a confirmar: elección del usuario antes del primer publish)* | Habilidad | 1 | 5 Bloqueo | 8 |
 | 1 | **Grand Order** (firma, `ITranscendenceCard`) | Grand Order | 冠位指定 *(a confirmar)* | `GrandOrder` | Ataque Arts | 1 | 6 daño, +10 Carga NP; contra *Amenaza: +20 en su lugar (glow) | 9, +20 / +30 |
-| 1 | **Cálculo Correcto** | The Calculation Checks Out | 计算无误 | `TheCalculationChecksOut` | Habilidad | 1 | 4 Bloqueo, +10 Carga NP | 6, +20 |
+| 1 | **Cálculo Correcto** | The Calculation Checks Out | 计算无误 | `TheCalculationChecksOut` | Habilidad | 1 | **Elegí**: 5 Bloqueo, **o** 2 Bloqueo y +20 Carga NP (P5) | 8, o 4 y +30 |
 
 - La firma enseña a leer Amenazas desde el turno 1 y cumple el contrato Ancient de DECISIONS
   (Archaic Tooth). **Cálculo Correcto es la tesis en una común de mazo inicial:** bloquea poco a
@@ -278,7 +294,11 @@ Amenazas son el mapa; el Guts es el clímax; los appends (§17) son recompensa p
   Vida = +20 del starter → **~80 NP al cerrar T1; la primera decisión (NP vs. conversión) llega en
   T2-T3.** El personaje arranca decidiendo, no ahorrando.
 - Riesgo de playtest (juez 3 §7): que «Cálculo Correcto» se lea como carta mala y no como decisión
-  depende del tooltip de Expuesta y del glow de las lectoras.
+  depende del tooltip de Expuesta y del glow de las lectoras. **Resuelto por P5 (2026-09-05):** la
+  carta ya no *insinúa* el dial, lo pone en la mano — el selector de dos opciones
+  (`CalculationBlockChoice` / `CalculationChargeChoice`, mismo patrón `FromChooseACardScreen` que el
+  Decreto dual) obliga a elegir entre tapar el primer golpe entero y dejarlo pasar para que cobre el
+  Reactor. La cuenta de T1 de arriba no la incluye.
 
 ### 11.2 Starter — Reactor de Maná (Mana Reactor Core / 魔力炉心 *(a confirmar)*)
 
@@ -397,7 +417,7 @@ excedente de Informe+ se pierde: `CritStarsPower.Max = 100`).
 
 | # | ES | EN | 中文 | Clase C# | Tipo | ⚡ | Efecto | Mejora | Recurso | Glow |
 |---:|---|---|---|---|---|---:|---|---|---|---|
-| 1 | Desdén Absoluto | Utter Disdain | 彻底的蔑视 | `UtterDisdain` | Poder **Mal** | 1 | Al final de tu turno, si estás *Expuesta **y** no tenés Bloqueo: +!N! NP. Mal: 20 (Protectora 10) | Mal: 30 (Protectora 20) | ← NP; → Exp, Bloqueo 0 (A42: ya no es el calco de Trono del Observador) | no (Poder) |
+| 1 | Desdén Absoluto | Utter Disdain | 彻底的蔑视 | `UtterDisdain` | Poder **Mal** | 1 | Al final de tu turno: **+10 NP por cada punto de *Expuesta** (contador 0-3), tope !N!. Mal: tope 30 (Protectora 20) | **+20 por punto**, tope 40 (Protectora 30) | ← NP; → contador de Exp (P3 reemplaza el predicado de A42; sigue sin ser el Trono del Observador, que es «sin Bloqueo → ★ y NP fijos») | no (Poder) |
 | 2 | ¡Nuevo Récord! | New Record! | 新纪录！ *(a confirmar)* | `NewRecord` | Poder **Mal** | 1 | Al inicio de tu turno, si tenés 50+ *Estrellas *de *Crítico: +!N! NP. Mal: 20 (Protectora 10) | Mal: 30 (Protectora 20) | → banco ★ (sin gastarlas); ← NP (A43: gatillo no-Mordred; ex «Apetito de Autoridad» / Appetite for Authority de B, renombrada por el parche 32) | no (Poder) |
 | 3 | Manipulación Estelar | Stellar Manipulation | 星辰操作 *(a confirmar)* | `StellarManipulation` | Poder | 1 | Al inicio de tu turno: +10 NP | Además +10★ | ← NP/★ pasivo | no (Poder) |
 | 4 | Protocolo de Emergencia | Emergency Protocol | 紧急预案 | `EmergencyProtocol` | Poder | 1 | La primera vez que perdés Vida cada turno: 3 Bloqueo | 5 | defensa; → Exp (respeta el candado de Vida imparable) | no (Poder) |
@@ -407,12 +427,12 @@ excedente de Informe+ se pierde: `CritStarsPower.Max = 100`).
 | 8 | Llamarada Solar | Flare Burst | 耀斑爆发 *(a confirmar)* | `FlareBurst` | Ataque Buster | 2 | 18 daño; contra *Amenaza: +6 | 24, +10 | → Amz | sí |
 | 9 | Marine Judgment | Marine Judgment | 玛琳审判 *(a confirmar)* | `MarineJudgment` | Ataque Arts | 1 | 8 daño; si tenés 100+ de Carga NP (no la gasta): +20★ | 11, +30★ | → banco NP; ← ★ (tensión bancar vs. firmar) | sí (100+ NP) |
 | 10 | Nacionalización | Nationalization | 收归国有 *(a confirmar)* | `Nationalization` | Ataque Buster | 1 | 8 daño; contra *Amenaza: +10 NP y +10★ | 11 | → Amz; ← NP/★ | sí |
-| 11 | Redistribución Total | Total Redistribution | 全额重分配 | `TotalRedistribution` | Habilidad | 1 | +30 NP; si estás *Expuesta: +50 en su lugar | +50 / +70 | ← NP; → Exp | sí |
+| 11 | Redistribución Total | Total Redistribution | 全额重分配 | `TotalRedistribution` | Habilidad | 1 | +30 NP, **+10 por cada punto de *Expuesta** (máx. +30) (P3) | +50, +10 por punto | ← NP; → contador de Exp | sí |
 | 12 | Segunda Línea | Second Line | 第二防线 | `SecondLine` | Habilidad | 1 | 8 Bloqueo; como *Protectora: 12 | 11 / 16 | defensa (rider F3) | sí (como Protectora) |
 | 13 | Evacuación de Personal | Personnel Evacuation | 人员疏散 | `PersonnelEvacuation` | Habilidad | 1 | 10 Bloqueo | 14 | defensa pura | no |
 | 14 | Directiva a Chaldea | Chaldea Directive | 迦勒底指令 | `ChaldeaDirective` | Habilidad, aliado | 1 | Un jugador roba 2; vos +10 NP | Roba 3 | co-op; ← NP | no |
 | 15 | Orden de Confiscación | Confiscation Order | 没收令 | `ConfiscationOrder` | Habilidad | 0 | Gastá 30 NP: robá 2 | Robá 3 | NP → robo | sí |
-| 16 | Parte de Batalla | Battle Report | 战斗报告 | `BattleReport` | Habilidad | 0 | Si estás *Expuesta: +20 NP y +10★ | +30 / +20 | → Exp; ← NP/★ (payoff puro) | sí |
+| 16 | Parte de Batalla | Battle Report | 战斗报告 | `BattleReport` | Habilidad | 0 | Si estás *Expuesta: **+10 NP por cada punto** y +10★ (P3) | +10 por punto / +20★ | → contador de Exp; ← NP/★ (payoff puro) | sí |
 | 17 | Veda de Regeneración | Regeneration Ban | 禁止回复 | `RegenerationBan` | Habilidad (pega, patrón `CaptureSpirit`) | 1 | 6 daño; *Bloqueo *de *Curación 2 turnos | 9; 3 turnos | anti-jefe (power FGOCore nuevo, §15) | no |
 | 18 | Oficina de la Directora | Director's Office | 所长室 | `DirectorsOffice` | Habilidad | 1 | 6 Bloqueo, +10★ | 9, +20★ | ← ★ | no |
 | 19 | Una Billonésima Parte | One Trillionth | 一兆分之一 *(a confirmar)* | `OneTrillionth` | Ataque Buster | 3 | 24 daño; si mata al objetivo: +50 NP | 30 | ← NP; finisher | sí (Vida del objetivo ≤ daño previsto) |
@@ -491,7 +511,7 @@ Animusphere NO es Mal: sobrevive y cambia de función.
 | 8 | Datos del Enemigo | Enemy Data | 敌方数据 *(a confirmar)* | `EnemyData` | Común | Al inicio del combate: +10 NP; contra *Amenaza: +20 en su lugar |
 | 9 | Insignia de Chaldea | Chaldea Badge | 迦勒底徽章 | `ChaldeaBadge` | Poco común | Al entrar a un combate contra *Amenaza: +20 NP y +10★ |
 | 10 | Balanza del Presupuesto | Budget Scale | 预算天平 | `BudgetScale` | Poco común | La primera vez que gastás 50★ en un turno (Mandato Menor sin mejorar o un crítico a 50★): +10 NP ⁴ |
-| 11 | Garantía de Cumplimiento | Performance Bond | 履约保证 | `PerformanceBond` | Rara | Al convertir en *Autoridad: 5 Bloqueo por carga (máx. 25) (parche 13; reemplaza a «Fragmento de Cáldeas», eliminado por subsidiar la banca) |
+| 11 | Garantía de Cumplimiento | Performance Bond | 履约保证 | `PerformanceBond` | Rara | Al convertir en *Autoridad: **+10★ por carga (máx. 50)** (P1, 2026-09-05; antes 5 Bloqueo por carga: el Bloqueo apagaba el Reactor y Desdén justo en el turno de la jugada más fuerte). Parche 13 intacto en su razón —premia convertir, no bancar—, sólo cambia el pago |
 | 12 | Seguro Laboral de Chaldea | Chaldea Staff Insurance | 迦勒底职员保险 *(a confirmar)* | `ChaldeaStaffInsurance` | Tienda | La primera vez por combate que un golpe te quita 10+ Vida: +20 NP y 5 Bloqueo (respeta el candado de Vida imparable) |
 
 ⁴ Con el parche 6, Mandato Menor+ gasta 40★ y ya no dispara la Balanza; el crítico a 50★ sí. Es
@@ -629,9 +649,22 @@ Clase `Decree`. **`CardType.Skill`** que pega daño en `OnPlay` (I1; precedente 
 `TargetType.AnyEnemy` + `DamageVar`), `CardRarity.Event`, 0⚡, Agotar. No drafteable. Arte:
 `card_servant_1.png` como Bestia, `card_servant_3.png` como Protectora (parche 46).
 
-> **Decreto** — Habilidad. Agotar. Inflige !D! de daño. No es un Ataque.
-> *(Como Protectora:)* Inflige !D! de daño a TODOS los enemigos, la mitad a cada uno (entero si es único).
+> **Decreto** — Habilidad. Agotar. **Elegí:** inflige !D! de daño a un enemigo, **o** ganás !D! de
+> Bloqueo. No es un Ataque.
+> *(Como Protectora:)* **Elegí:** inflige !D! de daño a TODOS los enemigos, la mitad a cada uno
+> (entero si es único), **o** ganás !D! de Bloqueo entero.
 > Flavor: «La Directora no ataca. Firma.»
+
+**Decreto dual (P1, 2026-09-05).** Cada Decreto es una decisión por turno: la Directora firma un
+presupuesto de gasto o uno de reserva. El Bloqueo usa **el mismo total** (base horneada + bonos con
+el cap +15 + append), sin mitades y sin cap propio; como Protectora el Bloqueo va entero aunque el
+daño se parta. Implementación: `CardSelectCmd.FromChooseACardScreen` con dos cartas-opción
+`CardRarity.Event` (`DecreeDamageChoice` / `DecreeBlockChoice`, patrón `ChooseQuickCaprice` de
+Astolfo), compartidas por `Decree` y `AreaDecree`. La decisión **muerde al Reactor**: firmar Bloqueo
+es no cobrar, así que el dial de exposición queda en la mano del jugador y no en la intención del
+enemigo. El pico §18 no cambia (el modo daño sigue siendo el de la tabla de arriba); el techo
+defensivo se autolimita porque bloquear con Decretos apaga el ingreso de la próxima conversión.
+**Knob si el modo Bloqueo domina en playtest: `!D!/2` de Bloqueo.**
 
 **Fórmula dictada (parche 2): daño = 10 + (Carga NP consumida ÷ 10), tope 30.**
 
@@ -667,6 +700,14 @@ por `IsPoweredAttack()`: el único debuff del pool (Conocé Tu Lugar) NO engorda
 abajo), entero si el enemigo es único (canon del Extra Attack de 人理の防人). Preview de daño
 obligatorio (juez 3 §7).
 
+**El número impreso es el TOTAL (P4, 2026-09-05).** `!D!` pasó a ser un `CalculatedDamageVar`
+(patrón vanilla `PerfectedStrike`/`BodySlam`): `CalculationBase` = la base horneada al manifestarse,
+`ExtraDamage` = 1 y el multiplicador = `min(15, Autoridad Delegada + Anexo + Fuerza)` + el append
+`追撃技巧向上`. El jugador deja de sumar 20 + 10 + 10 + 3 de cabeza y el append se ve (D13). El
+`ValueProp.Unpowered | ValueProp.Move` no se toca: `DamageVar` **ya** corría `Hook.ModifyDamage` en
+preview (verificado en `sts2.dll`), así que el cambio no abre ninguna puerta nueva. En la loc la
+variable es `!CD!` (el alias de `CalculatedDamage` en SimpleLoc).
+
 ### 14.4 Los tres candados (acta §2) — resueltos por TIPO, no por parches
 
 1. **No genera Carga NP**: no llama `NpCharge.Gain`; ningún rider de «Ataque» lo ve.
@@ -701,6 +742,20 @@ los candados en el tooltip para que la Habilidad que pega no se lea como bug (pa
   es un NP sino un contrato diferido.
 - Fin de combate / save / co-op: el combate no se serializa → powers y cartas generadas mueren con el
   `CombatState`; en co-op todo viaja por comandos sincronizados (mismo canal que Gilgamesh y Morgan).
+- **P4 (2026-09-05), dos arreglos de UX en la escena:** (a) la pareja **no se manifiesta si no queda
+  ningún enemigo vivo** (`state.HittableEnemies` sin vivos) — se acabó la escena sobre el cadáver del
+  último enemigo; el marcador tampoco se arma, así que la entrega llega por el cruce normal del
+  combate siguiente. (b) **la hermana agotada se ve irse**: `ExhaustSister` dejó de pasar
+  `skipVisuals: true`. Es seguro porque las dos llamadas viven en el ÚLTIMO `await` del `OnPlay` de
+  la carta jugada (la conversión y el NP): todos los efectos ya resolvieron, y `skipVisuals` sólo
+  salta el tween a la pila y el humito (`CardPileCmd.RemoveFromCombat`), nunca estado. El agotado
+  silencioso de los Decretos vencidos (`Authority.Close`) se deja como está: lo cubre el tooltip de
+  Autoridad, que ahora imprime el reloj.
+- **La conversión imprime lo que compra (P4):** «Convertí TODA tu Carga NP, mín. 100: ahora,
+  !Charges! Decretos de !Magnitude!». Las dos variables son `MeterPreviewVar`, un `DynamicVar` local
+  que sobreescribe `UpdateCardPreview` para leer el medidor vivo (`NpCharge.Current`) y escribir
+  `PreviewValue` —el valor que imprime el formateador `diff` del motor—; además se hornean al
+  manifestarse, así que el número ya sale bien en el primer frame y sigue subiendo mientras bancás.
 
 ## 15. Powers visibles y keywords
 
@@ -709,8 +764,8 @@ Tooltips de referencia (loc `eng`/`esp`/`zhs`/`kor`/`rus`; los powers necesitan 
 
 | # | ES | EN | 中文 | Clase C# / tipo | Tooltip (texto de referencia) |
 |---:|---|---|---|---|---|
-| 1 | **Expuesta** | Exposed | 暴露 | `ExposedPower`, propio, contador 0-3; **reset al terminar tu turno** (`AfterSideTurnEnd` con `participants.Contains(Owner)`, precedente `CommandBusterStrengthPower`), no al empezarlo — **ya corregido en el árbol** (b4b497b6: usa la forma equivalente `BeforeSideTurnStart` con `side == CombatSide.Enemy`; antes lo quitaba con `participants.Contains(Owner)` y eso dejaba a todas las lectoras leyendo 0, §20.14); `OlgaExposure.LostHpThisTurn` pasa a leer la presencia del power, no el bit de `FgoTurnStatePower` (que sí se limpia al empezar tu turno y sirve para el cap 3 del Reactor) | «Perdiste Vida este turno. El contador son los golpes que ya cobró tu Reactor de Maná (máx. 3). Se quita cuando termina tu turno.» (parche 34; el pago de Conmoción no lo aplica). **9 lectoras** (parche 34 + A42): Mi Estrella Se Usa Así, Guardia a Desgano, Nada Mal, Nada Mal, Desdén Absoluto, Redistribución Total, Parte de Batalla, Forcejeo Inútil (leen el marcador) + Protocolo de Emergencia, Custodia de la Directora (leen el evento «primera vez que perdés Vida») |
-| 2 | **Autoridad** | Authority | 权能 | `AuthorityPower`, propio, `StackType.Single`, contador = cargas; `PowerVar` «Charges»/«Magnitude»/«Turns» | «Cargas pendientes: !Charges!. Al inicio de cada uno de tus turnos llega 1 Decreto a tu mano; quedan !Turns! turnos. Tus Decretos pegan !Magnitude!. Re-convertir reemplaza la ventana.» (parche 41: un solo icono) |
+| 1 | **Expuesta** | Exposed | 暴露 | `ExposedPower`, propio, contador 0-3; **reset al terminar tu turno** (`AfterSideTurnEnd` con `participants.Contains(Owner)`, precedente `CommandBusterStrengthPower`), no al empezarlo — **ya corregido en el árbol** (b4b497b6: usa la forma equivalente `BeforeSideTurnStart` con `side == CombatSide.Enemy`; antes lo quitaba con `participants.Contains(Owner)` y eso dejaba a todas las lectoras leyendo 0, §20.14); `OlgaExposure.LostHpThisTurn` pasa a leer la presencia del power, no el bit de `FgoTurnStatePower` (que sí se limpia al empezar tu turno y sirve para el cap 3 del Reactor) | «Perdiste Vida este turno. El contador son los golpes que ya cobró tu Reactor de Maná (máx. 3). Se quita cuando termina tu turno.» (parche 34; el pago de Conmoción no lo aplica). **9 lectoras** (parche 34 + A42): Mi Estrella Se Usa Así, Guardia a Desgano, Nada Mal, Nada Mal, Forcejeo Inútil (leen la PRESENCIA del marcador) + **Desdén Absoluto, Redistribución Total y Parte de Batalla, que desde P3 (2026-09-05) leen el CONTADOR** + Protocolo de Emergencia, Custodia de la Directora (leen el evento «primera vez que perdés Vida»). Las lectoras de ★ conservan la presencia a propósito: leer el contador con +5★ rompe las denominaciones |
+| 2 | **Autoridad** | Authority | 权能 | `AuthorityPower`, propio, `StackType.Counter`, contador = cargas; `!Turns!` y `!Magnitude!` por `IAddDumbVariablesToPowerDescription` de BaseLib (cubre la rama smart Y la plana; sobre el modelo canónico se cae a 5 turnos y la magnitud mínima) | «Contador = Decretos pendientes. Al inicio de tu turno llega un Decreto a tu mano, máx. 1 por turno; quedan !Turns! turnos y tus Decretos pegan !Magnitude!. Los Decretos no jugados se agotan al cerrarse la ventana. Convertir de nuevo la reemplaza.» (parche 41: un solo icono; **P4** cerró el reloj invisible de D7) |
 | 3 | **Amenaza para la Humanidad** | Threat to Humanity | 人类的威胁 | `ThreatToHumanityPower`, enemigo, aplicado en `BeforeCombatStartLate` | «Este enemigo es una Amenaza para la Humanidad: jefes, enemigos de atributo Estrella (de otros mods) y —sólo si esta run no tiene ninguno de atributo Estrella— los élites. Si una Amenaza te mata con Alzarse armado, te levantás como Protectora del Orden Humano: permanente, −10 Vida máx., perdés los poderes Mal.» (parche 37; el tooltip dice POR QUÉ un élite está marcado). ⚠️ El scaffold imprime otro texto («Jefes y enemigos de otros mods; élites solo cuando…») sin «*atributo *Estrella» ni el precio de la F3: se reescribe al de esta tabla |
 | 4 | **Mal** | Evil | 恶 | keyword de Poder (interfaz marcadora `IMalPower`, el nombre del árbol) | «Poder de la Bestia. Al levantarte como Protectora, tus poderes Mal en juego se quitan y desde entonces rinden en modo disminuido; el número impreso ya es el de tu forma actual.» (parche 35; `DynamicVars` evaluadas con la forma, precedente `!D!` con Fuerza y «Descargar» de Mash) |
 | 5 | **Protectora** | Guardian | 防人 | keyword | «Tu forma tras levantarte (人理の防人). Los efectos "como Protectora" se encienden, los poderes Mal rinden disminuidos y los Decretos golpean a todos los enemigos.» |
@@ -719,7 +774,7 @@ Tooltips de referencia (loc `eng`/`esp`/`zhs`/`kor`/`rus`; los powers necesitan 
 | 8 | **Bloqueo de Curación** | Heal Block | 治疗无效 | **FGOCore v0.1.28 (3b017b4b; sin publicar)**: `HealBlockPower : FGOCorePower, IHealAmountModifier` (BaseLib), `ModifyHealMultiplicative → 0` mientras dure, stacks = turnos, baja 1 en `AfterSideTurnEnd` con `side == CombatSide.Enemy`; helper `HealBlock.Apply(context, target, turns)` — lo llama Veda de Regeneración (§12.2 #17) | «No puede recuperar Vida durante los turnos indicados.» (loc `esp` shippeada, ID `FGOCORE-HEAL_BLOCK_POWER`; zhs 治疗无效). Es el buff **HP回復不能**, NO 回復量ダウン (ese otro estado de FGO baja la cantidad curada, no la anula; el veredicto de fidelidad §4.7 #11 lo llamaba así y queda corregido por el código). Hoy NO existe en Tiamat (`EyeOfTheBlueStar.cs` lleva un TODO y aplica Débil); Tiamat delega después a este resolver sin renombrar su ID (regla DECISIONS) |
 | 9 | atributo **Humano** | Man attribute | 人属性 | `FgoAttribute.Man` (tooltip lo define el mod: FGOCore no tiene loc de atributos) | «Humano: enemigos de sala común.» (parche 37) |
 | 10 | atributo **Estrella** | Star attribute | 星属性 | `FgoAttribute.Star` vía `FgoAttributes.RegisterOverride` | «Estrella: enemigos de otros mods.» En cartas SIEMPRE «atributo *Estrella», nunca «Estrella» suelto (choca con Estrellas de Crítico) |
-| 11 | **Alzarse: Protectora del Orden Humano** | Guts: Guardian of the Human Order | 毅力·人理的防人 *(a confirmar; resumen M: 人理的防护者)* | `GuardianGutsPower : GutsPower` (subclase local), sólo en combates con Amenaza (I5) | «Si una Amenaza para la Humanidad te mata, te levantás como Protectora del Orden Humano (permanente): −10 Vida máx., perdés los poderes Mal y ganás Contraluz EX.» (Vida al levantarte = la que fije `GutsPower.Floor`; ningún juez la cambió) |
+| 11 | **Alzarse: Protectora del Orden Humano** | Guts: Guardian of the Human Order | 毅力·人理的防人 *(a confirmar; resumen M: 人理的防护者)* | `GuardianGutsPower : GutsPower` (subclase local), sólo en combates con Amenaza (I5) | «Si una Amenaza para la Humanidad te mata, **sobrevivís con !Floor! de Vida** y te levantás como Protectora del Orden Humano (permanente): −10 Vida máx., perdés los poderes Mal, Contraluz EX te cubre y llega un Decreto de emergencia a tu mano.» (**P2**: `!Floor!` sale de `GutsPower.Floor`, que el Reactor sube a 10; el tooltip lo imprime vía `IAddDumbVariablesToPowerDescription`) |
 | 12 | **Protectora del Orden Humano** | Guardian of the Human Order | 人理的防人 | `GuardianFormPower : FormPower` (ID `UOLGAMARIEBEAST-GUARDIAN_FORM_POWER`, ya acuñado por el scaffold), irreversible (`FormSwitch.Enter` + `IsPermanent = true`) | «Planta Atómica B: +10 Carga NP al inicio de tu turno. Ultimate U EX: tus Decretos golpean a TODOS los enemigos, la mitad a cada uno (entero si es único). Tus poderes Mal rinden disminuidos.» ⚠️ El scaffold imprime «Planta Atómica» / «Ultimate U» sin rango: se reescribe con B/EX (parche 44) |
 | 13 | **Contraluz EX** | Backlight EX | 逆光 EX | `BacklightPower` (ID `UOLGAMARIEBEAST-BACKLIGHT_POWER`; el «EX» va en el título, no en la clase), propio, contador de turnos (3) | «Tus cartas Buster pegan +2 por impacto. Quedan !N! turnos.» + lista al Invencible en el mismo tooltip (dos iconos, un tooltip — juez 3 §c) |
 | 14 | Planta Atómica B | Atomic Plant B | 核能设施 B | pasiva de la forma (`AfterPlayerTurnStart`, `player == Owner`) | Impresa en el tooltip de #12 (parche 44: rango) |
@@ -762,7 +817,24 @@ todavía no pagaste. El Guts está armado en cada combate con Amenaza aunque nun
 - **Transición** en `OnTriggered` (`GutsPower.cs:76`) → `FormSwitch.Enter<GuardianFormPower>` con
   `IsPermanent` (`Forms/FormSwitch.cs:18`) + `CreatureCmd.LoseMaxHp(10)` (precedente
   `PaperCutsPower.cs:20`) + remoción de los poderes Mal por interfaz marcadora + Contraluz EX +
-  capstone del Bond si está (curá 10).
+  **el Decreto de emergencia** + capstone del Bond si está (curá 10).
+- **Piso 10 al levantarte (P2, 2026-09-05).** `ManaReactorCore` (y por herencia `OriginalOutput`)
+  implementa `IGutsFloorBooster.ImproveFloor` de FGOCore: te levantás con **10 de Vida**, no con 1.
+  `GutsPower.Floor` toma el máximo entre los boosters, así que ningún otro (Hilo de Habetrot) se
+  pisa. **Gateado por `HasPower<GuardianGutsPower>()`**: sólo sube el piso mientras el Alzarse armado
+  sea el suyo — si alguna vez entra un Guts prestado (FGOCore, un CE, otro mod) ése se levanta con su
+  propio piso. Con el capstone del Bond encima terminás en 20. Denominación 10; §15 #11 daba la Vida
+  al levantarte como abierta. Los knobs si el playtest dice que la pesca del Guts se vuelve gratis
+  siguen armados: Planta Atómica apagada el primer turno, Contraluz 3 → 2.
+- **Decreto de emergencia (P2).** Al levantarte llega a la mano **un `AreaDecree` horneado a Carga
+  100** (20 de daño en área —mitad por objetivo, entero si es único— o 20 de Bloqueo con la elección
+  de P1), tengas o no Autoridad. Es el Extra Attack en área de 人理の防人, canon literal, y le da al
+  clímax algo que firmar en el acto. **No pasa por `Authority`**: no abre ventana, no consume cargas
+  y no marca `DecreeDelivered`, así que el candado «1 token por turno» del acta §2 queda intacto y el
+  Decreto de la ventana, si la hay, igual llega. No se entrega si no queda ningún enemigo vivo.
+  Lleva el flag `FromEmergency`, así que `Authority.Close` y la re-conversión **no lo barren**: no
+  nació de la ventana y no muere con ella. Impacto de balance: +20 de daño (o Bloqueo) una vez por
+  run, irrelevante para §18.
 - **Precio**: −10 Vida máx. permanente (el motor no tiene pérdida temporal de MaxHP, acta §3); los
   poderes Mal **en juego se quitan en el acto** (te levantás desnuda de tu ramp, en el combate más
   difícil, con Contraluz de red) y de ahí en más las 6 cartas Mal sólo rinden su modo disminuido.
@@ -1032,7 +1104,10 @@ riesgo, con el knob asignado.
 ### 20.0 Decisiones del usuario (2026-09-04) — mandan sobre los tres veredictos
 
 1. **A42** — Desdén Absoluto = «al final de tu turno, si perdiste Vida este turno Y no tenés Bloqueo:
-   +20 NP (Protectora +10)». → §12.2 #1, §21 fila A42.
+   +20 NP (Protectora +10)». → §12.2 #1, §21 fila A42. **Superado por P3 (2026-09-05, decisión del
+   usuario):** se conserva la banda de magnitud y se cambia el predicado — la cláusula «sin Bloqueo»
+   dejaba la carta en 0 disparos en 10 turnos de playtest y peleaba con Guardia a Desgano y con la
+   Garantía. Hoy: «+10 NP por cada punto de Expuesta, tope 30 (Protectora 20)». → §9, §12.2 #1.
 2. **A43** — el Poder Mal «Apetito de Autoridad» (renombrado ¡Nuevo Récord! por el parche 32) = «al
    inicio de tu turno, si tenés 50+ Estrellas: +20 NP (Protectora +10)»; queda UNA sola carta crit→NP
    (la común La Medalla Es Mía). → §12.2 #2, §12.1 #14, §21 fila A43.

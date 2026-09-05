@@ -15,22 +15,29 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Relics;
 
 /// <summary>
 /// Garantía de Cumplimiento (履約保証, parche 13 del balance): al convertir tu Carga NP en Autoridad,
-/// ganás 5 de Bloqueo por carga (máx. 25). Suaviza el turno de la conversión sin subsidiar la banca.
+/// ganás 10 Estrellas Críticas por carga (máx. 50).
+///
+/// **P1 (2026-09-05): paga en estrellas, no en Bloqueo.** El Bloqueo de la conversión apagaba el
+/// Reactor y Desdén Absoluto justo en el turno de la jugada más fuerte (D4); con el Decreto dual
+/// el Bloqueo ya lo firma el jugador cuando quiere. A 250 de Carga son 50★ = un crítico, y §18 ya
+/// asume 100★ en banco: no mueve el pico. Cambia el pago, no la razón del parche 13 (sigue sin
+/// subsidiar la banca: la recompensa es por convertir, no por ahorrar).
 /// </summary>
 public sealed class PerformanceBond : OlgaRelic, IAuthorityListener
 {
-    public const int BlockPerCharge = 5;
+    public const int StarsPerCharge = 10;
 
     public override RelicRarity Rarity => RelicRarity.Rare;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Block", BlockPerCharge)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<AuthorityPower>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Stars", StarsPerCharge)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<AuthorityPower>(), HoverTipFactory.FromPower<CritStarsPower>()];
 
     public async Task AfterAuthorityOpened(
         PlayerChoiceContext context, Creature owner, int charges, int tier, CardModel? source)
     {
         if (owner != Owner.Creature || charges <= 0) return;
         Flash();
-        await CreatureCmd.GainBlock(Owner.Creature, BlockPerCharge * charges, ValueProp.Move, null);
+        await CritStars.Gain(context, Owner.Creature, StarsPerCharge * charges, null);
     }
 }
 

@@ -17,19 +17,34 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Uncommon;
 // recursos por NpCharge.Gain / CritStars.Gain.
 // -------------------------------------------------------------------------------------------------
 
-/// <summary>Desdén Absoluto (#1) — Poder *Mal: al final de tu turno, *Expuesta y sin Bloqueo, +NP.</summary>
+/// <summary>
+/// Desdén Absoluto (#1) — Poder *Mal: al final de tu turno, +!PerExposure! de Carga NP por cada
+/// punto del contador de *Expuesta, con tope !NpCharge! (P3: lectura por contador, no por presencia).
+/// El tope va como <c>Amount</c> del Poder (parche 35) y el por-proc se hornea después de aplicarlo.
+/// </summary>
 public sealed class UtterDisdain() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<UtterDisdainPower>("NpCharge", 20m)];
+    [
+        new PowerVar<UtterDisdainPower>("NpCharge", 30m),
+        new DynamicVar("PerExposure", UtterDisdainPower.NpPerExposure)
+    ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>()];
 
-    protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
-        PowerCmd.Apply<UtterDisdainPower>(
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        await PowerCmd.Apply<UtterDisdainPower>(
             context, Owner.Creature, DynamicVars["NpCharge"].BaseValue, Owner.Creature, this);
+        if (Owner.Creature.GetPower<UtterDisdainPower>() is { } power)
+            power.PerExposure = DynamicVars["PerExposure"].IntValue;
+    }
 
-    protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(10m);
+    protected override void OnUpgrade()
+    {
+        DynamicVars["NpCharge"].UpgradeValueBy(10m);
+        DynamicVars["PerExposure"].UpgradeValueBy(10m);
+    }
 }
 
 /// <summary>¡Nuevo Récord! (#2) — Poder *Mal: al inicio de tu turno, con 50+ estrellas en el banco, +NP.</summary>
@@ -257,21 +272,20 @@ public sealed class Nationalization() : OlgaCommandCard(
 /// <summary>Redistribución Total (#11) — Carga NP a secas; si estás *Expuesta, mucha más.</summary>
 public sealed class TotalRedistribution() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    // P3: el bono ya no es un salto binario («Expuesta → 50 en su lugar») sino +10 por cada punto
+    // del contador. A 3 golpes rinde 60 (antes 50) y a 1 golpe 40; el gradiente premia dejar pasar
+    // el multi-hit en vez de premiar «el enemigo atacó».
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DynamicVar("NpCharge", 30), new DynamicVar("ExposedNpCharge", 50)];
+        [new DynamicVar("NpCharge", 30), new DynamicVar("PerExposure", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>()];
     protected override bool ShouldGlowGoldInternal => Exposed;
 
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
         NpCharge.Gain(context, Owner.Creature,
-            Exposed ? DynamicVars["ExposedNpCharge"].IntValue : DynamicVars["NpCharge"].IntValue, this);
+            DynamicVars["NpCharge"].IntValue + DynamicVars["PerExposure"].IntValue * Exposures, this);
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars["NpCharge"].UpgradeValueBy(20m);
-        DynamicVars["ExposedNpCharge"].UpgradeValueBy(20m);
-    }
+    protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(20m);
 }
 
 /// <summary>Segunda Línea (#12) — Bloqueo con rider de Forma 3.</summary>
@@ -348,24 +362,23 @@ public sealed class ConfiscationOrder() : OlgaCard(0, CardType.Skill, CardRarity
 /// <summary>Parte de Batalla (#16) — 0⚡, payoff puro de *Expuesta.</summary>
 public sealed class BattleReport() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    // P3: la Carga se lee por contador (+10 por punto de Expuesta); las estrellas siguen siendo un
+    // fijo condicionado a estar Expuesta. A 3 golpes son 30 NP + 10★ por 0⚡ (antes 20 + 10).
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DynamicVar("NpCharge", 20), new DynamicVar("Stars", 10)];
+        [new DynamicVar("PerExposure", 10), new DynamicVar("Stars", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<ExposedPower>(), HoverTipFactory.FromPower<NpChargePower>()];
     protected override bool ShouldGlowGoldInternal => Exposed;
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        if (!Exposed) return;
-        await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+        var exposures = Exposures;
+        if (exposures <= 0) return;
+        await NpCharge.Gain(context, Owner.Creature, DynamicVars["PerExposure"].IntValue * exposures, this);
         await CritStars.Gain(context, Owner.Creature, DynamicVars["Stars"].IntValue, this);
     }
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars["NpCharge"].UpgradeValueBy(10m);
-        DynamicVars["Stars"].UpgradeValueBy(10m);
-    }
+    protected override void OnUpgrade() => DynamicVars["Stars"].UpgradeValueBy(10m);
 }
 
 /// <summary>

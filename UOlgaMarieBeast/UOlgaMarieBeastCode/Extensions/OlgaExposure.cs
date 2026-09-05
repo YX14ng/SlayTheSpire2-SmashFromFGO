@@ -20,6 +20,13 @@ public static class OlgaExposure
     /// el turno enemigo, no el tuyo: ver <see cref="ExposedPower"/>).</summary>
     public static bool LostHpThisTurn(Creature owner) => owner.HasPower<ExposedPower>();
 
+    /// <summary>
+    /// CONTADOR de exposición (P3): golpes que te quitaron Vida desde tu último cierre de turno,
+    /// 0-3 (<see cref="ExposedPower.DisplayCap"/>, el mismo cupo que cobra el Reactor). Lectura pura.
+    /// </summary>
+    public static int Exposures(Creature owner) =>
+        Math.Clamp((int)owner.GetPowerAmount<ExposedPower>(), 0, ExposedPower.DisplayCap);
+
     public static int StarterProcs(Creature owner) =>
         FgoCombatState.GetTurn(owner, OlgaTurnBits.StarterProcs, OlgaTurnBits.StarterProcsWidth);
 

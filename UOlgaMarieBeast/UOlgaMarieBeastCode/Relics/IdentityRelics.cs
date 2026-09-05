@@ -30,11 +30,28 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Relics;
 /// (veneno incluido) en <see cref="OlgaExposure"/> para las cartas de exposición. Índice 0 de
 /// <c>StartingRelics</c> + <see cref="GetUpgradeReplacement"/> (contrato Orobas de DECISIONS).
 /// </summary>
-public class ManaReactorCore : OlgaRelic
+public class ManaReactorCore : OlgaRelic, IGutsFloorBooster
 {
+    /// <summary>Vida con la que te levantás como Protectora (P2, denominación 10).</summary>
+    public const int GutsFloor = 10;
+
     private bool _transformed;
 
     public override RelicRarity Rarity => RelicRarity.Starter;
+
+    /// <summary>
+    /// P2 «un Alzarse que sea línea y no consuelo»: el Reactor eleva el piso del Guts de 1 a
+    /// <see cref="GutsFloor"/>. <c>GutsPower.Floor</c> recorre las reliquias del jugador y toma el
+    /// máximo, así que el Hilo de Habetrot de otro personaje no se pisa con éste.
+    ///
+    /// **Gateado por el Guts armado**: sólo sube el piso mientras el Alzarse en juego sea
+    /// <see cref="GuardianGutsPower"/> — el único Guts propio de U-Olga. Es la lectura conservadora:
+    /// si algún día un Guts prestado (FGOCore, otro mod, un CE) entra en su combate, ese se levanta
+    /// con su propio piso y no con el de la transformación. La alternativa «siempre 10» quedó
+    /// descartada por eso, no por costo.
+    /// </summary>
+    public int ImproveFloor(int baseFloor) =>
+        Owner.Creature.HasPower<GuardianGutsPower>() ? Math.Max(baseFloor, GutsFloor) : baseFloor;
 
     /// <summary>Se levantó como Protectora del Orden Humano en esta run (Forma 3, irreversible).</summary>
     [SavedProperty]

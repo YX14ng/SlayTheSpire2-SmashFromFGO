@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Relics;
 
@@ -20,6 +21,13 @@ public static class Guardian
     public const int BacklightNp = 30;
     public const int BacklightTurns = 3;
 
+    /// <summary>
+    /// Carga con la que se hornea el Decreto de emergencia del Alzarse (P2): 100 = 20 de daño en
+    /// área (mitad por objetivo, entero si el enemigo es único) o 20 de Bloqueo con la elección de
+    /// P1. Es el Extra Attack en área de 人理の防人.
+    /// </summary>
+    public const int EmergencyDecreeTier = 100;
+
     public static async Task Rise(PlayerChoiceContext context, Creature owner, CardModel? source)
     {
         await FormSwitch.Enter<GuardianFormPower>(context, owner, null);
@@ -33,6 +41,7 @@ public static class Guardian
         await Invincible.Grant(context, owner, 1, source);
         await NpCharge.Gain(context, owner, BacklightNp, source);
         await PowerCmd.Apply<BacklightPower>(context, owner, BacklightTurns, owner, source);
+        await DeliverEmergencyDecree(owner);
 
         var relics = owner.Player?.Relics;
         if (relics == null) return;
@@ -42,5 +51,25 @@ public static class Guardian
             if (relic is ProofOfAStargazerNowPast { FreePassActive: true })
                 await CreatureCmd.Heal(owner, ProofOfAStargazerNowPast.CapstoneHeal);
         }
+    }
+
+    /// <summary>
+    /// P2: al levantarte llega a la mano UN <see cref="AreaDecree"/> horneado a Carga 100, tengas o
+    /// no Autoridad. **No pasa por <c>Authority</c>**: no abre ventana, no consume cargas y no marca
+    /// <c>DecreeDelivered</c>, así que el candado «1 token por turno» del acta §2 queda intacto y el
+    /// Decreto de la ventana, si la hay, igual llega. Sólo si queda algún enemigo vivo.
+    /// </summary>
+    private static async Task DeliverEmergencyDecree(Creature owner)
+    {
+        if (owner.Player is not { } player || owner.CombatState is not { } state) return;
+        if (!state.HittableEnemies.Any(enemy => !enemy.IsDead)) return;
+
+        var card = state.CreateCard(ModelDb.Card<AreaDecree>(), player);
+        if (card is DecreeCard decree)
+        {
+            decree.Bake(EmergencyDecreeTier);
+            decree.FromEmergency = true;
+        }
+        await ManifestCards.ManifestToHand(owner, card);
     }
 }

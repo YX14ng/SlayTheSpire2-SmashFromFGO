@@ -113,24 +113,56 @@ public sealed class GrandOrder() : OlgaCommandCard(
 }
 
 /// <summary>
-/// Cálculo Correcto (「この計算でいいはず」) — la tesis del personaje en una común del mazo inicial:
-/// bloquea POCO a propósito (!B!) y cobra +!NpCharge! Carga NP; el resto del golpe que pasa lo cobra
-/// el Reactor.
+/// Cálculo Correcto (「この計算でいいはず」) — la tesis del personaje en una común del mazo inicial.
+///
+/// **P5 (2026-09-05): la carta contiene su tesis.** En vez de leerse como un Defend malo, ahora
+/// ELEGÍS: !B! de Bloqueo, o !SplitBlock! de Bloqueo y +!NpCharge! de Carga NP. El dial «dejar
+/// pasar uno» que el jugador descubría solo en la sala 2 está en la mano desde el turno 1 con las
+/// dos mitades visibles: 5 tapa el primer golpe entero y no cobra; 2 lo deja pasar y el Reactor
+/// cobra. Mismo selector que el Decreto (<see cref="Special.OlgaChoiceCard"/> +
+/// <c>CardSelectCmd.FromChooseACardScreen</c>).
 /// </summary>
 public sealed class TheCalculationChecksOut() : OlgaCard(
     1, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(4m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
+    [
+        new BlockVar(5m, ValueProp.Move),
+        new DynamicVar("SplitBlock", 2),
+        new DynamicVar("NpCharge", 20)
+    ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
+        if (await ChooseChargeAsync(context))
+        {
+            await CreatureCmd.GainBlock(
+                Owner.Creature, DynamicVars["SplitBlock"].BaseValue, ValueProp.Move, cardPlay);
+            await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+            return;
+        }
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-        await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
     }
+
+    /// <summary>Devuelve <c>true</c> si firmó la mitad mixta: Bloqueo reducido + Carga NP.</summary>
+    private async Task<bool> ChooseChargeAsync(PlayerChoiceContext context)
+    {
+        var state = Owner.Creature.CombatState;
+        if (state == null) return false;
+        List<CardModel> options =
+        [
+            state.CreateCard(ModelDb.Card<Special.CalculationBlockChoice>(), Owner),
+            state.CreateCard(ModelDb.Card<Special.CalculationChargeChoice>(), Owner)
+        ];
+        return await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false)
+            is Special.CalculationChargeChoice;
+    }
+
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(2m);
-        DynamicVars["NpCharge"].UpgradeValueBy(10);
+        DynamicVars.Block.UpgradeValueBy(3m);
+        DynamicVars["SplitBlock"].UpgradeValueBy(2m);
+        DynamicVars["NpCharge"].UpgradeValueBy(10m);
     }
 }
