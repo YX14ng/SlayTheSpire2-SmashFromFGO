@@ -25,7 +25,8 @@ internal static class SeaGlassCompatibility
         "TIAMATBEAST-",
         "KAGETORALANCER-",
         "SHUTENDOUJI-",
-        "ASTOLFORIDER-"
+        "ASTOLFORIDER-",
+        "UOLGAMARIEBEAST-"
     ];
 
     [HarmonyPostfix]
