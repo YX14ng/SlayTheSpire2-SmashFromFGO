@@ -597,7 +597,10 @@ try
             "ShutenDouji.ShutenDoujiCode.Relics.InexhaustibleGourd"),
         ["AstolfoRider"] = (
             "AstolfoRider.AstolfoRiderCode.Relics.ReasonEvaporatedRelic",
-            "AstolfoRider.AstolfoRiderCode.Relics.CompletelyEvaporatedReason")
+            "AstolfoRider.AstolfoRiderCode.Relics.CompletelyEvaporatedReason"),
+        ["UOlgaMarieBeast"] = (
+            "UOlgaMarieBeast.UOlgaMarieBeastCode.Relics.ManaReactorCore",
+            "UOlgaMarieBeast.UOlgaMarieBeastCode.Relics.OriginalOutput")
     };
     var transcendenceTypes = new Dictionary<string, (string Starter, string Transcendence)>(StringComparer.OrdinalIgnoreCase)
     {
@@ -636,7 +639,10 @@ try
             "ShutenDouji.ShutenDoujiCode.Cards.Rare.FruityAromaEx"),
         ["AstolfoRider"] = (
             "AstolfoRider.AstolfoRiderCode.Cards.Basic.PaladinsHunch",
-            "AstolfoRider.AstolfoRiderCode.Cards.Rare.PerfectImprovisation")
+            "AstolfoRider.AstolfoRiderCode.Cards.Rare.PerfectImprovisation"),
+        ["UOlgaMarieBeast"] = (
+            "UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Basic.GrandOrder",
+            "UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Rare.DelegatedAuthority")
     };
     var resolvedRuntimeTypes = 0;
     var resolvedRuntimeMembers = 0;
