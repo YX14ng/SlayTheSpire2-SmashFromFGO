@@ -1,0 +1,16 @@
+{
+  "UOLGAMARIEBEAST-OLGA.title": "U-Olga Marie",
+  "UOLGAMARIEBEAST-OLGA.titleObject": "la Directora de Chaldea",
+  "UOLGAMARIEBEAST-OLGA.description": "Cada golpe que recibes es presupuesto. Dispáralo como Planet Olga Marie o conviértelo en Decretos, y si una Amenaza para la Humanidad te mata, levántate como Protectora del Orden Humano.",
+  "UOLGAMARIEBEAST-OLGA.pronounObject": "la",
+  "UOLGAMARIEBEAST-OLGA.possessiveAdjective": "su",
+  "UOLGAMARIEBEAST-OLGA.pronounPossessive": "suya",
+  "UOLGAMARIEBEAST-OLGA.pronounSubject": "ella",
+  "UOLGAMARIEBEAST-OLGA.goldMonologue": "El presupuesto de Chaldea no se toca. Esto... es otro presupuesto.",
+  "UOLGAMARIEBEAST-OLGA.eventDeathPrevention": "¿Muerta? Por favor. Todavía no firmé el informe.",
+  "UOLGAMARIEBEAST-OLGA.aromaPrinciple": "Un plan sin cálculo es un capricho. Un cálculo sin plan, un desastre.",
+  "UOLGAMARIEBEAST-OLGA.cardsModifierTitle": "El Decreto de la Directora",
+  "UOLGAMARIEBEAST-OLGA.cardsModifierDescription": "Juega con el conjunto de cartas de U-Olga Marie.",
+  "UOLGAMARIEBEAST-OLGA.banter.alive.endTurnPing": "Sigo esperando ese informe. Termina tu turno.",
+  "UOLGAMARIEBEAST-OLGA.banter.dead.endTurnPing": "Que conste en acta: yo lo advertí."
+}

@@ -1,0 +1,57 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
+
+namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
+
+/// <summary>
+/// ÚNICO punto de registro de la exposición (parche 34 del panel): «perdiste Vida este turno», el
+/// contador visible <see cref="ExposedPower"/> y el cobro del Reactor de Maná pasan por acá. Así el
+/// candado de 驚天動地 (la Vida imparable pagada no factura en NINGÚN lector) es un solo <c>if</c>.
+/// Lecturas puras (preview-safe); las mutaciones van por <see cref="FgoCombatState"/> y PowerCmd.
+/// </summary>
+public static class OlgaExposure
+{
+    public const int StarterNpPerHit = 10;
+    public const int StarterCapPerTurn = 3;
+
+    public static bool LostHpThisTurn(Creature owner) =>
+        FgoCombatState.GetTurn(owner, OlgaTurnBits.LostHp) == 1;
+
+    public static int StarterProcs(Creature owner) =>
+        FgoCombatState.GetTurn(owner, OlgaTurnBits.StarterProcs, OlgaTurnBits.StarterProcsWidth);
+
+    public static bool IsPayingUnstoppable(Creature owner) =>
+        FgoCombatState.GetTurn(owner, OlgaTurnBits.PayingUnstoppable) == 1;
+
+    /// <summary>
+    /// Registra una pérdida de Vida real de cualquier origen (Ataque, veneno, quemadura…). Devuelve
+    /// <c>true</c> si fue la primera del turno. Ignora el pago imparable.
+    /// </summary>
+    public static async Task<bool> RegisterHpLoss(
+        PlayerChoiceContext context, Creature owner, CardModel? source)
+    {
+        if (IsPayingUnstoppable(owner)) return false;
+        var first = !LostHpThisTurn(owner);
+        if (first) await FgoCombatState.SetTurn(context, owner, OlgaTurnBits.LostHp, 1, source);
+        await ExposedPower.Bump(context, owner, source);
+        return first;
+    }
+
+    /// <summary>
+    /// Cobra un golpe para el Reactor de Maná (+10 Carga NP) si queda cupo. Devuelve el ordinal del
+    /// proc (1-3) o 0 si no cobró.
+    /// </summary>
+    public static async Task<int> TryChargeStarter(
+        PlayerChoiceContext context, Creature owner, CardModel? source)
+    {
+        if (IsPayingUnstoppable(owner)) return 0;
+        if (StarterProcs(owner) >= StarterCapPerTurn) return 0;
+        var ordinal = await FgoCombatState.IncrementTurn(
+            context, owner, OlgaTurnBits.StarterProcs, StarterCapPerTurn, source,
+            OlgaTurnBits.StarterProcsWidth);
+        await NpCharge.Gain(context, owner, StarterNpPerHit, source);
+        return ordinal;
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "UOLGAMARIEBEAST-MANA_REACTOR_CORE.title": "Reactor de Maná",
+  "UOLGAMARIEBEAST-MANA_REACTOR_CORE.description": "#Cada Ataque enemigo que te quita al menos 1 de Vida: obtén 10 de Carga NP. Máximo 3 veces por turno. Un golpe totalmente bloqueado no paga.",
+  "UOLGAMARIEBEAST-MANA_REACTOR_CORE.flavor": "Un reactor no pide permiso para funcionar. Pide combustible.",
+  "UOLGAMARIEBEAST-ORIGINAL_OUTPUT.title": "Salida Original",
+  "UOLGAMARIEBEAST-ORIGINAL_OUTPUT.description": "#Reemplaza al Reactor de Maná. Cada Ataque enemigo que te quita Vida: obtén 10 de Carga NP, máximo 3 veces por turno; la tercera otorga además 10 Estrellas Críticas.",
+  "UOLGAMARIEBEAST-ORIGINAL_OUTPUT.flavor": "La salida vuelve a donde debía estar.",
+  "UOLGAMARIEBEAST-PROOF_OF_A_STARGAZER_NOW_PAST.title": "Prueba de la Astrónoma de Antaño",
+  "UOLGAMARIEBEAST-PROOF_OF_A_STARGAZER_NOW_PAST.description": "#Gana Vínculo por salas y victorias. El Vínculo otorga Vida máxima; a nivel 2, 5 y 8 empiezas con más Carga NP, a nivel 4 y 7 con Bloqueo, y a nivel 10 curas 10 al levantarte como *Protectora.",
+  "UOLGAMARIEBEAST-PROOF_OF_A_STARGAZER_NOW_PAST.flavor": "Una credencial especial, olvidada sobre el escritorio de la Directora. Abre todas las puertas menos la suya.",
+  "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.title": "Registro de Trismegistus",
+  "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.description": "#En las recompensas de cartas puedes renunciar a la carta para intentar obtener un duplicado del NP. Un duplicado aumenta su nivel; los intentos fallidos acumulan garantía y dan una compensación.",
+  "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.flavor": "El sistema lo registra todo. Incluso lo que la Directora preferiría olvidar.",
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.title": "Grial Bajo Custodia",
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.description": "#Obtén !MaxHp! de Vida máxima. Repara la Manifestación Independiente: el Vínculo puede llegar a nivel 12 y el NP a nivel 6.",
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "Bajo custodia estricta, con su responsabilidad personal."
+}

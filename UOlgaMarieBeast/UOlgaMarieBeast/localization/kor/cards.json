@@ -1,0 +1,16 @@
+{
+  "UOLGAMARIEBEAST-BUSTER.title": "Buster",
+  "UOLGAMARIEBEAST-BUSTER.description": "#Deal !D! damage. Buster grants 1 temporary Strength after resolving.",
+  "UOLGAMARIEBEAST-ARTS.title": "Arts",
+  "UOLGAMARIEBEAST-ARTS.description": "#Deal !D! damage. Gain !NpCharge! NP Charge.",
+  "UOLGAMARIEBEAST-QUICK.title": "Quick",
+  "UOLGAMARIEBEAST-QUICK.description": "#Deal !D! damage. Quick grants 10 Critical Stars after resolving.",
+  "UOLGAMARIEBEAST-DEFENDER.title": "Defend",
+  "UOLGAMARIEBEAST-DEFENDER.description": "#Gain !B! Block.",
+  "UOLGAMARIEBEAST-GRAND_ORDER.title": "Grand Order",
+  "UOLGAMARIEBEAST-GRAND_ORDER.description": "#Deal !D! damage. Gain !NpCharge! NP Charge; against a *Threat, gain !ThreatNpCharge! instead.",
+  "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.title": "The Calculation Checks Out",
+  "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.description": "#Gain !B! Block and !NpCharge! NP Charge.",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.title": "Delegated Authority",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#Your Decrees deal !Bonus! more damage. +Whenever you play a Decree, gain 10 Critical Stars.+"
+}

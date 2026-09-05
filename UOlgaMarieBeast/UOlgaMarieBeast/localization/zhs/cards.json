@@ -1,0 +1,16 @@
+{
+  "UOLGAMARIEBEAST-BUSTER.title": "Buster",
+  "UOLGAMARIEBEAST-BUSTER.description": "#造成!D!点伤害。结算后，Buster给予1点临时力量。",
+  "UOLGAMARIEBEAST-ARTS.title": "蓝卡",
+  "UOLGAMARIEBEAST-ARTS.description": "#造成!D!点伤害。获得!NpCharge!点NP充能。",
+  "UOLGAMARIEBEAST-QUICK.title": "绿卡",
+  "UOLGAMARIEBEAST-QUICK.description": "#造成!D!点伤害。结算后，Quick给予10颗暴击星。",
+  "UOLGAMARIEBEAST-DEFENDER.title": "防御",
+  "UOLGAMARIEBEAST-DEFENDER.description": "#获得!B!点格挡。",
+  "UOLGAMARIEBEAST-GRAND_ORDER.title": "冠位指定",
+  "UOLGAMARIEBEAST-GRAND_ORDER.description": "#造成!D!点伤害。获得!NpCharge!点NP充能；对*威胁*则改为获得!ThreatNpCharge!点。",
+  "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.title": "计算无误",
+  "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.description": "#获得!B!点格挡和!NpCharge!点NP充能。",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.title": "委任权能",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#你的决裁额外造成!Bonus!点伤害。+每当你打出决裁，获得10颗暴击星。+"
+}

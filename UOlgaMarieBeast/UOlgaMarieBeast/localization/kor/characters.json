@@ -1,0 +1,16 @@
+{
+  "UOLGAMARIEBEAST-OLGA.title": "U-Olga Marie",
+  "UOLGAMARIEBEAST-OLGA.titleObject": "the Director of Chaldea",
+  "UOLGAMARIEBEAST-OLGA.description": "Every hit you take is budget. Fire it as Planet Olga Marie or convert it into Decrees, and if a Threat to Humanity kills you, rise as the Guardian of the Human Order.",
+  "UOLGAMARIEBEAST-OLGA.pronounObject": "her",
+  "UOLGAMARIEBEAST-OLGA.possessiveAdjective": "her",
+  "UOLGAMARIEBEAST-OLGA.pronounPossessive": "hers",
+  "UOLGAMARIEBEAST-OLGA.pronounSubject": "she",
+  "UOLGAMARIEBEAST-OLGA.goldMonologue": "Chaldea's budget is not to be touched. This... is a different budget.",
+  "UOLGAMARIEBEAST-OLGA.eventDeathPrevention": "Dead? Please. I have not signed the report yet.",
+  "UOLGAMARIEBEAST-OLGA.aromaPrinciple": "A plan without calculation is a whim. A calculation without a plan is a disaster.",
+  "UOLGAMARIEBEAST-OLGA.cardsModifierTitle": "The Director's Decree",
+  "UOLGAMARIEBEAST-OLGA.cardsModifierDescription": "Play with U-Olga Marie's card pool.",
+  "UOLGAMARIEBEAST-OLGA.banter.alive.endTurnPing": "I am still waiting for that report. End your turn.",
+  "UOLGAMARIEBEAST-OLGA.banter.dead.endTurnPing": "Let the record show: I did warn you."
+}

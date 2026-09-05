@@ -1,0 +1,17 @@
+{
+  "UOLGAMARIEBEAST-MANA_REACTOR_CORE.title": "魔力炉心",
+  "UOLGAMARIEBEAST-MANA_REACTOR_CORE.description": "#每当敌方攻击使你至少损失1点生命：获得10点NP充能。每回合最多3次。被完全格挡的攻击不会计入。",
+  "UOLGAMARIEBEAST-MANA_REACTOR_CORE.flavor": "反应炉从不请求许可。它只要求燃料。",
+  "UOLGAMARIEBEAST-ORIGINAL_OUTPUT.title": "原本的输出",
+  "UOLGAMARIEBEAST-ORIGINAL_OUTPUT.description": "#取代魔力炉心。每当敌方攻击使你损失生命：获得10点NP充能，每回合最多3次；第3次额外给予10颗暴击星。",
+  "UOLGAMARIEBEAST-ORIGINAL_OUTPUT.flavor": "输出正在回到它本该在的位置。",
+  "UOLGAMARIEBEAST-PROOF_OF_A_STARGAZER_NOW_PAST.title": "如今已成往昔的观星之证",
+  "UOLGAMARIEBEAST-PROOF_OF_A_STARGAZER_NOW_PAST.description": "#通过房间与胜利获得羁绊。羁绊提升生命上限；2、5、8级时以更多NP充能开始，4、7级时获得初始格挡，10级时，当你作为*防人*站起时回复10点生命。",
+  "UOLGAMARIEBEAST-PROOF_OF_A_STARGAZER_NOW_PAST.flavor": "一张被遗忘在所长办公桌上的特别职员证。它能打开所有门，除了她的。",
+  "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.title": "特里斯墨吉斯忒斯记录",
+  "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.description": "#在卡牌奖励中，你可以放弃该卡牌来尝试抽取宝具的复制。复制会提升宝具等级；失败会累积保底并给予补偿。",
+  "UOLGAMARIEBEAST-TRISMEGISTUS_LOG.flavor": "系统记录一切。哪怕是所长宁愿忘记的事。",
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.title": "严加保管的圣杯",
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.description": "#获得!MaxHp!点生命上限。修复单独显现：羁绊可达12级，宝具可达6级。",
+  "UOLGAMARIEBEAST-GRAIL_UNDER_CUSTODY.flavor": "由她亲自负责，严加保管。"
+}

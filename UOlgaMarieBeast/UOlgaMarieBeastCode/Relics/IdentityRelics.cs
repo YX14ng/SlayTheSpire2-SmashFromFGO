@@ -1,0 +1,180 @@
+using BaseLib.Extensions;
+using Godot;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Rewards;
+using MegaCrit.Sts2.Core.Saves.Runs;
+using MegaCrit.Sts2.Core.ValueProps;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
+
+namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Relics;
+
+/// <summary>
+/// Reactor de Maná (魔力炉心) — starter y motor: cada Ataque enemigo que te quita al menos 1 de
+/// Vida paga +10 Carga NP, máximo 3 por turno (el 3 % canónico escrito como regla, acta §0). Un
+/// golpe totalmente bloqueado no paga: el Bloqueo es un dial. Registra además TODA pérdida de Vida
+/// (veneno incluido) en <see cref="OlgaExposure"/> para las cartas de exposición. Índice 0 de
+/// <c>StartingRelics</c> + <see cref="GetUpgradeReplacement"/> (contrato Orobas de DECISIONS).
+/// </summary>
+public class ManaReactorCore : OlgaRelic
+{
+    private bool _transformed;
+
+    public override RelicRarity Rarity => RelicRarity.Starter;
+
+    /// <summary>Se levantó como Protectora del Orden Humano en esta run (Forma 3, irreversible).</summary>
+    [SavedProperty]
+    public bool Transformed
+    {
+        get => _transformed;
+        set { AssertMutable(); _transformed = value; }
+    }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>()];
+
+    public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<OriginalOutput>();
+
+    public override async Task BeforeCombatStartLate()
+    {
+        if (Owner.Relics.Any(relic => relic is OriginalOutput)) return;
+        await CommandBonusPower.EnsureInstalled(Owner.Creature);
+    }
+
+    public override async Task AfterDamageReceived(
+        PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
+        Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner.Creature || result.UnblockedDamage < 1) return;
+        await OlgaExposure.RegisterHpLoss(choiceContext, Owner.Creature, cardSource);
+        // Sólo los Ataques de origen enemigo financian el Reactor (candado C del panel).
+        if (!props.IsPoweredAttack() || dealer?.Monster == null) return;
+        var ordinal = await OlgaExposure.TryChargeStarter(choiceContext, Owner.Creature, cardSource);
+        if (ordinal > 0)
+        {
+            Flash();
+            await OnStarterProc(choiceContext, ordinal, cardSource);
+        }
+    }
+
+    /// <summary>Gancho para la Ancient (tercer proc del turno).</summary>
+    protected virtual Task OnStarterProc(PlayerChoiceContext context, int ordinal, CardModel? source) =>
+        Task.CompletedTask;
+}
+
+/// <summary>
+/// Salida Original (「元の出力に戻りつつある」) — reemplazo Ancient de Orobas: lo mismo que el Reactor
+/// y, al tercer proc del turno, +10 Estrellas de Crítico. Reinstala forma, contadores y motores
+/// esenciales (contrato DECISIONS); hereda el flag <c>Transformed</c> vía el parche de reemplazo.
+/// </summary>
+public sealed class OriginalOutput : ManaReactorCore
+{
+    public const int StarsOnThirdProc = 10;
+
+    public override RelicRarity Rarity => RelicRarity.Ancient;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>(),
+        HoverTipFactory.FromPower<CritStarsPower>()
+    ];
+    public override RelicModel? GetUpgradeReplacement() => null;
+
+    public override async Task BeforeCombatStartLate()
+    {
+        await CommandBonusPower.EnsureInstalled(Owner.Creature);
+    }
+
+    protected override async Task OnStarterProc(PlayerChoiceContext context, int ordinal, CardModel? source)
+    {
+        if (ordinal != OlgaExposure.StarterCapPerTurn) return;
+        await CritStars.Gain(context, Owner.Creature, StarsOnThirdProc, source);
+    }
+}
+
+/// <summary>
+/// Prueba de la Astrónoma de Antaño (いまは過ぎし星見の証, Bond CE No. 2401) — vínculo estándar del
+/// roster: lifts de Vida máx./NP/Bloqueo inicial de la base, SIN multiplicador de daño (DECISIONS).
+/// Capstone Nv10 «Pase Libre»: curá 10 al levantarte como Protectora (lo aplica el Alzarse, Lote 3).
+/// </summary>
+[Pool(typeof(Character.OlgaRelicPool))]
+public sealed class ProofOfAStargazerNowPast : BondRelic
+{
+    public const int CapstoneHeal = 10;
+
+    public override RelicRarity Rarity => RelicRarity.Starter;
+    private string Packed => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
+    private string Outline => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
+    private string Big => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
+    public override string PackedIconPath => ResourceLoader.Exists(Packed)
+        ? Packed : ImageHelper.GetImagePath("atlases/relic_atlas.sprites/burning_blood.tres");
+    protected override string PackedIconOutlinePath => ResourceLoader.Exists(Outline)
+        ? Outline : ImageHelper.GetImagePath("atlases/relic_outline_atlas.sprites/burning_blood.tres");
+    protected override string BigIconPath => ResourceLoader.Exists(Big)
+        ? Big : ImageHelper.GetImagePath("relics/burning_blood.png");
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>()];
+
+    /// <summary>Capstone de Nivel 10 activo: lo consulta el Alzarse al transformarse.</summary>
+    public bool FreePassActive => Level >= 10;
+}
+
+/// <summary>Registro de Trismegistus — almacén del nivel de NP y su piedad (dupes).</summary>
+public sealed class TrismegistusLog : OlgaRelic, INpLevelStore
+{
+    public const string DupeOptionId = "UOLGA_DUPE";
+    private int _npLevel = 1;
+    private int _dupePity;
+
+    public override RelicRarity Rarity => RelicRarity.Starter;
+    public override bool ShowCounter => true;
+    public override int DisplayAmount => NpLevel;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+
+    [SavedProperty]
+    public int NpLevel
+    {
+        get => _npLevel;
+        set { AssertMutable(); _npLevel = value; InvokeDisplayAmountChanged(); }
+    }
+
+    [SavedProperty]
+    public int DupePity
+    {
+        get => _dupePity;
+        set { AssertMutable(); _dupePity = value; }
+    }
+
+    public override bool TryModifyCardRewardAlternatives(
+        Player player, CardReward cardReward, List<CardRewardAlternative> alternatives) =>
+        NpDupeAlternative.TryAdd(Owner, player, alternatives, DupeOptionId, OnDupeRoll);
+
+    private async Task OnDupeRoll()
+    {
+        if (await NpLevels.TryRollDupeWithConsolation(Owner)) Flash();
+    }
+}
+
+/// <summary>Grial Bajo Custodia (「厳重に保管しておきます」) — repara 単独顕現: el ILimitBreaker del roster.</summary>
+public sealed class GrailUnderCustody : OlgaRelic, ILimitBreaker
+{
+    public override RelicRarity Rarity => RelicRarity.Rare;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new MaxHpVar(15m)];
+    public int ExtraBondLevels => 2;
+    public int ExtraNpLevels => 1;
+
+    public override async Task AfterObtained()
+    {
+        Flash();
+        await CreatureCmd.GainMaxHp(Owner.Creature, DynamicVars.MaxHp.BaseValue);
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "UOLGAMARIEBEAST-BUSTER.title": "Buster",
+  "UOLGAMARIEBEAST-BUSTER.description": "#Inflige !D! de daño. Buster otorga 1 de Fuerza temporal después de resolverse.",
+  "UOLGAMARIEBEAST-ARTS.title": "Arts",
+  "UOLGAMARIEBEAST-ARTS.description": "#Inflige !D! de daño. Obtén !NpCharge! de Carga NP.",
+  "UOLGAMARIEBEAST-QUICK.title": "Quick",
+  "UOLGAMARIEBEAST-QUICK.description": "#Inflige !D! de daño. Quick otorga 10 Estrellas Críticas después de resolverse.",
+  "UOLGAMARIEBEAST-DEFENDER.title": "Defensa",
+  "UOLGAMARIEBEAST-DEFENDER.description": "#Obtén !B! de Bloqueo.",
+  "UOLGAMARIEBEAST-GRAND_ORDER.title": "Grand Order",
+  "UOLGAMARIEBEAST-GRAND_ORDER.description": "#Inflige !D! de daño. Obtén !NpCharge! de Carga NP; contra una *Amenaza, obtén !ThreatNpCharge! en su lugar.",
+  "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.title": "Cálculo Correcto",
+  "UOLGAMARIEBEAST-THE_CALCULATION_CHECKS_OUT.description": "#Obtén !B! de Bloqueo y !NpCharge! de Carga NP.",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.title": "Autoridad Delegada",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY.description": "#Tus Decretos infligen !Bonus! de daño adicional. +Cada vez que juegas un Decreto, obtén 10 Estrellas Críticas.+"
+}

@@ -1,0 +1,128 @@
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
+
+namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Basic;
+
+public sealed class Buster() : OlgaCommandCard(
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Buster)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10m, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
+            .WithHitFx("vfx/vfx_attack_blunt").Execute(context);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+}
+
+public sealed class Arts() : OlgaCommandCard(
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(6m, ValueProp.Move), new DynamicVar("NpCharge", 30)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
+            .WithHitFx("vfx/vfx_attack_slash").Execute(context);
+        await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+}
+
+public sealed class Quick() : OlgaCommandCard(
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Quick)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6m, ValueProp.Move)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
+            .WithHitFx("vfx/vfx_starry_impact").Execute(context);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+}
+
+public sealed class Defender() : OlgaCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5m, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
+        CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
+}
+
+/// <summary>
+/// Grand Order (firma, 「セット、グランドオーダー」) — Ataque Arts: !D! de daño y +!NpCharge! Carga NP;
+/// contra una Amenaza, +!ThreatNpCharge! en su lugar. Enseña a leer Amenazas desde el turno 1 y
+/// trasciende con Archaic Tooth (contrato Ancient de DECISIONS).
+/// </summary>
+public sealed class GrandOrder() : OlgaCommandCard(
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts),
+    BaseLib.Abstracts.ITranscendenceCard
+{
+    public CardModel GetTranscendenceTransformedCard() => ModelDb.Card<Rare.DelegatedAuthority>();
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DamageVar(6m, ValueProp.Move),
+        new DynamicVar("NpCharge", 10),
+        new DynamicVar("ThreatNpCharge", 20)
+    ];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ThreatToHumanityPower>()];
+    protected override bool ShouldGlowGoldInternal => ThreatPresent;
+
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target);
+        var threat = IsThreat(cardPlay.Target);
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
+            .WithHitFx("vfx/vfx_attack_slash").Execute(context);
+        var np = threat ? DynamicVars["ThreatNpCharge"].IntValue : DynamicVars["NpCharge"].IntValue;
+        await NpCharge.Gain(context, Owner.Creature, np, this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars["NpCharge"].UpgradeValueBy(10);
+        DynamicVars["ThreatNpCharge"].UpgradeValueBy(10);
+    }
+}
+
+/// <summary>
+/// Cálculo Correcto (「この計算でいいはず」) — la tesis del personaje en una común del mazo inicial:
+/// bloquea POCO a propósito (!B!) y cobra +!NpCharge! Carga NP; el resto del golpe que pasa lo cobra
+/// el Reactor.
+/// </summary>
+public sealed class TheCalculationChecksOut() : OlgaCard(
+    1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new BlockVar(4m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars["NpCharge"].UpgradeValueBy(10);
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "UOLGAMARIEBEAST-EXPOSED_POWER.title": "Exposed",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#You lost HP this turn. The counter is the number of hits that cost you HP (max 3): the Mana Reactor Core charges the first 3 enemy Attacks. Removed at the start of your turn.",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#You lost HP this turn. The counter is the number of hits that cost you HP (max 3): the Mana Reactor Core charges the first 3 enemy Attacks. Removed at the start of your turn.",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.title": "Threat to Humanity",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.description": "#Bosses and enemies from other mods; elites only when the run has none of those. Cards that say \"against a Threat\" read this mark. If a Threat kills you while Guts is armed, you rise as the *Guardian.",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.smartDescription": "#Bosses and enemies from other mods; elites only when the run has none of those. Cards that say \"against a Threat\" read this mark. If a Threat kills you while Guts is armed, you rise as the *Guardian.",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.title": "Guardian of the Human Order",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.description": "#Form 3, permanent. Atomic Plant: gain 10 NP Charge at the start of your turn. Ultimate U: your Decrees hit ALL enemies (half each; full if alone). Your *Evil powers work in diminished mode.",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.smartDescription": "#Form 3, permanent. Atomic Plant: gain 10 NP Charge at the start of your turn. Ultimate U: your Decrees hit ALL enemies (half each; full if alone). Your *Evil powers work in diminished mode.",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.title": "Delegated Authority",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.description": "#Decrees deal !Amount! more damage.",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#Decrees deal !Amount! more damage."
+}

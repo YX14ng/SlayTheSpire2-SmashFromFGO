@@ -1,0 +1,14 @@
+{
+  "UOLGAMARIEBEAST-EXPOSED_POWER.title": "暴露",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#你本回合损失过生命。计数为使你损失生命的攻击次数（最多3）：魔力炉心对前3次敌方攻击计费。你的回合开始时移除。",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#你本回合损失过生命。计数为使你损失生命的攻击次数（最多3）：魔力炉心对前3次敌方攻击计费。你的回合开始时移除。",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.title": "人类的威胁",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.description": "#Boss与来自其他模组的敌人；仅当本局没有后者时精英才算。标有「对威胁」的卡牌读取此标记。若威胁在毅力就绪时杀死你，你将作为*防人*站起。",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.smartDescription": "#Boss与来自其他模组的敌人；仅当本局没有后者时精英才算。标有「对威胁」的卡牌读取此标记。若威胁在毅力就绪时杀死你，你将作为*防人*站起。",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.title": "人理的防人",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.description": "#第三形态，永久。核能设施：你的回合开始时获得10点NP充能。终极U：你的决裁打击所有敌人（各受一半；单体时全额）。你的*恶*能力以减弱模式生效。",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.smartDescription": "#第三形态，永久。核能设施：你的回合开始时获得10点NP充能。终极U：你的决裁打击所有敌人（各受一半；单体时全额）。你的*恶*能力以减弱模式生效。",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.title": "委任权能",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.description": "#决裁额外造成!Amount!点伤害。",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#决裁额外造成!Amount!点伤害。"
+}

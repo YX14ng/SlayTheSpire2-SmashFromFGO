@@ -1,0 +1,14 @@
+{
+  "UOLGAMARIEBEAST-EXPOSED_POWER.title": "Expuesta",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.description": "#Perdiste Vida este turno. El contador son los golpes que te quitaron Vida (máx. 3): el Reactor de Maná cobra los 3 primeros Ataques enemigos. Se quita al empezar tu turno.",
+  "UOLGAMARIEBEAST-EXPOSED_POWER.smartDescription": "#Perdiste Vida este turno. El contador son los golpes que te quitaron Vida (máx. 3): el Reactor de Maná cobra los 3 primeros Ataques enemigos. Se quita al empezar tu turno.",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.title": "Amenaza para la Humanidad",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.description": "#Jefes y enemigos de otros mods; élites solo cuando la partida no tiene ninguno de aquellos. Las cartas «contra una Amenaza» leen esta marca. Si una Amenaza te mata con el Alzarse armado, te levantas como *Protectora.",
+  "UOLGAMARIEBEAST-THREAT_TO_HUMANITY_POWER.smartDescription": "#Jefes y enemigos de otros mods; élites solo cuando la partida no tiene ninguno de aquellos. Las cartas «contra una Amenaza» leen esta marca. Si una Amenaza te mata con el Alzarse armado, te levantas como *Protectora.",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.title": "Protectora del Orden Humano",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.description": "#Forma 3, permanente. Planta Atómica: obtén 10 de Carga NP al inicio de tu turno. Ultimate U: tus Decretos golpean a TODOS los enemigos (la mitad cada uno; entero si está solo). Tus poderes *Mal rinden en modo disminuido.",
+  "UOLGAMARIEBEAST-GUARDIAN_FORM_POWER.smartDescription": "#Forma 3, permanente. Planta Atómica: obtén 10 de Carga NP al inicio de tu turno. Ultimate U: tus Decretos golpean a TODOS los enemigos (la mitad cada uno; entero si está solo). Tus poderes *Mal rinden en modo disminuido.",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.title": "Autoridad Delegada",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.description": "#Los Decretos infligen !Amount! de daño adicional.",
+  "UOLGAMARIEBEAST-DELEGATED_AUTHORITY_POWER.smartDescription": "#Los Decretos infligen !Amount! de daño adicional."
+}
