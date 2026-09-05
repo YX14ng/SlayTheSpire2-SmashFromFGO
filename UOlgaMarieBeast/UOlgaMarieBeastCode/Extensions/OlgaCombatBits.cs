@@ -24,6 +24,21 @@ public static class OlgaTurnBits
 
     /// <summary>Ya llegó un Decreto a la mano este turno (máximo 1 por turno).</summary>
     public const int DecreeDelivered = 6;
+
+    /// <summary>Regente del Planeta ya cobró su bono al primer Crítico de este turno.</summary>
+    public const int RulerCritSpent = 7;
+
+    /// <summary>Custodia de la Directora ya pagó la primera pérdida de Vida de este turno.</summary>
+    public const int DirectorsCustodyPaid = 8;
+
+    /// <summary>Protocolo de Emergencia ya pagó la primera pérdida de Vida de este turno.</summary>
+    public const int EmergencyProtocolFired = 9;
+
+    /// <summary>El Té de la Directora ya cobró la primera Arts de este turno.</summary>
+    public const int DirectorsTeaArts = 10;
+
+    /// <summary>La Balanza del Presupuesto ya cobró el primer gasto de 50★ de este turno.</summary>
+    public const int BudgetScaleSpent = 11;
 }
 
 public static class OlgaCombatBits
