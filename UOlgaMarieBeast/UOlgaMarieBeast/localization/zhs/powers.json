@@ -19,5 +19,11 @@
   "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.smartDescription": "#本次峰值已显现既已过去的人理之终与转换。",
   "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.title": "待办附件",
   "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.description": "#你本场战斗的下一张决裁额外造成该数值的伤害。",
-  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#你本场战斗的下一张决裁额外造成该数值的伤害。"
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#你本场战斗的下一张决裁额外造成该数值的伤害。",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.title": "毅力·人理的防人",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.description": "#若*人类的威胁*杀死了你，以1点生命存活并作为*防人*站起：永久，生命上限/-10，移除你的*恶*能力，逆光 EX 将保护你。",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.smartDescription": "#若*人类的威胁*杀死了你，以1点生命存活并作为*防人*站起：永久，生命上限/-10，移除你的*恶*能力，逆光 EX 将保护你。",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.title": "逆光 EX",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.description": "#你的Buster卡牌每次攻击额外造成2点伤害。你的回合结束时减少1。",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#你的Buster卡牌每次攻击额外造成2点伤害。你的回合结束时减少1。"
 }

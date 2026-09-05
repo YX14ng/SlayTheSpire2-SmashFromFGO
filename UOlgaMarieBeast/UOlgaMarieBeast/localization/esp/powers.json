@@ -19,5 +19,11 @@
   "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.smartDescription": "#Planet Olga Marie y la conversión ya llegaron en este pico.",
   "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.title": "Anexo Pendiente",
   "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.description": "#Tu próximo Decreto de este combate inflige esa cantidad de daño adicional.",
-  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#Tu próximo Decreto de este combate inflige esa cantidad de daño adicional."
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#Tu próximo Decreto de este combate inflige esa cantidad de daño adicional.",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.title": "Alzarse: Protectora del Orden Humano",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.description": "#Si una *Amenaza para la Humanidad te mata, sobrevives con 1 de Vida y te levantas como *Protectora: permanente, /-10 de Vida máxima, se quitan tus poderes *Mal y Contraluz EX te cubre.",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.smartDescription": "#Si una *Amenaza para la Humanidad te mata, sobrevives con 1 de Vida y te levantas como *Protectora: permanente, /-10 de Vida máxima, se quitan tus poderes *Mal y Contraluz EX te cubre.",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.title": "Contraluz EX",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.description": "#Tus cartas Buster infligen 2 de daño adicional por impacto. Se reduce en 1 al final de tu turno.",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#Tus cartas Buster infligen 2 de daño adicional por impacto. Se reduce en 1 al final de tu turno."
 }

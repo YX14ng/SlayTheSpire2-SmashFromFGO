@@ -16,6 +16,9 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Threats;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Rooms;
 
 namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Relics;
 
@@ -48,7 +51,34 @@ public class ManaReactorCore : OlgaRelic
     public override async Task BeforeCombatStartLate()
     {
         if (Owner.Relics.Any(relic => relic is OriginalOutput)) return;
-        await CommandBonusPower.EnsureInstalled(Owner.Creature);
+        await InstallCombatSetup();
+    }
+
+    /// <summary>
+    /// Arranque de combate compartido con la Ancient (contrato DECISIONS: reinstalar forma, motores y
+    /// contadores): CommandBonus, marcado de Amenazas, y o bien la Forma 3 (si ya se levantó) o bien
+    /// el Alzarse armado (sólo si hay Amenaza en la sala).
+    /// </summary>
+    protected async Task InstallCombatSetup()
+    {
+        var context = new BlockingPlayerChoiceContext();
+        var creature = Owner.Creature;
+        await CommandBonusPower.EnsureInstalled(creature);
+        await ThreatMarking.MarkAsync(context, creature);
+        if (Transformed)
+        {
+            await FormSwitch.Enter<GuardianFormPower>(null, creature, null);
+        }
+        else if (ThreatMarking.HasThreat(creature) && !creature.HasPower<GuardianGutsPower>())
+        {
+            await PowerCmd.Apply<GuardianGutsPower>(context, creature, 1m, creature, null);
+        }
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        ThreatMarking.Clear();
+        return Task.CompletedTask;
     }
 
     public override async Task AfterDamageReceived(
@@ -89,10 +119,7 @@ public sealed class OriginalOutput : ManaReactorCore
     ];
     public override RelicModel? GetUpgradeReplacement() => null;
 
-    public override async Task BeforeCombatStartLate()
-    {
-        await CommandBonusPower.EnsureInstalled(Owner.Creature);
-    }
+    public override Task BeforeCombatStartLate() => InstallCombatSetup();
 
     protected override async Task OnStarterProc(PlayerChoiceContext context, int ordinal, CardModel? source)
     {
@@ -176,5 +203,33 @@ public sealed class GrailUnderCustody : OlgaRelic, ILimitBreaker
     {
         Flash();
         await CreatureCmd.GainMaxHp(Owner.Creature, DynamicVars.MaxHp.BaseValue);
+    }
+}
+
+/// <summary>
+/// Orobas reemplaza la starter por una instancia nueva de la Ancient: conservar el flag
+/// <c>Transformed</c> igual que FGOCore conserva nivel de NP y piedad (patrón LindenLeaf).
+/// </summary>
+[HarmonyPatch(typeof(RelicCmd), nameof(RelicCmd.Replace))]
+internal static class ManaReactorCoreReplacementStatePatch
+{
+    [HarmonyPrefix]
+    private static void CaptureTransformed(RelicModel original, RelicModel replace, out bool? __state)
+    {
+        __state = original is ManaReactorCore source && replace is ManaReactorCore ? source.Transformed : null;
+    }
+
+    [HarmonyPostfix]
+    private static void RestoreTransformed(ref Task<RelicModel> __result, bool? __state)
+    {
+        if (__state is not { } transformed) return;
+        __result = AwaitAndRestore(__result, transformed);
+    }
+
+    private static async Task<RelicModel> AwaitAndRestore(Task<RelicModel> replacementTask, bool transformed)
+    {
+        var replacement = await replacementTask;
+        if (replacement is ManaReactorCore target) target.Transformed = transformed;
+        return replacement;
     }
 }

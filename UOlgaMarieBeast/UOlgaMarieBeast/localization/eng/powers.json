@@ -19,5 +19,11 @@
   "UOLGAMARIEBEAST-OLGA_NP_MANIFESTED_POWER.smartDescription": "#Planet Olga Marie and the conversion already came this peak.",
   "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.title": "Pending Annex",
   "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.description": "#Your next Decree this combat deals that much more damage.",
-  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#Your next Decree this combat deals that much more damage."
+  "UOLGAMARIEBEAST-PENDING_ANNEX_POWER.smartDescription": "#Your next Decree this combat deals that much more damage.",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.title": "Guts: Guardian of the Human Order",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.description": "#If a *Threat to Humanity kills you, survive with 1 HP and rise as the *Guardian: permanent, /-10 Max HP, your *Evil powers are removed, and Backlight EX covers you.",
+  "UOLGAMARIEBEAST-GUARDIAN_GUTS_POWER.smartDescription": "#If a *Threat to Humanity kills you, survive with 1 HP and rise as the *Guardian: permanent, /-10 Max HP, your *Evil powers are removed, and Backlight EX covers you.",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.title": "Backlight EX",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.description": "#Your Buster cards deal 2 more damage per hit. Decreases by 1 at the end of your turn.",
+  "UOLGAMARIEBEAST-BACKLIGHT_POWER.smartDescription": "#Your Buster cards deal 2 more damage per hit. Decreases by 1 at the end of your turn."
 }
