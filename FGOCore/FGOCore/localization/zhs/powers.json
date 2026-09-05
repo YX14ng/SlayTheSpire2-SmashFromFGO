@@ -82,5 +82,11 @@
   "FGOCORE-SURE_HIT_POWER.smartDescription": "#你的下一次攻击无视格挡。整次攻击结算后消耗1层。",
   "FGOCORE-EVASION_POWER.title": "回避",
   "FGOCORE-EVASION_POWER.description": "#防止下一次会损失生命的敌方攻击伤害。格挡与缓冲先结算。每次伤害消耗1层，最多3层。",
-  "FGOCORE-EVASION_POWER.smartDescription": "#防止下一次会损失生命的敌方攻击伤害。格挡与缓冲先结算。每次伤害消耗1层，最多3层。"
+  "FGOCORE-EVASION_POWER.smartDescription": "#防止下一次会损失生命的敌方攻击伤害。格挡与缓冲先结算。每次伤害消耗1层，最多3层。",
+  "FGOCORE-INVINCIBLE_POWER.title": "无敌",
+  "FGOCORE-INVINCIBLE_POWER.description": "#完全无效化下一次敌方攻击的伤害，格挡不受消耗。每次伤害消耗1层，最多3层。",
+  "FGOCORE-INVINCIBLE_POWER.smartDescription": "#完全无效化下一次敌方攻击的伤害，格挡不受消耗。每次伤害消耗1层，最多3层。",
+  "FGOCORE-HEAL_BLOCK_POWER.title": "治疗无效",
+  "FGOCORE-HEAL_BLOCK_POWER.description": "#在显示的回合数内无法回复生命。",
+  "FGOCORE-HEAL_BLOCK_POWER.smartDescription": "#在显示的回合数内无法回复生命。"
 }

@@ -82,5 +82,11 @@
   "FGOCORE-SURE_HIT_POWER.smartDescription": "#Tu próximo Ataque ignora el Bloqueo. Se consume una carga después de resolver todo el Ataque.",
   "FGOCORE-EVASION_POWER.title": "Evasión",
   "FGOCORE-EVASION_POWER.description": "#Evita el próximo impacto de Ataque enemigo que causaría pérdida de Vida. Bloqueo y Buffer se resuelven antes. Cada impacto consume 1. Máx. 3.",
-  "FGOCORE-EVASION_POWER.smartDescription": "#Evita el próximo impacto de Ataque enemigo que causaría pérdida de Vida. Bloqueo y Buffer se resuelven antes. Cada impacto consume 1. Máx. 3."
+  "FGOCORE-EVASION_POWER.smartDescription": "#Evita el próximo impacto de Ataque enemigo que causaría pérdida de Vida. Bloqueo y Buffer se resuelven antes. Cada impacto consume 1. Máx. 3.",
+  "FGOCORE-INVINCIBLE_POWER.title": "Invencible",
+  "FGOCORE-INVINCIBLE_POWER.description": "#Anula por completo el próximo impacto de Ataque enemigo, antes de gastar Bloqueo. Cada impacto consume 1. Máx. 3.",
+  "FGOCORE-INVINCIBLE_POWER.smartDescription": "#Anula por completo el próximo impacto de Ataque enemigo, antes de gastar Bloqueo. Cada impacto consume 1. Máx. 3.",
+  "FGOCORE-HEAL_BLOCK_POWER.title": "Bloqueo de Curación",
+  "FGOCORE-HEAL_BLOCK_POWER.description": "#No puede recuperar Vida durante los turnos indicados.",
+  "FGOCORE-HEAL_BLOCK_POWER.smartDescription": "#No puede recuperar Vida durante los turnos indicados."
 }

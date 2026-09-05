@@ -82,5 +82,11 @@
   "FGOCORE-SURE_HIT_POWER.smartDescription": "#Your next Attack ignores Block. One stack is consumed after the whole Attack.",
   "FGOCORE-EVASION_POWER.title": "Evasion",
   "FGOCORE-EVASION_POWER.description": "#Prevents the next enemy Attack hit that would cause HP loss. Block and Buffer resolve first. Each hit consumes 1. Max 3.",
-  "FGOCORE-EVASION_POWER.smartDescription": "#Prevents the next enemy Attack hit that would cause HP loss. Block and Buffer resolve first. Each hit consumes 1. Max 3."
+  "FGOCORE-EVASION_POWER.smartDescription": "#Prevents the next enemy Attack hit that would cause HP loss. Block and Buffer resolve first. Each hit consumes 1. Max 3.",
+  "FGOCORE-INVINCIBLE_POWER.title": "Invincible",
+  "FGOCORE-INVINCIBLE_POWER.description": "#Completely negates the next enemy Attack hit, before Block is spent. Each hit consumes 1. Max 3.",
+  "FGOCORE-INVINCIBLE_POWER.smartDescription": "#Completely negates the next enemy Attack hit, before Block is spent. Each hit consumes 1. Max 3.",
+  "FGOCORE-HEAL_BLOCK_POWER.title": "Heal Block",
+  "FGOCORE-HEAL_BLOCK_POWER.description": "#Cannot recover HP for the shown number of turns.",
+  "FGOCORE-HEAL_BLOCK_POWER.smartDescription": "#Cannot recover HP for the shown number of turns."
 }

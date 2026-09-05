@@ -82,5 +82,11 @@
   "FGOCORE-SURE_HIT_POWER.smartDescription": "#다음 공격이 방어도를 무시합니다. 공격 전체가 끝난 뒤 1중첩을 소모합니다.",
   "FGOCORE-EVASION_POWER.title": "회피",
   "FGOCORE-EVASION_POWER.description": "#체력을 잃게 할 다음 적 공격 1타를 막습니다. 방어도와 완충이 먼저 적용됩니다. 타격마다 1중첩을 소모하며, 최대 3중첩입니다.",
-  "FGOCORE-EVASION_POWER.smartDescription": "#체력을 잃게 할 다음 적 공격 1타를 막습니다. 방어도와 완충이 먼저 적용됩니다. 타격마다 1중첩을 소모하며, 최대 3중첩입니다."
+  "FGOCORE-EVASION_POWER.smartDescription": "#체력을 잃게 할 다음 적 공격 1타를 막습니다. 방어도와 완충이 먼저 적용됩니다. 타격마다 1중첩을 소모하며, 최대 3중첩입니다.",
+  "FGOCORE-INVINCIBLE_POWER.title": "무적",
+  "FGOCORE-INVINCIBLE_POWER.description": "#다음 적 공격 1타를 완전히 무효화합니다. 방어도는 소모되지 않습니다. 타격마다 1중첩을 소모하며, 최대 3중첩입니다.",
+  "FGOCORE-INVINCIBLE_POWER.smartDescription": "#다음 적 공격 1타를 완전히 무효화합니다. 방어도는 소모되지 않습니다. 타격마다 1중첩을 소모하며, 최대 3중첩입니다.",
+  "FGOCORE-HEAL_BLOCK_POWER.title": "회복 불가",
+  "FGOCORE-HEAL_BLOCK_POWER.description": "#표시된 턴 동안 체력을 회복할 수 없습니다.",
+  "FGOCORE-HEAL_BLOCK_POWER.smartDescription": "#표시된 턴 동안 체력을 회복할 수 없습니다."
 }
