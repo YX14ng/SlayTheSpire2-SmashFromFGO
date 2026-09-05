@@ -9,7 +9,7 @@
         <RitsuLibPackageId Condition="'$(Sts2TargetBranch)' == 'beta'">$(RitsuLibBetaPackageId)</RitsuLibPackageId>
         <Sts2CompatibilityRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '.compat'))</Sts2CompatibilityRoot>
         <MainSts2Version>0.107.1</MainSts2Version>
-        <BetaSts2Version>0.110.1</BetaSts2Version>
+        <BetaSts2Version>0.111.0</BetaSts2Version>
         <MainSts2ReferencePath>$(Sts2CompatibilityRoot)sts2-main-$(MainSts2Version)</MainSts2ReferencePath>
         <BetaSts2ReferencePath>$(Sts2CompatibilityRoot)sts2-beta-$(BetaSts2Version)</BetaSts2ReferencePath>
 

@@ -80,8 +80,8 @@ foreach ($mod in $expectedMods) {
     if ($text -notmatch [regex]::Escape([string]$manifest.version)) {
         Add-Failure "${mod}: no declara la version actual $($manifest.version)."
     }
-    if ($text -notmatch 'BaseLib 3\.4\.1\+') {
-        Add-Failure "${mod}: no declara BaseLib 3.4.1+."
+    if ($text -notmatch 'BaseLib 3\.4\.5\+') {
+        Add-Failure "${mod}: no declara BaseLib 3.4.5+."
     }
     $ritsuDependency = @($manifest.dependencies | Where-Object { $_.id -eq 'STS2-RitsuLib' } | Select-Object -First 1)
     if ($ritsuDependency.Count -eq 0) {
