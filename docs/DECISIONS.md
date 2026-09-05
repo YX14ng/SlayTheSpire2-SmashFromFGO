@@ -12,10 +12,10 @@ Patrón tomado de `iryuko/sts2-mod-dev`. Estado vivo → [STATUS.md](STATUS.md).
 - **Visibilidad pública**: FGOCore y todos los mods de personajes FGO presentes o futuros se publican como items públicos. Esta decisión no autoriza uploads automáticos: Steam/SteamCMD solo se ejecutan ante un pedido explícito del usuario.
 - **Staging (separación workspace/juego, estilo `iryuko/sts2-mod-dev`)**: build/publish van SIEMPRE a `dist/<ModId>/` del repo (gitignoreado), NUNCA a la carpeta del juego. La referencia a FGOCore sale de `dist/` (`$(StagingPath)`) → el build no depende de tener el juego ni FGOCore instalado. Instalar al juego solo vía `tools/install-mod.ps1 -Mod <Id>` / `-All`; `-Clean` restaura Workshop-only. Atajo sin script: `/p:DeployToGame=true`. (Implementado en `Sts2PathDiscovery.props`: `StagingPath`/`DeployDir`/`DeployToGame`.)
 - **FGOCore.dll no puede estar local Y en Workshop a la vez** (mismo id → duplicado → crash). El build local de FGOCore es **temporal** y se borra al terminar.
-- Cuando cambia la API pública de FGOCore, **los 12 mods de personaje se republican JUNTOS** (dll viejo contra FGOCore nuevo → `MissingMethodException`/`ReflectionTypeLoadException`, falla silenciosa). Nunca shippear FGOCore solo.
+- Cuando cambia la API pública de FGOCore, **los mods de personaje (13 con U-Olga) se republican JUNTOS** (dll viejo contra FGOCore nuevo → `MissingMethodException`/`ReflectionTypeLoadException`, falla silenciosa). Nunca shippear FGOCore solo.
 - Descripciones **localizadas** de Workshop: solo por web UI o Steamworks API (SteamCMD/VDF setea una sola, la default).
 - **Importación de texturas controlada (actualizado 2026-07-29)**: `tools/patch_webp_imports.ps1` normaliza imports PNG/WebP nuevos antes del publish (VRAM, mipmaps y límite 1024; 768 para frames). No se reescalan escenas ni se reescriben masivamente assets antiguos. El paso se usa solo cuando entran texturas nuevas y después se vuelve a publicar el `.pck`.
-- Manifest dependencies en formato nuevo: `[{"id":"BaseLib","min_version":"v3.4.5"}, {"id":"STS2-RitsuLib","min_version":"v0.5.10"}, {"id":"FGOCore","min_version":"v0.1.23"}]`.
+- Manifest dependencies en formato nuevo: `[{"id":"BaseLib","min_version":"v3.4.5"}, {"id":"STS2-RitsuLib","min_version":"v0.5.10"}, {"id":"FGOCore","min_version":"v0.1.28"}]` (U-Olga exige v0.1.28: Invencible y Bloqueo de Curación compartidos; los personajes anteriores conservan su mínimo).
 
 ## Diseño / balance
 - **Touch of Orobas refina la primera Starter:** la reliquia mecánica debe ocupar el índice 0 de
@@ -38,6 +38,7 @@ Patrón tomado de `iryuko/sts2-mod-dev`. Estado vivo → [STATUS.md](STATUS.md).
   ni una tabla de IDs.
 - **Nada de multiplicador global ×daño en el starter** (lección del Bond ×1.4 = "demasiado roto"). Escalar en motores FGOCore que sobreviven al strip de buffs.
 - Techo de saturación ~**180-220 daño/turno**; multi-hit anti-Buffer; no depender de debuffs (los jefes los strippean).
+  **Excepción registrada (U-Olga, 2026-09-04):** la metaprogresión 追加技能 se balancea POR ENCIMA de la vara a propósito (acta DESIGN-UOLGA §6: «el personaje base se balancea SIN appends»). El personaje sin appends respeta el techo; con los cinco appends maxeados lo supera. Knob de retirada si el playtest lo pide: recortar los appends de daño (+3/+6 al Decreto, +10/+20 % crítico, +10/+20 % contra Amenazas), nunca el personaje base.
 - **Lore**: investigar SIEMPRE en japonés (baseline de diseño) **+** chino simplificado para corroborar. Frases de voz ORIGINALES (no transcripción del juego). NP names = canónico JP → ZH/EN.
 - **Shuten Dōji = un solo mod `ShutenDouji`**: Assassin/Caster son Estilos de carta, no formas ni
   personajes separados. Puente cerrado: Veneno nativo + Sake 0–100 + Cruce; a 100 NP elige entre

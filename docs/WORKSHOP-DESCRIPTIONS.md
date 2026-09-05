@@ -43,7 +43,8 @@ Los patrones más útiles son:
 | Kagetora | Completar los Tres Preceptos y ascender irreversiblemente a Kenshin. |
 | Shuten Dōji | Destilar Veneno en Sake y cruzar estilos Assassin/Caster dentro del mismo mazo. |
 | Astolfo | Cumplir una bolsa visible de Caprichos Q/A/B y convertir Quick en Críticos/Evasión. |
+| U-Olga Marie | Cobrar cada golpe como Carga NP y decidir entre dispararla (Planet Olga Marie) o convertirla en Decretos; levantarse como Protectora si una Amenaza la mata. |
 
-Las 13 fichas de `tools/workshop_desc/` ya siguen este formato: inglés primero, traducciones completas de la ficha al español y chino simplificado, BBCode de Steam, cifras concretas, requisitos enlazados y estado de pruebas visible. Una edición puramente editorial no requiere recompilar binarios ni volver a exportar PCK.
+Las 14 fichas de `tools/workshop_desc/` ya siguen este formato: inglés primero, traducciones completas de la ficha al español y chino simplificado, BBCode de Steam, cifras concretas, requisitos enlazados y estado de pruebas visible. Una edición puramente editorial no requiere recompilar binarios ni volver a exportar PCK.
 
-Regla de mantenimiento: las 12 fichas de personaje deben declarar la versión mínima indicada por sus manifiestos —actualmente FGO Core `0.1.20+`, BaseLib `3.4.1+` y RitsuLib `0.5.10+`— y compatibilidad con MAIN `0.107.1` / BETA `0.110.1`, hasta que cambie el contrato real del repositorio. La ficha de FGOCore enlaza BaseLib y RitsuLib, pero no depende de sí misma.
+Regla de mantenimiento: las 13 fichas de personaje deben declarar la versión mínima indicada por sus manifiestos —FGO Core según el `min_version` de cada manifiesto (0.1.23+ a 0.1.28+), BaseLib `3.4.5+` y RitsuLib `0.5.10+`— y compatibilidad con MAIN `0.107.1` / BETA `0.111.0`, hasta que cambie el contrato real del repositorio; `tools/audit_workshop_descriptions.ps1` lo verifica. La ficha de FGOCore enlaza BaseLib y RitsuLib, pero no depende de sí misma.

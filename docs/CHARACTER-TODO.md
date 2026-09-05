@@ -6,13 +6,18 @@ mod permanente.
 
 ## Pendientes
 
-- [ ] **U-Olga Marie — UnBeast** · mod `UOlgaMarieBeast` (`res://UOlgaMarieBeast/`)
-  - Acta de identidad cerrada el 2026-08-23 por interrogatorio de diseño (22 decisiones), en
-    [`DESIGN-UOLGA.md`](DESIGN-UOLGA.md). **Pool, reliquias y mazo inicial pendientes del panel**
-    §4.6.7 (propuestas con lentes distintas + jueces adversariales).
-  - Eje propio: el medidor NP es **moneda**, no bala — convertirlo en Autoridad (ataques extra)
-    compite con dispararlo. Segunda mecánica: Guts de 人理の防人 como puerta única a la Forma 3.
-  - Primera **metaprogresión entre runs** del proyecto (追加技能 desbloqueables al completar runs).
+- [ ] **U-Olga Marie — UnBeast** · mod `UOlgaMarieBeast` (`res://UOlgaMarieBeast/`) — **EN IMPLEMENTACIÓN**
+  - Acta de identidad cerrada el 2026-08-23 (22 decisiones) y **panel §4.6.7 cerrado el 2026-09-04**
+    (tres jueces: balance 17 parches, implementabilidad 11, fidelidad 19 + arbitraje del usuario):
+    pool definitivo en [`DESIGN-UOLGA.md`](DESIGN-UOLGA.md) §9-§21.
+  - Eje propio: el medidor NP es **moneda**, no bala — convertirlo en Autoridad (Decretos, 1 por
+    turno) compite con dispararlo. Segunda mecánica: Alzarse de 人理の防人 como puerta única a la
+    Forma 3 (Protectora del Orden Humano).
+  - Primera **metaprogresión entre runs** del proyecto (追加技能 por perfil, evento Informe de la
+    Dirección), en v0.1.0.
+  - Código: FGOCore v0.1.28 (Invencible + Bloqueo de Curación compartidos), espina, NP/conversión/
+    Decreto, Amenaza/Guts/Forma 3, 驚天動地 y appends commiteados el 2026-09-04; pool en curso.
+    Estado vivo en `STATUS.md`.
   - Canon: Atlas `4000100` / collectionNo 444, mazo canónico **QAABB**, NP Buster AoE.
 
 ## En validación
