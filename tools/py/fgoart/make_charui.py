@@ -15,6 +15,8 @@ Con los defaults reproduce make_astolfo_charui.ps1 (svt 400400, chara 400400b@2,
 
 from __future__ import annotations
 
+import re
+
 import argparse
 import shutil
 from pathlib import Path
@@ -68,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
     for folder in (cache, charui, character):
         folder.mkdir(parents=True, exist_ok=True)
 
-    svt = args.chara[:6]
+    svt = re.match(r"\d+", args.chara).group(0)  # prefijo numérico: 6 o 7 dígitos
     select_source = common.cached_download(
         f"{ATLAS}/CharaGraph/{svt}/{args.chara}.png",
         cache / f"chara_{args.chara.replace('@', '_')}.png",

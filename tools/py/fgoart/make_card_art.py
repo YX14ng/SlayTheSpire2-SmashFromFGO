@@ -8,6 +8,8 @@ Salida: ``<out-dir>/<file>.png`` (500x380) y ``<out-dir>/big/<file>.png`` (1000x
 
 from __future__ import annotations
 
+import re
+
 import argparse
 import csv
 from pathlib import Path
@@ -38,7 +40,7 @@ def source_for(asset_id: str, cache: Path) -> tuple[str, Path]:
     if asset_id.upper().startswith("CHARA:"):
         # charagraph de servant: CHARA:504500a@1 -> CharaGraph/504500/504500a@1.png
         cid = asset_id[6:]
-        svt = cid[:6]
+        svt = re.match(r"\d+", cid).group(0)  # id de servant = prefijo numérico (6 o 7 dígitos)
         return f"{ATLAS}/CharaGraph/{svt}/{cid}.png", cache / f"chara_{cid.replace('@', '_')}.png"
     return f"{ATLAS}/CharaGraph/{asset_id}/{asset_id}a.png", cache / f"{asset_id}.png"
 
