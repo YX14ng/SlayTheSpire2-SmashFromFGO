@@ -40,10 +40,13 @@ public sealed class Arts() : OlgaCommandCard(
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
 }
 
+/// <summary>Quick básica: 6 de daño y +20 Estrellas propias (más las 10 del bonus de comando = 30;
+/// patrón Kagetora, DESIGN-UOLGA §11.1).</summary>
 public sealed class Quick() : OlgaCommandCard(
     1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Quick)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(6m, ValueProp.Move), new DynamicVar("Stars", 20)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -51,8 +54,13 @@ public sealed class Quick() : OlgaCommandCard(
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_starry_impact").Execute(context);
+        await CritStars.Gain(context, Owner.Creature, DynamicVars["Stars"].IntValue, this);
     }
-    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars["Stars"].UpgradeValueBy(10);
+    }
 }
 
 public sealed class Defender() : OlgaCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
