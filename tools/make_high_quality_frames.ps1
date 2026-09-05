@@ -11,7 +11,8 @@ param(
         "Tiamat",
         "KagetoraLancer",
         "ShutenDouji",
-        "AstolfoRider"
+        "AstolfoRider",
+        "UOlgaMarieBeast"
     )
 )
 

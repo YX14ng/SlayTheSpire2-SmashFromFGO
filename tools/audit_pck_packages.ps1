@@ -14,7 +14,8 @@ $mods = @(
     'TiamatBeast',
     'KagetoraLancer',
     'ShutenDouji',
-    'AstolfoRider'
+    'AstolfoRider',
+    'UOlgaMarieBeast'
 )
 
 function Read-PckDirectory([string]$Path) {

@@ -28,7 +28,8 @@ $expectedMods = @(
     "TiamatBeast",
     "KagetoraLancer",
     "ShutenDouji",
-    "AstolfoRider"
+    "AstolfoRider",
+    "UOlgaMarieBeast"
 )
 
 $failures = [System.Collections.Generic.List[string]]::new()

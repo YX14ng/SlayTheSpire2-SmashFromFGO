@@ -44,7 +44,8 @@ $characters = @(
     @{ Folder = 'Tiamat'; Assembly = 'TiamatBeast'; Pool = 'TiamatCardPool' },
     @{ Folder = 'KagetoraLancer'; Assembly = 'KagetoraLancer'; Pool = 'KagetoraCardPool' },
     @{ Folder = 'ShutenDouji'; Assembly = 'ShutenDouji'; Pool = 'ShutenCardPool' },
-    @{ Folder = 'AstolfoRider'; Assembly = 'AstolfoRider'; Pool = 'AstolfoCardPool' }
+    @{ Folder = 'AstolfoRider'; Assembly = 'AstolfoRider'; Pool = 'AstolfoCardPool' },
+    @{ Folder = 'UOlgaMarieBeast'; Assembly = 'UOlgaMarieBeast'; Pool = 'OlgaCardPool' }
 )
 
 $requiredCharacterTokens = @(

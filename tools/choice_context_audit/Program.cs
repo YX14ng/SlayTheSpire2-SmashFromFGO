@@ -11,7 +11,7 @@ string[] sourceRoots =
 [
     "FGOCore", "MashShielder", "MorganBerserker", "ArtoriaCaster", "MordredSaber",
     "GilgameshArcher", "OkitaSaber", "OberonPretender", "SiegfriedSaber", "Tiamat",
-    "KagetoraLancer", "ShutenDouji", "AstolfoRider"
+    "KagetoraLancer", "ShutenDouji", "AstolfoRider", "UOlgaMarieBeast"
 ];
 
 var legacyArities = new Dictionary<string, HashSet<int>>(StringComparer.Ordinal)

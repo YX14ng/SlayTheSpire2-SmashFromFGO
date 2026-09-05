@@ -17,7 +17,8 @@ if (!$Roots) {
         (Join-Path $repoRoot 'Tiamat\TiamatBeast\localization'),
         (Join-Path $repoRoot 'KagetoraLancer\KagetoraLancer\localization'),
         (Join-Path $repoRoot 'ShutenDouji\ShutenDouji\localization'),
-        (Join-Path $repoRoot 'AstolfoRider\AstolfoRider\localization')
+        (Join-Path $repoRoot 'AstolfoRider\AstolfoRider\localization'),
+        (Join-Path $repoRoot 'UOlgaMarieBeast\UOlgaMarieBeast\localization')
     )
 }
 

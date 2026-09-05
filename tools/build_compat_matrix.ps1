@@ -19,7 +19,8 @@ $characterProjects = @(
     'Tiamat\TiamatBeast.csproj',
     'KagetoraLancer\KagetoraLancer.csproj',
     'ShutenDouji\ShutenDouji.csproj',
-    'AstolfoRider\AstolfoRider.csproj'
+    'AstolfoRider\AstolfoRider.csproj',
+    'UOlgaMarieBeast\UOlgaMarieBeast.csproj'
 )
 $projects = @($coreProject) + $characterProjects
 $branches = if ($Branch -eq 'all') { @('main', 'beta') } else { @($Branch) }

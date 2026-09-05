@@ -55,6 +55,7 @@ $titles = [ordered]@{
     KagetoraLancer  = "FGO — Nagao Kagetora / Uesugi Kenshin (Lancer → Ruler)"
     ShutenDouji     = "FGO — Shuten Douji (Assassin / Caster)"
     AstolfoRider    = "FGO — Astolfo 阿斯托尔福 (Rider)"
+    UOlgaMarieBeast = "FGO — U-Olga Marie U－奥尔加玛丽 (UnBeast)"
 }
 
 # Estos tres items usan como preview la misma ilustracion oficial que su fondo de seleccion.
@@ -63,6 +64,7 @@ $previewSources = [ordered]@{
     KagetoraLancer = "KagetoraLancer\KagetoraLancer\mod_image.png"
     ShutenDouji    = "ShutenDouji\ShutenDouji\mod_image.png"
     AstolfoRider   = "AstolfoRider\AstolfoRider\mod_image.png"
+    UOlgaMarieBeast = "UOlgaMarieBeast\UOlgaMarieBeast\mod_image.png"
 }
 
 $targets = if ($Only) { $Only } else { @($titles.Keys) }
