@@ -178,17 +178,39 @@ FGOCore (`NpCharge`, `CritStars`, `FgoAttributes`, `FormSwitch`, `GutsPower`, `S
 **Pool DEFINITIVO, síntesis del panel cerrada el 2026-09-04. Los tres veredictos y sus parches
 están aplicados abajo; ante conflicto, manda este documento.**
 
-**Estado del árbol (2026-09-04, verificado con `git log`):** lote 0 **HECHO** — FGOCore v0.1.28 con
-`InvinciblePower` y `HealBlockPower` (3b017b4b) y el alta de `UOlgaMarieBeast` en dos de las tres
-listas de personajes (7eb16841); commiteado y **SIN publicar** (Workshop sigue en v0.1.27, item
-3747876334; falta `SeaGlassCompatibility`, §20.6). Lotes 1, 2 y 5 **PARCIALES**: scaffold del mod
-(b0d1eff4: personaje, mazo inicial, starter + Ancient, `ExposedPower`, `ThreatToHumanityPower`,
-`GuardianFormPower` como marcador, Bond, `TrismegistusLog`, Grial) y la espina de la mecánica grande 1
-(b08f9301: NP, conversión, `Decree`/`AreaDecree`, `AuthorityPower`, `PendingAnnexPower`, marcador de
-pareja, Autoridad Delegada, Garantía de Cumplimiento). Los lotes 3, 4, 6 y 7 no arrancaron. **Los IDs
-acuñados por el scaffold NO están congelados hasta el primer publish con saves**: donde el código
-diverge de este documento (Quick sin Estrellas propias, reset de Expuesta, tooltips de Amenaza y de
-la forma, `Defender`, 中文 de Autoridad Delegada) se realinea el código (§20.1).
+**Estado del árbol (2026-09-05, verificado con `git log --oneline -25`):**
+
+- **Lote 0 — HECHO.** FGOCore v0.1.28: `InvinciblePower` + `HealBlockPower` + loc + iconos
+  (3b017b4b); bump y alta de `UOlgaMarieBeast` en `InfiniteUpgradeCompatibility` y
+  `FgoAnimationSmoothing` (7eb16841); alta de `"UOLGAMARIEBEAST-"` en
+  `SeaGlassCompatibility.FgoCharacterPrefixes` (34c2bb64), que cierra el único pendiente que §20.6
+  daba abierto. Commiteado y **SIN publicar**: Workshop sigue en v0.1.27 (item 3747876334).
+- **Lote 1 — PARCIAL.** La espina del personaje está (b0d1eff4: personaje, mazo inicial, starter +
+  Ancient, `ExposedPower`, `ThreatToHumanityPower`, Bond, NP store, Grial). **El pool de recompensas
+  (§12) se está escribiendo** — es lo único del cuerpo del personaje que falta.
+- **Lote 2 — HECHO.** b08f9301: NP, conversión, `Decree`/`AreaDecree`, `AuthorityPower`,
+  `PendingAnnexPower`, la pareja manifestada, Autoridad Delegada y Garantía de Cumplimiento.
+  b4b497b6 cerró dos bordes: la hermana **se agota al jugar una**, no en `GaugeDropped`, y Expuesta
+  se limpia **al empezar el turno enemigo**.
+- **Lote 3 — HECHO.** 6aa3409c: `ThreatMarking`, `GuardianGutsPower`, `GuardianFormPower`,
+  `BacklightPower`, `IMalPower`, la reinstalación de la forma en `IdentityRelics` y el parche del
+  reemplazo Ancient de Orobas.
+- **Lote 4 — HECHO.** d599519f: `EarthShattering` (reliquia) + `EarthShatteringCommand` (carta
+  Event) y el bit `PayingUnstoppable` del candado de la Vida imparable.
+- **Lote 5 y metaprogresión — HECHOS.** Reliquias, Bond, Grial, NP store y Ancient en b0d1eff4;
+  e1a53f63 trajo `OlgaProgress`, `OlgaAppends`, `AppendPower` y el evento `DirectorateReport`.
+- **Arte de la espina — HECHO** (b834424e: poses estáticas de ascensión 1 y 3, charui, retratos de
+  las básicas y de las especiales, iconos). **Ficha de Workshop — HECHA** (9ffa2cb9).
+- **Falta:** el pool (en curso), la loc final, las auditorías integrales y el publish.
+
+**Los IDs acuñados por el código NO están congelados hasta el primer publish con saves**: donde el
+código diverge de este documento (Quick sin Estrellas propias —hoy sólo los 10★ del bonus de comando,
+el doc pide **+20★ propios** (§11.1)—, presencia/contador de Expuesta, tooltips de Amenaza y de la
+forma, `Defender`, 中文 de Autoridad Delegada) se realinea el código (§20.1).
+
+**Nombres del árbol adoptados por el doc** (no se renombra nada en C#): `IMalPower` (§15 #4),
+`BacklightPower` (§15 #13, §16.3) y `EarthShattering` + `EarthShatteringCommand` (§13 #3, §13.1) —
+el código se realinea con estos nombres; el doc los adopta.
 
 Fuentes de la síntesis: propuesta base [B — La Caza y el Martirio](PANEL-UOLGA-B-CAZA.md); parches
 1-17 del [juez de balance](PANEL-UOLGA-VEREDICTO-BALANCE.md); parches I1-I11 del [juez de
@@ -417,7 +439,7 @@ de B (no lo cambia ningún parche) y va a la watch-list §19 como «mejora tope-
 | 3 | Regente del Planeta | Ruler of This Planet | 统治此星者 *(a confirmar)* | `RulerOfThisPlanet` | Poder **Mal** | 1 | Al inicio de tu turno: +10★. Tu primer Crítico de cada turno pega +!N! al daño base (antes del ×1,5). Mal: 6. Como *Protectora: sin el bono al Crítico | +20★ | ← ★/Crítico (el bono se suma ANTES del ×1,5, como lo cuenta §18.3; como Protectora el rider desaparece, así que imprime ambos modos en vez de un «+0», parche 35) | no (Poder) |
 | 4 | Autoridad Delegada | Delegated Authority | 权能委任 | `DelegatedAuthority` | Poder | 1 | Tus *Decretos pegan +10 | Y al jugar un Decreto: +10★ | engorda Autoridad (dentro del cap +15) | no (Poder) |
 | 5 | Maná Tan Bien Guardado | All That Saved-Up Mana | 好不容易攒下的魔力 *(a confirmar)* | `AllThatSavedUpMana` | Poder | 1 | Al consumir tu medidor entero (NP o *Autoridad): +20★ y robá 2 | +30★ | suaviza el turno post-vaciado | no (Poder) |
-| 6 | Forcejeo Inútil | Futile Struggle | 徒劳的挣扎 *(a confirmar)* | `FutileStruggle` | Poder **Mal** | 2 | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1). Como *Protectora: 3 Bloqueo en su lugar | … +1 Fuerza (máx. 1) y +10 NP … (integrado en la misma cláusula, no como oración aparte: ≤3 líneas) | Fuerza; → Exp (parche 9: tope +2→+1) | no (Poder) |
+| 6 | Forcejeo Inútil | Futile Struggle | 徒劳的挣扎 *(a confirmar)* | `FutileStruggle` | Poder **Mal** | 2 | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1). Como *Protectora: 3 Bloqueo en su lugar | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1) y +10 NP. Como *Protectora: 3 Bloqueo y +10 NP en su lugar | Fuerza; → Exp (parche 9: tope +2→+1) | no (Poder) |
 | 7 | Defensa del Storm Border | Storm Border Defense | 风暴边界防御 *(a confirmar)* | `StormBorderDefense` | Habilidad | 2 | 18 Bloqueo. **Retener.** Como *Protectora: 24 | 24 / 30 | defensa gorda (rider F3; A39: Retener la carta, keyword vanilla, NO Baluarte) | sí (como Protectora) |
 | 8 | Asegurar Posición | Securing My Position | 确保容身之处 *(a confirmar)* | `SecuringMyPosition` | Habilidad, Agotar | 2 | 1 Buffer, +10 NP | 2 Buffer | anti-pico enemigo; ← NP | no |
 | 9 | Nuevo Accesorio | New Accessory | 新饰品 *(a confirmar)* | `NewAccessory` | Ataque Buster | 2 | 20 daño; contra *Amenaza: +10 y +20 NP | 26 | → Amz; ← NP; finisher | sí |
@@ -461,7 +483,7 @@ Animusphere NO es Mal: sobrevive y cambia de función.
 |---:|---|---|---|---|---|---|
 | 1 | **Reactor de Maná** | Mana Reactor Core | 魔力炉心 *(a confirmar)* | `ManaReactorCore` | **Starter** | §11.2. Índice 0 + `GetUpgradeReplacement()` |
 | 2 | Salida Original | Original Output | 原本的输出 *(a confirmar)* | `OriginalOutput` | Ancient (Orobas) | §11.3: lo mismo, y al tercer proc del turno: +10★. Reinstala forma, Guts y contadores |
-| 3 | **Conmoción de Cielo y Tierra B** | Earth-Shattering B | 惊天动地 B | `EarthShatteringB` (reliquia) + `EarthShatteringCard` (carta Event) | **Ancient (jefe, drafteable)** | H2 F1-2 驚天動地. Al inicio de cada combate manifiesta a la mano una carta Event 0⚡ Agotar (§13.1). La Vida pagada **no factura en ningún lector** (§11.2.3) |
+| 3 | **Conmoción de Cielo y Tierra B** | Earth-Shattering B | 惊天动地 B | `EarthShattering` (reliquia) + `EarthShatteringCommand` (carta Event) | **Ancient (jefe, drafteable)** | H2 F1-2 驚天動地. Al empezar tu turno, mientras no se haya usado en el combate, manifiesta a la mano una carta Event 0⚡ con Retener + Agotar (§13.1). La Vida pagada **no factura en ningún lector** (§11.2.3) |
 | 4 | Prueba de la Astrónoma de Antaño | Proof of a Stargazer Now Past *(EN NA a confirmar; fandom: «The Now Passed Stargazer's Keepsake»)* | 如今已成往昔的观星之证 | `ProofOfAStargazerNowPast` | Bond | `BondRelic` estándar (§13.2). Capstone Nv10 «Pase Libre» *(nombre propuesto)*: al levantarte como Protectora, curá 10 |
 | 5 | Registro de Trismegistus | Trismegistus Log | 特里斯墨吉斯忒斯记录 | `TrismegistusLog` | NP store | `INpLevelStore`: los dupes suben el nivel del NP (piedad estándar de `NpLevels`) |
 | 6 | Grial Bajo Custodia | Grail Under Custody | 严加保管的圣杯 | `GrailUnderCustody` | Grial (evento exclusivo de Acto 2, 200 oro) | `ILimitBreaker` estándar del roster (patrón `TheOriginalChalice`/`HolyGrail`): +15 Vida máx. al obtenerlo, Vínculo hasta 12, NP hasta Lv6. Tema: **repara 単独顕現**, la única habilidad de clase que el canon declara perdida (acta §6; el «reparar» es flavor: ningún juez fijó un efecto mecánico propio y la síntesis no inventa uno) |
@@ -477,16 +499,23 @@ consecuencia del parche, no un cambio de la síntesis; va a la watch-list §19.
 
 ### 13.1 La carta manifestada de Conmoción de Cielo y Tierra B
 
-Activación (hecho §20.9, precedente `QueensScepter` de Morgan): la reliquia, en
-`BeforeCombatStartLate`, manifiesta a la mano UNA carta Event 0⚡ con Agotar → «1 vez por combate»
-sale por construcción. No es drafteable, así que no cae bajo el descarte «como carta» del acta §5.
+Activación (hecho §20.9, precedente `QueensScepter` de Morgan): la reliquia `EarthShattering`
+manifiesta a la mano UNA carta Event 0⚡ `EarthShatteringCommand` → «1 vez por combate» sale por
+construcción. No es drafteable, así que no cae bajo el descarte «como carta» del acta §5.
 
-> **Conmoción de Cielo y Tierra B** — Habilidad, Agotar, 0⚡.
+> **Conmoción de Cielo y Tierra B** — Habilidad, Retener, Agotar, 0⚡.
 > Agotar. Llena tu *Carga *NP hasta 100, o hasta 300 si ya tienes 100. Pagas 1 Vida imparable por cada
 > 10 que falten (por cada 5 al pasar de 100). No jugable si el costo iguala o supera tu Vida actual.
 
 (Glow siempre: Event, jugable siempre que el costo deje Vida. Si el texto sigue en 4 líneas en el
 marco, se documenta como segunda excepción tolerada al tope de 3, como la NP — §12.)
+
+⚠️ **El árbol (d599519f) implementa el segundo tramo como +100 fijo** (`StepAbove`, tope 300), **no
+como llenado a 300**; la carta lleva **Retener + Agotar**; se manifiesta en **`AfterPlayerTurnStart`**
+mientras no se haya usado en el combate (y no haya ya una copia en mano/mazo/descarte), no en
+`BeforeCombatStartLate`; y **no es jugable si el pago te mataría**. Son tres lecturas posibles del
+mismo texto del panel («a 300», «+100», «llenar siempre a 300»): **la decisión final es del usuario en
+playtest (§19 #22) y el código se ajusta**, no al revés.
 
 - **Suelo de Vida (detectado en la síntesis, ningún juez lo fijó):** el pago puede matar (100 → 300
   cuesta 40 de 70; 150 → 300 cuesta 30) y el Alzarse NO salva: el dealer es ella misma, no una
@@ -680,10 +709,10 @@ Tooltips de referencia (loc `eng`/`esp`/`zhs`/`kor`/`rus`; los powers necesitan 
 
 | # | ES | EN | 中文 | Clase C# / tipo | Tooltip (texto de referencia) |
 |---:|---|---|---|---|---|
-| 1 | **Expuesta** | Exposed | 暴露 | `ExposedPower`, propio, contador 0-3; **reset al terminar tu turno** (`AfterSideTurnEnd` con `participants.Contains(Owner)`, precedente `CommandBusterStrengthPower`), no al empezarlo — el scaffold hoy lo quita en `BeforeSideTurnStart(participants.Contains(Owner))` y eso deja a todas las lectoras leyendo 0 (§20.14); `OlgaExposure.LostHpThisTurn` pasa a leer la presencia del power, no el bit de `FgoTurnStatePower` (que sí se limpia al empezar tu turno y sirve para el cap 3 del Reactor) | «Perdiste Vida este turno. El contador son los golpes que ya cobró tu Reactor de Maná (máx. 3). Se quita cuando termina tu turno.» (parche 34; el pago de Conmoción no lo aplica). **9 lectoras** (parche 34 + A42): Mi Estrella Se Usa Así, Guardia a Desgano, Nada Mal, Nada Mal, Desdén Absoluto, Redistribución Total, Parte de Batalla, Forcejeo Inútil (leen el marcador) + Protocolo de Emergencia, Custodia de la Directora (leen el evento «primera vez que perdés Vida») |
+| 1 | **Expuesta** | Exposed | 暴露 | `ExposedPower`, propio, contador 0-3; **reset al terminar tu turno** (`AfterSideTurnEnd` con `participants.Contains(Owner)`, precedente `CommandBusterStrengthPower`), no al empezarlo — **ya corregido en el árbol** (b4b497b6: usa la forma equivalente `BeforeSideTurnStart` con `side == CombatSide.Enemy`; antes lo quitaba con `participants.Contains(Owner)` y eso dejaba a todas las lectoras leyendo 0, §20.14); `OlgaExposure.LostHpThisTurn` pasa a leer la presencia del power, no el bit de `FgoTurnStatePower` (que sí se limpia al empezar tu turno y sirve para el cap 3 del Reactor) | «Perdiste Vida este turno. El contador son los golpes que ya cobró tu Reactor de Maná (máx. 3). Se quita cuando termina tu turno.» (parche 34; el pago de Conmoción no lo aplica). **9 lectoras** (parche 34 + A42): Mi Estrella Se Usa Así, Guardia a Desgano, Nada Mal, Nada Mal, Desdén Absoluto, Redistribución Total, Parte de Batalla, Forcejeo Inútil (leen el marcador) + Protocolo de Emergencia, Custodia de la Directora (leen el evento «primera vez que perdés Vida») |
 | 2 | **Autoridad** | Authority | 权能 | `AuthorityPower`, propio, `StackType.Single`, contador = cargas; `PowerVar` «Charges»/«Magnitude»/«Turns» | «Cargas pendientes: !Charges!. Al inicio de cada uno de tus turnos llega 1 Decreto a tu mano; quedan !Turns! turnos. Tus Decretos pegan !Magnitude!. Re-convertir reemplaza la ventana.» (parche 41: un solo icono) |
 | 3 | **Amenaza para la Humanidad** | Threat to Humanity | 人类的威胁 | `ThreatToHumanityPower`, enemigo, aplicado en `BeforeCombatStartLate` | «Este enemigo es una Amenaza para la Humanidad: jefes, enemigos de atributo Estrella (de otros mods) y —sólo si esta run no tiene ninguno de atributo Estrella— los élites. Si una Amenaza te mata con Alzarse armado, te levantás como Protectora del Orden Humano: permanente, −10 Vida máx., perdés los poderes Mal.» (parche 37; el tooltip dice POR QUÉ un élite está marcado). ⚠️ El scaffold imprime otro texto («Jefes y enemigos de otros mods; élites solo cuando…») sin «*atributo *Estrella» ni el precio de la F3: se reescribe al de esta tabla |
-| 4 | **Mal** | Evil | 恶 | keyword de Poder (interfaz marcadora `IEvilPower`) | «Poder de la Bestia. Al levantarte como Protectora, tus poderes Mal en juego se quitan y desde entonces rinden en modo disminuido; el número impreso ya es el de tu forma actual.» (parche 35; `DynamicVars` evaluadas con la forma, precedente `!D!` con Fuerza y «Descargar» de Mash) |
+| 4 | **Mal** | Evil | 恶 | keyword de Poder (interfaz marcadora `IMalPower`, el nombre del árbol) | «Poder de la Bestia. Al levantarte como Protectora, tus poderes Mal en juego se quitan y desde entonces rinden en modo disminuido; el número impreso ya es el de tu forma actual.» (parche 35; `DynamicVars` evaluadas con la forma, precedente `!D!` con Fuerza y «Descargar» de Mash) |
 | 5 | **Protectora** | Guardian | 防人 | keyword | «Tu forma tras levantarte (人理の防人). Los efectos "como Protectora" se encienden, los poderes Mal rinden disminuidos y los Decretos golpean a todos los enemigos.» |
 | 6 | **Decreto** | Decree | 决裁 | keyword de la carta `Decree` | «Habilidad que inflige daño. No critica ni consume Crítico Listo, no genera Carga NP y no activa efectos de "jugar un Ataque" ni bonos de tipo de comando. Sí recibe Fuerza y los bonos que lo nombran, máx. +15. No lo afecta Vulnerable.» (parche 36; §14.4 candado 4) |
 | 7 | **Invencible** | Invincible | 无敌 | **FGOCore v0.1.28 (commiteado 2026-09-04, 3b017b4b; sin publicar)**: `InvinciblePower`, `PowerStackType.Counter`, `MaxStacks = 3`; `Covers = target == Owner && dealer?.Monster != null && props.IsPoweredAttack() && Amount > 0`; `ModifyDamageCapFgo → 0` (anula ANTES de gastar Bloqueo); consume 1 por impacto en `AfterDamageReceived`; **sólo Ataques enemigos powered** (daño propio, ambiental, no-Ataque y la Vida imparable de Conmoción pasan de largo); helper `Invincible.Grant(context, creature, amount)` respeta el tope | «Anula por completo el próximo impacto de Ataque enemigo, antes de gastar Bloqueo. Cada impacto consume 1. Máx. 3.» (loc `esp` shippeada, ID `FGOCORE-INVINCIBLE_POWER`; zhs «完全无效化下一次敌方攻击的伤害，格挡不受消耗。每次伤害消耗1层，最多3层。»). Es el 無敵 de 逆光, NO 対粛正防御 (Anti-Purga de Artoria/Mash). Semántica fijada en código para todo el roster (parche 33 + decisión del usuario) |
@@ -692,7 +721,7 @@ Tooltips de referencia (loc `eng`/`esp`/`zhs`/`kor`/`rus`; los powers necesitan 
 | 10 | atributo **Estrella** | Star attribute | 星属性 | `FgoAttribute.Star` vía `FgoAttributes.RegisterOverride` | «Estrella: enemigos de otros mods.» En cartas SIEMPRE «atributo *Estrella», nunca «Estrella» suelto (choca con Estrellas de Crítico) |
 | 11 | **Alzarse: Protectora del Orden Humano** | Guts: Guardian of the Human Order | 毅力·人理的防人 *(a confirmar; resumen M: 人理的防护者)* | `GuardianGutsPower : GutsPower` (subclase local), sólo en combates con Amenaza (I5) | «Si una Amenaza para la Humanidad te mata, te levantás como Protectora del Orden Humano (permanente): −10 Vida máx., perdés los poderes Mal y ganás Contraluz EX.» (Vida al levantarte = la que fije `GutsPower.Floor`; ningún juez la cambió) |
 | 12 | **Protectora del Orden Humano** | Guardian of the Human Order | 人理的防人 | `GuardianFormPower : FormPower` (ID `UOLGAMARIEBEAST-GUARDIAN_FORM_POWER`, ya acuñado por el scaffold), irreversible (`FormSwitch.Enter` + `IsPermanent = true`) | «Planta Atómica B: +10 Carga NP al inicio de tu turno. Ultimate U EX: tus Decretos golpean a TODOS los enemigos, la mitad a cada uno (entero si es único). Tus poderes Mal rinden disminuidos.» ⚠️ El scaffold imprime «Planta Atómica» / «Ultimate U» sin rango: se reescribe con B/EX (parche 44) |
-| 13 | **Contraluz EX** | Backlight EX | 逆光 EX | `BacklightExPower`, propio, contador de turnos (3) | «Tus cartas Buster pegan +2 por impacto. Quedan !N! turnos.» + lista al Invencible en el mismo tooltip (dos iconos, un tooltip — juez 3 §c) |
+| 13 | **Contraluz EX** | Backlight EX | 逆光 EX | `BacklightPower` (ID `UOLGAMARIEBEAST-BACKLIGHT_POWER`; el «EX» va en el título, no en la clase), propio, contador de turnos (3) | «Tus cartas Buster pegan +2 por impacto. Quedan !N! turnos.» + lista al Invencible en el mismo tooltip (dos iconos, un tooltip — juez 3 §c) |
 | 14 | Planta Atómica B | Atomic Plant B | 核能设施 B | pasiva de la forma (`AfterPlayerTurnStart`, `player == Owner`) | Impresa en el tooltip de #12 (parche 44: rango) |
 | 15 | Anexo Pendiente | Pending Annex | 待办附件 | `PendingAnnexPower`, contador | «Tu próximo Decreto pega +!N! (máx. +15 entre todos los bonos).» |
 | 16 | Tres, Dos, Uno | Three, Two, One! | 三、二、一！ *(a confirmar)* | `ThreeTwoOnePower`, contador de turnos | «Dentro de !N! turnos: +100 Carga NP.» |
@@ -746,6 +775,9 @@ todavía no pagaste. El Guts está armado en cada combate con Amenaza aunque nun
 
 ### 16.3 逆光 EX al levantarte (una vez) — texto exacto
 
+Clase `BacklightPower`, ID `UOLGAMARIEBEAST-BACKLIGHT_POWER` (el «EX» va en el título, no en la
+clase; nombre del árbol, 6aa3409c).
+
 **Contraluz EX:** **Invencible ×1** (FGOCore v0.1.28: anula el próximo impacto de Ataque enemigo antes del Bloqueo; veneno, quemadura y pérdidas propias pasan) **+ 30 Carga
 NP + tus cartas Buster pegan +2 por impacto durante 3 turnos** (power con contador). El Decreto no es
 Buster ni `ICommandTyped`: no lo ve. El NP sí es Buster: +10 sobre sus 5 impactos dentro de la ventana.
@@ -796,25 +828,29 @@ maxear. Primera metaprogresión del proyecto (acta §6, riesgos §8). **Sale en 
   farmeo de muertes rápidas. `ProgressState` no cuenta el «llegué al Acto 3»: se lee del `RunState`
   en el hook de fin de run.
 - **Elección**: evento estilo Grial al inicio de la run siguiente — **«el informe de la Dirección»**
-  (`CustomEventModel` de BaseLib, la maquinaria que ya usa `HolyGrailRitual`). Los puntos pendientes
+  (`DirectorateReport : CustomEventModel` de BaseLib, la maquinaria que ya usa `HolyGrailRitual`),
+  sembrado en el pool del **Acto 1** (`Acts => [ModelDb.Act<Overgrowth>()]`). Los puntos pendientes
   se acumulan si no se gastan. Sin pantalla custom de game-over (sin punto de extensión vanilla).
-- **Hook de fin de run (hecho §20.11)**: `RunEndedEvent(SerializableRun Run, bool IsVictory, bool
-  IsAbandoned, DateTimeOffset OccurredAtUtc)` de RitsuLib 0.5.10 (verificado en
-  `STS2-RitsuLib.xml`, `STS2RitsuLib.RunEndedEvent`); el postfix Harmony sobre
-  `RunManager.OnEnded(bool isVictory)` (`decompiled/.../RunManager.cs:1517`; victoria `:1246`, muerte
-  `CreatureCmd.cs:461`) queda como fallback. Obligatorio (I7): **guard de idempotencia** — `SerializableRun`
-  NO trae un id de run (sin `Guid`/`RunId`; verificado en `decompiled/MegaCrit.Sts2.Core.Saves/SerializableRun.cs`),
-  así que la clave es `StartTime` (long) + `Ascension` *(a confirmar que `StartTime` sea estable entre
-  saves de la misma run; alternativa: `OccurredAtUtc` del evento)*; **gate Daily/Custom** —
-  `RunManager.ShouldSave` es `{ get; private set; }` de instancia (`RunManager.cs:77`): leerlo desde
-  `RunManager.Instance` en el handler *(a confirmar acceso)*, o `Run.GameMode`/`Run.DailyTime` del
-  `SerializableRun`; y **check de que el personaje local sea U-Olga** (en co-op corre en cada cliente).
-- **Store (hecho §20.11)**: RitsuLib **`ModDataStore.For(ModId).Register<T>(key, name,
-  SaveScope.Profile, factory, …, migrations)`** (por perfil; verificado en `STS2-RitsuLib.xml`) en vez de
-  `SimpleModConfig`. Dos reglas firmadas del acta §6: **(i)** el archivo es editable a mano y se acepta
-  — cero anti-cheat; **(ii)** los appends **no se leen durante el combate**: al iniciar la run se
-  materializan como estado de run vía la starter (que ya viaja sincronizada), para que el co-op vea un
-  estado determinista y sólo apliquen a quien juega U-Olga.
+- **Hook de fin de run — IMPLEMENTADO** (e1a53f63, `Meta/OlgaProgress.cs`): se escucha
+  `RunEndedEvent(SerializableRun Run, bool IsVictory, bool IsAbandoned, DateTimeOffset OccurredAtUtc)`
+  de RitsuLib 0.5.10 vía **`RitsuLibFramework.SubscribeLifecycle<RunEndedEvent>`**; el postfix Harmony
+  sobre `RunManager.OnEnded(bool isVictory)` queda de fallback y no hizo falta. Los tres candados de
+  I7, tal como están en el árbol: **idempotencia** por `SerializableRun.StartTime`, guardado en el
+  campo `LastAwardedRunStart` del store (con `StartTime == 0` el guard no bloquea, para no perder la
+  acreditación si el save no lo trae); **gate de modo** por `run.GameMode == GameMode.Standard` —
+  **no se usa `RunManager.ShouldSave`**, así que el acceso a `RunManager.Instance` que quedaba
+  *(a confirmar)* ya no hace falta; **check de personaje** por
+  `run.Players[*].CharacterId == ModelDb.GetId<Olga>()`, que resuelve el co-op del lado del dato en
+  vez del lado del cliente. El abandono no acredita nada.
+- **Store — IMPLEMENTADO**: RitsuLib
+  **`ModDataStore.For(ModId).Register<OlgaAppendsData>("appends", "uolga_appends", SaveScope.Profile, …)`**
+  (por perfil) en vez de `SimpleModConfig`. Dos reglas firmadas del acta §6: **(i)** el archivo es
+  editable a mano y se acepta — cero anti-cheat; **(ii)** los appends **no se leen durante el
+  combate**: se materializan en **`ManaReactorCore.AppendMask`** (`[SavedProperty]`, copiado del
+  perfil en `AfterObtained` y con fallback en el primer combate si la reliquia entró sin pasar por
+  ahí), así que el combate lee la máscara de run —que ya viaja sincronizada— y no el disco.
+- **Lo único que queda *(a confirmar en playtest)***: que `SerializableRun.StartTime` sea estable
+  entre guardados de la misma run, y el comportamiento en co-op cuando el host no es U-Olga.
 - **El personaje base se balancea SIN appends.** Son añadido de recompensa por encima de la vara
   (§18.4 lo documenta, no lo recorta).
 
@@ -973,7 +1009,12 @@ riesgo, con el knob asignado.
     muerta, la mejora pasa a «Retener» o a «+10 y +10★», sin tocar el cap.
 21. **Balanza del Presupuesto vs. espejo mejorado a 40★** (§13 nota ⁴): decidir si el umbral baja a
     40 o si la reliquia cambia a «la primera carta que gasta Estrellas».
-22. **Conmoción en dos tramos (a 100 / a 300)** (§13.1): confirmar la lectura antes de implementar.
+22. **Conmoción en dos tramos (a 100 / a 300)** (§13.1): ⚠️ el árbol (d599519f) ya implementa el
+    segundo tramo como **+100 fijo** (`StepAbove`, tope 300), no como llenado a 300; la carta lleva
+    Retener + Agotar, se manifiesta en `AfterPlayerTurnStart` mientras no se haya usado en el combate,
+    y no es jugable si el pago te mataría. Son tres lecturas posibles del mismo texto del panel («a
+    300», «+100», «llenar siempre a 300»): **la decisión final es del usuario en playtest y el código
+    se ajusta**.
 23. **Coste y mejora de Trono de la Bestia VII** (§12.3 nota ³): 2⚡ → 1⚡ es propuesta.
 24. **Enganche de 特攻技巧向上** (§17): `DamageMultiplier` es `const`.
 25. ~~Bordes de Invencible~~ — cerrado: la semántica quedó fijada en código (FGOCore v0.1.28,
@@ -1041,12 +1082,11 @@ verificado va *(a confirmar)*.
    idiomas + iconos; 7eb16841 bump `FGOCore.json` a v0.1.28), **sin publicar**: Workshop sigue en
    v0.1.27 (item 3747876334, STATUS.md). Listas de personajes en FGOCore: **tres, no dos** —
    `Compatibility/InfiniteUpgradeCompatibility.cs:30` (`"UOlgaMarieBeast"`) y
-   `Animation/FgoAnimationSmoothing.cs:49` (`"res://UOlgaMarieBeast/"`) ya incluyen a U-Olga (7eb16841);
-   **FALTA `Compatibility/SeaGlassCompatibility.cs`** (`FgoCharacterPrefixes` termina en
-   `"ASTOLFORIDER-"`, sin `"UOLGAMARIEBEAST-"`): DECISIONS exige que Sea Glass use su título genérico
-   para todo personaje FGO (evita un LocException en Orobas). Pendiente del lote 0 antes del publish
-   *(a confirmar si el registro Ancient vía `FgoRitsuIntegration.RegisterCharacterMod` ya lo cubre:
-   por lo leído, registra Orobas/Archaic Tooth/Yummy Cookie y NO toca Sea Glass)*. Corrige al juez de
+   `Animation/FgoAnimationSmoothing.cs:49` (`"res://UOlgaMarieBeast/"`) ya incluyen a U-Olga (7eb16841),
+   y `Compatibility/SeaGlassCompatibility.cs` **también**: `"UOLGAMARIEBEAST-"` entró en
+   `FgoCharacterPrefixes` (34c2bb64), como exige DECISIONS para que Sea Glass use su título genérico
+   con todo personaje FGO (evita un LocException en Orobas). **Las tres listas quedaron cerradas y el
+   lote 0 no tiene pendientes de código.** Corrige al juez de
    implementabilidad («nada obliga a tocar FGOCore»). Al ser aditivo, los 12 DLL existentes no pierden
    firmas *(a confirmar con `tools/compatibility_probe` antes de publicar; la regla «nunca shippear
    FGOCore solo» se cumple porque sale con U-Olga v0.1.0)*. Tiamat delega su TODO de heal-block al
@@ -1061,19 +1101,33 @@ verificado va *(a confirmar)*.
    (`FGOCore/FGOCoreCode/Attributes/FgoAttributes.cs:40-44`); el diccionario es estático de proceso →
    **desregistrar al cerrar combate** con un set propio de ModelIds (I8), o los otros personajes FGO ven
    Estrellas fantasma.
-9. **驚天動地 se activa manifestando una carta Event 0⚡ Agotar al inicio de cada combate**
-   (precedente `MorganBerserker/MorganBerserkerCode/Relics/QueensScepter.cs`); no es drafteable, así que
-   no cae bajo el descarte «como carta» del acta §5 (§13.1).
+9. **驚天動地 se activa manifestando una carta Event 0⚡ con Retener + Agotar**; **precedente
+   `QueensScepter`** (`MorganBerserker/MorganBerserkerCode/Relics/QueensScepter.cs`); no es drafteable,
+   así que no cae bajo el descarte «como carta» del acta §5 (§13.1). **Implementado en
+   `AfterPlayerTurnStart`, no en `BeforeCombatStartLate`** (d599519f): la reliquia la manifiesta al
+   empezar tu turno mientras no se haya usado en el combate. ⚠️ El mismo commit implementa **el segundo
+   tramo como +100 fijo** (`StepAbove`, tope 300), **no como llenado a 300**, y la carta no es jugable
+   si el pago te mataría. Son tres lecturas posibles del mismo texto del panel («a 300», «+100»,
+   «llenar siempre a 300»): la decisión final es del usuario en playtest (§19 #22) y el código se ajusta.
 10. **El Anti-Purga de Artoria son 134 líneas y NO se reutiliza**: 逆光 usa el Invencible nuevo de
     FGOCore (§15 #7, §16.3). Supera I4 (que mandaba reimplementación local): la decisión del usuario
     lo lleva a FGOCore.
-11. **Metaprogresión**: store por perfil con RitsuLib **`ModDataStore.For(ModId).Register<T>(key,
-    name, SaveScope.Profile, factory, …, migrations)`** en vez de `SimpleModConfig`; fin de run vía
-    **`RunEndedEvent(SerializableRun, IsVictory, IsAbandoned, OccurredAtUtc)`** de RitsuLib 0.5.10
-    (firmas verificadas en `STS2-RitsuLib.xml`; STATUS.md las cita) con el postfix `RunManager.OnEnded`
-    de fallback. Lo que sigue abierto de verdad (§17): `SerializableRun` no tiene id de run → clave de
-    idempotencia `StartTime` + `Ascension` *(a confirmar)*; `RunManager.ShouldSave` es privado-set de
-    instancia → leerlo desde `RunManager.Instance` *(a confirmar acceso)*. Actualiza I7.
+11. **Metaprogresión — IMPLEMENTADA** (e1a53f63, `Meta/OlgaProgress.cs`): store por perfil con
+    **`ModDataStore.For(ModId).Register<OlgaAppendsData>("appends", "uolga_appends", SaveScope.Profile, …)`**
+    en vez de `SimpleModConfig`; fin de run por
+    **`RitsuLibFramework.SubscribeLifecycle<RunEndedEvent>`**
+    (`RunEndedEvent(SerializableRun, IsVictory, IsAbandoned, OccurredAtUtc)` de RitsuLib 0.5.10), con
+    el postfix `RunManager.OnEnded` de fallback sin usar. Los dos puntos que estaban abiertos se
+    cerraron **en código**: la idempotencia es `SerializableRun.StartTime` guardado en
+    `LastAwardedRunStart` (`StartTime == 0` no bloquea), y el gate de modo es
+    `run.GameMode == GameMode.Standard` — **`RunManager.ShouldSave` no se usa**, así que el acceso a
+    `RunManager.Instance` quedó sin resolver y sin hacer falta. El personaje se identifica por
+    `run.Players[*].CharacterId == ModelDb.GetId<Olga>()`. La elección se sirve con
+    `DirectorateReport : CustomEventModel` en el pool del Acto 1 (`Acts => [ModelDb.Act<Overgrowth>()]`),
+    y la máscara se materializa en `ManaReactorCore.AppendMask` (`[SavedProperty]`, copiado del perfil
+    en `AfterObtained` y como fallback en el primer combate). Actualiza I7. Queda
+    *(a confirmar en playtest)*: que `StartTime` sea estable entre guardados de la misma run, y el
+    comportamiento en co-op cuando el host no es U-Olga.
 
 **Producción y loc (parches 46-47, con la decisión de dos modelos):**
 
@@ -1103,22 +1157,22 @@ verificado va *(a confirmar)*.
     carta y las 9 lectoras leen 0 siempre (cero autodaño en el pool: nunca perdés Vida en tu propio
     turno). Por eso se limpia **al terminar tu turno** (`AfterSideTurnEnd` con
     `participants.Contains(Owner)`, precedente `CommandBusterStrengthPower` de FGOCore; equivalente
-    `BeforeSideTurnStart` con `side == CombatSide.Enemy`). El scaffold (`Powers/ExposedPower.cs`) tiene
-    hoy la limpieza equivocada y se corrige en el lote 1. Siegfried no tiene este problema: su contador
+    `BeforeSideTurnStart` con `side == CombatSide.Enemy`). El scaffold (`Powers/ExposedPower.cs`) tenía
+    la limpieza equivocada y **quedó corregido en b4b497b6**, con la forma equivalente. Siegfried no tiene este problema: su contador
     sólo se consume en el turno enemigo.
 
 ### 20.1 Orden de lotes (actualizado)
 
 | # | Lote | Riesgo |
 |---|---|---|
-| 0 | **FGOCore v0.1.28** — ✔ **HECHO** (3b017b4b: `InvinciblePower` + `HealBlockPower` + loc + iconos; 7eb16841: bump + `InfiniteUpgradeCompatibility` + `FgoAnimationSmoothing`). **Pendiente**: alta `"UOLGAMARIEBEAST-"` en `SeaGlassCompatibility.FgoCharacterPrefixes` (§20.6); build local temporal (DECISIONS: FGOCore local y Workshop no conviven); probe de compatibilidad contra los 12 DLL; publish conjunto (lote 7) | **MEDIO** — aditivo; la semántica de Invencible ya quedó fijada para todo el roster |
-| 1 | Scaffold `UOlgaMarieBeast` + starter (cap 3 con `IncrementTurn`, Expuesta) + básicas + pool sin Amenaza — **PARCIAL** (b0d1eff4: scaffold, personaje, mazo inicial, starter + Ancient, `ExposedPower`, `ThreatToHumanityPower` como marcador). **Realinear al doc**: Quick +20★ propios (§11.1), reset de Expuesta al terminar tu turno (§20.14), presencia/contador de Expuesta (§10.1), tooltips de Amenaza y de la forma (§15 #3, #12), `Defender` vs `Defend` (§11.1), 中文 acuñados (§20.13); falta el pool sin Amenaza | **BAJO** — todo precedente directo |
-| 2 | NP + conversión + Decreto + `AuthorityPower` (tres `PowerVar` con nombre) + escena de la pareja — **PARCIAL** (b08f9301: `PlanetOlgaMarieUnleashed`, `FlawlessnessEx`/`UltimateUEx`, `Decree`/`AreaDecree` con `Unpowered \| Move`, `AuthorityPower`, `PendingAnnexPower`, marcador de pareja con barrido de la hermana en `GaugeDroppedWithContext`, Autoridad Delegada, Garantía de Cumplimiento) | **MEDIO** — la pareja manifestada es lo inédito; testear pico → gasto → re-pico, la re-conversión con ventana activa y el cruce por espejo sin jugar ninguna (§14.5) |
-| 3 | Amenaza (+ fallback de élites + limpieza de overrides) + Guts + Forma 3 + Contraluz + reinstalación entre combates | **MEDIO-ALTO** — verificar en juego el no-disparo con dealer no-Amenaza y la reinstalación |
-| 4 | Conmoción de Cielo y Tierra (carta manifestada) + flag «pago en curso» + Garantía de Cumplimiento | **MEDIO** — el flag atraviesa `CreatureCmd` async |
-| 5 | Reliquias restantes, Bond, Grial, NP store, Ancient de Orobas — **PARCIAL** (b0d1eff4: `ProofOfAStargazerNowPast`, `TrismegistusLog`, `GrailUnderCustody`, `OriginalOutput`) | **BAJO** |
-| 6 | **Metaprogresión** (`ModDataStore`, `RunEndedEvent`, evento «el informe de la Dirección», los 5 appends) — **en v0.1.0** | **ALTO y aislable** — si el hook da problemas, el personaje funciona sin appends |
-| 7 | Arte (`match-ce-art`), loc en cinco idiomas, auditorías, publish conjunto FGOCore v0.1.28 + U-Olga v0.1.0 | **BAJO** — pipeline conocido; publish frío regenera `.import` (restaurar trackeados tras `patch_webp_imports`) |
+| 0 | **FGOCore v0.1.28** — ✔ **HECHO** (3b017b4b: `InvinciblePower` + `HealBlockPower` + loc + iconos; 7eb16841: bump + `InfiniteUpgradeCompatibility` + `FgoAnimationSmoothing`; 34c2bb64: alta de `"UOLGAMARIEBEAST-"` en `SeaGlassCompatibility.FgoCharacterPrefixes`, las tres listas cerradas, §20.6). **Sin pendientes de código**; falta build local temporal (DECISIONS: FGOCore local y Workshop no conviven), probe de compatibilidad contra los 12 DLL y publish conjunto (lote 7) | **MEDIO** — aditivo; la semántica de Invencible ya quedó fijada para todo el roster |
+| 1 | Scaffold `UOlgaMarieBeast` + starter (cap 3 con `IncrementTurn`, Expuesta) + básicas + pool — **PARCIAL** (b0d1eff4: scaffold, personaje, mazo inicial, starter + Ancient, `ExposedPower`, `ThreatToHumanityPower`, Bond, NP store, Grial). **Falta el pool de recompensas (§12): se está escribiendo.** **Realinear al doc**: Quick +20★ propios (§11.1), presencia/contador de Expuesta (§10.1), tooltips de Amenaza y de la forma (§15 #3, #12), `Defender` vs `Defend` (§11.1), 中文 acuñados (§20.13) | **BAJO** — todo precedente directo |
+| 2 | NP + conversión + Decreto + `AuthorityPower` (tres `PowerVar` con nombre) + escena de la pareja — ✔ **HECHO** (b08f9301: `PlanetOlgaMarieUnleashed`, `FlawlessnessEx`/`UltimateUEx`, `Decree`/`AreaDecree` con `Unpowered \| Move`, `AuthorityPower`, `PendingAnnexPower`, marcador de pareja, Autoridad Delegada, Garantía de Cumplimiento; b4b497b6: la hermana se agota **al jugar una**, no en `GaugeDropped`, y Expuesta se limpia al empezar el turno enemigo) | **MEDIO** — la pareja manifestada es lo inédito; testear pico → gasto → re-pico, la re-conversión con ventana activa y el cruce por espejo sin jugar ninguna (§14.5) |
+| 3 | Amenaza (+ fallback de élites + limpieza de overrides) + Guts + Forma 3 + Contraluz + reinstalación entre combates — ✔ **HECHO** (6aa3409c: `ThreatMarking`, `GuardianGutsPower`, `GuardianFormPower`, `BacklightPower`, `IMalPower`, reinstalación en `IdentityRelics`, parche del reemplazo Ancient de Orobas) | **MEDIO-ALTO** — verificar en juego el no-disparo con dealer no-Amenaza y la reinstalación |
+| 4 | Conmoción de Cielo y Tierra (carta manifestada) + flag «pago en curso» + Garantía de Cumplimiento — ✔ **HECHO** (d599519f: `EarthShattering` + `EarthShatteringCommand`, bit `PayingUnstoppable`; el segundo tramo quedó como +100 fijo — §13.1, §19 #22) | **MEDIO** — el flag atraviesa `CreatureCmd` async |
+| 5 | Reliquias restantes, Bond, Grial, NP store, Ancient de Orobas — ✔ **HECHO** (b0d1eff4: `ProofOfAStargazerNowPast`, `TrismegistusLog`, `GrailUnderCustody`, `OriginalOutput`) | **BAJO** |
+| 6 | **Metaprogresión** (`ModDataStore`, `RunEndedEvent`, evento «el informe de la Dirección», los 5 appends) — ✔ **HECHO** en v0.1.0 (e1a53f63: `OlgaProgress`, `OlgaAppends`, `AppendPower`, `DirectorateReport`; §17, §20.11) | **ALTO y aislable** — si el hook da problemas, el personaje funciona sin appends |
+| 7 | Arte — **PARCIAL** (b834424e: poses estáticas de asc. 1 y 3, charui, retratos de las básicas y de las especiales, iconos; falta el `match-ce-art` del pool) + ficha de Workshop ✔ **HECHA** (9ffa2cb9) + loc final en cinco idiomas, auditorías integrales y publish conjunto FGOCore v0.1.28 + U-Olga v0.1.0 | **BAJO** — pipeline conocido; publish frío regenera `.import` (restaurar trackeados tras `patch_webp_imports`) |
 
 ## 21. Registro de parches
 
@@ -1151,7 +1205,7 @@ por decisión del usuario lo dicen.
 | I4 | Anti-Purga y Bloqueo de Curación reimplementados LOCALES | **Superado** por decisión del usuario: van a FGOCore v0.1.28, ya commiteados (3b017b4b) y sin publicar (§15 #7-#8, §20.6, §20.10) |
 | I5 | Guts condicional = subclase local de `GutsPower` con gate por dealer | §16.2, §15 #11 |
 | I6 | La reliquia reinstala la Forma 3 cada combate (flag run-scoped) | §16.2, §11.3 |
-| I7 | Postfix `OnEnded` con guard por run-id + `ShouldSave` + personaje local | §17 (actualizado a `RunEndedEvent`/`ModDataStore`, firmas verificadas, hecho §20.11; el «run-id» no existe en `SerializableRun` → clave `StartTime` *(a confirmar)*) |
+| I7 | Postfix `OnEnded` con guard por run-id + `ShouldSave` + personaje local | **Implementado** en `Meta/OlgaProgress.cs` (e1a53f63): `RitsuLibFramework.SubscribeLifecycle<RunEndedEvent>` en vez del postfix; idempotencia por `SerializableRun.StartTime` (campo `LastAwardedRunStart`; `StartTime == 0` no bloquea); gate `run.GameMode == GameMode.Standard` en vez de `RunManager.ShouldSave`; personaje por `run.Players[*].CharacterId == ModelDb.GetId<Olga>()`. Ver §17 y §20.11. *(A confirmar en playtest)*: estabilidad de `StartTime` entre guardados de la misma run y co-op con host no-U-Olga |
 | I8 | Limpieza de los overrides de `FgoAttributes` al cerrar combate | §20.8 |
 | I9 | Parche 11 verificado y cerrado (`BondRelic` sin ×daño) | §13.2, §19 #5 |
 | I10 | 空前絶後: `ModifyHandDraw` absoluto → `max(0, input−2)` | §12.3 #1 |
