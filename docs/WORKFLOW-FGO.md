@@ -95,6 +95,9 @@ están **gitignoradas** — son binarios descargables on-demand). Para hallar/ve
 
 ## 4. Arte de cartas (CEs oficiales)
 
+Para ilustraciones nuevas encargadas con IA, seguir la [guía de Claude y ChatGPT Images](ART-CARDS-CLAUDE.md).
+Incluye la plantilla de trabajo, el ejemplo aprobado de Llamarada Solar y la revisión a tamaño de carta.
+
 1. TSV del catálogo: regex sobre `basic_equip_lang_en.json` → `collectionNo \t assetId \t nombre`.
 2. **Matcheo temático**: workflow guardado `.claude/workflows/match-ce-art.js` (agentes en paralelo buscan CE por tema de carta, con dedup). O a mano con Grep sobre el TSV.
 3. `tools/make_card_art.ps1 -MappingCsv <csv>`: descarga y recorta (franja superior, ratio carta) a `card_portraits/<id>.png` (500×380) + `big/` (1000×760).

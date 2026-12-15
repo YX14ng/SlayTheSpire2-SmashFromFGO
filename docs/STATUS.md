@@ -2,6 +2,12 @@
 
 Backlog canónico de futuros personajes: [`CHARACTER-TODO.md`](CHARACTER-TODO.md).
 
+## 2026-12-15 — Llamarada Solar de U-Olga Marie
+
+Se aprobó la v8 como ilustración final y referencia visual para las próximas cartas de U-Olga.
+El [proceso con Claude y ChatGPT Images](ART-CARDS-CLAUDE.md) documenta cómo verificar el ataque
+en FGO, preparar las referencias y corregir la imagen. El retrato empaquetado sigue sin cambios.
+
 ## 2026-09-04/05 — U-Olga Marie: panel cerrado, FGOCore v0.1.28 e implementación completa del mod (sin arte de pool ni publish)
 
 **Diseño.** Corrió el juez 3 (fidelidad y legibilidad, [`PANEL-UOLGA-VEREDICTO-FIDELIDAD.md`](PANEL-UOLGA-VEREDICTO-FIDELIDAD.md):
