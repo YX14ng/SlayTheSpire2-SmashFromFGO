@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -18,7 +19,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Special;
 ///   +<see cref="PerTen"/> por cada 10 sobre 100. Sin sueño — el dragón no arrulla, devora.
 /// +15%/nivel (NpLevels). El +3 de Ataque de Vortigern se suma vía ModifyDamageAdditive.
 /// </summary>
-public sealed class LieLikeVortigernUnleashed() : OberonCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IOberonNpCard, ICommandTyped
+public sealed class LieLikeVortigernUnleashed() : OberonCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IOberonNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -41,12 +42,15 @@ public sealed class LieLikeVortigernUnleashed() : OberonCard(0, CardType.Attack,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<DebtPower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/lie_like_vortigern.ogv");
         var overcharge = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
 
         // Consume TODA la Deuda → +3 daño por punto (el default declarado contra el mundo).

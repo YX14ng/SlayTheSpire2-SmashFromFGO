@@ -39,6 +39,9 @@ public static class ThreatMarking
     {
         var state = owner.CombatState;
         if (state == null) return;
+        // Idempotente y sin depender de que U-Olga siga viva al cerrar el combate: los overrides de
+        // atributo son estáticos de PROCESO y `AfterCombatEnd` no corre con ella muerta (§20.8).
+        Clear();
         var roomType = state.Encounter?.RoomType;
         var eliteFallback = roomType == RoomType.Elite && !CustomMonstersLoaded();
 

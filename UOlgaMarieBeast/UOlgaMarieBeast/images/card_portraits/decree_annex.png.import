@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/decree_annex.png-7e4f00df511d2d56c49e5f27b4b3
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

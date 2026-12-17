@@ -178,8 +178,7 @@ proyecto con el template, conservarla). Mapping en `assets/reference/ce/mapping_
 (entradas `CHARA:` = charagraphs oficiales de los servants, no CEs). Auditado visualmente:
 los retratos de Morgan/Aesc usan charagraphs (704000a@1/a@2/b@1/b@2, 704030a, 505300a@1/a@2/b@1);
 21 matches malos del workflow fueron re-elegidos a mano (gotcha: CEs con nombre-trampa tipo
-"Crown Saber Morgan" = hamburguesa del collab con McDonald's). Herramientas nuevas:
-tools/make_contact_sheet.ps1 (auditar arte en lote) y tools/fix_morgan_art.ps1.
+"Crown Saber Morgan" = hamburguesa del collab con McDonald's). La hoja de contacto se genera con `tools/make_contact_sheet.ps1`. El inventario vigente de ilustraciones está en `docs/ART-CARD-IDENTITY.csv`.
 La skill [.claude/skills/sts2-mechanics-design](../.claude/skills/sts2-mechanics-design/SKILL.md)
 contiene los baselines numéricos reales del juego para cualquier ajuste.
 OJO: el export de AssetStudio GUI (×3 modelos) es PASO MANUAL del usuario.

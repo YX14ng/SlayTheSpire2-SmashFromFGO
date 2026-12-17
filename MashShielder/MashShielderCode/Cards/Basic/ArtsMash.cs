@@ -10,7 +10,7 @@ namespace MashShielder.MashShielderCode.Cards.Basic;
 /// Carta de Comando: Arts (rediseño v2) — 1E Ataque: 6 daño + 30 Carga NP (up +3/+20).
 /// El motor del ciclo de ults desde el turno 1 (denominación fija 30/50).
 /// </summary>
-public sealed class ArtsMash() : MashShielderCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped
+public sealed class ArtsMash() : MashShielderCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;

@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
-using OberonPretender.OberonPretenderCode.Extensions;
+using FGOCore.FGOCoreCode.Cleanse;
 using OberonPretender.OberonPretenderCode.Powers;
 
 namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
@@ -12,9 +12,9 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// <summary>
 /// Solo un Sueño (不过是个梦 / But a Dream) — DESIGN-OBERON §6.3 ("no more yielding but a dream"). 1⚡
 /// Habilidad · Exhaust: remové tus debuffs; +10 Carga NP (up: además 1 Artefacto). El cleanse permitido
-/// por la regla P8 (Exhaust paga el perdón), vía <see cref="OberonExtensions.RemoveAllDebuffs"/>.
+/// por la regla P8 (Exhaust paga el perdón), vía <see cref="Cleanse"/>.
 /// </summary>
-public sealed class ButADream() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ButADream() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -24,7 +24,7 @@ public sealed class ButADream() : OberonCard(1, CardType.Skill, CardRarity.Uncom
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await OberonExtensions.RemoveAllDebuffs(Owner.Creature);
+        await Cleanse.RemoveDebuffs(choiceContext, Owner.Creature, this);
         await NpCharge.Gain(choiceContext, Owner.Creature, DynamicVars["Charge"].IntValue, this);
         if (IsUpgraded)
         {

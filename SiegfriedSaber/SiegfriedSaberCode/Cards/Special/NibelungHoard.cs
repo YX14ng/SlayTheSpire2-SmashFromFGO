@@ -12,7 +12,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Special;
 /// (+5 SdD y +80 NP, up +100) que NO podés devolver: el oro del dragón está maldito → agrega permanentemente
 /// un Arrepentimiento (Maldición vanilla) a tu MAZO. El costo de la Maldición permanente NO se quita con el up.
 /// </summary>
-public sealed class NibelungHoard() : SiegfriedCard(0, CardType.Skill, CardRarity.Ancient, TargetType.Self)
+public sealed class NibelungHoard() : SiegfriedCard(0, CardType.Skill, CardRarity.Ancient, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// de la danza del casco (haber bailado el switch al menos una vez). Los riders NO suben con el up.
 /// Patrón Double Rebellion (lee FormShiftedPower, el marcador de cambio-de-forma de FGOCore).
 /// </summary>
-public sealed class DoubleRebellion() : MordredCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class DoubleRebellion() : MordredCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7m, ValueProp.Move), new DynamicVar("Stars", 10), new DynamicVar("NpCharge", 10)];

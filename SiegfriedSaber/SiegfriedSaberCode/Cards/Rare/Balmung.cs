@@ -18,7 +18,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Rare;
 /// El refund +20 NP NO se hornea en la base: se gana con el Rank-Up (A+ → EX, §6) junto con el
 /// flag anti-doble-refund (P5). Esta es la base (sin refund).
 /// </summary>
-public sealed class Balmung() : SiegfriedCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), ISiegfriedNpCard, ICommandTyped
+public sealed class Balmung() : SiegfriedCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), ISiegfriedNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -42,6 +42,7 @@ public sealed class Balmung() : SiegfriedCard(2, CardType.Attack, CardRarity.Rar
         HoverTipFactory.FromPower<DragonScalesPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     // Resplandor dorado cuando es jugable Y la armadura afila el filo (SdD >= 3).
     protected override bool ShouldGlowGoldInternal => IsPlayable && GlowAtScales(ScaledThreshold);
@@ -55,7 +56,7 @@ public sealed class Balmung() : SiegfriedCard(2, CardType.Attack, CardRarity.Rar
         // setea el flag) — el refund EX paga full la 1ª ult del turno, reducido en las siguientes.
         var alreadyResolved = NpCharge.WasNpResolvedThisTurn(Owner.Creature);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var scaled = Scales >= ScaledThreshold;
         var perTen = scaled ? OverchargePerTenScaled : OverchargePerTen;
         var overcharge = (tier - ChargeCost) / 10 * perTen;

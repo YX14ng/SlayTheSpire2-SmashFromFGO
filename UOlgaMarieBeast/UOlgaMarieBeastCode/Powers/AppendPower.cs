@@ -19,25 +19,32 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 /// primera conversión de cada combate deja +20/+50 NP). 魔力装填 lo aplica la starter al empezar el
 /// combate y 追撃技巧向上 lo lee el Decreto.
 /// </summary>
-public sealed class AppendPower : OlgaPower, IResourcePower, IMeterConsumedListener
+public sealed class AppendPower : OlgaPower, IResourcePower, IMeterConsumedListener, ICriticalDamageBonus
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override bool ShouldScaleInMultiplayer => false;
 
-    public static int MaskOf(Creature creature) =>
-        creature.Player?.Relics.OfType<ManaReactorCore>().FirstOrDefault()?.AppendMask is { } mask && mask >= 0
-            ? mask : 0;
+    public static int MaskOf(Creature creature)
+    {
+        if (creature.Player?.Relics is not { } relics) return 0;
+        for (var i = 0; i < relics.Count; i++)
+            if (relics[i] is ManaReactorCore reactor) return Math.Max(0, reactor.AppendMask);
+        return 0;
+    }
 
     private int LevelOf(AppendKind kind) => OlgaAppends.Level(MaskOf(Owner), kind);
+
+    public decimal CriticalMultiplierBonus(CardModel card) =>
+        OlgaAppends.CriticalBonus(LevelOf(AppendKind.CriticalSkill));
 
     public override decimal ModifyDamageMultiplicativeFgo(
         Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer != Owner || !props.IsPoweredAttack()) return 1m;
         var factor = 1m;
-        if (cardPlay != null && Criticals.IsCritical(cardPlay))
-            factor *= OlgaAppends.CriticalMultiplier(LevelOf(AppendKind.CriticalSkill));
+        // El crítico se compone dentro del resolver de FGOCore: ×1.6/×1.7 exacto en ambas ramas,
+        // también en preview. No multiplicar por 1.7/1.5 aquí: su decimal periódico pierde daño.
         if (target != null && target.HasPower<ThreatToHumanityPower>())
             factor *= OlgaAppends.AntiThreatMultiplier(LevelOf(AppendKind.AntiThreat));
         return factor;

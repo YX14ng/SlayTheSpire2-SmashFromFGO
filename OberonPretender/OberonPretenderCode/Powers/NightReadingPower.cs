@@ -18,8 +18,8 @@ public sealed class NightReadingPower : OberonPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
-        await CardPileCmd.Draw(choiceContext, Amount, Owner.Player);
+        await CardPileCmd.Draw(choiceContext, Amount, player);
     }
 }

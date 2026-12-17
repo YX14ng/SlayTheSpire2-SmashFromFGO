@@ -11,7 +11,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 /// Carisma de la Esperanza B (skill real S1 de Castoria) — 2 de Fuerza; Carga NP +30.
 /// Co-op: cada aliado gana 1 de Fuerza y Carga NP +10. Exhaust.
 /// </summary>
-public sealed class CharismaOfHope() : ArtoriaCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class CharismaOfHope() : ArtoriaCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

@@ -16,7 +16,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Basic;
 /// la dispara la pasiva del Rey del Cuento (1er prestamo del turno = endulzado), el Interes a Mi
 /// Favor, y el limite de credito la apaga a Deuda >= 5 (glow off + no jugable: credito cortado).
 /// </summary>
-public sealed class KingFaesWord() : OberonCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), ILoanCard
+public sealed class KingFaesWord() : OberonCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), ILoanCard, INpDependentCard
 {
     private const int Charge = 30;
     public const int Debt = 1;

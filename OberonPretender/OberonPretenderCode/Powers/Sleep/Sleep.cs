@@ -55,8 +55,10 @@ public static class Sleep
         if (target.IsDead || duration <= 0) return false;
         if (HasInsomnia(target) || IsAsleep(target)) return false;
 
-        await CreatureCmd.Stun(target);
         await PowerCmd.Apply<SleepPower>(choiceContext, target, duration, applier, source);
+        if (!IsAsleep(target)) return false;
+
+        await CreatureCmd.Stun(target);
         return true;
     }
 }

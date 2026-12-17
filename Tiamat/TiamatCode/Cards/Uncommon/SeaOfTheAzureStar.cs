@@ -12,7 +12,7 @@ namespace TiamatBeast.TiamatCode.Cards.Uncommon;
 /// party: cada jugador-aliado también sana y carga (los enemigos NO). Sustain + aceleración de
 /// medidor que NO empuja daño plano.
 /// </summary>
-public sealed class SeaOfTheAzureStar() : TiamatCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class SeaOfTheAzureStar() : TiamatCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

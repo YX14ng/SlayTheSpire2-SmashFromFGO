@@ -13,7 +13,7 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 /// el bit <see cref="OlgaTurnBits.PayingUnstoppable"/> se arma antes del daño y se limpia en finally.
 /// No se puede jugar si el pago te mataría.
 /// </summary>
-public sealed class EarthShatteringCommand() : OlgaCard(0, CardType.Skill, CardRarity.Event, TargetType.Self)
+public sealed class EarthShatteringCommand() : OlgaCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), INpDependentCard
 {
     public const int HpPerTenBelow = 1;
     public const int HpPerFiveAbove = 1;
@@ -22,7 +22,7 @@ public sealed class EarthShatteringCommand() : OlgaCard(0, CardType.Skill, CardR
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Threshold", NpChargePower.ManifestThreshold), new DynamicVar("Step", StepAbove)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
 
     private (int gain, int cost) Quote()
     {

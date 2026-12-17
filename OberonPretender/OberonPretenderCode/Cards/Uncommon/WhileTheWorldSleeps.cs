@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// +20 Carga NP; +20 más por cada enemigo Dormido (up base +10). El turno de sueño es para armar los
 /// libros. Glow si hay Dormido.
 /// </summary>
-public sealed class WhileTheWorldSleeps() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class WhileTheWorldSleeps() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 20), new DynamicVar("PerAsleep", 20)];

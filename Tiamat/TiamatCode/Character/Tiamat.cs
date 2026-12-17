@@ -41,8 +41,6 @@ public class Tiamat : PlaceholderCharacterModel
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<TiamatRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<TiamatPotionPool>();
 
-    // Visuales: placeholders por ahora (faltan el render de las formas humano/Bestia y los
-    // assets de selección — pase de arte; ver DESIGN-TIAMAT.md, riesgo de sprite de Laḫmu).
     public override string CustomVisualPath => $"{MainFile.ResPath}/character/tiamat_visuals.tscn";
 
     // Robustez anti-conflicto: construye las visuals directo desde la factory de BaseLib, en vez
@@ -54,13 +52,9 @@ public class Tiamat : PlaceholderCharacterModel
             ? null
             : NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualPath);
 
-    // Multiplayer/perf: precargar los frames pesados en el set residente de la run; si no, Godot
-    // los carga sincrónicamente al entrar a combate (freeze -> timeout/desconexión en MP).
+    // FormVisuals carga las transformaciones al activarlas. La forma inicial se precarga con la partida.
     protected override IEnumerable<string> ExtraAssetPaths =>
-    [
-        $"{MainFile.ResPath}/character/tiamat_frames_human.tres",
-        $"{MainFile.ResPath}/character/tiamat_frames_beast.tres",
-    ];
+        [$"{MainFile.ResPath}/character/tiamat_frames_human.tres"];
     public override string CustomMerchantAnimPath => $"{MainFile.ResPath}/character/tiamat_merchant.tscn";
     public override string CustomRestSiteAnimPath => $"{MainFile.ResPath}/character/tiamat_rest.tscn";
     public override string CustomCharacterSelectBg => $"{MainFile.ResPath}/character/tiamat_select_bg.tscn";

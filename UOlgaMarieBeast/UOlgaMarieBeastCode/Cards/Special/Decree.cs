@@ -1,7 +1,9 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -17,8 +19,8 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 /// no dispara riders de «jugaste un Ataque», no es <c>ICommandTyped</c> y no genera Carga NP —
 /// los tres candados del acta §2 salen gratis (parche impl. 1).
 ///
-/// **P1 (2026-09-05): Decreto dual.** Al jugarlo elegís entre firmar el presupuesto como gasto
-/// (daño) o como reserva (<b>el mismo total</b> en Bloqueo). Dos cartas-opción Event por
+/// Al jugarlo elegís entre firmar el presupuesto como gasto (daño), reserva (el mismo total
+/// en Bloqueo) o refuerzo (2 Fuerza y 2 Destreza). Tres cartas-opción Event por
 /// <c>CardSelectCmd.FromChooseACardScreen</c> (<see cref="OlgaChoiceCard"/>). Firmar Bloqueo muerde
 /// al Reactor: si no te pegan, no cobrás — el dial de exposición pasa a la mano del jugador.
 ///
@@ -36,6 +38,7 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
     public const int FlatBase = 10;
     public const int DamageCap = 30;
     public const int BonusCap = 15;
+    public const int ReinforcementAmount = 2;
 
     public static int BaseDamage(int tier) => Math.Min(DamageCap, FlatBase + Math.Max(0, tier) / 10);
 
@@ -47,16 +50,48 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
     /// </summary>
     public bool FromEmergency { get; set; }
 
+    /// <summary>
+    /// Reloj de la ventana que lo emitió. Sigue vivo aunque Autoridad pierda su última carga;
+    /// re-convertir no renueva los Decretos ya entregados. Null = token ajeno a una ventana.
+    /// </summary>
+    public int? TurnsUntilExpiry { get; set; }
+
+    public override async Task BeforeSideTurnStart(
+        PlayerChoiceContext context, CombatSide side,
+        IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        if (FromEmergency || TurnsUntilExpiry is not { } turns ||
+            !participants.Contains(Owner.Creature) || Owner.Creature.IsDead ||
+            Pile?.Type is not (PileType.Hand or PileType.Draw or PileType.Discard)) return;
+
+        if (turns <= 0)
+            await CardCmdCompatibility.Exhaust(context, this, skipVisuals: true);
+        else
+            TurnsUntilExpiry = turns - 1;
+    }
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(FlatBase),
         new ExtraDamageVar(1m),
         new CalculatedDamageVar(ValueProp.Unpowered | ValueProp.Move)
-            .WithMultiplier(static (card, _) => card is DecreeCard decree ? decree.BonusPlusAppend() : 0m)
+            .WithMultiplier(static (card, target) => card is DecreeCard decree
+                ? decree.TotalDamage(target) - decree.DynamicVars.CalculationBase.BaseValue
+                : 0m)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<AuthorityPower>()];
+        [HoverTipFactory.FromPower<AuthorityPower>(), HoverTipFactory.FromKeyword(OlgaKeywords.Decreto)];
+
+    protected override void AddExtraArgsToDescription(LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+        var turns = TurnsUntilExpiry;
+        var expiry = new LocString("cards", "UOLGAMARIEBEAST-UI.DECREE." + (turns > 0 ? "expiry" : "next"));
+        expiry.Add("Turns", turns ?? 0);
+        description.Add("Expiry", !FromEmergency && turns != null ? expiry.GetFormattedText() : "");
+        description.Add("Buff", ReinforcementAmount);
+    }
 
     /// <summary>
     /// Hornea la magnitud del Decreto con la Carga NP consumida al convertir. Se escriben las DOS
@@ -94,22 +129,53 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
     /// </summary>
     private int BonusPlusAppend() => BonusDamage() + AppendBonus();
 
-    protected decimal TotalDamage() => DynamicVars.CalculationBase.BaseValue + BonusPlusAppend();
+    /// <summary>
+    /// 対Pretender適性 computado ADENTRO de la carta (§17): el Decreto viaja
+    /// <c>Unpowered</c> y el hook global del append gatea por <c>IsPoweredAttack()</c>, así que
+    /// nunca lo vería. Sin objetivo (modo Bloqueo) no hay Amenaza que multiplicar.
+    /// </summary>
+    private decimal AntiThreat(Creature? target) =>
+        target != null && target.HasPower<ThreatToHumanityPower>()
+            ? OlgaAppends.AntiThreatMultiplier(
+                OlgaAppends.Level(AppendPower.MaskOf(Owner.Creature), AppendKind.AntiThreat))
+            : 1m;
+
+    protected decimal TotalDamage(Creature? target = null) =>
+        Math.Floor((DynamicVars.CalculationBase.BaseValue + BonusPlusAppend()) * AntiThreat(target));
 
     /// <summary>
-    /// P1: la Directora firma un presupuesto de gasto o uno de defensa. Devuelve <c>true</c> si eligió
-    /// Bloqueo. Si el selector devuelve null (sin combate, o el motor lo saltea) firma gasto.
+    /// Opciones de gasto, defensa y refuerzo. El preview no aplica ni consume efectos.
     /// </summary>
-    protected async Task<bool> ChooseBlockAsync(PlayerChoiceContext context)
+    internal IReadOnlyList<CardModel> CreateChoices(CardPlay cardPlay)
     {
         var state = Owner.Creature.CombatState;
-        if (state == null) return false;
-        List<CardModel> options =
-        [
-            state.CreateCard(ModelDb.Card<DecreeDamageChoice>(), Owner),
-            state.CreateCard(ModelDb.Card<DecreeBlockChoice>(), Owner)
-        ];
-        return await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false) is DecreeBlockChoice;
+        if (state == null) return [];
+        var damage = state.CreateCard<DecreeDamageChoice>(Owner);
+        var block = state.CreateCard<DecreeBlockChoice>(Owner);
+        var buff = state.CreateCard<DecreeBuffChoice>(Owner);
+        IReadOnlyList<Creature> targets = this is AreaDecree
+            ? state.HittableEnemies
+            : cardPlay.Target is { } target ? [target] : [];
+        var split = this is AreaDecree && targets.Count > 1;
+        damage.Bake(targets.Select(target => (target.Name, target.IsDead ? 0m :
+            OlgaChoicePreview.Damage(this, cardPlay, target,
+                split ? Math.Floor(TotalDamage(target) / 2m) : TotalDamage(target)))).ToList());
+        block.Bake(OlgaChoicePreview.Block(this, cardPlay, TotalDamage()));
+        return [damage, block, buff];
+    }
+
+    protected async Task<CardModel?> ChooseModeAsync(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        var options = CreateChoices(cardPlay);
+        if (options.Count == 0) return null;
+        return await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false);
+    }
+
+    /// <summary>Inversión fija de combate: los bonos de daño, apéndices y NP no la multiplican.</summary>
+    protected async Task SignAsReinforcement(PlayerChoiceContext context)
+    {
+        await PowerCmd.Apply<StrengthPower>(context, Owner.Creature, ReinforcementAmount, Owner.Creature, this);
+        await PowerCmd.Apply<DexterityPower>(context, Owner.Creature, ReinforcementAmount, Owner.Creature, this);
     }
 
     /// <summary>
@@ -122,36 +188,40 @@ public abstract class DecreeCard(TargetType target) : OlgaCard(0, CardType.Skill
     protected async Task HitAsync(PlayerChoiceContext context, Creature target, decimal amount, CardPlay cardPlay)
     {
         if (target.IsDead) return;
-        VfxCmd.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
+        VfxCmdCompatibility.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
         await CreatureCmdCompatibility.Damage(
             context, target, amount, ValueProp.Unpowered | ValueProp.Move, Owner.Creature, this, cardPlay);
     }
 
-    /// <summary>Riders posteriores al Decreto: Anexo consumido, estrellas de Autoridad Delegada mejorada.</summary>
-    protected async Task AfterDecree(PlayerChoiceContext context)
+    /// <summary>Refuerzo conserva el Anexo; toda firma activa Autoridad Delegada mejorada.</summary>
+    protected async Task AfterDecree(PlayerChoiceContext context, bool consumeAnnex)
     {
         var creature = Owner.Creature;
-        if (creature.GetPower<PendingAnnexPower>() is { } annex) await PowerCmd.Remove(annex);
+        if (consumeAnnex && creature.GetPower<PendingAnnexPower>() is { } annex) await PowerCmd.Remove(annex);
         if (creature.GetPower<DelegatedAuthorityPower>() is { GrantsStars: true })
             await CritStars.Gain(context, creature, DelegatedAuthorityPower.StarsOnDecree, this);
     }
 }
 
-/// <summary>Decreto a un solo enemigo (Formas 1-2): !CD! de daño a uno, o !CD! de Bloqueo.</summary>
+/// <summary>Decreto de las Formas 1-2: daño a uno, Bloqueo o refuerzo personal.</summary>
 public sealed class Decree() : DecreeCard(TargetType.AnyEnemy)
 {
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        var total = TotalDamage();
-        if (await ChooseBlockAsync(context))
+        var choice = await ChooseModeAsync(context, cardPlay);
+        if (choice is DecreeBuffChoice)
         {
-            await SignAsBlock(total, cardPlay);
+            await SignAsReinforcement(context);
+        }
+        else if (choice is DecreeBlockChoice)
+        {
+            await SignAsBlock(TotalDamage(), cardPlay);
         }
         else if (cardPlay.Target is { } target)
         {
-            await HitAsync(context, target, total, cardPlay);
+            await HitAsync(context, target, TotalDamage(target), cardPlay);
         }
-        await AfterDecree(context);
+        await AfterDecree(context, consumeAnnex: choice is not DecreeBuffChoice);
     }
 }
 
@@ -165,20 +235,26 @@ public sealed class AreaDecree() : DecreeCard(TargetType.AllEnemies)
     {
         var state = Owner.Creature.CombatState;
         if (state == null) return;
-        var total = TotalDamage();
-        if (await ChooseBlockAsync(context))
+        var choice = await ChooseModeAsync(context, cardPlay);
+        if (choice is DecreeBuffChoice)
         {
-            await SignAsBlock(total, cardPlay);
+            await SignAsReinforcement(context);
+        }
+        else if (choice is DecreeBlockChoice)
+        {
+            await SignAsBlock(TotalDamage(), cardPlay);
         }
         else
         {
-            var targets = state.HittableEnemies.Where(enemy => !enemy.IsDead).ToList();
-            var each = targets.Count > 1 ? Math.Floor(total / 2m) : total;
+            var targets = state.HittableEnemies;
+            var split = targets.Count > 1;
             foreach (var target in targets)
             {
-                await HitAsync(context, target, each, cardPlay);
+                // El append anti-Amenaza es POR objetivo: se resuelve adentro, con este objetivo.
+                var total = TotalDamage(target);
+                await HitAsync(context, target, split ? Math.Floor(total / 2m) : total, cardPlay);
             }
         }
-        await AfterDecree(context);
+        await AfterDecree(context, consumeAnnex: choice is not DecreeBuffChoice);
     }
 }

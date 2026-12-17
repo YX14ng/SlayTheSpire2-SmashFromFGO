@@ -1,5 +1,3 @@
-using Godot;
-
 namespace ShutenDouji.ShutenDoujiCode.Extensions;
 
 public static class StringExtensions

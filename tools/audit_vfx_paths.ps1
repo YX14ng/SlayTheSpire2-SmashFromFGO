@@ -24,6 +24,7 @@ $projects = @(Get-ChildItem $Root -Directory | Where-Object {
     $_.Name -ne 'decompiled' -and
     (Get-ChildItem $_.FullName -File -Filter '*.csproj' -ErrorAction SilentlyContinue)
 })
+$unique = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 $references = 0
 $invalid = [Collections.Generic.List[object]]::new()
 foreach ($project in $projects) {
@@ -32,6 +33,7 @@ foreach ($project in $projects) {
         $text = [IO.File]::ReadAllText($file.FullName)
         foreach ($match in $pattern.Matches($text)) {
             $references++
+            [void]$unique.Add($match.Value)
             if (-not $catalogue.Contains($match.Value)) {
                 $relative = Relative $file.FullName
                 $line = 1 + ($text.Substring(0, $match.Index).Split("`n").Count - 1)
@@ -45,16 +47,6 @@ if ($invalid.Count -gt 0) {
     Write-Output 'VFX inexistentes:'
     $invalid | Sort-Object Path,File,Line | Format-Table -AutoSize
     exit 1
-}
-
-$unique = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-foreach ($project in $projects) {
-    foreach ($file in (Get-ChildItem $project.FullName -Recurse -File -Filter '*.cs' |
-        Where-Object { $_.FullName -notmatch '[\\/](obj|bin)[\\/]' })) {
-        foreach ($match in $pattern.Matches([IO.File]::ReadAllText($file.FullName))) {
-            [void]$unique.Add($match.Value)
-        }
-    }
 }
 
 Write-Output "VFX: OK ($references referencias, $($unique.Count) rutas unicas, $($projects.Count) proyectos)"

@@ -44,6 +44,7 @@ public sealed class FairyQueenFormPower : MorganFormPower
         // la Maldición acá, o su consumo da 0 y no hacen daño (reporte de player). La carta la usa.
         if (cardPlay.Card is IUsesTargetCurse) return;
         if (cardPlay.Target is not { } target || target == Owner || target.IsDead) return;
+        if (!NpCharge.CanFundPlay(Owner, cardPlay.Card)) return;
 
         // Detonar (helper compartido): con Cernunnos re-especificada consume solo la mitad;
         // el bono de daño sigue siendo la Maldición completa (REDESIGN-MORGAN-V2 §3.2/M5).

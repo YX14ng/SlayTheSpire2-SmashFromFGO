@@ -9,7 +9,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 
 /// <summary>Prototipo Arrojado (弃置原典) — DESIGN-GILGAMESH §5.2. 0⚡ Exhaust At: 4 de daño + 5 Carga NP
 /// (up 6 / +10). Tasa Shiv: un prototipo descartado que aun así carga el medidor. El up sube ambos.</summary>
-public sealed class DiscardedPrototype() : GilgameshCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class DiscardedPrototype() : GilgameshCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

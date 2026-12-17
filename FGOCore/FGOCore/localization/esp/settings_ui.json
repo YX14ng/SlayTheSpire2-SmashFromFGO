@@ -8,5 +8,10 @@
   "FGOCORE-ANIMATION_SMOOTHING.Disabled": "Desactivado",
   "FGOCORE-ANIMATION_SMOOTHING.Standard": "Estándar",
   "FGOCORE-ANIMATION_SMOOTHING.Enhanced": "Mejorado",
-  "FGOCORE-ANIMATION_SMOOTHING.hover.desc": "Ajusta la mezcla entre fotogramas y el movimiento sutil del personaje. Mejorado se ve más suave, con un pequeño costo de dibujo adicional. Los cambios se aplican a los personajes creados después de modificar la opción."
+  "FGOCORE-ANIMATION_SMOOTHING.hover.desc": "Ajusta la mezcla entre fotogramas y el movimiento sutil del personaje. Mejorado se ve más suave, con un pequeño costo de dibujo adicional. Los cambios se aplican a los personajes creados después de modificar la opción.",
+  "FGOCORE-NP_CINEMATICS.title": "Cinemáticas de Noble Phantasm",
+  "FGOCORE-NP_CINEMATICS.All": "Todas",
+  "FGOCORE-NP_CINEMATICS.OwnOnly": "Solo las mías en multijugador",
+  "FGOCORE-NP_CINEMATICS.Disabled": "Desactivadas",
+  "FGOCORE-NP_CINEMATICS.hover.desc": "Elegí qué cinemáticas ves en tu pantalla. En solitario, Solo las mías muestra tus ultis. Podés saltar el video con un clic, Espacio, Esc o el botón de aceptar o cancelar del mando."
 }

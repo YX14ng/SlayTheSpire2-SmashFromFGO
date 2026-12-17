@@ -38,7 +38,7 @@ public sealed class ProdigySensePower : OkitaPower, ICriticalConsumedListener
         {
             await NpCharge.Gain(choiceContext, Owner, NpGain, null);
             // Capeá el robo al mazo restante para no reshufflear mid-play (saltá si está vacío).
-            var inDeck = playerCombatState.AllPiles.FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
+            var inDeck = playerCombatState.DrawPile.Cards.Count;
             var toDraw = Math.Min(Draw, inDeck);
             if (toDraw > 0)
                 await CardPileCmd.Draw(choiceContext, toDraw, player);

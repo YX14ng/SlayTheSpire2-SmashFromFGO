@@ -26,6 +26,7 @@ public sealed class DasRheingold : SiegfriedRelic
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
+        if (NpCharge.WasPlayCancelled(cardPlay)) return;
         if (FgoCombatState.GetTurn(Owner.Creature, 5) != 0 ||
             cardPlay.Card.Owner != Owner || cardPlay.Card is not ISiegfriedNpCard) return;
         await FgoCombatState.SetTurn(context, Owner.Creature, 5, 1, cardPlay.Card);

@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,7 +28,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Special;
 ///
 /// MEJORADA (up): si tenés Crítico Listo lo consume y dobla el 1er golpe; Vulnerable sube a 3.
 /// </summary>
-public sealed class MumyouUnleashed() : OkitaCard(0, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy), ICommandTyped, INoblePhantasmCritical
+public sealed class MumyouUnleashed() : OkitaCard(0, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy), ICommandTyped, INoblePhantasmCritical, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -58,6 +59,7 @@ public sealed class MumyouUnleashed() : OkitaCard(0, CardType.Attack, CardRarity
         HoverTipFactory.FromPower<AlientoPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -66,7 +68,8 @@ public sealed class MumyouUnleashed() : OkitaCard(0, CardType.Attack, CardRarity
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/mumyou_sandanzuki.ogv");
         var perHit = (tier - ChargeCost) / 10 * OverchargePerTen;
         var perHitDamage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + perHit);
 
@@ -91,7 +94,7 @@ public sealed class MumyouUnleashed() : OkitaCard(0, CardType.Attack, CardRarity
         for (var i = 0; i < hits; i++)
         {
             if (cardPlay.Target.IsDead) break;
-            VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
+            VfxCmdCompatibility.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
             await CreatureCmdCompatibility.Damage(choiceContext, cardPlay.Target, perHitDamage,
                 ValueProp.Move | ValueProp.Unblockable, Owner.Creature, this, cardPlay);
         }

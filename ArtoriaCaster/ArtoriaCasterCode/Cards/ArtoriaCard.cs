@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using ArtoriaCaster.ArtoriaCasterCode.Character;
 using ArtoriaCaster.ArtoriaCasterCode.Extensions;
@@ -20,7 +21,7 @@ public abstract class ArtoriaCard(int cost, CardType type, CardRarity rarity, Ta
 
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
 
-    public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+    public override string BetaPortraitPath => "card.png".CardImagePath();
 
     /// <summary>
     /// Removes every debuff on the owner (Around Caliburn's cleanse). Delegates to the
@@ -28,6 +29,8 @@ public abstract class ArtoriaCard(int cost, CardType type, CardRarity rarity, Ta
     /// NP/Stars/Overcharge) are never swept — single source of truth across FGO mods.
     /// </summary>
     protected Task RemoveOwnDebuffs() => Cleanse.RemoveDebuffs(Owner.Creature);
+
+    protected Task RemoveOwnDebuffs(PlayerChoiceContext context) => Cleanse.RemoveDebuffs(context, Owner.Creature, this);
 
     /// <summary>
     /// Co-op: ejecuta <paramref name="perAlly"/> sobre cada aliado VIVO (excluido el propio dueño),

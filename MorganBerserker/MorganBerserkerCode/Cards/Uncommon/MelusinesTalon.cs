@@ -13,7 +13,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// Carga NP; si tenés un Arma del Caballero en la mano: +5 (mejora 11/+6). Melusine, la más leal
 /// de los Fairy Knights, pega más fuerte cuando la corte está convocada. Glow con Arm en mano.
 /// </summary>
-public sealed class MelusinesTalon() : MorganCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class MelusinesTalon() : MorganCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -25,8 +25,7 @@ public sealed class MelusinesTalon() : MorganCard(1, CardType.Attack, CardRarity
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
     private bool ArmInHand =>
-        Owner.Creature.Player?.PlayerCombatState?.AllPiles
-            .FirstOrDefault(p => p.Type == PileType.Hand)?.Cards
+        Owner.PlayerCombatState?.Hand.Cards
             .Any(c => c is Special.KnightsArm) == true;
 
     protected override bool ShouldGlowGoldInternal => ArmInHand;

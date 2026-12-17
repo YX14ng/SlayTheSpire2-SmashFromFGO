@@ -1,11 +1,9 @@
 using FGOCore.FGOCoreCode.Stars;
 using MashShielder.MashShielderCode.Powers;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MashShielder.MashShielderCode.Cards.Uncommon;
@@ -24,10 +22,8 @@ public sealed class BlackBarrelBurst() : MashShielderCard(1, CardType.Attack, Ca
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
 
-    // Glow del rediseño v2 (auditoría: su hermana ConceptualRound ya lo tenía).
     protected override bool ShouldGlowGoldInternal =>
-        Owner.Creature.CombatState?.GetOpponentsOf(Owner.Creature)
-            .Any(e => !e.IsDead && e.GetPowerInstances<PowerModel>().Any(p => p.Type == PowerType.Buff)) == true;
+        CombatState?.GetOpponentsOf(Owner.Creature).Any(BlackBarrel.HasStrippableBuff) == true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -35,11 +31,9 @@ public sealed class BlackBarrelBurst() : MashShielderCard(1, CardType.Attack, Ca
         var hits = DynamicVars["Hits"].IntValue;
         for (var i = 0; i < hits && !cardPlay.Target.IsDead; i++)
         {
-            // BlackBarrel.Hit elimina exactamente 1 buff si lo hay: si el objetivo tenía
-            // buffs antes del impacto, este golpe eliminó uno → +10 estrellas.
-            var hadBuff = cardPlay.Target.GetPowerInstances<PowerModel>().Any(p => p.Type == PowerType.Buff);
-            await BlackBarrel.Hit(choiceContext, cardPlay, cardPlay.Target, DynamicVars.Damage.BaseValue, Owner.Creature, this);
-            if (hadBuff)
+            var removed = await BlackBarrel.HitAndStrip(choiceContext, cardPlay, cardPlay.Target,
+                DynamicVars.Damage.BaseValue, Owner.Creature, this);
+            if (removed > 0)
             {
                 await CritStars.Gain(choiceContext, Owner.Creature, DynamicVars["Stars"].IntValue, this);
             }

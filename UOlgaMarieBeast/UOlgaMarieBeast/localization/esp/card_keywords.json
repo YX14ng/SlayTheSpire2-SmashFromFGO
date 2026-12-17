@@ -1,0 +1,12 @@
+{
+  "UOLGAMARIEBEAST-MAL.title": "Mal",
+  "UOLGAMARIEBEAST-MAL.description": "#Poder de la Bestia. Al levantarte como *Protectora, tus poderes *Mal en juego se quitan y desde entonces rinden en modo disminuido.",
+  "UOLGAMARIEBEAST-PROTECTORA.title": "Protectora",
+  "UOLGAMARIEBEAST-PROTECTORA.description": "#Tu forma tras levantarte, 人理の防人. Los riders de *Protectora se encienden, los poderes *Mal rinden disminuidos y los *Decretos golpean a todos los enemigos.",
+  "UOLGAMARIEBEAST-DECRETO.title": "Decreto",
+  "UOLGAMARIEBEAST-DECRETO.description": "#Habilidad de coste 0: elegí daño, Bloqueo, o 2 de Fuerza y 2 de Destreza durante el combate. Daño y Bloqueo suman Fuerza y bonos de Decreto, hasta /+15; esos bonos no aumentan los buffs. No hace críticos, no gasta Crítico Listo, no genera NP ni activa efectos de Ataque o de tipo de comando. Vulnerable no aumenta su daño.",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.title": "atributo Humano",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.description": "#Humano: enemigos de sala común.",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.title": "atributo Estrella",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.description": "#Estrella: enemigos de otros mods."
+}

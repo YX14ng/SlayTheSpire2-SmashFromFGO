@@ -1,69 +1,69 @@
-file,assetId,cropX,cropY,collectionNo,ceName
-olga_gazer,9304530,0.50,0.28,1146,Stargazers
-minor_mandate,9807470,0.50,0.28,1170,Chaldea New Order
-damage_report,9407850,0.50,0.28,2052,Checking Reports
-auxiliary_budget,9805220,0.50,0.28,452,Nameless Commemorative Coins
-not_bad_not_bad,9300230,0.50,0.28,218,Thunderous Applause
-olga_cutter,9400940,0.50,0.28,96,Lugh's Halo
-plasma_shower,9408640,0.50,0.28,2262,Sun Shower
-flash_audit,9407680,0.50,0.28,2025,Chaldea Detectives
-urgent_paperwork,9408060,0.50,0.28,2124,Wings of Manuscript
-got_the_medal,9301380,0.50,0.28,391,Champion Cup
-marine_satellite,9306280,0.50,0.28,1510,Chaldea Satellite Station
-dont_move,9404670,0.50,0.28,1295,Crimson Teacher's Pointer
-containment_line,9305330,0.50,0.28,1331,The Law of Obstruction
-fund_reallocation,9805740,0.50,0.28,504,Everything Begins with Numbers
-bunker_horn,9304480,0.50,0.28,1135,White Bull
-radio_tower,9400700,0.50,0.28,72,Clock Tower
-utter_disdain,9404410,0.50,0.28,1200,High and Mighty Student Council President
-new_record,9401320,0.50,0.28,176,Record Holder
-stellar_manipulation,9302570,0.50,0.28,693,Universe Ring
-emergency_protocol,9401820,0.50,0.28,296,Chaldea Lifesavers
-exclusion_zone,9402170,0.50,0.28,418,Reality Marble
-president_cannon,9408800,0.50,0.28,2437,Foreign God
-double_sanction,9406100,0.50,0.28,1590,Seal of Heroism
-flare_burst,9301010,0.50,0.28,350,Hell of Blazing Punishment
-marine_judgment,9407360,0.50,0.28,1922,President Ocean
-nationalization,9300820,0.50,0.28,316,Amakusa Shirou's Rally Flag
-total_redistribution,9400340,0.50,0.28,34,Kaleidoscope
-second_line,9401930,0.50,0.28,326,Original Legion
-personnel_evacuation,9408040,0.50,0.28,2123,The Beginning of an Escape
-chaldea_directive,9408450,0.50,0.28,2215,Chaldea Agents
-confiscation_order,9300710,0.50,0.28,299,Annihilation List
-battle_report,9303430,0.50,0.28,916,Blueprint of Kuaiji Zero
-regeneration_ban,9406250,0.50,0.28,1618,Forbidden Grimoire
-directors_office,9400310,0.50,0.28,31,Formal Craft
-one_trillionth,9307340,0.50,0.28,1834,Śakuni's Dice
-requisition,9805450,0.50,0.28,475,Blank Subscription List
-even_more_stars,9407860,0.50,0.28,2053,"Someday, We Can Cross Through the River of Stars"
-fiscal_close,9303350,0.50,0.28,889,The Fruits of Labor
-decree_annex,9401500,0.50,0.28,215,Reciting the Subscription List
-aim_and_take_down,9307380,0.50,0.28,1934,"Aim, Ready, Shoot"
-three_two_one,9304640,0.50,0.28,1219,Titan IIIE Rocket
-speech_time,9304330,0.50,0.28,1102,Solo Stage
-ultra_beast,9307330,0.50,0.28,1835,Valiant Divine Beast
-head_of_house_animusphere,9403860,0.50,0.28,1008,Meeting of the Heirs
-paid_leave,9406000,0.50,0.28,1587,Star's Day Off
-ufo,9805640,0.50,0.28,494,UFO
-unparalleled_ex,9406630,0.50,0.28,1718,Apex
-ultra_manifest_ex,9301510,0.50,0.28,407,The Tablet of Destinies
-ruler_of_this_planet,9404760,0.50,0.28,1316,Royal Presence
-all_that_saved_up_mana,9405760,0.50,0.28,1521,Maximum Overdrive
-futile_struggle,9308090,0.50,0.28,1985,Divine Oracle's Chains
-storm_border_defense,9301340,0.50,0.28,383,Prydwen
-securing_my_position,9404930,0.50,0.28,1343,Taking a Seat
-new_accessory,9300100,0.50,0.28,200,Worthless Jewel
-planetary_assimilation,9303590,0.50,0.28,940,Perfect Destruction
-full_budget,9403100,0.50,0.28,783,Prosperity
-morning_briefing,9407740,0.50,0.28,2020,Chaldea Morning
-directors_custody,9809660,0.50,0.28,2562,所長のお気に入り
-this_is_how_i_use_my_star,9301600,0.50,0.28,546,The Dynamics of an Asteroid
-defense_appropriation,9401410,0.50,0.28,185,Volumen Hydrargyrum
-grudging_guard,9400320,0.50,0.28,32,Imaginary Around
-stars_are_coming_out,9807780,0.50,0.28,1366,Starry Night
-reluctant_bodyguard,9808480,0.50,0.28,1764,As a Knight
-sentinels_post,9402490,0.50,0.28,582,Atlas Institute
-surprise_inspection,9405930,0.50,0.28,1581,"Check, Ready"
-know_your_place,9401710,0.50,0.28,242,Personal Lesson
-throne_of_beast_vii,9801100,0.50,0.28,117,The Emperor
-defender,9809200,0.50,0.28,2014,Protective Magatama
+file,assetId,cropX,cropY,cropRect,backgroundAssetId,collectionNo,ceName,reason,previousAssetId
+olga_gazer,CAPTURE:vt33RAQp9kE:79.50,,,510 195 800 608,,,FGO U-Olga battle animation at 79.50s,Olga enfoca el disparo rojo entre sus satélites.,9304530
+minor_mandate,CAPTURE:vt33RAQp9kE:33.50,,,540 195 800 608,,,FGO U-Olga battle animation at 33.50s,Un pequeño núcleo de energía entre sus satélites.,9807470
+damage_report,SCENE:back171600_1344_626,,,272 9 800 608,,,FGO JP story asset back171600_1344_626,"La propia Olga herida, ligada al informe de daños.",9407850
+auxiliary_budget,SCENE:cut707_uom_money_01,,,260 120 500 380,SCENE:back258700_1344_626,,FGO JP story asset cut707_uom_money_01,Billete de 1000 de la propia presidenta; asignación menor.,9805220
+not_bad_not_bad,SCENE:back179410_1344_626,,,230 25 750 570,,,FGO JP story asset back179410_1344_626,Una expresión de aprobación de Olga.,9300230
+olga_cutter,CAPTURE:vt33RAQp9kE:84.50,,,610 195 800 608,,,FGO U-Olga battle animation at 84.50s,El filo azul de sus satélites durante su propio ataque Quick.,9400940
+plasma_shower,CAPTURE:vt33RAQp9kE:640.15,,,80 195 750 570,,,FGO U-Olga battle animation at 640.15s,"Los haces azules del ataque original, encuadrados fuera de los números de daño.",9408640
+flash_audit,CAPTURE:vt33RAQp9kE:151.00,,,140 0 725 551,,,FGO U-Olga battle animation at 151.00s,Olga deliberando en su corte de NP; se excluye el segundo sprite.,9407680
+urgent_paperwork,9401710,0.5,0.06,,,242,Personal Lesson,"Olga humana entre libros y documentos, apropiada para el papeleo.",9408060
+got_the_medal,CAPTURE:vt33RAQp9kE:127.50,,,600 195 800 608,,,FGO U-Olga battle animation at 127.50s,La patada y el destello azul de U-Olga dan una silueta de ataque clara.,9301380
+marine_satellite,CAPTURE:vt33RAQp9kE:39.50,,,460 190 800 608,,,FGO U-Olga battle animation at 39.50s,El satélite y la esfera marina que U-Olga invoca sobre sí.,9306280
+dont_move,CAPTURE:vt33RAQp9kE:110.50,,,460 195 800 608,,,FGO U-Olga battle animation at 110.50s,U-Olga señala directamente al objetivo.,9404670
+containment_line,CAPTURE:vt33RAQp9kE:108.50,,,520 195 800 608,,,FGO U-Olga battle animation at 108.50s,El anillo azul delimita el espacio protegido.,9305330
+fund_reallocation,SCENE:cut707_uom_money_02,,,250 115 525 399,SCENE:back258700_1344_626,,FGO JP story asset cut707_uom_money_02,Dinero propio de U-Olga para la reasignación de recursos.,9805740
+bunker_horn,CAPTURE:vt33RAQp9kE:132.50,,,460 190 800 608,,,FGO U-Olga battle animation at 132.50s,El cuerno dorado que U-Olga proyecta en su ataque Buster.,9304480
+radio_tower,CAPTURE:vt33RAQp9kE:141.50,,,345 195 800 608,,,FGO U-Olga battle animation at 141.50s,El emisor celeste dispara su haz a través de anillos.,9400700
+utter_disdain,CAPTURE:vt33RAQp9kE:169.00,,,480 60 1300 988,,,FGO U-Olga battle animation at 169.00s,La mirada confiada de la primera forma al cerrar su NP.,9404410
+new_record,SCENE:cut735_shiori,,,175 65 675 513,SCENE:back262201_1344_626,,FGO JP story asset cut735_shiori,El cuaderno de U-Summer sobre el mar de su escena final.,9401320
+stellar_manipulation,CAPTURE:vt33RAQp9kE:96.50,,,370 185 825 627,,,FGO U-Olga battle animation at 96.50s,U-Olga controla la esfera estelar suspendida.,9302570
+emergency_protocol,SCENE:back171400_1344_626,,,205 9 800 608,,,FGO JP story asset back171400_1344_626,La intervención de U-Olga frente a la descarga del comienzo de Nahui Mictlan.,9401820
+exclusion_zone,CAPTURE:vt33RAQp9kE:638.50,,,520 195 800 608,,,FGO U-Olga battle animation at 638.50s,La luz y el círculo azul marcan su zona.,9402170
+president_cannon,CAPTURE:vt33RAQp9kE:29.50,,,740 195 800 608,,,FGO U-Olga battle animation at 29.50s,"Olga y el disparo azul de su Buster, con la cara dentro del marco.",9408800
+double_sanction,CAPTURE:vt33RAQp9kE:687.50,,,430 195 800 608,,,FGO U-Olga battle animation at 687.50s,"Dos núcleos rojos, uno a cada lado de la Protectora.",9406100
+flare_burst,CAPTURE:GsXNlGUYccg:6.50,,,450 100 1200 912,,,FGO U-Olga Noble Phantasm at 6.50s,La llamarada del Noble Phantasm original.,9301010
+marine_judgment,9407360,0.5,0.12,,,1922,President Ocean,U-Olga en el arte veraniego de su CE.,9407360
+nationalization,SCENE:back258900_1344_626,,,272 9 800 608,,,FGO JP story asset back258900_1344_626,Vista de la isla presidencial que U-Olga declara suya.,9300820
+total_redistribution,CAPTURE:vt33RAQp9kE:582.50,,,350 30 1325 1007,,,FGO U-Olga battle animation at 582.50s,La Protectora recoge el cristal luminoso contra el pecho.,9400340
+second_line,CAPTURE:vt33RAQp9kE:675.50,,,480 210 775 589,,,FGO U-Olga battle animation at 675.50s,La Protectora levanta una segunda barrera azul.,9401930
+personnel_evacuation,SCENE:back171500_1344_626,,,410 105 675 513,,,FGO JP story asset back171500_1344_626,Primer plano de los aliados alcanzados por la mano de Olga.,9408040
+chaldea_directive,SCENE:back132900_1344_626,,,272 9 800 608,,,FGO JP story asset back132900_1344_626,Puente de mando del Storm Border para la orden compartida.,9408450
+confiscation_order,SCENE:cut706_suitcase,,,260 90 500 380,SCENE:back258700_1344_626,,FGO JP story asset cut706_suitcase,El maletín presidencial que aparece en su propia historia.,9300710
+battle_report,SCENE:back171702_1344_626,,,272 9 800 608,,,FGO JP story asset back171702_1344_626,El diagrama que Chaldea analiza durante la historia de U-Olga.,9303430
+regeneration_ban,CAPTURE:vt33RAQp9kE:672.50,,,570 190 800 608,,,FGO U-Olga battle animation at 672.50s,Los filamentos oscuros de U-Olga cruzan y cercan al objetivo.,9406250
+directors_office,SCENE:back258700_1344_626,,,272 9 800 608,,,FGO JP story asset back258700_1344_626,"La sala de control presidencial de U-Summer, no la oficina de otro personaje.",9400310
+one_trillionth,CAPTURE:GsXNlGUYccg:18.50,,,370 95 1225 931,,,FGO U-Olga Noble Phantasm at 18.50s,La escala del planeta sostenido por U-Olga en su NP.,9307340
+requisition,CAPTURE:GsXNlGUYccg:12.50,,,350 95 1225 931,,,FGO U-Olga Noble Phantasm at 12.50s,El núcleo rojo de maná del NP concentra la energía requisada.,9805450
+even_more_stars,CAPTURE:vt33RAQp9kE:608.50,,,650 190 800 608,,,FGO U-Olga battle animation at 608.50s,La lluvia de puntos azules rodea a U-Olga antes de salir disparada.,9407860
+fiscal_close,SCENE:cut707_uom_money_03,,,260 120 500 380,SCENE:back258700_1344_626,,FGO JP story asset cut707_uom_money_03,Billete presidencial de 10000 para el cierre de cuentas.,9303350
+decree_annex,SCENE:cut705_invitation,,,230 90 550 418,SCENE:back258700_1344_626,,FGO JP story asset cut705_invitation,Documento con sello presidencial para ampliar una orden.,9401500
+aim_and_take_down,CAPTURE:vt33RAQp9kE:77.50,,,270 250 800 608,,,FGO U-Olga battle animation at 77.50s,U-Olga apunta con sus satélites antes de disparar.,9307380
+three_two_one,CAPTURE:vt33RAQp9kE:140.50,,,550 190 800 608,,,FGO U-Olga battle animation at 140.50s,Tres focos de luz preceden la liberación de su ataque Extra.,9304640
+speech_time,SCENE:cut425_uom,,,435 35 1100 836,SCENE:back258700_1344_626,,FGO JP story asset cut425_uom,Gesto de autoridad y discurso de U-Olga en el insert oficial.,9304330
+ultra_beast,CAPTURE:GsXNlGUYccg:3.50,,,360 100 1200 912,,,FGO U-Olga Noble Phantasm at 3.50s,La Bestia libera su energía roja al comenzar el NP.,9307330
+head_of_house_animusphere,9403860,0.5,0.0,,,1008,Meeting of the Heirs,Olga humana en la escena de los herederos de las familias.,9403860
+paid_leave,SCENE:back262300_1344_626,,,280 9 800 608,,,FGO JP story asset back262300_1344_626,U-Olga mira el mar al atardecer durante U-Summer.,9406000
+ufo,CAPTURE:vt33RAQp9kE:693.20,,,340 190 800 608,,,FGO U-Olga battle animation at 693.20s,El disco de U-Olga proyecta rayos hacia el suelo.,9805640
+unparalleled_ex,CAPTURE:vt33RAQp9kE:63.50,,,540 190 800 608,,,FGO U-Olga battle animation at 63.50s,Activación real de Unparalleled con su aura roja.,9406630
+ultra_manifest_ex,CAPTURE:GsXNlGUYccg:8.50,,,260 80 1250 950,,,FGO U-Olga Noble Phantasm at 8.50s,Los sellos luminosos del NP de U-Olga representan su presencia y autoridad.,9301510
+ruler_of_this_planet,CAPTURE:GsXNlGUYccg:20.30,,,470 95 1250 950,,,FGO U-Olga Noble Phantasm at 20.30s,Primer plano de U-Olga tras dominar el planeta en el NP.,9404760
+all_that_saved_up_mana,CAPTURE:vt33RAQp9kE:167.50,,,500 65 1300 988,,,FGO U-Olga battle animation at 167.50s,La primera forma reúne un planeta azul de maná en su propio NP.,9405760
+futile_struggle,CAPTURE:vt33RAQp9kE:502.50,,,420 190 800 608,,,FGO U-Olga battle animation at 502.50s,La energía roja y azul envuelve a la Protectora.,9308090
+storm_border_defense,SCENE:back171301_1344_626,,,400 9 800 608,,,FGO JP story asset back171301_1344_626,El Storm Border y la energía de U-Olga comparten la escena.,9301340
+securing_my_position,CAPTURE:vt33RAQp9kE:342.50,,,660 195 800 608,,,FGO U-Olga battle animation at 342.50s,La esfera que encierra a U-Olga hace legible la protección.,9404930
+new_accessory,SCENE:cut745_wristband,,,265 110 500 380,SCENE:back258700_1344_626,,FGO JP story asset cut745_wristband,La pulsera de la isla vinculada a los puntos presidenciales.,9300100
+planetary_assimilation,CAPTURE:GsXNlGUYccg:14.50,,,300 85 1250 950,,,FGO U-Olga Noble Phantasm at 14.50s,El planeta arde y colapsa dentro de su Noble Phantasm.,9303590
+full_budget,SCENE:cut707_uom_money_04,,,250 115 525 399,SCENE:back258700_1344_626,,FGO JP story asset cut707_uom_money_04,El billete de cien millones corresponde al presupuesto completo.,9403100
+morning_briefing,SCENE:back259000_1344_626,,,520 9 800 608,,,FGO JP story asset back259000_1344_626,Olga con Mash y el protagonista; rostro completo en el recorte.,9407740
+directors_custody,9809660,0.5,0.28,,,2562,所長のお気に入り,Su propia CE de vínculo y su postre favorito.,9809660
+this_is_how_i_use_my_star,CAPTURE:GsXNlGUYccg:19.50,,,860 100 1000 760,,,FGO U-Olga Noble Phantasm at 19.50s,Olga dirige la liberación del planeta azul; encuadre de su gesto.,9301600
+defense_appropriation,CAPTURE:vt33RAQp9kE:58.50,,,460 190 800 608,,,FGO U-Olga battle animation at 58.50s,El campo de energía azul rodea a la primera forma.,9401410
+grudging_guard,CAPTURE:vt33RAQp9kE:580.90,,,400 30 1300 988,,,FGO U-Olga battle animation at 580.90s,Olga recoge el cristal contra sí con los ojos cerrados.,9400320
+stars_are_coming_out,CAPTURE:vt33RAQp9kE:585.30,,,400 55 1300 988,,,FGO U-Olga battle animation at 585.30s,Las estrellas del NP de la Protectora sobre el mar.,9807780
+reluctant_bodyguard,SCENE:back179404_1344_626,,,230 9 800 608,,,FGO JP story asset back179404_1344_626,Olga sostiene el esfuerzo con determinación para proteger al grupo.,9808480
+sentinels_post,SCENE:back171000_1344_626,,,272 9 800 608,,,FGO JP story asset back171000_1344_626,El Storm Border vigila la tormenta en la historia de Olga.,9402490
+surprise_inspection,CAPTURE:vt33RAQp9kE:644.50,,,445 190 800 608,,,FGO U-Olga battle animation at 644.50s,La Protectora aparece dentro de un destello rojo antes de golpear.,9405930
+know_your_place,SCENE:back179406_1344_626,,,475 15 625 475,,,FGO JP story asset back179406_1344_626,La propia Olga ordenando con expresión severa.,9401710
+throne_of_beast_vii,9408800,0.5,0.06,,,2437,Foreign God,"La propia Bestia VII en su CE, en lugar de comida ajena.",9801100
+defender,SCENE:back179402_1344_626,,,230 9 800 608,,,FGO JP story asset back179402_1344_626,Olga se mantiene firme al proteger al grupo en Nahui Mictlan.,9809200

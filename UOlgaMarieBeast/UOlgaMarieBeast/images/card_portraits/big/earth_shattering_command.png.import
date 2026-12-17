@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/earth_shattering_command.png-86e898ec0415f14c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

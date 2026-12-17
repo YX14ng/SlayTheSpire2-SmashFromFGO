@@ -14,7 +14,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// Además, cada carta NP que juegas: +30 Estrellas de Crítico (up +50) — los NP generan
 /// estrellas como en FGO y el nombre por fin es literal.
 /// </summary>
-public sealed class PioneerOfTheStars() : MashShielderCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class PioneerOfTheStars() : MashShielderCard(3, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PioneerOfTheStarsPower>("Stars", 30m)];
 

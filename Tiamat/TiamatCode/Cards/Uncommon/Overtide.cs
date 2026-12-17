@@ -12,7 +12,7 @@ namespace TiamatBeast.TiamatCode.Cards.Uncommon;
 /// Carga NP y !Nurture! de Crianza. La marea desborda: el campo de Maldición se cobra como
 /// combustible de la ventana Génesis. Solo paga si hay un campo ya sembrado.
 /// </summary>
-public sealed class Overtide() : TiamatCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class Overtide() : TiamatCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

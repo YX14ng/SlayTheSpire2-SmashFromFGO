@@ -20,18 +20,22 @@ public sealed class DirectorateReport : CustomEventModel
 {
     public override ActModel[] Acts => [ModelDb.Act<Overgrowth>()];
 
+    /// <summary>
+    /// El pool y las opciones leen sólo estado sincronizado de la run. Cada cliente construye
+    /// una instancia por jugador; el índice elegido debe nombrar el mismo append en todos.
+    /// </summary>
     public override bool IsAllowed(IRunState runState) =>
-        runState.Players.Any(player => player.Character is Olga) && (OlgaProgress.Get()?.HasPoints ?? false);
+        runState.Players.Any(player => player.Character is Olga && player.Relics
+            .OfType<ManaReactorCore>().Any(core => core.AppendSnapshot.IsAvailable && core.AppendSnapshot.HasPoints));
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
         var options = new List<EventOption>();
-        var data = OlgaProgress.Get();
-        if (data != null)
+        if (Owner?.Relics.OfType<ManaReactorCore>().FirstOrDefault() is { } core)
         {
             foreach (AppendKind kind in Enum.GetValues<AppendKind>())
             {
-                if (!OlgaProgress.CanRaise(kind, data)) continue;
+                if (!core.AppendSnapshot.CanRaise(kind)) continue;
                 var captured = kind;
                 options.Add(new EventOption(this, () => Raise(captured),
                     $"{Id.Entry}.pages.INITIAL.options.RAISE_{kind.ToString().ToUpperInvariant()}"));
@@ -41,21 +45,26 @@ public sealed class DirectorateReport : CustomEventModel
         return options;
     }
 
-    private Task Raise(AppendKind kind)
+    private async Task Raise(AppendKind kind)
     {
-        if (!OlgaProgress.TryRaise(kind))
+        Player owner = Owner ?? throw new InvalidOperationException("Directorate Report has no owner.");
+        // Sin Reactor no hay dónde materializar la máscara: se termina SIN gastar el punto del
+        // perfil (antes se gastaba igual y la elección no llegaba a la run).
+        var cores = owner.Relics.OfType<ManaReactorCore>().ToList();
+        if (cores.Count == 0 || !cores[0].AppendSnapshot.CanRaise(kind))
         {
             SetEventFinished(PageDescription("UNAVAILABLE"));
-            return Task.CompletedTask;
+            return;
         }
-        var mask = OlgaProgress.CurrentMask();
-        Player owner = Owner ?? throw new InvalidOperationException("Directorate Report has no owner.");
-        foreach (var relic in owner.Relics)
+        var snapshot = await OlgaAppendSync.Exchange(owner, () => OlgaProgress.TryRaise(kind)
+            ? OlgaAppendSnapshot.ReadProfile() : OlgaAppendSnapshot.Unavailable);
+        if (!snapshot.IsAvailable)
         {
-            if (relic is ManaReactorCore core) core.AppendMask = mask;
+            SetEventFinished(PageDescription("UNAVAILABLE"));
+            return;
         }
+        foreach (var core in cores) core.ApplyAppendSnapshot(snapshot);
         SetEventFinished(PageDescription("APPLIED"));
-        return Task.CompletedTask;
     }
 
     private Task Decline()

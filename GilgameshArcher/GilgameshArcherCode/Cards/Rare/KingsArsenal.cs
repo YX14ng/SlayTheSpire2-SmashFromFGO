@@ -17,7 +17,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 /// Usa el mismo motor que la Puerta (<see cref="TreasureDeck.ManifestRandom"/>); el plus de NP empuja
 /// hacia el siguiente pico de Enuma (que, además, exhausta las Armas sobrantes como Sobrecarga extra).
 /// </summary>
-public sealed class KingsArsenal() : GilgameshCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class KingsArsenal() : GilgameshCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     private const int Arms = 3;
     private const int NpGain = 15;

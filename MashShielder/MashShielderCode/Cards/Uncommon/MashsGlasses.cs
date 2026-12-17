@@ -7,14 +7,15 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace MashShielder.MashShielderCode.Cards.Uncommon;
 
-/// <summary>Lentes de Mash — free draw + NP focus.
-/// Rediseño v2: roba 1 + 10 NP (up: roba 2; el NP queda fijo en 10 — parche MENORES del juez:
-/// el cantrip no debe ser estrictamente positivo en ambas dimensiones).</summary>
-public sealed class MashsGlasses() : MashShielderCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Lentes de Mash — robo concentrado y NP. Agotar corta el ciclo de dos copias
+/// gratuitas que antes podían barajarse entre sí para manifestar NP sin límite.</summary>
+public sealed class MashsGlasses() : MashShielderCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(1),
+        new CardsVar(2),
         new DynamicVar("NpCharge", 10)
     ];
 

@@ -8,12 +8,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 
 /// <summary>
-/// Guardia del Torneo (比武防御) — DESIGN-MORDRED §5.2. 1⚡ Hab: 9 de Bloqueo + 10 Estrellas (up +3/+10).
-/// Bloqueo con feed de ★ defensivas (el bloqueo entra bajo el Baluarte si estás Enmascarada). Patrón
-/// BraveResolve con Estrellas en lugar de NP.
+/// Guardia del Torneo: Retener; 1E, 9/12 Bloqueo y 10/20 estrellas. Reserva defensa y munición crítica.
 /// </summary>
 public sealed class TournamentGuard() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(9m, ValueProp.Move), new DynamicVar("Stars", 10)];
 

@@ -11,8 +11,8 @@ namespace MordredSaber.MordredSaberCode.Powers;
 /// Caballero del Relámpago Rojo A+ (赤雷骑士A+) — el Rank-Up de Estallido de Maná como PODER
 /// (DESIGN-MORDRED §5.2): el multiplicador real de la forma ofensiva vive ACÁ (§5), no en la pasiva.
 ///   - tus Ataques hacen +<see cref="Amount"/> (aditivo);
-///   - tus CRÍTICOS hacen +<see cref="CritBonus"/> ADICIONAL (el +N entra al golpe que va a
-///     consumir el *Crítico Listo, ANTES del ×2 — se dobla con él, patrón SwordGeniusPower de Okita).
+///   - el PRIMER impacto de cada CRÍTICO hace +<see cref="CritBonus"/> ADICIONAL, antes del
+///     multiplicador global ×1,5. El crítico puede pagarse con estrellas o Crítico Listo.
 /// El <see cref="Amount"/> guarda el +Ataque (2; up 3); CritBonus es campo settable que la carta fija
 /// desde su DynamicVar (6; up 8) para no chocar con el conteo de stacks. Counter: copias suman.
 /// Personal: no escala en multijugador.
@@ -33,7 +33,8 @@ public sealed class KnightOfRedLightningPower : MordredPower
     public override decimal ModifyDamageAdditiveFgo(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer != Owner || !props.IsPoweredAttack() || cardSource == null) return 0m;
-        // +Ataque plano siempre; +Crítico extra solo cuando hay un Crítico Listo en cola.
+        // +Ataque plano siempre; +Crítico extra sólo en el primer impacto del crítico pagado
+        // o previsto. WillCrit reconoce la reserva activa aunque ya se consumiera el recurso.
         var critExtra = Criticals.WillCrit(Owner, cardSource) && IsFirstCritHit(cardSource, cardPlay) ? CritBonus : 0;
         return Amount + critExtra;
     }
@@ -43,8 +44,7 @@ public sealed class KnightOfRedLightningPower : MordredPower
     // Antes salía de `ModifyDamageAdditiveFgo`, que corre una vez POR IMPACTO: con una multi-hit
     // mejorada eso multiplicaba el bonus por la cantidad de golpes y encima el x1,5 del crítico
     // (contrato de Criticos v2: el multiplicador aplica a TODOS los impactos de la carta) lo volvia
-    // a escalar. La auditoria de pico rehecha da ~302 de daño en un turno de 3⚡, ~40% POR ENCIMA de
-    // la banda 180-220 de DECISIONS.md. Con este gate: ~212.
+    // a escalar. El gate de primer impacto conserva el límite aprobado en Mordred V2.
     //
     // El proyecto ya fallo este mismo caso en Kagetora (`DivinityPower`, UncommonPowers.cs): la
     // ligadura va al `CardPlay`, el marcado va en `AfterDamageGiven` -que solo corre sobre dano
@@ -58,6 +58,16 @@ public sealed class KnightOfRedLightningPower : MordredPower
         if (cardPlay.Card.Owner?.Creature == Owner)
         {
             _critPlay = cardPlay;
+            _critHitUsed = false;
+        }
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        if (_critPlay == cardPlay)
+        {
+            _critPlay = null;
             _critHitUsed = false;
         }
         return Task.CompletedTask;

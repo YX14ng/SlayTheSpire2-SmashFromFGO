@@ -22,5 +22,5 @@ public abstract class MashShielderCard(int cost, CardType type, CardRarity rarit
     
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
-    public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+    public override string BetaPortraitPath => "card.png".CardImagePath();
 }

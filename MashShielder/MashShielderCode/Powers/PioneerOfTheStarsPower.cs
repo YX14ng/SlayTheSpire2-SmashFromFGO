@@ -23,6 +23,7 @@ public sealed class PioneerOfTheStarsPower : MashShielderPower, INpCostWaiver
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
+        if (NpCharge.WasPlayCancelled(cardPlay)) return;
         if (cardPlay.Card is not Cards.IMashNpCard || cardPlay.Card.Owner?.Creature != Owner) return;
         Flash();
         await FGOCore.FGOCoreCode.Stars.CritStars.Gain(context, Owner, (int)Amount, null);

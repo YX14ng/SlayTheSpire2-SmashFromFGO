@@ -23,6 +23,7 @@ public sealed class ServantFesProgram : ArtoriaRelic
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
+        if (NpCharge.WasPlayCancelled(cardPlay)) return;
         if (cardPlay.Card.Owner != Owner || cardPlay.Card is not IArtoriaNpCard) return;
         Flash();
         await Stars.Gain(context, Owner.Creature, StarsPerNp, null);

@@ -77,16 +77,7 @@ public sealed class HaoriAsagi : OkitaRelic, ICriticalConsumedListener
     /// <summary>La Flor de la Capital Imperial REEMPLAZA este motor (numeros al doble): mientras
     /// este presente, los dos procs del Haori callan (audit 2026-07-04: antes se apilaban y el motor
     /// se triplicaba). El regen/reset de Aliento del Haori NO se apaga — la Flor no lo cubre.</summary>
-    private bool ReplacedByFlower()
-    {
-        var relics = Owner.Creature.Player?.Relics;
-        if (relics == null) return false;
-        foreach (var r in relics)
-        {
-            if (r is FlowerOfImperialCapital) return true;
-        }
-        return false;
-    }
+    private bool ReplacedByFlower() => Owner.GetRelic<FlowerOfImperialCapital>() != null;
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {

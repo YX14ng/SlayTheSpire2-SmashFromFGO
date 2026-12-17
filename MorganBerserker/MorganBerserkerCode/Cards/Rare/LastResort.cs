@@ -10,7 +10,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 /// Último Recurso (最后的度假胜地) — Aesc's S3 with its real FGO mechanic: cannot
 /// be played before your 5th turn. NP Charge +50 and Guts (1 HP). Exhaust.
 /// </summary>
-public sealed class LastResort() : MorganCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class LastResort() : MorganCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

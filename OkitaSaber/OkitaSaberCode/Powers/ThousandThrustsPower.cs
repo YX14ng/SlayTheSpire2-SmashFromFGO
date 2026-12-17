@@ -9,15 +9,11 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace OkitaSaber.OkitaSaberCode.Powers;
 
-/// <summary>
-/// Kata de las Mil Estocadas (千突之形) — el TERCER Ataque que jugás cada turno: +<see cref="StarsGain"/>
-/// ★ y +<see cref="NpGainValue"/> Carga NP (DESIGN-OKITA §5.3; arquetipo Shukuchi N injertado de B,
-/// sin energía gratis). Cuenta los Ataques propios del turno con un flag privado (CombatState no
-/// expone "ataques jugados"), patrón WeightOfExpectationsPower. Counter (cada copia sube los valores).
-/// </summary>
+/// <summary>El tercer Ataque del turno concede estrellas y NP por cada copia del poder.</summary>
 public sealed class ThousandThrustsPower : OkitaPower
 {
-    public int StarsGain => Math.Max(10, FgoCombatState.GetCombat(Owner, 0, 5));
+    public int StarsGain => Owner.GetPower<ThousandThrustsStarsPower>()?.Amount ??
+        Math.Max(10, FgoCombatState.GetCombat(Owner, 0, 5));
     public int NpGainValue = 10;
     public const int ThrustNumber = 3;
 
@@ -33,15 +29,27 @@ public sealed class ThousandThrustsPower : OkitaPower
     public Task Configure(PlayerChoiceContext context, int stars, int np, CardModel source)
     {
         NpGainValue = Math.Max(NpGainValue, np);
-        return FgoCombatState.SetCombat(
-            context, Owner, 0, Math.Max(StarsGain, stars), source, width: 5);
+        return stars > StarsGain
+            ? FgoPowerMagnitude.Set<ThousandThrustsStarsPower>(context, Owner, stars, source)
+            : Task.CompletedTask;
+    }
+
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        var attacks = CombatManager.Instance.History.CardPlaysFinished
+            .Where(entry => entry.CardPlay.Player == Owner.Player &&
+                entry.CardPlay.Card.Type == CardType.Attack && entry.HappenedThisTurn(CombatState))
+            .Take(ThrustNumber).Count();
+        return FgoCombatState.SetTurn(new BlockingPlayerChoiceContext(), Owner, 0, attacks, cardSource, width: 2);
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         if (cardPlay.Card.Type != CardType.Attack || cardPlay.Card.Owner?.Creature != Owner) return;
-        var attacks = await FgoCombatState.IncrementTurn(
-            context, Owner, 0, ThrustNumber, cardPlay.Card, width: 2);
+        var previous = FgoCombatState.GetTurn(Owner, 0, width: 2);
+        if (previous >= ThrustNumber) return;
+        var attacks = previous + 1;
+        await FgoCombatState.SetTurn(context, Owner, 0, attacks, cardPlay.Card, width: 2);
         if (attacks != ThrustNumber) return;
         Flash();
         for (var i = 0; i < Amount; i++)
@@ -51,3 +59,5 @@ public sealed class ThousandThrustsPower : OkitaPower
         }
     }
 }
+
+public sealed class ThousandThrustsStarsPower : FgoPowerMagnitude;

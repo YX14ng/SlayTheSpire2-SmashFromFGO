@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,21 +12,22 @@ using SakeBank = ShutenDouji.ShutenDoujiCode.Sake.Sake;
 
 namespace ShutenDouji.ShutenDoujiCode.Cards.Special;
 
-public interface IShutenNpCard : ICommandTyped;
+public interface IShutenNpCard : ICommandTyped, INpDependentCard;
 
 public abstract class ShutenNpCard(TargetType target, ShutenStyle style, CommandType commandType) :
-    ShutenCard(0, CardType.Attack, CardRarity.Event, target, style), IShutenNpCard
+    ShutenCard(0, CardType.Attack, CardRarity.Event, target, style), IShutenNpCard, INpChargeCard
 {
     public const int ChargeCost = 100;
     public override bool IsShutenNp => true;
     CommandType ICommandTyped.CommandType => commandType;
     public bool IsNoblePhantasm => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected async Task<int> ConsumeTier(PlayerChoiceContext context) =>
-        Math.Clamp(await NpCharge.ConsumeAllForNpCard(context, Owner.Creature, ChargeCost, this), 100, 500);
+        Math.Min(await NpCharge.ConsumeAllForNpCard(context, Owner.Creature, ChargeCost, this), 500);
 
     protected Task ExhaustSibling(PlayerChoiceContext context) =>
         MainFile.ExhaustSiblingNp(context, Owner.Creature, this);
@@ -52,8 +54,11 @@ public sealed class SenjiBankoShinpenKidoku() : ShutenNpCard(
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        var tier = await ConsumeTier(context);
-        var enemies = Owner.Creature.CombatState?.HittableEnemies.ToList() ?? [];
+        if (await NpCharge.TryConsumeForPlay(context, cardPlay, this) is not int paid) return;
+        var tier = Math.Min(paid, 500);
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/senji_banko_shinpen_kidoku.ogv");
+        var enemies = Owner.Creature.CombatState?.HittableEnemies ?? [];
 
         foreach (var enemy in enemies)
         {
@@ -105,7 +110,10 @@ public sealed class GohoShojoKuzuryuOsatsu() : ShutenNpCard(
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         var target = cardPlay.Target;
-        var tier = await ConsumeTier(context);
+        if (await NpCharge.TryConsumeForPlay(context, cardPlay, this) is not int paid) return;
+        var tier = Math.Min(paid, 500);
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/goho_shojo_kuzuryu_osatsu.ogv");
         var oc = Math.Clamp(tier / 100, 1, 5);
         var spent = await SakeBank.SpendUpTo(context, Owner.Creature,
             DynamicVars["MaxSake"].IntValue, this);

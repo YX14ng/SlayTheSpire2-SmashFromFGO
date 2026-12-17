@@ -69,7 +69,7 @@ public static class Lahmu
             {
                 foreach (var relic in relics)
                 {
-                    if (relic is ILahmuDevourListener relicListener)
+                    if (!relic.IsMelted && relic is ILahmuDevourListener relicListener)
                     {
                         await relicListener.OnLahmuDevoured(creature, eaten);
                     }

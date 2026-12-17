@@ -9,7 +9,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 
 /// <summary>«Mestizo.» (「杂种。」) — DESIGN-GILGAMESH §5.2, el insulto marca registrada. 0⚡ Hab: aplica
 /// 1 de Vulnerable a un enemigo + 5 Carga NP (up: 2 / +10). El up sube ambos.</summary>
-public sealed class Mongrel() : GilgameshCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class Mongrel() : GilgameshCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<VulnerablePower>("Vulnerable", 1m), new DynamicVar("Np", 5)];

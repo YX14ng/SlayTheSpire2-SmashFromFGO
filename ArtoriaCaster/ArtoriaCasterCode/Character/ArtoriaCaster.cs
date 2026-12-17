@@ -63,14 +63,9 @@ public class ArtoriaCaster : PlaceholderCharacterModel
             ? null
             : NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualPath);
 
-    // Multiplayer/perf: precargar los frames pesados en el set residente de la run; si no, Godot
-    // los carga sincrónicamente al entrar a combate (freeze -> timeout/desconexión en MP).
+    // FormVisuals carga las transformaciones al activarlas. La forma inicial se precarga con la partida.
     protected override IEnumerable<string> ExtraAssetPaths =>
-    [
-        $"{MainFile.ResPath}/character/artoria_frames_caster.tres",
-        $"{MainFile.ResPath}/character/artoria_frames_berserker.tres",
-        $"{MainFile.ResPath}/character/artoria_frames_avalon.tres",
-    ];
+        [$"{MainFile.ResPath}/character/artoria_frames_caster.tres"];
 
     public override string CustomCharacterSelectBg => $"{MainFile.ResPath}/character/artoria_select_bg.tscn";
 

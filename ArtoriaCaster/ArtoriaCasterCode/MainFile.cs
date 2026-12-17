@@ -2,7 +2,6 @@ using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using System.Linq;
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -33,10 +32,7 @@ public partial class MainFile : Node
             Relics.ForgedSacredSword,
             Cards.Basic.SummerOutburst,
             Cards.Rare.SummerComet>(ModId, "selection_staff");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
-        // FGOCore preloads sibling forms in single-player; co-op loads them on demand to cap VRAM.
         FormVisuals.RegisterFramesWithSpriteTransform(
             ($"{ResPath}/character/artoria_frames_caster.tres", 48.2f, -213.1f, 0.961333f),
             ($"{ResPath}/character/artoria_frames_berserker.tres", 28.4f, -192.0f, 0.861333f),

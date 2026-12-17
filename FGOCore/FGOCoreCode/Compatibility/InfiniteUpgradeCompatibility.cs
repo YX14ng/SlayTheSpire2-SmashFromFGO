@@ -30,6 +30,9 @@ internal static class InfiniteUpgradeCompatibility
         "UOlgaMarieBeast"
     };
 
+    // Card Upgrader removes its persistent discount before we capture the native upgrade cost.
+    // Prefix/postfix need opposite ordering: its discount is reapplied AFTER our cost policy.
+    [HarmonyAfter("cardupgrader")]
     private static void Prefix(CardModel __instance, out UpgradeState? __state)
     {
         __state = null;
@@ -41,6 +44,7 @@ internal static class InfiniteUpgradeCompatibility
                 StringComparer.Ordinal));
     }
 
+    [HarmonyBefore("cardupgrader")]
     private static void Postfix(CardModel __instance, UpgradeState? __state)
     {
         if (__state is null) return;

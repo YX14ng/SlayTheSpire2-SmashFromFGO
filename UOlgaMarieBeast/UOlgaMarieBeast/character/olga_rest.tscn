@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="SpriteFrames" path="res://UOlgaMarieBeast/character/olga_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://UOlgaMarieBeast/character/olga_bootstrap.tres" id="frames"]
 
 [node name="OlgaRestSite" type="Node2D"]
 
@@ -8,14 +8,14 @@
 
 [node name="Hitbox" type="Control" parent="ControlRoot"]
 unique_name_in_owner = true
-offset_left = -137.0
-offset_top = -462.0
-offset_right = 137.0
+offset_left = -215.0
+offset_top = -600.0
+offset_right = 215.0
 offset_bottom = 0.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(0.0, -181.0)
-scale = Vector2(0.753, 0.753)
+position = Vector2(53.928082, -231.415525)
+scale = Vector2(1.356488, 1.356488)
 flip_h = true
 sprite_frames = ExtResource("frames")
 animation = &"idle"

@@ -1,4 +1,5 @@
 using FGOCore.FGOCoreCode.Cleanse;
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -20,7 +21,7 @@ namespace TiamatBeast.TiamatCode.Cards.Special;
 /// lo que montaste, jamás por un ×plano. Cap duro (<see cref="DamageCap"/>) para que el pico no
 /// supere ~180-220. Tras disparar, CIERRA la ventana (revierte a Lily y purga el mazo efímero).
 /// </summary>
-public sealed class PlumaDeLaBestia() : TiamatCard(1, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IBeastEphemeral, ICommandTyped
+public sealed class PlumaDeLaBestia() : TiamatCard(1, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IBeastEphemeral, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -49,17 +50,20 @@ public sealed class PlumaDeLaBestia() : TiamatCard(1, CardType.Attack, CardRarit
         HoverTipFactory.FromPower<CursePower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // 1) Consume TODA la carga recargada dentro de la ventana; tier = lo realmente consumido.
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/pluma_de_la_bestia.ogv");
         var overcharge = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
 
         // 2) Limpia TODOS tus debuffs (el respiro del cierre; preserva recursos y la forma).
-        await Cleanse.RemoveDebuffs(Owner.Creature);
+        await Cleanse.RemoveDebuffs(choiceContext, Owner.Creature, this);
 
         // 3) Mordida: (Laḫmu × Crianza × PerNurture) + (Maldición del más maldito × PerCurse).
         var mostCursed = Curses.MostCursed(Owner.Creature);

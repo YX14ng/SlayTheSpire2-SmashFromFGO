@@ -15,7 +15,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// <see cref="MordredExtensions.VersusAuthority"/>. Patrón OnslaughtOfHatred, pero el rider va a NP en
 /// vez de daño. El up sube daño base y el +NP condicional.
 /// </summary>
-public sealed class DefianceOfAuthority() : MordredCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class DefianceOfAuthority() : MordredCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7m, ValueProp.Move), new DynamicVar("NpCharge", 10)];

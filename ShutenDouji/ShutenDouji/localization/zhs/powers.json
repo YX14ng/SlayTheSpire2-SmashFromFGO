@@ -1,6 +1,6 @@
 {
   "SHUTENDOUJI-SAKE_POWER.title": "酒气",
-  "SHUTENDOUJI-SAKE_POWER.description": "#个人战斗资源，上限100。Assassin保留或获得酒气；Caster消耗酒气强化效果。",
+  "SHUTENDOUJI-SAKE_POWER.description": "#个人战斗资源，上限100。部分效果会在酒气足够时自动消耗酒气，获得额外效果。",
   "SHUTENDOUJI-SAKE_POWER.smartDescription": "#你有{Amount}点酒气，上限100。",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.title": "风格记录",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.description": "#记录本回合打出的Assassin与Caster牌，以启用交错。",

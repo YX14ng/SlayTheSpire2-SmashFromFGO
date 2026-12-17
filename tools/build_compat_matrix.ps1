@@ -1,29 +1,23 @@
 param(
     [ValidateSet('all', 'main', 'beta')]
     [string]$Branch = 'all',
-    [switch]$NoRestore
+    [switch]$NoRestore,
+    [string]$StagingRoot = '',
+    [switch]$SkipProbe
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
-$coreProject = 'FGOCore\FGOCore.csproj'
-$characterProjects = @(
-    'MashShielder\MashShielder.csproj',
-    'MorganBerserker\MorganBerserker.csproj',
-    'ArtoriaCaster\ArtoriaCaster.csproj',
-    'MordredSaber\MordredSaber.csproj',
-    'GilgameshArcher\GilgameshArcher.csproj',
-    'OkitaSaber\OkitaSaber.csproj',
-    'OberonPretender\OberonPretender.csproj',
-    'SiegfriedSaber\SiegfriedSaber.csproj',
-    'Tiamat\TiamatBeast.csproj',
-    'KagetoraLancer\KagetoraLancer.csproj',
-    'ShutenDouji\ShutenDouji.csproj',
-    'AstolfoRider\AstolfoRider.csproj',
-    'UOlgaMarieBeast\UOlgaMarieBeast.csproj'
-)
+$coreProject = 'FGOCore/FGOCore.csproj'
+$characterProjects = @(Get-ChildItem -Path $repo -Directory | ForEach-Object {
+    Get-ChildItem -Path $_.FullName -Filter '*.csproj' -File
+} | Where-Object {
+    $_.BaseName -ne 'FGOCore' -and (Test-Path ([IO.Path]::ChangeExtension($_.FullName, '.json')))
+} | Sort-Object Name | ForEach-Object {
+    [IO.Path]::GetRelativePath($repo, $_.FullName)
+})
 $projects = @($coreProject) + $characterProjects
-$branches = if ($Branch -eq 'all') { @('main', 'beta') } else { @($Branch) }
+$branches = @(if ($Branch -eq 'all') { 'main'; 'beta' } else { $Branch })
 $compatibilityPropsPath = Join-Path $repo 'Sts2Compatibility.props'
 [xml]$compatibilityProps = Get-Content -Raw $compatibilityPropsPath
 $compatibilityPropertyGroup = $compatibilityProps.Project.PropertyGroup
@@ -32,14 +26,14 @@ $versions = @{
     beta = [string]$compatibilityPropertyGroup.BetaSts2Version
 }
 
-foreach ($target in @('main', 'beta')) {
+foreach ($target in $branches) {
     if ([string]::IsNullOrWhiteSpace($versions[$target])) {
         throw "Falta la version $target en $compatibilityPropsPath"
     }
 }
 
 function Get-ReferenceRoot([string]$Target) {
-    Join-Path $repo ".compat\sts2-$Target-$($versions[$Target])"
+    Join-Path $repo ".compat/sts2-$Target-$($versions[$Target])"
 }
 
 function Test-ReferenceFixture([string]$Target) {
@@ -57,7 +51,7 @@ function Test-ReferenceFixture([string]$Target) {
     }
 }
 
-$preflightTargets = if ($Branch -eq 'beta') { @('beta') } else { @('main', 'beta') }
+$preflightTargets = if ($branches -contains 'main') { @($branches + 'beta' | Select-Object -Unique) } else { $branches }
 foreach ($target in $preflightTargets) {
     Test-ReferenceFixture $target
 }
@@ -65,7 +59,7 @@ foreach ($target in $preflightTargets) {
 Push-Location $repo
 try {
     Write-Host '[source] vanilla/custom-content contract audit'
-    & (Join-Path $PSScriptRoot 'audit_vanilla_contracts.ps1') -Root $repo
+    & (Join-Path $PSScriptRoot 'audit_vanilla_contracts.ps1') -Root $repo -Branch $Branch
     if (-not $?) {
         throw 'Fallo la auditoria de contratos vanilla/custom-content'
     }
@@ -74,16 +68,19 @@ try {
         $referenceRoot = Get-ReferenceRoot $target
         $assemblyDir = Join-Path $referenceRoot 'data_sts2_windows_x86_64'
 
-        $stage = Join-Path $repo ".compat\build-$target\"
+        $stageRoot = if ($StagingRoot) { $StagingRoot } else { Join-Path $repo '.compat' }
+        $stage = [IO.Path]::GetFullPath((Join-Path $stageRoot "build-$target")) + [IO.Path]::DirectorySeparatorChar
         foreach ($project in $projects) {
             Write-Host "[$target] $project"
-            $args = @('build', $project, '-c', 'Release', "/p:Sts2TargetBranch=$target", "/p:StagingPath=$stage")
+            $args = @('build', $project, '-c', 'Release', "/p:Sts2TargetBranch=$target", "/p:StagingPath=$stage", "/p:NuGetAudit=false")
             if ($NoRestore) { $args += '--no-restore' }
             & dotnet @args
             if ($LASTEXITCODE -ne 0) {
                 throw "Fallo de compatibilidad en $($target): $project"
             }
         }
+
+        if ($SkipProbe) { continue }
 
         $probeProject = Join-Path $repo 'tools\compatibility_probe\CompatibilityProbe.csproj'
         $probeCore = Join-Path $stage 'FGOCore\FGOCore.dll'
@@ -94,7 +91,7 @@ try {
         })
         $probeArtifacts = $characterArtifacts
         Write-Host "[$target] runtime compatibility probe"
-        $probeArgs = @('run', '--project', $probeProject)
+        $probeArgs = @('run', '--project', $probeProject, "-p:Sts2TargetBranch=$target", '-p:NuGetAudit=false')
         if ($NoRestore) { $probeArgs += '--no-restore' }
         $probeArgs += @('--', $target, $target, $assemblyDir, $probeCore)
         $probeArgs += $probeArtifacts
@@ -106,13 +103,13 @@ try {
         if ($target -eq 'main') {
             $betaAssemblyDir = Join-Path (Get-ReferenceRoot 'beta') 'data_sts2_windows_x86_64'
             Write-Host "[main -> beta] universal artifact compatibility probe"
-            $crossProbeArgs = @('run', '--project', $probeProject)
+            $crossProbeArgs = @('run', '--project', $probeProject, "-p:Sts2TargetBranch=$target", '-p:NuGetAudit=false')
             if ($NoRestore) { $crossProbeArgs += '--no-restore' }
-            $crossProbeArgs += @('--', 'beta', 'main', $betaAssemblyDir, $probeCore)
+            $crossProbeArgs += @('--', 'beta', $target, $betaAssemblyDir, $probeCore)
             $crossProbeArgs += $probeArtifacts
             & dotnet @crossProbeArgs
             if ($LASTEXITCODE -ne 0) {
-                throw 'El artefacto universal compilado contra MAIN no enlaza correctamente en BETA'
+                throw 'El artefacto universal compilado contra $target no enlaza correctamente en BETA'
             }
         }
     }

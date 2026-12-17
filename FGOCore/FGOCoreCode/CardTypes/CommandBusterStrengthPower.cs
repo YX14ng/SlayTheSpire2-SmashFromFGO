@@ -24,10 +24,6 @@ public sealed class CommandBusterStrengthPower : FGOCorePower
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    // VISIBLE: el jugador ve "+N daño este turno". Sin png dedicado, el icono base de FGOCorePower
-    // ({id}.png) cae al fallback power.png vía PowerImagePath. PENDIENTE DE ARTE: commandbusterstrengthpower.png
-    // (+ big/) en FGOCore/images/powers/ para un icono propio; el fallback no rompe el build.
-
     // Personal: el +daño aplica solo a los Ataques del dueño; no escala en multijugador.
     public override bool ShouldScaleInMultiplayer => false;
 

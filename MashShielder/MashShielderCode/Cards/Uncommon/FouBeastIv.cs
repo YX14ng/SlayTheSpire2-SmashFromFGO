@@ -12,7 +12,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 /// Fou (¿Bestia IV?) — the cute white thing bites. If something dies to it,
 /// remember: it used to be called Primate Murder.
 /// </summary>
-public sealed class FouBeastIv() : MashShielderCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class FouBeastIv() : MashShielderCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

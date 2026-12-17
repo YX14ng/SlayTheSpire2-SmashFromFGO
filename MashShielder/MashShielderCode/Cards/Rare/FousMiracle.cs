@@ -12,7 +12,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// Rediseño v2: sobrevive con 1 (up 12) de Vida, +25 de Bloqueo y +50 de Carga NP —
 /// el milagro arma la ult de la remontada (deja de ser guts genérico aislado).
 /// </summary>
-public sealed class FousMiracle() : MashShielderCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class FousMiracle() : MashShielderCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

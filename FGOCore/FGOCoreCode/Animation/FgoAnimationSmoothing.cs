@@ -53,10 +53,10 @@ internal static class FgoAnimationSmoothing
     {
         if (_bridgeBroken) return root;
         var profile = FgoVisualQuality.GetAnimationProfile();
+        if (!profile.Enabled) return root;
         if (root.FindChild("Sprite", recursive: true, owned: false) is not AnimatedSprite2D sprite
-            || sprite.SpriteFrames is null
-            || !IsFgoResource(sprite.SpriteFrames.ResourcePath)
-            || !profile.Enabled
+            || sprite.SpriteFrames is not { } frames
+            || !IsFgoResource(frames.ResourcePath)
             || HasMotionController(sprite))
         {
             return root;
@@ -121,6 +121,12 @@ internal static class FgoAnimationSmoothing
 /// </summary>
 internal partial class FgoSpriteMotion : Node2D
 {
+    private static readonly StringName IdleAnimation = "idle";
+    private static readonly StringName AttackAnimation = "attack";
+    private static readonly StringName CastAnimation = "cast";
+    private static readonly StringName HurtAnimation = "hurt";
+    private static readonly StringName DieAnimation = "die";
+
     internal FgoAnimationProfile Profile { get; init; }
 
     // Se setea al FINAL de _Ready: si el bridge nativo→managed está roto (o _Ready tira a mitad
@@ -128,6 +134,7 @@ internal partial class FgoSpriteMotion : Node2D
     internal bool ReadyRan { get; private set; }
 
     private AnimatedSprite2D _sprite = null!;
+    private StringName _animation = null!;
     private Sprite2D _previousFrame = null!;
     private Texture2D? _lastTexture;
     private Vector2 _baseOffset;
@@ -135,13 +142,15 @@ internal partial class FgoSpriteMotion : Node2D
     private Vector2 _lastVisualOffset;
     private float _idleTime;
     private float _blendAlpha;
+    private float _blendDecayPerSecond;
 
     public override void _Ready()
     {
         _sprite = GetParent<AnimatedSprite2D>();
         _baseOffset = _sprite.Offset;
-        _lastVisualOffset = _sprite.Offset;
-        _lastTexture = CurrentTexture();
+        _lastVisualOffset = _baseOffset;
+        _animation = _sprite.Animation;
+        _lastTexture = CurrentTexture(_sprite.SpriteFrames, _animation);
 
         // Sin Name: mismo criterio que el nodo controlador — set_name managed dispara el bridge
         // roto del runtime Linux. Nadie busca este nodo por nombre (sólo el campo _previousFrame).
@@ -150,7 +159,7 @@ internal partial class FgoSpriteMotion : Node2D
             Centered = _sprite.Centered,
             FlipH = _sprite.FlipH,
             FlipV = _sprite.FlipV,
-            Offset = _sprite.Offset,
+            Offset = _baseOffset,
             ZIndex = -1,
             Visible = false,
         };
@@ -162,36 +171,27 @@ internal partial class FgoSpriteMotion : Node2D
         ReadyRan = true;
     }
 
-    public override void _ExitTree()
-    {
-        if (!GodotObject.IsInstanceValid(_sprite)) return;
-        _sprite.AnimationChanged -= OnAnimationChanged;
-        _sprite.FrameChanged -= OnFrameChanged;
-        _sprite.AnimationFinished -= OnAnimationFinished;
-    }
-
     public override void _Process(double delta)
     {
         // _sprite queda null si _Ready no llegó a correr (bridge roto en algunas instalaciones).
-        if (_sprite?.SpriteFrames is null || _previousFrame is null) return;
+        if (_sprite?.SpriteFrames is not { } frames || _previousFrame is null) return;
 
         var seconds = (float)delta;
-        var target = TargetMotionOffset(seconds);
+        var target = TargetMotionOffset(seconds, frames, _animation);
         var response = 1f - Mathf.Exp(-Profile.OffsetResponse * seconds);
         _motionOffset = _motionOffset.Lerp(target, response);
-        _sprite.Offset = _baseOffset + _motionOffset;
-        _lastVisualOffset = _sprite.Offset;
+        _lastVisualOffset = _baseOffset + _motionOffset;
+        _sprite.Offset = _lastVisualOffset;
 
         if (_blendAlpha <= 0f || !_previousFrame.Visible) return;
-        _blendAlpha = Mathf.MoveToward(_blendAlpha, 0f, seconds / Profile.BlendFadeSeconds);
+        _blendAlpha = Mathf.MoveToward(_blendAlpha, 0f, seconds * _blendDecayPerSecond);
         _previousFrame.SelfModulate = new Color(1f, 1f, 1f, _blendAlpha);
         if (_blendAlpha <= 0f) _previousFrame.Visible = false;
     }
 
-    private Vector2 TargetMotionOffset(float delta)
+    private Vector2 TargetMotionOffset(float delta, SpriteFrames frames, StringName animation)
     {
-        var animation = _sprite.Animation;
-        if (animation == "idle")
+        if (animation == IdleAnimation)
         {
             _idleTime = (_idleTime + delta) % Profile.IdleCycleSeconds;
             var phase = _idleTime / Profile.IdleCycleSeconds * Mathf.Tau;
@@ -200,42 +200,43 @@ internal partial class FgoSpriteMotion : Node2D
                 * Profile.MotionScale;
         }
 
-        var progress = AnimationProgress();
+        var progress = AnimationProgress(frames, animation);
         var ease = Mathf.Sin(progress * Mathf.Pi);
-        if (animation == "attack") return new Vector2(ease * 3.0f, -ease * 0.5f) * Profile.MotionScale;
-        if (animation == "cast") return new Vector2(0f, -ease * 2.2f) * Profile.MotionScale;
-        if (animation == "hurt") return new Vector2(-ease * 2.0f, 0f) * Profile.MotionScale;
+        if (animation == AttackAnimation) return new Vector2(ease * 3.0f, -ease * 0.5f) * Profile.MotionScale;
+        if (animation == CastAnimation) return new Vector2(0f, -ease * 2.2f) * Profile.MotionScale;
+        if (animation == HurtAnimation) return new Vector2(-ease * 2.0f, 0f) * Profile.MotionScale;
         return Vector2.Zero;
     }
 
-    private float AnimationProgress()
+    private float AnimationProgress(SpriteFrames frames, StringName animation)
     {
-        var frameCount = _sprite.SpriteFrames?.GetFrameCount(_sprite.Animation) ?? 0;
+        var frameCount = frames.GetFrameCount(animation);
         return frameCount <= 1 ? 1f : Mathf.Clamp((float)_sprite.Frame / (frameCount - 1), 0f, 1f);
     }
 
     private void OnAnimationChanged()
     {
         ShowPreviousFrame(Profile.ActionBlendAlpha);
-        _lastTexture = CurrentTexture();
-        if (_sprite.Animation == "idle") _idleTime = 0f;
+        _animation = _sprite.Animation;
+        _lastTexture = CurrentTexture(_sprite.SpriteFrames, _animation);
+        if (_animation == IdleAnimation) _idleTime = 0f;
     }
 
     private void OnFrameChanged()
     {
-        var current = CurrentTexture();
+        var current = CurrentTexture(_sprite.SpriteFrames, _animation);
         if (_lastTexture is not null && current != _lastTexture)
         {
-            ShowPreviousFrame(_sprite.Animation == "idle" ? Profile.IdleBlendAlpha : Profile.ActionBlendAlpha);
+            ShowPreviousFrame(_animation == IdleAnimation ? Profile.IdleBlendAlpha : Profile.ActionBlendAlpha);
         }
         _lastTexture = current;
     }
 
     private void OnAnimationFinished()
     {
-        if (_sprite.Animation != "die" && _sprite.SpriteFrames?.HasAnimation("idle") == true)
+        if (_animation != DieAnimation && _sprite.SpriteFrames?.HasAnimation(IdleAnimation) == true)
         {
-            _sprite.Play("idle");
+            _sprite.Play(IdleAnimation);
         }
     }
 
@@ -248,16 +249,16 @@ internal partial class FgoSpriteMotion : Node2D
         _previousFrame.FlipV = _sprite.FlipV;
         _previousFrame.Offset = _lastVisualOffset;
         _blendAlpha = alpha;
+        _blendDecayPerSecond = alpha / Profile.BlendFadeSeconds;
         _previousFrame.SelfModulate = new Color(1f, 1f, 1f, alpha);
         _previousFrame.Visible = true;
     }
 
-    private Texture2D? CurrentTexture()
+    private Texture2D? CurrentTexture(SpriteFrames? frames, StringName animation)
     {
-        var frames = _sprite.SpriteFrames;
-        if (frames is null || !frames.HasAnimation(_sprite.Animation)) return null;
-        var count = frames.GetFrameCount(_sprite.Animation);
-        return count == 0 ? null : frames.GetFrameTexture(_sprite.Animation, Math.Clamp(_sprite.Frame, 0, count - 1));
+        if (frames is null || !frames.HasAnimation(animation)) return null;
+        var count = frames.GetFrameCount(animation);
+        return count == 0 ? null : frames.GetFrameTexture(animation, Math.Clamp(_sprite.Frame, 0, count - 1));
     }
 }
 

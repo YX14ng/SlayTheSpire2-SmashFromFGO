@@ -15,7 +15,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Uncommon;
 /// sube el ratio (mantiene el techo §1.bis); añade +1 de Fuerza PERMANENTE al jugar (el "+ATK-up"
 /// del rank-up, §6). Gateo del upgrade con IsUpgraded (NO el evento Upgraded).
 /// </summary>
-public sealed class GoldenRule() : SiegfriedCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class GoldenRule() : SiegfriedCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
 

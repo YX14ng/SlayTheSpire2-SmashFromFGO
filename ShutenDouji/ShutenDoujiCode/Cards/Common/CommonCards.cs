@@ -18,7 +18,7 @@ namespace ShutenDouji.ShutenDoujiCode.Cards.Common;
 internal static class CommonCardRules
 {
     public static bool HasDebuff(MegaCrit.Sts2.Core.Entities.Creatures.Creature creature) =>
-        creature.GetPowerInstances<PowerModel>().Any(power => power.Type == PowerType.Debuff);
+        creature.Powers.Any(power => power.TypeForCurrentAmount == PowerType.Debuff && power is not IResourcePower);
 }
 
 public sealed class PoisonedNeedle() : ShutenCard(
@@ -47,7 +47,7 @@ public sealed class PoisonedNeedle() : ShutenCard(
 }
 
 public sealed class OniClaw() : ShutenCard(
-    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped
+    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => false;
@@ -78,10 +78,11 @@ public sealed class OniClaw() : ShutenCard(
 }
 
 public sealed class IntoxicatingBreath() : ShutenCard(
-    1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Assassin)
+    0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Assassin)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<PoisonPower>("Poison", 4m), new DynamicVar("Sake", 10)];
+        [new PowerVar<PoisonPower>("Poison", 6m), new DynamicVar("Sake", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<PoisonPower>(), HoverTipFactory.FromPower<SakePower>()];
 
@@ -179,7 +180,7 @@ public sealed class PresenceLessStep() : ShutenCard(
 }
 
 public sealed class MidnightCup() : ShutenCard(
-    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped
+    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -300,7 +301,7 @@ public sealed class CorrectiveKick() : ShutenCard(
 }
 
 public sealed class MagicLesson() : ShutenCard(
-    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Caster), ICommandTyped
+    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Caster), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -390,7 +391,7 @@ public sealed class GohoSweep() : ShutenCard(
 }
 
 public sealed class VisceraGrip() : ShutenCard(
-    1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Caster)
+    0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy, ShutenStyle.Caster)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<WeakPower>("Weak", 1m), new DynamicVar("Sake", 20)];
@@ -428,11 +429,7 @@ public sealed class GuardDrink() : ShutenCard(
         if (empowered) await SakeBank.Spend(context, Owner.Creature, DynamicVars["SakeCost"].IntValue, this);
     }
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars.Block.UpgradeValueBy(4m);
-        DynamicVars["Bonus"].UpgradeValueBy(2m);
-    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
 public sealed class MountOoeRecipe() : ShutenCard(

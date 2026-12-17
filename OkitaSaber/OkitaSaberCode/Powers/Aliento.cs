@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using OkitaSaber.OkitaSaberCode.Cards.Special;
+using OkitaSaber.OkitaSaberCode.Relics;
 
 namespace OkitaSaber.OkitaSaberCode.Powers;
 
@@ -72,11 +73,17 @@ public static class Aliento
         var alreadyHitZero = HitZero.TryGetValue(creature, out _);
         if (emptied) HitZero.AddOrUpdate(creature, new object());
 
-        if (emptied) await PowerCmd.Remove(power);
-        else await PowerCmd.ModifyAmount(choiceContext, power, -spent, creature, source);
+        if (!emptied)
+        {
+            await PowerCmd.ModifyAmount(choiceContext, power, -spent, creature, source);
+            return;
+        }
+        await PowerCmd.Remove(power);
+        if (creature.Player?.GetRelic<GudagudaPoster>() is { IsMelted: false } poster)
+            await poster.AfterBreathEmptied(choiceContext, source);
 
         // Llegar a 0 cuesta una Tos (cap 1/turno por agotamiento).
-        if (grantTosOnEmpty && emptied && !alreadyHitZero)
+        if (grantTosOnEmpty && !alreadyHitZero)
             await Tos.ShuffleIntoDraw(choiceContext, creature, source);
     }
 

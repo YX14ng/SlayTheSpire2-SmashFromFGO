@@ -12,7 +12,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// <see cref="ProdigySensePower"/> (cada vez que se activa tu umbral de 100★: +10 Carga NP y robá 1)
 /// (up: +20 NP). Engorda el hilo ★→NP. Fija el NpGain del power desde el DynamicVar.
 /// </summary>
-public sealed class ProdigysSense() : OkitaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class ProdigysSense() : OkitaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 10)];
 

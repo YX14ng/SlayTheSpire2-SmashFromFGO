@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/throne_of_beast_vii.png-f73cd7083a1e83c610629
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

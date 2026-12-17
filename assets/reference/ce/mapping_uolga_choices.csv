@@ -1,0 +1,6 @@
+file,assetId,cropX,cropY,cropRect,backgroundAssetId,collectionNo,ceName,reason,previousAssetId
+calculation_block_choice,CAPTURE:vt33RAQp9kE:138.65,,,590 195 800 608,,,FGO U-Olga battle animation at 138.65s,"Barrera de la primera forma después del destello, con Olga visible.",9307380
+calculation_charge_choice,CAPTURE:vt33RAQp9kE:579.50,,,450 65 1325 1007,,,FGO U-Olga battle animation at 579.50s,La opción de NP muestra a Olga reuniendo la esfera azul.,9307380
+decree_block_choice,CAPTURE:vt33RAQp9kE:675.10,,,520 195 800 608,,,FGO U-Olga battle animation at 675.10s,Barrera de la Protectora antes del destello blanco.,9307380
+decree_damage_choice,CAPTURE:vt33RAQp9kE:661.50,,,780 190 800 608,,,FGO U-Olga battle animation at 661.50s,La Protectora dispara a través del círculo rojo.,9307380
+decree_buff_choice,CAPTURE:vt33RAQp9kE:96.50,,,370 185 825 627,,,FGO U-Olga battle animation at 96.50s,Refuerzo de Fuerza y Destreza: U-Olga concentra la esfera estelar; reutiliza la captura oficial ya aprobada sin cambios de imagen.,

@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
 /// <summary>#12 Lluvia Maldita (诅咒之雨) — 2 de Maldición a TODOS + Carga NP 10 (denominación). (up +1/+5)</summary>
-public sealed class CursedRain() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class CursedRain() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -19,7 +19,7 @@ public sealed class CursedRain() : MorganCard(1, CardType.Skill, CardRarity.Comm
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature).ToArray())
         {
             if (!enemy.IsDead)
             {

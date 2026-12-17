@@ -35,7 +35,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Uncommon;
 ///   • up +15 NP ≈ +¼⚡ por pierce (techo §1.bis tasa cruda ×1.25, no se cruza): el escalado se
 ///     gana aguantando golpes a lo largo del combate, nunca de un burst.
 /// </summary>
-public sealed class LindenScar() : SiegfriedCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class LindenScar() : SiegfriedCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     private const int NpPerPierce = 10; // Carga NP por pierce (up 15) — guardada en Amount del power
 

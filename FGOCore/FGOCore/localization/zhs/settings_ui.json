@@ -8,5 +8,10 @@
   "FGOCORE-ANIMATION_SMOOTHING.Disabled": "关闭",
   "FGOCORE-ANIMATION_SMOOTHING.Standard": "标准",
   "FGOCORE-ANIMATION_SMOOTHING.Enhanced": "增强",
-  "FGOCORE-ANIMATION_SMOOTHING.hover.desc": "调整帧间混合和角色的细微移动。增强模式更柔和，但会略微增加绘制开销。更改会对之后创建的角色画面生效。"
+  "FGOCORE-ANIMATION_SMOOTHING.hover.desc": "调整帧间混合和角色的细微移动。增强模式更柔和，但会略微增加绘制开销。更改会对之后创建的角色画面生效。",
+  "FGOCORE-NP_CINEMATICS.title": "宝具演出",
+  "FGOCORE-NP_CINEMATICS.All": "全部显示",
+  "FGOCORE-NP_CINEMATICS.OwnOnly": "联机时仅显示自己的",
+  "FGOCORE-NP_CINEMATICS.Disabled": "关闭",
+  "FGOCORE-NP_CINEMATICS.hover.desc": "选择在自己屏幕上播放的宝具演出。「联机时仅显示自己的」在单人游戏中仍会播放自己的宝具演出。点击、按空格键或 Esc 键，或按手柄的确认键或取消键可跳过。"
 }

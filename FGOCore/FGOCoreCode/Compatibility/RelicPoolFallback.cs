@@ -1,6 +1,6 @@
+using System.Reflection.Emit;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace FGOCore.FGOCoreCode.Compatibility;
 
@@ -18,26 +18,34 @@ internal static class RelicPoolFallback
 {
     private static readonly HashSet<string> LoggedRelicIds = [];
 
-    [HarmonyFinalizer]
-    private static Exception? SupplyFallbackPool(
-        RelicModel __instance,
-        Exception? __exception,
-        ref RelicPoolModel __result)
+    [HarmonyTranspiler]
+    private static IEnumerable<CodeInstruction> SupplyFallbackPool(IEnumerable<CodeInstruction> instructions)
     {
-        // Sólo el First() sin match (reliquia sin pool). Cualquier otra excepción del juego o de
-        // otro mod se propaga intacta (precedente DECISIONS: el guard de BaseLib 3.4.3 suprime
-        // únicamente su excepción exacta).
-        if (__exception is not InvalidOperationException) return __exception;
+        var first = ((Func<IEnumerable<RelicPoolModel>, Func<RelicPoolModel, bool>, RelicPoolModel>)Enumerable.First).Method;
+        var findPool = AccessTools.DeclaredMethod(typeof(RelicPoolFallback), nameof(FindPool));
+        foreach (var instruction in instructions)
+        {
+            if (instruction.Calls(first))
+            {
+                yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(instruction);
+                yield return new CodeInstruction(OpCodes.Call, findPool);
+            }
+            else
+            {
+                yield return instruction;
+            }
+        }
+    }
 
-        // RelicModel.Owner hace AssertMutable() y TIRA CanonicalModelException en el modelo
-        // canónico (hover en la biblioteca, fuera de una run) — mismo guard que usa el juego
-        // en su call site de EnergyIconHelper: consultar Owner sólo si IsMutable.
-        var fallback = (__instance.IsMutable ? __instance.Owner : null)?.Character?.RelicPool
-            ?? ModelDb.AllRelicPools.FirstOrDefault();
-        if (fallback is null) return __exception;
+    private static RelicPoolModel FindPool(IEnumerable<RelicPoolModel> pools, Func<RelicPoolModel, bool> containsRelic, RelicModel relic)
+    {
+        var pool = pools.FirstOrDefault(containsRelic);
+        if (pool != null) return pool;
 
-        __result = fallback;
-        var id = __instance.Id.ToString();
+        // Canonical relics in the compendium have no owner. For a run instance
+        // its character's pool supplies the appropriate energy icon for the tooltip.
+        var fallback = (relic.IsMutable ? relic.Owner : null)?.Character?.RelicPool ?? pools.First();
+        var id = relic.Id.ToString();
         lock (LoggedRelicIds)
         {
             if (LoggedRelicIds.Add(id))
@@ -45,6 +53,6 @@ internal static class RelicPoolFallback
                     $"Relic '{id}' no pertenece a ningún relic pool; usando '{fallback.Id}' para su tooltip.");
         }
 
-        return null;
+        return fallback;
     }
 }

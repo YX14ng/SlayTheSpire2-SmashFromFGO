@@ -15,7 +15,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Rare;
 /// auto-ulti (regla Morgan). Daño directo Unblockable (patrón <see cref="Special.MumyouUnleashed"/>).
 /// up: 12×3 y Vulnerable 4. Glow cuando es pagable.
 /// </summary>
-public sealed class MumyouManual() : OkitaCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), ICommandTyped
+public sealed class MumyouManual() : OkitaCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Quick;
     public bool IsNoblePhantasm => true;
@@ -38,6 +38,7 @@ public sealed class MumyouManual() : OkitaCard(2, CardType.Attack, CardRarity.Ra
         HoverTipFactory.FromPower<CritReadyPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -46,14 +47,14 @@ public sealed class MumyouManual() : OkitaCard(2, CardType.Attack, CardRarity.Ra
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var perHit = (tier - ChargeCost) / 10 * OverchargePerTen;
         var perHitDamage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + perHit);
 
         for (var i = 0; i < Hits; i++)
         {
             if (cardPlay.Target.IsDead) break;
-            VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
+            VfxCmdCompatibility.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
             await CreatureCmdCompatibility.Damage(choiceContext, cardPlay.Target, perHitDamage,
                 ValueProp.Move | ValueProp.Unblockable, Owner.Creature, this, cardPlay);
         }

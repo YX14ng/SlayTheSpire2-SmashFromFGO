@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace MashShielder.MashShielderCode.Cards.Uncommon;
 
 /// <summary>Doctrina del Muro — Power: the first Block card each turn charges the NP.</summary>
-public sealed class WallDoctrine() : MashShielderCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class WallDoctrine() : MashShielderCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WallDoctrinePower>("WallDoctrine", 10m)];
 

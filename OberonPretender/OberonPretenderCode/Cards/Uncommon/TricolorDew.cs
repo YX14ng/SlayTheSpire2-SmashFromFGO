@@ -15,7 +15,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// extra (<see cref="ItemConstructionPower.ExtraDebuffStacks"/>); si su <see cref="ItemConstructionPower.RefundsCharge"/>
 /// está encendido, devuelve +5 NP por cada uno de los dos debuffs aplicados.
 /// </summary>
-public sealed class TricolorDew() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class TricolorDew() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

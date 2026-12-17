@@ -6,7 +6,6 @@ $ErrorActionPreference = 'Stop'
 $cache = Join-Path $Root 'assets\reference\ce\art'
 $mod = Join-Path $Root 'ShutenDouji\ShutenDouji'
 $charui = Join-Path $mod 'images\charui'
-$character = Join-Path $mod 'character'
 $selectSource = Join-Path $cache 'chara_602100b_2.png'
 $faceSource = Join-Path $cache 'command_602100.png'
 
@@ -19,7 +18,6 @@ if (-not (Test-Path $faceSource)) {
 
 New-Item -ItemType Directory -Force $charui | Out-Null
 Copy-Item $selectSource (Join-Path $charui 'char_select_char_name.png') -Force
-Copy-Item $selectSource (Join-Path $character 'select_bg_shuten.png') -Force
 
 $source = New-Object System.Drawing.Bitmap($selectSource)
 $gray = New-Object System.Drawing.Bitmap($source.Width, $source.Height)

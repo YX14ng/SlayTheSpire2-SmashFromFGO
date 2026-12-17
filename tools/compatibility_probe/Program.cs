@@ -4,11 +4,14 @@ using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
+using System.Text.Json;
 
-if (args.Length < 4 || args[0] is not ("main" or "beta") || args[1] is not ("main" or "beta"))
+if (args.Length < 4 || args[0] is not ("main" or "beta") ||
+    args[1] is not ("main" or "beta"))
 {
     Console.Error.WriteLine(
-        "Usage: CompatibilityProbe <runtime-branch> <build-branch> <game-assembly-dir> <FGOCore.dll> [artifact.dll ...]");
+        "Usage: CompatibilityProbe <runtime-branch> <build-branch> <game-assembly-dir> <FGOCore.dll> [artifact.dll ...]\n" +
+        "Branches: main, beta (versions pinned in Sts2Compatibility.props).");
     return 2;
 }
 
@@ -17,6 +20,32 @@ var buildBranch = args[1];
 var gameAssemblyDir = Path.GetFullPath(args[2]);
 var corePath = Path.GetFullPath(args[3]);
 var artifactPaths = args.Skip(4).Select(Path.GetFullPath).ToArray();
+var settings = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>()
+    .ToDictionary(attribute => attribute.Key, attribute => attribute.Value!, StringComparer.Ordinal);
+string Setting(string name) => settings.TryGetValue(name, out var value) && !string.IsNullOrWhiteSpace(value)
+    ? value : throw new InvalidOperationException($"Missing probe build setting {name}; rebuild from Sts2Compatibility.props.");
+var expectedBaseLibVersion = Setting("FgoBaseLibVersion");
+var expectedRitsuVersion = Setting("FgoRitsuLibVersion");
+var expectedRuntimeVersion = Setting(runtimeBranch switch
+{
+    "main" => "FgoMainVersion",
+    _ => "FgoBetaVersion"
+});
+var releaseInfoPath = Path.GetFullPath(Path.Combine(gameAssemblyDir, "..", "release_info.json"));
+if (!File.Exists(releaseInfoPath))
+{
+    Console.Error.WriteLine($"Cannot verify {runtimeBranch} {expectedRuntimeVersion}: {releaseInfoPath} is missing.");
+    return 2;
+}
+using (var releaseInfo = JsonDocument.Parse(File.ReadAllText(releaseInfoPath)))
+{
+    var actualVersion = releaseInfo.RootElement.GetProperty("version").GetString()?.TrimStart('v');
+    if (actualVersion != expectedRuntimeVersion)
+    {
+        Console.Error.WriteLine($"Runtime fixture mismatch: {runtimeBranch} requires {expectedRuntimeVersion}, found {actualVersion}.");
+        return 2;
+    }
+}
 var explicitSearchDirectories = artifactPaths
     .Select(path => Path.GetDirectoryName(path)!)
     .Prepend(Path.GetDirectoryName(corePath)!)
@@ -37,26 +66,30 @@ var userProfile = Environment.GetEnvironmentVariable("USERPROFILE")
                   ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 var nugetRoot = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
                 ?? Path.Combine(userProfile, ".nuget", "packages");
-var baseLibPackageRoot = Path.Combine(nugetRoot, "alchyr.sts2.baselib");
-if (Directory.Exists(baseLibPackageRoot))
-{
-    explicitSearchDirectories.AddRange(Directory.EnumerateDirectories(baseLibPackageRoot, "*", SearchOption.TopDirectoryOnly)
-        .Select(versionDirectory => Path.Combine(versionDirectory, "lib", "net9.0"))
-        .Where(directory => File.Exists(Path.Combine(directory, "BaseLib.dll")))
-        .OrderByDescending(directory => directory, StringComparer.OrdinalIgnoreCase));
-}
+var baseLibPackageDirectory = Path.Combine(nugetRoot, "alchyr.sts2.baselib", expectedBaseLibVersion, "lib", "net9.0");
+explicitSearchDirectories.Add(baseLibPackageDirectory);
 
-const string expectedRitsuVersion = "0.5.10";
-var ritsuPackageName = runtimeBranch == "main"
-    ? "sts2.ritsulib.compat.0.107.1"
-    : "sts2.ritsulib";
-var ritsuPackageRoot = Path.Combine(nugetRoot, ritsuPackageName, expectedRitsuVersion);
-var ritsuAssemblyDirectory = Path.Combine(ritsuPackageRoot, "lib", "net9.0");
-if (!File.Exists(Path.Combine(ritsuAssemblyDirectory, "STS2-RitsuLib.dll")))
+var ritsuPackageName = (runtimeBranch switch
 {
-    Console.Error.WriteLine(
-        $"RitsuLib {expectedRitsuVersion} for {runtimeBranch} was not found at {ritsuAssemblyDirectory}");
-    return 2;
+    "beta" => Setting("FgoRitsuBetaPackage"),
+    _ => Setting("FgoRitsuMainPackage")
+}).ToLowerInvariant();
+var ritsuPackageRoot = Path.Combine(nugetRoot, ritsuPackageName, expectedRitsuVersion);
+var configuredRitsuRuntime = Environment.GetEnvironmentVariable("FGO_RITSULIB_RUNTIME_DIR");
+var ritsuAssemblyDirectory = string.IsNullOrWhiteSpace(configuredRitsuRuntime)
+    ? Path.Combine(ritsuPackageRoot, "lib", "net9.0")
+    : Path.GetFullPath(configuredRitsuRuntime);
+var ritsuAssemblyNames = new[]
+{
+    "STS2-RitsuLib", "STS2-RitsuLib.Runtime", "STS2-RitsuLib.Shared", "STS2-RitsuLib.Ui", "STS2-RitsuLib.Settings"
+};
+foreach (var assemblyName in ritsuAssemblyNames)
+{
+    if (!File.Exists(Path.Combine(ritsuAssemblyDirectory, assemblyName + ".dll")))
+    {
+        Console.Error.WriteLine($"RitsuLib {expectedRitsuVersion} for {runtimeBranch}: {assemblyName}.dll is missing from {ritsuAssemblyDirectory}.");
+        return 2;
+    }
 }
 explicitSearchDirectories.Insert(0, ritsuAssemblyDirectory);
 
@@ -79,19 +112,25 @@ AssemblyLoadContext.Default.Resolving += (_, assemblyName) =>
     return fallback == null ? null : AssemblyLoadContext.Default.LoadFromAssemblyPath(fallback);
 };
 
-var baseLibPath = baseLibRuntimeOverride ?? searchDirectories
-    .Select(directory => Path.Combine(directory, "BaseLib.dll"))
-    .FirstOrDefault(File.Exists);
-if (baseLibPath is null)
+var baseLibPath = baseLibRuntimeOverride ?? Path.Combine(baseLibPackageDirectory, "BaseLib.dll");
+if (!File.Exists(baseLibPath))
 {
     Console.Error.WriteLine(
-        $"BaseLib.dll was not found in the compatibility probe search paths: {string.Join("; ", searchDirectories)}");
+        $"BaseLib {expectedBaseLibVersion} was not found at {baseLibPath}.");
     return 2;
 }
 
 var baseLib = AssemblyLoadContext.Default.LoadFromAssemblyPath(baseLibPath);
-var ritsuLibPath = Path.Combine(ritsuAssemblyDirectory, "STS2-RitsuLib.dll");
-var ritsuLib = AssemblyLoadContext.Default.LoadFromAssemblyPath(ritsuLibPath);
+var ritsuAssemblies = ritsuAssemblyNames.Select(name => AssemblyLoadContext.Default.LoadFromAssemblyPath(
+    Path.Combine(ritsuAssemblyDirectory, name + ".dll"))).ToArray();
+var ritsuLib = ritsuAssemblies[0];
+foreach (var assembly in ritsuAssemblies)
+{
+    var expectedPath = Path.Combine(ritsuAssemblyDirectory, assembly.GetName().Name + ".dll");
+    if (!string.Equals(assembly.Location, expectedPath, StringComparison.OrdinalIgnoreCase))
+        throw new InvalidOperationException($"RitsuLib runtime was preloaded from {assembly.Location}, expected {expectedPath}.");
+}
+Console.WriteLine($"Runtime fixture: {runtimeBranch} {expectedRuntimeVersion}; BaseLib: {baseLibPath}; RitsuLib: {ritsuAssemblyDirectory}");
 
 try
 {
@@ -102,6 +141,12 @@ try
 
     static Type RequireType(Assembly assembly, string name) =>
         assembly.GetType(name, throwOnError: true)!;
+
+    // Public contracts can be forwarded by the facade or live in one of the split assemblies.
+    Type RequireRitsuType(string name) => ritsuAssemblies
+        .Select(assembly => assembly.GetType(name, throwOnError: false))
+        .FirstOrDefault(type => type is not null)
+        ?? throw new TypeLoadException($"RitsuLib contract {name} was not found in the selected runtime.");
 
     static MethodInfo RequireDeclaredMethod(Type type, string name, params Type[] parameters) =>
         type.GetMethod(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly,
@@ -132,11 +177,15 @@ try
         return null;
     }
 
-    static bool IsRuntimeContractAssembly(string? assemblyName) =>
-        assemblyName is not null && assemblyName.ToUpperInvariant() is
-            "STS2" or "BASELIB" or "STS2-RITSULIB" or "FGOCORE" or "0HARMONY" or "GODOTSHARP";
+    static bool IsRitsuAssembly(string? assemblyName) =>
+        string.Equals(assemblyName, "STS2-RitsuLib", StringComparison.OrdinalIgnoreCase) ||
+        assemblyName?.StartsWith("STS2-RitsuLib.", StringComparison.OrdinalIgnoreCase) == true;
 
-    static (int Types, int Members) ValidateRuntimeReferences(
+    static bool IsRuntimeContractAssembly(string? assemblyName) => IsRitsuAssembly(assemblyName) ||
+        (assemblyName is not null && assemblyName.ToUpperInvariant() is
+            "STS2" or "BASELIB" or "FGOCORE" or "0HARMONY" or "GODOTSHARP");
+
+    static (int Types, int Members, int ForwardedRitsuTypes) ValidateRuntimeReferences(
         string artifactPath,
         Module module,
         string runtime)
@@ -146,6 +195,7 @@ try
         var metadata = pe.GetMetadataReader();
         var resolvedTypes = 0;
         var resolvedMembers = 0;
+        var forwardedRitsuTypes = 0;
 
         foreach (var handle in metadata.TypeReferences)
         {
@@ -156,10 +206,15 @@ try
             var token = MetadataTokens.GetToken(handle);
             try
             {
-                if (module.ResolveType(token) is null)
+                var resolvedType = module.ResolveType(token);
+                if (resolvedType is null)
                 {
                     throw new TypeLoadException($"Metadata token 0x{token:X8} did not resolve.");
                 }
+
+                if (IsRitsuAssembly(assemblyName) &&
+                    !string.Equals(resolvedType.Assembly.GetName().Name, assemblyName, StringComparison.OrdinalIgnoreCase))
+                    forwardedRitsuTypes++;
 
                 resolvedTypes++;
             }
@@ -202,7 +257,7 @@ try
             }
         }
 
-        return (resolvedTypes, resolvedMembers);
+        return (resolvedTypes, resolvedMembers, forwardedRitsuTypes);
     }
 
     static IEnumerable<CustomAttributeData> HarmonyPatchAttributes(MemberInfo member) =>
@@ -280,7 +335,7 @@ try
         {
             return declaringType.TypeInitializer;
         }
-        if (methodType != "Normal" || string.IsNullOrEmpty(methodName)) return null;
+        if (methodType is not ("Normal" or "Async") || string.IsNullOrEmpty(methodName)) return null;
 
         var methods = declaringType.GetMethods(declared).Where(method => method.Name == methodName);
         if (argumentTypes is not null)
@@ -289,7 +344,11 @@ try
                 .Select(parameter => parameter.ParameterType)
                 .SequenceEqual(argumentTypes));
         }
-        return methods.SingleOrDefault();
+        var method = methods.SingleOrDefault();
+        return methodType == "Async"
+            ? method?.GetCustomAttribute<AsyncStateMachineAttribute>()?.StateMachineType
+                .GetMethod(nameof(IAsyncStateMachine.MoveNext), declared)
+            : method;
     }
 
     static int ValidateHarmonyTargets(Assembly artifact, string runtime)
@@ -360,8 +419,8 @@ try
     var customTypeTextCard = RequireType(baseLib, "BaseLib.Abstracts.ICustomTypeTextCard");
     var customCardPoolModel = RequireType(baseLib, "BaseLib.Abstracts.CustomCardPoolModel");
     var transcendenceCard = RequireType(baseLib, "BaseLib.Abstracts.ITranscendenceCard");
-    var colorfulPhilosophersPool = RequireType(
-        ritsuLib, "STS2RitsuLib.Scaffolding.Characters.IModColorfulPhilosophersCardPool");
+    var colorfulPhilosophersPool = RequireRitsuType(
+        "STS2RitsuLib.Scaffolding.Characters.IModColorfulPhilosophersCardPool");
     var commandTyped = RequireType(core, "FGOCore.FGOCoreCode.CardTypes.ICommandTyped");
     Assert(customTypeTextCard.IsAssignableFrom(commandTyped),
         "ICommandTyped must expose BaseLib's custom card-type plaque API.");
@@ -382,7 +441,7 @@ try
             method.GetGenericArguments().Length == 5 &&
             method.GetParameters().Select(parameter => parameter.ParameterType).SequenceEqual([typeof(string), typeof(string)])),
         "FgoRitsuIntegration must expose the combined Orobas/Archaic Tooth registration overload.");
-    var ritsuContentRegistry = RequireType(ritsuLib, "STS2RitsuLib.Content.ModContentRegistry");
+    var ritsuContentRegistry = RequireRitsuType("STS2RitsuLib.Content.ModContentRegistry");
     var getQualifiedCardTagId = RequirePublicStaticMethod(
         ritsuContentRegistry, "GetQualifiedCardTagId", typeof(string), typeof(string));
     var getQualifiedModelCapabilityId = RequirePublicStaticMethod(
@@ -405,8 +464,8 @@ try
     }
 
     var secondaryResources = RequireType(core, "FGOCore.FGOCoreCode.Ritsu.FgoSecondaryResources");
-    var secondaryResourceRegistry = RequireType(
-        ritsuLib, "STS2RitsuLib.Combat.SecondaryResources.ModSecondaryResourceRegistry");
+    var secondaryResourceRegistry = RequireRitsuType(
+        "STS2RitsuLib.Combat.SecondaryResources.ModSecondaryResourceRegistry");
     var getSecondaryResourceId = RequirePublicStaticMethod(
         secondaryResourceRegistry, "GetResourceId", typeof(string), typeof(string));
     var expectedSecondaryResourceIds = new Dictionary<string, string>
@@ -439,14 +498,9 @@ try
     var supportsCardPlay = (bool)compatibilityType
         .GetProperty("SupportsCardPlayDamageContext", BindingFlags.Static | BindingFlags.Public)!
         .GetValue(null)!;
-    Assert(supportsCardPlay == (runtimeBranch == "beta"),
+    Assert(supportsCardPlay,
         $"Runtime branch detection mismatch: expected {runtimeBranch}, CardPlay support={supportsCardPlay}.");
 
-    // CardCmd.Exhaust cambio su retorno (Task -> Task<CardPileAddResult?>) en BETA 0.111.0 sin tocar
-    // los parametros. Correr el ctor estatico fuerza la resolucion del puente: si la sobrecarga no
-    // existe en este runtime, RequireExhaust lanza y el probe falla acá en vez de al jugar la carta.
-    // No se compara contra runtimeBranch porque la referencia BETA de .compat puede ser anterior a
-    // 0.111.0; lo que se exige es que el puente ligue, no contra que rama ligo.
     var cardCmdCompatibility = RequireType(core, "FGOCore.FGOCoreCode.Compatibility.CardCmdCompatibility");
     RuntimeHelpers.RunClassConstructor(cardCmdCompatibility.TypeHandle);
     var supportsExhaustResult = (bool)cardCmdCompatibility
@@ -467,6 +521,134 @@ try
     var abstractModel = RequireType(game, "MegaCrit.Sts2.Core.Models.AbstractModel");
     var power = RequireType(core, "FGOCore.FGOCoreCode.FGOCorePower");
     var hooks = RequireType(core, "FGOCore.FGOCoreCode.Compatibility.IFgoDamageHooks");
+
+    // Invoke the selected production prefix. Only Type/Rarity are needed; avoiding card
+    // constructors keeps these selection checks independent of Godot and ModelDb setup.
+    var merchantHardening = RequireType(core, "FGOCore.FGOCoreCode.MerchantCardTypeHardening");
+    const BindingFlags hiddenStatic = BindingFlags.Static | BindingFlags.NonPublic;
+    var hpBridge = RequireType(core, "FGOCore.FGOCoreCode.Compatibility.HpLossCompatibility");
+    var previewTiming = game.GetType("MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming");
+    var bridgeActive = (bool)hpBridge.GetMethod("Prepare", hiddenStatic)!.Invoke(null, null)!;
+    Assert(bridgeActive == (previewTiming != null), "HP loss dispatch must match the runtime preview contract.");
+    if (previewTiming != null)
+        Assert(previewTiming.GetEnumUnderlyingType() == typeof(int) && (int)Enum.Parse(previewTiming, "None") == 0,
+            "Only DamagePreviewTiming.None denotes a real hit.");
+    var hpPhases = new[] { "BeforeOsty", "BeforeOstyLate", "AfterOstyLate" };
+    var hpModifiers = new Dictionary<string, Type>();
+    foreach (var phase in hpPhases)
+    {
+        var method = "ModifyHpLost" + phase;
+        var expected = new List<Type> { creature, typeof(decimal), valueProp, creature, cardModel };
+        if (previewTiming != null) expected.Add(previewTiming);
+        var hook = abstractModel.GetMethod(method, expected.ToArray());
+        Assert(hook?.ReturnType == typeof(decimal) && hook.IsVirtual, $"Unexpected {method} signature.");
+        hpModifiers.Add(method, RequireType(core, "FGOCore.FGOCoreCode.Compatibility.I" + phase));
+    }
+    var qpBlitzPatch = RequireType(core, "FGOCore.FGOCoreCode.Memes.InsufficientQpBlitzEligibility");
+    var hasBlitz = Enum.IsDefined(RequireType(game, "MegaCrit.Sts2.Core.Runs.GameMode"), "Blitz");
+    Assert((bool)qpBlitzPatch.GetMethod("Prepare", hiddenStatic)!.Invoke(null, null)! == hasBlitz,
+        "The QP eligibility patch must be enabled exactly on runtimes with Blitz.");
+    if (hasBlitz)
+    {
+        var blitzGetter = cardModel.GetProperty("IsAllowedInBlitz")?.GetMethod;
+        Assert(blitzGetter?.ReturnType == typeof(bool) && blitzGetter ==
+            (MethodBase?)qpBlitzPatch.GetMethod("TargetMethod", hiddenStatic)!.Invoke(null, null),
+            "QP must use the runtime's native Blitz eligibility getter.");
+    }
+    var merchantPatches = merchantHardening.GetNestedTypes(BindingFlags.NonPublic)
+        .Where(type => type.GetMethod("Prepare", hiddenStatic) is not null).ToArray();
+    var activeMerchantPatches = merchantPatches.Where(type =>
+        (bool)type.GetMethod("Prepare", hiddenStatic)!.Invoke(null, null)!).ToArray();
+    Assert(activeMerchantPatches.Length == 1, "Exactly one merchant signature patch must be active.");
+    var merchantPrefix = activeMerchantPatches[0].GetMethod("Prefix", hiddenStatic)!;
+    var merchantTarget = (MethodBase)activeMerchantPatches[0].GetMethod("TargetMethod", hiddenStatic)!
+        .Invoke(null, null)!;
+    var merchantHasBlacklist = merchantTarget.GetParameters().Any(parameter => parameter.Name == "blacklist");
+    Assert(merchantPrefix.GetParameters().Length == (merchantHasBlacklist ? 3 : 2),
+        "Merchant prefix must match the selected runtime's blacklist contract.");
+    var cardType = RequireType(game, "MegaCrit.Sts2.Core.Entities.Cards.CardType");
+    var cardRarity = RequireType(game, "MegaCrit.Sts2.Core.Entities.Cards.CardRarity");
+    var cardTypeField = cardModel.GetField("<Type>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!;
+    var cardRarityField = cardModel.GetField("<Rarity>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!;
+    object MerchantCard(string type, string rarity = "Common")
+    {
+        var card = RuntimeHelpers.GetUninitializedObject(RequireType(game, "MegaCrit.Sts2.Core.Models.Cards.StrikeIronclad"));
+        cardTypeField.SetValue(card, Enum.Parse(cardType, type));
+        cardRarityField.SetValue(card, Enum.Parse(cardRarity, rarity));
+        return card;
+    }
+    Array MerchantCards(object[] cards)
+    {
+        var array = Array.CreateInstance(cardModel, cards.Length);
+        for (var index = 0; index < cards.Length; index++) array.SetValue(cards[index], index);
+        return array;
+    }
+    var merchantChecks = 0;
+    void CheckMerchant(object[] options, object[] blacklist, string requested, string expected)
+    {
+        object?[] prefixArgs = merchantHasBlacklist
+            ? [MerchantCards(options), MerchantCards(blacklist), Enum.Parse(cardType, requested)]
+            : [MerchantCards(options), Enum.Parse(cardType, requested)];
+        merchantPrefix.Invoke(null, prefixArgs);
+        Assert(prefixArgs[^1]!.ToString() == expected,
+            $"Merchant type fallback: requested {requested}, expected {expected}, got {prefixArgs[^1]}.");
+        merchantChecks++;
+    }
+    var attackOne = MerchantCard("Attack");
+    var attackTwo = MerchantCard("Attack");
+    var skillCard = MerchantCard("Skill");
+    var basicPower = MerchantCard("Power", "Basic");
+    CheckMerchant([attackOne, attackTwo, skillCard], [], "Power", "Attack");
+    CheckMerchant([attackOne, attackTwo, skillCard], [], "Skill", "Skill");
+    CheckMerchant([basicPower, skillCard], [], "Power", "Skill");
+    CheckMerchant([], [], "Power", "Power");
+    if (merchantHasBlacklist)
+    {
+        CheckMerchant([attackOne, attackTwo, skillCard], [attackOne, attackTwo], "Attack", "Skill");
+        CheckMerchant([attackOne, skillCard], [attackOne, skillCard], "Power", "Power");
+    }
+
+    var vfxCompatibility = RequireType(core, "FGOCore.FGOCoreCode.Compatibility.VfxCmdCompatibility");
+    RuntimeHelpers.RunClassConstructor(vfxCompatibility.TypeHandle);
+    Assert(RequirePublicStaticMethod(vfxCompatibility, "PlayOnCreatureCenter", creature, typeof(string))
+            .ReturnType == typeof(void),
+        "VfxCmdCompatibility must bind the current runtime without exposing its optional-argument ABI.");
+    Assert(RequirePublicStaticMethod(compatibilityType, "LoseMaxHp", choiceContext, creature, typeof(decimal), cardModel)
+            .ReturnType == typeof(Task),
+        "CreatureCmdCompatibility.LoseMaxHp must preserve source attribution across runtimes.");
+
+    var runRules = RequireType(core, "FGOCore.FGOCoreCode.Compatibility.RunRulesCompatibility");
+    var serializableRun = RequireType(game, "MegaCrit.Sts2.Core.Saves.SerializableRun");
+    var gameMode = RequireType(game, "MegaCrit.Sts2.Core.Runs.GameMode");
+    var isCustomGame = RequirePublicStaticMethod(runRules, "IsCustomGame", serializableRun);
+    var customProperty = serializableRun.GetProperty("IsCustomGame");
+    var modeProperty = serializableRun.GetProperty("GameMode")!;
+    var runRulesChecks = 0;
+    foreach (var mode in Enum.GetValues(gameMode))
+    {
+        foreach (var custom in customProperty is null ? new[] { false } : new[] { false, true })
+        {
+            var run = Activator.CreateInstance(serializableRun)!;
+            modeProperty.SetValue(run, mode);
+            customProperty?.SetValue(run, custom);
+            var expectedCustom = customProperty is null ? mode.ToString() == "Custom" : custom;
+            Assert((bool)isCustomGame.Invoke(null, [run])! == expectedCustom,
+                $"Custom-run detection mismatch for {mode}, IsCustomGame={custom}.");
+            runRulesChecks++;
+        }
+    }
+
+    var eventEligibility = RequireType(core, "FGOCore.FGOCoreCode.Compatibility.EventRelicEligibility");
+    var eligibilityPostfix = eventEligibility.GetMethod("Postfix", BindingFlags.Static | BindingFlags.NonPublic)
+        ?? throw new MissingMethodException(eventEligibility.FullName, "Postfix");
+    var limitBreaker = RequireType(core, "FGOCore.FGOCoreCode.ILimitBreaker");
+    var vanillaRelic = RuntimeHelpers.GetUninitializedObject(RequireType(game, "MegaCrit.Sts2.Core.Models.Relics.Anchor"));
+    foreach (var allowed in new[] { false, true })
+    {
+        object?[] eligibilityArgs = [vanillaRelic, allowed];
+        eligibilityPostfix.Invoke(null, eligibilityArgs);
+        Assert((bool)eligibilityArgs[1]! == allowed, "EventRelicEligibility must preserve vanilla eligibility.");
+    }
 
     Assert(hooks.GetMethods().Length == 3, "IFgoDamageHooks must expose exactly three damage modifiers.");
     Assert(hooks.GetMethods().All(method => method.GetParameters().Last().ParameterType == cardPlay),
@@ -524,13 +706,9 @@ try
     Assert(npCharge.GetEvent("GaugeFilledWithContext")?.EventHandlerType == contextualFilledType,
         "NpCharge contextual GaugeFilled event is missing.");
 
-    var additiveParameters = buildBranch == "beta"
-        ? new[] { creature, typeof(decimal), valueProp, creature, cardModel, cardPlay }
-        : new[] { creature, typeof(decimal), valueProp, creature, cardModel };
+    var additiveParameters = new[] { creature, typeof(decimal), valueProp, creature, cardModel, cardPlay };
     var multiplicativeParameters = additiveParameters;
-    var capParameters = buildBranch == "beta"
-        ? new[] { creature, valueProp, creature, cardModel, cardPlay }
-        : new[] { creature, valueProp, creature, cardModel };
+    var capParameters = new[] { creature, valueProp, creature, cardModel, cardPlay };
 
     foreach (var (name, parameters) in new[]
              {
@@ -540,23 +718,8 @@ try
              })
     {
         var method = RequireDeclaredMethod(power, name, parameters);
-        if (runtimeBranch == buildBranch)
-        {
-            Assert(method.GetBaseDefinition().DeclaringType == abstractModel,
-                $"{name} is not a native override for the {runtimeBranch} runtime.");
-        }
-    }
-
-    var bridgeType = RequireType(core,
-        "FGOCore.FGOCoreCode.Compatibility.LegacyDamageHookCompatibility");
-    foreach (var nestedName in new[] { "Additive", "Multiplicative", "Cap" })
-    {
-        var nested = bridgeType.GetNestedType(nestedName, BindingFlags.NonPublic)!;
-        var prepare = nested.GetMethod("Prepare", BindingFlags.Static | BindingFlags.NonPublic)!;
-        var bridgeEnabled = (bool)prepare.Invoke(null, null)!;
-        var expectedBridge = runtimeBranch == "beta" && buildBranch == "main";
-        Assert(bridgeEnabled == expectedBridge,
-            $"{nestedName} bridge state mismatch: expected {expectedBridge}, actual {bridgeEnabled}.");
+        Assert(method.GetBaseDefinition().DeclaringType == abstractModel,
+            $"{name} is not a native override for the {runtimeBranch} runtime.");
     }
 
     var auditedArtifacts = artifactPaths.Prepend(corePath).ToArray();
@@ -647,6 +810,16 @@ try
     var resolvedRuntimeTypes = 0;
     var resolvedRuntimeMembers = 0;
     var resolvedHarmonyTargets = 0;
+    var npDependentCard = RequireType(core, "FGOCore.FGOCoreCode.Np.INpDependentCard");
+    foreach (var name in new[] { "Kaleidoscope", "PrismaCosmos", "FormalCraft", "ImaginaryElement", "GoldenApple", "BlackKeys" })
+    {
+        var card = RequireType(core, $"FGOCore.FGOCoreCode.Memes.{name}");
+        Assert(npDependentCard.IsAssignableFrom(card) == (name is not ("GoldenApple" or "BlackKeys")),
+            $"Incorrect NP requirement on shared card {name}.");
+    }
+    var forwardedRitsuTypes = 0;
+    var checkedEventRelics = 0;
+    var directRitsuAssemblies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     foreach (var artifactPath in auditedArtifacts)
     {
         if (!File.Exists(artifactPath))
@@ -657,9 +830,44 @@ try
         var artifact = string.Equals(artifactPath, corePath, StringComparison.OrdinalIgnoreCase)
             ? core
             : AssemblyLoadContext.Default.LoadFromAssemblyPath(artifactPath);
-        Assert(artifact.GetReferencedAssemblies().Any(reference =>
-                string.Equals(reference.Name, "STS2-RitsuLib", StringComparison.OrdinalIgnoreCase)),
+        foreach (var type in artifact.GetTypes().Where(t => !t.IsAbstract && abstractModel.IsAssignableFrom(t)))
+        foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+        {
+            if (!hpModifiers.TryGetValue(method.Name, out var contract) || method.GetParameters().Length != 5) continue;
+            Assert(contract.IsAssignableFrom(type), $"{type.FullName}.{method.Name} would be ignored on BETA.");
+            if (!bridgeActive)
+                Assert(method.GetBaseDefinition().DeclaringType == abstractModel,
+                    $"{type.FullName}.{method.Name} would be ignored on MAIN.");
+        }
+        if (artifact.GetName().Name == "MashShielder")
+        {
+            var cover = RequireType(artifact, "MashShielder.MashShielderCode.Powers.CoverDamage");
+            RuntimeHelpers.RunClassConstructor(cover.TypeHandle);
+            var nativeDamage = cover.GetField("NativeDamage", BindingFlags.NonPublic | BindingFlags.Static)
+                ?? throw new MissingFieldException(cover.FullName, "NativeDamage");
+            var damageHookType = RequireType(game, "MegaCrit.Sts2.Core.Hooks.ModifyDamageHookType");
+            var usesNativeCap = RequireType(game, "MegaCrit.Sts2.Core.Commands.CreatureCmd").GetMethod("Damage",
+                [choiceContext, typeof(IEnumerable<>).MakeGenericType(creature), typeof(decimal),
+                 valueProp, creature, cardModel, cardPlay, damageHookType]) != null;
+            Assert((nativeDamage.GetValue(null) is Delegate) == usesNativeCap,
+                "Mash's Cover must bind the native capped damage overload when available.");
+        }
+        foreach (var marker in artifact.GetTypes().Where(t => t.IsInterface && t.Name.EndsWith("NpCard", StringComparison.Ordinal)))
+            Assert(npDependentCard.IsAssignableFrom(marker), $"{marker.FullName} must declare its NP requirement.");
+        Assert(artifact.GetReferencedAssemblies().Any(reference => IsRitsuAssembly(reference.Name)),
             $"{Path.GetFileName(artifactPath)} must directly require RitsuLib.");
+        directRitsuAssemblies.UnionWith(artifact.GetReferencedAssemblies()
+            .Where(reference => IsRitsuAssembly(reference.Name)).Select(reference => reference.Name!));
+        foreach (var grail in artifact.GetTypes().Where(type => !type.IsAbstract && limitBreaker.IsAssignableFrom(type)))
+        {
+            var instance = RuntimeHelpers.GetUninitializedObject(grail);
+            Assert(grail.GetProperty("Rarity")!.GetValue(instance)!.ToString() == "Event",
+                $"{grail.FullName} must be an event relic.");
+            object?[] eligibilityArgs = [instance, true];
+            eligibilityPostfix.Invoke(null, eligibilityArgs);
+            Assert(!(bool)eligibilityArgs[1]!, $"{grail.FullName} must be excluded from random relic rolls.");
+            checkedEventRelics++;
+        }
 
         if (starterUpgradeTypes.TryGetValue(artifact.GetName().Name ?? string.Empty, out var upgradeTypes))
         {
@@ -715,10 +923,55 @@ try
                 $"{transcendence.FullName} is not a valid card model type.");
         }
 
+        if (string.Equals(artifact.GetName().Name, "UOlgaMarieBeast", StringComparison.OrdinalIgnoreCase))
+        {
+            // Resolve the exact Hook.ModifyDamage overload in MAIN, MAIN→BETA and BETA→BETA.
+            // A source allowlist alone would miss a delegate/signature mismatch until a choice opens.
+            var preview = RequireType(artifact,
+                "UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special.OlgaChoicePreview");
+            RuntimeHelpers.RunClassConstructor(preview.TypeHandle);
+            Assert(preview.GetField("DamageInvoker", BindingFlags.Static | BindingFlags.NonPublic)
+                    ?.GetValue(null) is Delegate,
+                "OlgaChoicePreview must bind its damage preview delegate on this runtime.");
+            Assert(RequirePublicStaticMethod(preview, "Damage", cardModel, cardPlay, creature, typeof(decimal))
+                    .ReturnType == typeof(decimal),
+                "OlgaChoicePreview.Damage must preserve the original card/play/target context.");
+            Assert(RequirePublicStaticMethod(preview, "Block", cardModel, cardPlay, typeof(decimal))
+                    .ReturnType == typeof(decimal),
+                "OlgaChoicePreview.Block must preserve the original card/play context.");
+
+            var upgrader = RequireType(artifact,
+                "UOlgaMarieBeast.UOlgaMarieBeastCode.Compatibility.CardUpgraderCompatibility");
+            Assert(!artifact.GetReferencedAssemblies().Any(a => a.Name == "cardupgrader"),
+                "Card Upgrader must remain an optional runtime integration.");
+            Assert(RequireType(game, "MegaCrit.Sts2.Core.Modding.ModManager")
+                    .GetEvent("OnModDetected", BindingFlags.Static | BindingFlags.Public) != null,
+                "Card Upgrader integration requires the completed-mod-load event.");
+            var upgrade = cardModel.GetMethod("UpgradeInternal", BindingFlags.Instance | BindingFlags.Public);
+            var upgradeParams = upgrade?.GetParameters();
+            Assert(upgradeParams is [] || (upgradeParams is [{ ParameterType: var flag, IsOptional: true }] && flag == typeof(bool)),
+                "Card Upgrader upgrade ordering target is missing.");
+            var foreignPath = Environment.GetEnvironmentVariable("FGO_CARD_UPGRADER_DLL");
+            if (!string.IsNullOrWhiteSpace(foreignPath))
+            {
+                var foreign = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(foreignPath));
+                var api = upgrader.GetNestedType("Api", BindingFlags.NonPublic)
+                    ?? throw new MissingMemberException(upgrader.FullName, "Api");
+                // Production binder validates every method, property, field and supported version.
+                // It neither runs the foreign initializer nor installs patches/telemetry.
+                _ = Activator.CreateInstance(api, BindingFlags.Instance | BindingFlags.NonPublic,
+                    binder: null, args: [foreign], culture: null);
+                Console.WriteLine($"Card Upgrader optional ABI OK: {foreign.Location}");
+            }
+            else
+                Console.WriteLine("Card Upgrader optional ABI skipped: FGO_CARD_UPGRADER_DLL is not set.");
+        }
+
         var resolvedReferences = ValidateRuntimeReferences(
             artifactPath, artifact.ManifestModule, runtimeBranch);
         resolvedRuntimeTypes += resolvedReferences.Types;
         resolvedRuntimeMembers += resolvedReferences.Members;
+        forwardedRitsuTypes += resolvedReferences.ForwardedRitsuTypes;
         resolvedHarmonyTargets += ValidateHarmonyTargets(artifact, runtimeBranch);
     }
 
@@ -728,7 +981,9 @@ try
         $"artifacts={auditedArtifacts.Length}, runtime types={resolvedRuntimeTypes}, " +
         $"runtime members={resolvedRuntimeMembers}, Harmony targets={resolvedHarmonyTargets}, " +
         $"BaseLib={baseLib.GetName().Version}, RitsuLib={ritsuLib.GetName().Version}, " +
-        $"direct RitsuLib references={auditedArtifacts.Length}");
+        $"direct RitsuLib references={auditedArtifacts.Length} [{string.Join(", ", directRitsuAssemblies.Order())}], " +
+        $"forwarded RitsuLib types={forwardedRitsuTypes}, custom-run cases={runRulesChecks}, " +
+        $"event-only relics={checkedEventRelics}, merchant-prefix cases={merchantChecks}");
     return 0;
 }
 catch (Exception exception)

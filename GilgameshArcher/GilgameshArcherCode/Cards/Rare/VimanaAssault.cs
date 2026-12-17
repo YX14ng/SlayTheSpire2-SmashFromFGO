@@ -9,7 +9,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 
 /// <summary>Vimana de Asalto (维摩那强袭) — DESIGN-GILGAMESH §5.4, tempo rare (el trono volador). 2⚡ At:
 /// 16 de daño + robá 2 + 10 Carga NP (up 20 / robá 3). El up sube daño y robo; el NP queda fijo.</summary>
-public sealed class VimanaAssault() : GilgameshCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class VimanaAssault() : GilgameshCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(16m, ValueProp.Move), new CardsVar(2), new DynamicVar("Np", 10)];

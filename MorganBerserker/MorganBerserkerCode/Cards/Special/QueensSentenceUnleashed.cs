@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using System.Linq;
 using FGOCore.FGOCoreCode.CardTypes;
 using MegaCrit.Sts2.Core.Commands;
@@ -18,7 +19,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Special;
 /// frena el Bloqueo), idéntico al tick de Maldición. SOBRECARGA: +!PerTen! a cada detonación por
 /// cada 10 de Carga sobre el mínimo. Escala +15%/nivel (NpLevels).
 /// </summary>
-public sealed class QueensSentenceUnleashed() : MorganCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), ICommandTyped
+public sealed class QueensSentenceUnleashed() : MorganCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -37,13 +38,15 @@ public sealed class QueensSentenceUnleashed() : MorganCard(0, CardType.Attack, C
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CursePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/roadless_camelot.ogv");
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
 
         // Detonación AoE: cada enemigo maldito recibe daño = su Maldición (+ Sobrecarga), SIN
@@ -54,7 +57,7 @@ public sealed class QueensSentenceUnleashed() : MorganCard(0, CardType.Attack, C
             var curse = Curses.Of(enemy);
             if (curse <= 0) continue;
             var damage = NpLevels.Scale(Owner, curse + bonus);
-            VfxCmd.PlayOnCreatureCenter(enemy, "vfx/vfx_starry_impact");
+            VfxCmdCompatibility.PlayOnCreatureCenter(enemy, "vfx/vfx_starry_impact");
             await CreatureCmdCompatibility.Damage(choiceContext, enemy, damage,
                 ValueProp.Unblockable | ValueProp.Unpowered, Owner.Creature, this, cardPlay);
         }

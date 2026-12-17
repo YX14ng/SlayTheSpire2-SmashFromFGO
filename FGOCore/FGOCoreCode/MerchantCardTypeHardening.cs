@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -24,11 +25,36 @@ namespace FGOCore.FGOCoreCode;
 /// tipo pasan sin cambios. NO es la conversión de escena (SceneFactoryHardening) — esa era otra cosa y ya
 /// aplica bien; esta es la causa real del "进商店黑屏".
 /// </summary>
-[HarmonyPatch(typeof(CardFactory), nameof(CardFactory.CreateForMerchant),
-    new[] { typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardType) })]
 internal static class MerchantCardTypeHardening
 {
-    private static void Prefix(IEnumerable<CardModel> options, ref CardType type)
+    // 0.113 filters out cards already sold in another slot. Select the signature once and
+    // apply the same blacklist before choosing a fallback type.
+    private static readonly MethodInfo? ModernTarget = typeof(CardFactory).GetMethod(
+        nameof(CardFactory.CreateForMerchant),
+        [typeof(Player), typeof(IEnumerable<CardModel>), typeof(IEnumerable<CardModel>), typeof(CardType)]);
+
+    [HarmonyPatch]
+    private static class Modern
+    {
+        private static bool Prepare() => ModernTarget is not null;
+        private static MethodBase TargetMethod() => ModernTarget!;
+        private static void Prefix(IEnumerable<CardModel> options, IEnumerable<CardModel> blacklist,
+            ref CardType type) => SelectFallback(options.Except(blacklist), ref type);
+    }
+
+    [HarmonyPatch]
+    private static class Legacy
+    {
+        private static bool Prepare() => ModernTarget is null;
+        private static MethodBase TargetMethod() => typeof(CardFactory).GetMethod(
+            nameof(CardFactory.CreateForMerchant),
+            [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardType)])
+            ?? throw new MissingMethodException(typeof(CardFactory).FullName, nameof(CardFactory.CreateForMerchant));
+        private static void Prefix(IEnumerable<CardModel> options, ref CardType type) =>
+            SelectFallback(options, ref type);
+    }
+
+    private static void SelectFallback(IEnumerable<CardModel> options, ref CardType type)
     {
         var requested = type;                            // no se puede usar el ref `type` dentro de un lambda
         var nonBasic = options.Where(c => c.Rarity != CardRarity.Basic).ToList();

@@ -29,7 +29,7 @@ public sealed class GeniusCut() : OkitaCard(3, CardType.Attack, CardRarity.Rare,
         if (Criticals.IsCritical(cardPlay))
         {
             // IGNORA Bloqueo: daño directo Unblockable (el ×2 de CritReadyPower lo dobla igual).
-            VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
+            VfxCmdCompatibility.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
             await CreatureCmdCompatibility.Damage(choiceContext, cardPlay.Target, DynamicVars.Damage.BaseValue,
                 ValueProp.Move | ValueProp.Unblockable, Owner.Creature, this, cardPlay);
         }

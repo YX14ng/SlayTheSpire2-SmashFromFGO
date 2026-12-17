@@ -8,7 +8,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
-/// <summary>Embate de Verano — Ataque 2⚡: 15 de daño. Crítico: Critical v2 global (×1.5).</summary>
+/// <summary>Embate de Verano — 2E, 15 daño; mejorada cuesta 1E. Crítico global ×1.5.</summary>
 public sealed class SummerOnslaught() : ArtoriaCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -30,6 +30,6 @@ public sealed class SummerOnslaught() : ArtoriaCard(2, CardType.Attack, CardRari
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4m);
+        EnergyCost.UpgradeBy(-1);
     }
 }

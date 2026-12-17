@@ -15,5 +15,5 @@ public abstract class MorganCard(int cost, CardType type, CardRarity rarity, Tar
 
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
 
-    public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+    public override string BetaPortraitPath => "card.png".CardImagePath();
 }

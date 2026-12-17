@@ -9,20 +9,11 @@ using FGOCore.FGOCoreCode.Stars;
 
 namespace GilgameshArcher.GilgameshArcherCode.Powers;
 
-/// <summary>
-/// Arrogancia Dorada (黄金傲慢) — DESIGN-GILGAMESH §5.3. El plan B contra la presión (lección 焰刑地狱):
-/// la 1ª vez que perdés Vida cada turno, +<see cref="Stars"/> Estrellas de Crítico (tope 1 activación
-/// por turno). Sangrar alimenta el juicio. Campo público seteable <see cref="Stars"/>: la carta lo fija
-/// desde su DynamicVar al aplicar (patrón WeightOfExpectationsPower).
-///
-/// Detección por daño no bloqueado al dueño (<see cref="AfterDamageReceived"/>, <c>result.UnblockedDamage
-/// &gt; 0</c>), con flag <see cref="_triggeredThisTurn"/> reseteado al inicio de tu turno
-/// (<see cref="AfterSideTurnStart"/>) — mismo patrón que QueensScepter. Buff visible, Single, personal
-/// (no escala en MP).
-/// </summary>
+/// <summary>La primera vez que el dueño pierde Vida cada turno, obtiene las estrellas configuradas por la carta.</summary>
 public sealed class GoldenArrogancePower : GilgameshPower
 {
-    public int Stars => Math.Max(20, FgoCombatState.GetCombat(Owner, 7, 6));
+    public int Stars => Owner.GetPower<GoldenArroganceStarsPower>()?.Amount ??
+        Math.Max(20, FgoCombatState.GetCombat(Owner, 7, 6));
 
     public override PowerType Type => PowerType.Buff;
 
@@ -32,7 +23,9 @@ public sealed class GoldenArrogancePower : GilgameshPower
 
     public Task Configure(PlayerChoiceContext context, int stars, CardModel source)
     {
-        return FgoCombatState.SetCombat(context, Owner, 7, Math.Max(Stars, stars), source, width: 6);
+        return stars > Stars
+            ? FgoPowerMagnitude.Set<GoldenArroganceStarsPower>(context, Owner, stars, source)
+            : Task.CompletedTask;
     }
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
@@ -43,3 +36,5 @@ public sealed class GoldenArrogancePower : GilgameshPower
         await CritStars.Gain(choiceContext, Owner, Stars, null);
     }
 }
+
+public sealed class GoldenArroganceStarsPower : FgoPowerMagnitude;

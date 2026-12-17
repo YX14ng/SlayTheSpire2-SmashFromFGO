@@ -1,0 +1,922 @@
+{
+  "version": 1,
+  "sources": {
+    "CAPTURE:vt33RAQp9kE:77.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-077.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "a044a78b027e76fcdd6c667fe751392c0d64cdbda587d0c5845f015b3bce8f30",
+      "title": "FGO U-Olga battle animation at 77.50s",
+      "timestamp_seconds": 77.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:GsXNlGUYccg:19.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-019.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "3bc0d9dea7448d705eabe655960141d4c39218e8faa4c3b52d5e54b213947a0f",
+      "title": "FGO U-Olga Noble Phantasm at 19.50s",
+      "timestamp_seconds": 19.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:vt33RAQp9kE:652.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-652.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "f6237dd657190521e2be2701576677c2dbedf764e186f57586fde3ddd1bc99eb",
+      "title": "FGO U-Olga battle animation at 652.50s",
+      "timestamp_seconds": 652.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:cut707_uom_money_01": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut707_uom_money_01.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut707_uom_money_01/cut707_uom_money_01.png",
+      "sha256": "5b5be9e5f006cc757a632a4a5feb3acf40f6f9592e6092b69b7b38ad1c7fb833",
+      "title": "FGO JP story asset cut707_uom_money_01",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "SCENE:back258700_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back258700_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back258700_1344_626.png",
+      "sha256": "a2ca82a8cd12dcd57d9eb3fd2ec0f54bac754bca923ea0f514a83a480151b2d4",
+      "title": "FGO JP story asset back258700_1344_626",
+      "script_ids": [
+        "9414720110",
+        "9414720221",
+        "9414720321",
+        "9414720410",
+        "9414721210",
+        "9414721810",
+        "9414722411",
+        "9414722510",
+        "9414722611",
+        "9414721310",
+        "9414722110",
+        "9414722720"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720221.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720321.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720410.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414721210.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414721810.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722411.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722510.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722611.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414721310.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722110.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722720.txt"
+      ]
+    },
+    "SCENE:back171702_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back171702_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back171702_1344_626.png",
+      "sha256": "59985ac9b09cfdcbffebef18154f98416a8dd549a144a9a97a9ac1b22889dd05",
+      "title": "FGO JP story asset back171702_1344_626",
+      "script_ids": [
+        "0300132420"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300132420.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:132.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-132.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "f0a67829312001f59937481dfb8af69b80774eab44b2a44bb6f7cbd78fc3a225",
+      "title": "FGO U-Olga battle animation at 132.50s",
+      "timestamp_seconds": 132.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:579.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-579.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "0c86a8c3d9304ecdd6e0b94f8d67e05ee48648d6d967d8932b7fad7a56b4b785",
+      "title": "FGO U-Olga battle animation at 579.50s",
+      "timestamp_seconds": 579.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back132900_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back132900_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back132900_1344_626.png",
+      "sha256": "97204c0dbd7774f0c6d9eba53469143bed72ccad4657c1d96d4b0fdd6d6d2535",
+      "title": "FGO JP story asset back132900_1344_626",
+      "script_ids": [
+        "9414720110",
+        "9414722910",
+        "9414722920",
+        "0300131410",
+        "0300131910",
+        "0300132570",
+        "0300130010",
+        "0300130110",
+        "0300130120",
+        "0300130130",
+        "0300132710"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722910.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722920.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300131410.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300131910.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300132570.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130010.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130110.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130120.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300132710.txt"
+      ]
+    },
+    "SCENE:cut706_suitcase": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut706_suitcase.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut706_suitcase/cut706_suitcase.png",
+      "sha256": "0f3ae95cab2e57b848de352e5e0041b7e39d4cc220988bb5874b2fedf47b788a",
+      "title": "FGO JP story asset cut706_suitcase",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:108.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-108.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "95cb414c103d74c3e35d56bf67ee5286cab4cc33dbf69f9c5c64742d72635e34",
+      "title": "FGO U-Olga battle animation at 108.50s",
+      "timestamp_seconds": 108.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back171600_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back171600_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back171600_1344_626.png",
+      "sha256": "8e5765b54ffcec9f1cc81a9920f0cc3e2566a48c75909251a59c1d7195920118",
+      "title": "FGO JP story asset back171600_1344_626",
+      "script_ids": [
+        "0300130210",
+        "0300130220"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130210.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130220.txt"
+      ]
+    },
+    "SCENE:back180500_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back180500_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back180500_1344_626.png",
+      "sha256": "2389fd471b842960637b5c626017d4dee2f046cb2827e46d1f085d812be65711",
+      "title": "FGO JP story asset back180500_1344_626",
+      "script_ids": [
+        "0300132571"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300132571.txt"
+      ]
+    },
+    "SCENE:cut705_invitation": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut705_invitation.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut705_invitation/cut705_invitation.png",
+      "sha256": "2fd32145b8fd207566602922dfe9e9febaa3d9a42c16580015608fcbad9536b7",
+      "title": "FGO JP story asset cut705_invitation",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:661.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-661.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "3b2f11d9f57aca5b207d77f8bb3bd868b64e684367074a47e778bab588c121fe",
+      "title": "FGO U-Olga battle animation at 661.50s",
+      "timestamp_seconds": 661.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back171500_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back171500_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back171500_1344_626.png",
+      "sha256": "cc4fa917a6cffd43b4a292e31656919f3d1fe37e8c591c24bacbee23863aef49",
+      "title": "FGO JP story asset back171500_1344_626",
+      "script_ids": [
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:58.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-058.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "b72c81244295830e8064ac40015ec6624ad109d64cf90c22d2732cfba4e63150",
+      "title": "FGO U-Olga battle animation at 58.50s",
+      "timestamp_seconds": 58.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:110.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-110.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "b16661c636378114b9a74cd6d4a8e2f84089cccaa3677f30d7dd5b2dde018b95",
+      "title": "FGO U-Olga battle animation at 110.50s",
+      "timestamp_seconds": 110.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:687.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-687.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "a4c483b8fc3eba2b29d9ac5606ae732924e3de6253a3d552fbfd384f231eb224",
+      "title": "FGO U-Olga battle animation at 687.50s",
+      "timestamp_seconds": 687.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:57.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-057.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "dc9f2e9c0a035d7dacf0251be6cf597802fc94abb897336562e8b7ce8c342ca8",
+      "title": "FGO U-Olga battle animation at 57.50s",
+      "timestamp_seconds": 57.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back171400_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back171400_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back171400_1344_626.png",
+      "sha256": "04f83b00386729637ff52e0f32404b39653b74c85e2c50da1bdfa7fceb4d32a7",
+      "title": "FGO JP story asset back171400_1344_626",
+      "script_ids": [
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:608.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-608.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "972d0bbb672bcb15c360dd9545f486e7d1719a62d1edea9999551ea884c699e4",
+      "title": "FGO U-Olga battle animation at 608.50s",
+      "timestamp_seconds": 608.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:638.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-638.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "2dd9a2329cb1eb2f9fcd617f8eac42c8caaca048bb978785923a9e283c8d2841",
+      "title": "FGO U-Olga battle animation at 638.50s",
+      "timestamp_seconds": 638.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:cut707_uom_money_03": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut707_uom_money_03.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut707_uom_money_03/cut707_uom_money_03.png",
+      "sha256": "a305b61892d884a9e37cc0659f34e29f75de56974f48681a815a91c2d9ca70bd",
+      "title": "FGO JP story asset cut707_uom_money_03",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "CAPTURE:GsXNlGUYccg:6.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-006.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "9ccd4cf5df9a75751b14e735fb5f81713c0fe6ee61ffce2fe13911a6bd9e0a22",
+      "title": "FGO U-Olga Noble Phantasm at 6.50s",
+      "timestamp_seconds": 6.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:vt33RAQp9kE:51.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-051.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "fe3d48211fbc38ad6f5c21ea848d6211e638a4d24fb04d8178d2e382985319a5",
+      "title": "FGO U-Olga battle animation at 51.50s",
+      "timestamp_seconds": 51.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:cut707_uom_money_04": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut707_uom_money_04.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut707_uom_money_04/cut707_uom_money_04.png",
+      "sha256": "1f115a6051f0371794645f07079d0f4b28c3d1be3252412cfb2b969a08f119b5",
+      "title": "FGO JP story asset cut707_uom_money_04",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "SCENE:cut707_uom_money_02": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut707_uom_money_02.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut707_uom_money_02/cut707_uom_money_02.png",
+      "sha256": "514e075fd732110279543748f400d67bd83ca6ca78c67eae50b2b47eb8622b67",
+      "title": "FGO JP story asset cut707_uom_money_02",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:127.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-127.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "632e516d520636dfb36c5fcd1e4ee30723d95d72bfeaed224ce0bd9fcb377649",
+      "title": "FGO U-Olga battle animation at 127.50s",
+      "timestamp_seconds": 127.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back179402_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back179402_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back179402_1344_626.png",
+      "sha256": "60a8141d53919d3a5b9ab9134a58d3ae4567d0206ad6466b15ff6e538a7f7591",
+      "title": "FGO JP story asset back179402_1344_626",
+      "script_ids": [
+        "0300130120",
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130120.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "SCENE:back179406_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back179406_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back179406_1344_626.png",
+      "sha256": "a8c1299fb11061ea8be386f0d7d3778fc51216ff094c2f5a855c8e43c5317a13",
+      "title": "FGO JP story asset back179406_1344_626",
+      "script_ids": [
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:39.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-039.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "883df1ed9b479fe1b40be67480174aba52d77a105de80c5f2e1c21313727f4ff",
+      "title": "FGO U-Olga battle animation at 39.50s",
+      "timestamp_seconds": 39.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:33.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-033.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "82dd33681b04ec6713dc862d75d9ecc75385886fb24ac352fa333bed3f2f7313",
+      "title": "FGO U-Olga battle animation at 33.50s",
+      "timestamp_seconds": 33.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back259000_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back259000_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back259000_1344_626.png",
+      "sha256": "e05090be2e45e7863224b96438826a1de083920493fca71aa0112447afd30e2f",
+      "title": "FGO JP story asset back259000_1344_626",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "SCENE:back258900_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back258900_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back258900_1344_626.png",
+      "sha256": "c30ff1069b337a1d6cd929618a675ff1fda0eb551adef2b6755759c8cc784c8c",
+      "title": "FGO JP story asset back258900_1344_626",
+      "script_ids": [
+        "9414720110",
+        "9414720221",
+        "9414722921"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720221.txt",
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722921.txt"
+      ]
+    },
+    "SCENE:cut745_wristband": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut745_wristband.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut745_wristband/cut745_wristband.png",
+      "sha256": "bb3bab3d54acf28c36df0c43aef85390c7e911db3dab011aa6ec0a5fe336ec23",
+      "title": "FGO JP story asset cut745_wristband",
+      "script_ids": [
+        "9414720110"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414720110.txt"
+      ]
+    },
+    "SCENE:cut735_shiori": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut735_shiori.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut735_shiori/cut735_shiori.png",
+      "sha256": "1b4b869afda3c384f7b058d1d7bf317b37a42a35a955dacff0532f24a3887e63",
+      "title": "FGO JP story asset cut735_shiori",
+      "script_ids": [
+        "9414722810"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722810.txt"
+      ]
+    },
+    "SCENE:back262300_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back262300_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back262300_1344_626.png",
+      "sha256": "59396ddfed90ebdfb9903fd715fad8e65a50b04d1f3464d3acd5837c8936137d",
+      "title": "FGO JP story asset back262300_1344_626",
+      "script_ids": [
+        "9414722910"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722910.txt"
+      ]
+    },
+    "SCENE:back179410_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back179410_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back179410_1344_626.png",
+      "sha256": "9cd33bcba44dc49b9a494631e49c0bfc00e58691709ce5142f730b24c7b7300d",
+      "title": "FGO JP story asset back179410_1344_626",
+      "script_ids": [
+        "0300130120",
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130120.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:84.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-084.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "34107dc19f9bb328d34071cf91ea1a89d34878f91bdc13d8ddc163b28731c87f",
+      "title": "FGO U-Olga battle animation at 84.50s",
+      "timestamp_seconds": 84.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:79.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-079.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "0ee1276f853cddf2c2a93f2f1185374dc06933e6a4cb351a64794cc45485f721",
+      "title": "FGO U-Olga battle animation at 79.50s",
+      "timestamp_seconds": 79.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:GsXNlGUYccg:18.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-018.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "112b5eb1d4969129fe9ce378d040332a0081c60ef316ac0b4a8e4d6644ca2dd1",
+      "title": "FGO U-Olga Noble Phantasm at 18.50s",
+      "timestamp_seconds": 18.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:GsXNlGUYccg:14.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-014.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "080b0377253a3d3b77bf3e2ca64de2593f321f8ce5e5eaecb1ab565c0213a7ab",
+      "title": "FGO U-Olga Noble Phantasm at 14.50s",
+      "timestamp_seconds": 14.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:vt33RAQp9kE:29.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-029.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "de6fd6fb8c2ad95ceebd467844fad4d9ffbb10915396ce527b0ee069e5fbb73b",
+      "title": "FGO U-Olga battle animation at 29.50s",
+      "timestamp_seconds": 29.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:141.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-141.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "36192cc8af38f212b821cc7d5978c9756fd39ef9d045943862dcb21c1919ecc8",
+      "title": "FGO U-Olga battle animation at 141.50s",
+      "timestamp_seconds": 141.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:672.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-672.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "b15418ec3ec670851b770cec59f756f946c80d96d800d744524db4e07e05d5b9",
+      "title": "FGO U-Olga battle animation at 672.50s",
+      "timestamp_seconds": 672.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back179404_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back179404_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back179404_1344_626.png",
+      "sha256": "99b5748f560a81a348b3c2dacbba80e5e5aa974452476828b89d1da9bca5e434",
+      "title": "FGO JP story asset back179404_1344_626",
+      "script_ids": [
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "CAPTURE:GsXNlGUYccg:20.30": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-020.30.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "954c901f0ae440782171cf50fcb685dfd6270fcbf89bde03292829b0a596da83",
+      "title": "FGO U-Olga Noble Phantasm at 20.30s",
+      "timestamp_seconds": 20.3,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:vt33RAQp9kE:675.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-675.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "bf45d1441b4448dc08cbba32e5530f60d9ebe557c8c1c0a5110ffb9d8468b32f",
+      "title": "FGO U-Olga battle animation at 675.50s",
+      "timestamp_seconds": 675.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back171000_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back171000_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back171000_1344_626.png",
+      "sha256": "68565f8f439445fa472ce53cfc6eb3bc119737c55a7bd06485db15ee975e8062",
+      "title": "FGO JP story asset back171000_1344_626",
+      "script_ids": [
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "SCENE:cut425_uom": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/cut425_uom.png",
+      "url": "https://static.atlasacademy.io/JP/Image/cut425_uom/cut425_uom.png",
+      "sha256": "e69023ac9b3ed68f23cc379e2cbe5d775626a7811c98cb539807e206953be16d",
+      "title": "FGO JP story asset cut425_uom",
+      "script_ids": [
+        "0300130620",
+        "0300131830"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130620.txt",
+        "https://static.atlasacademy.io/JP/Script/03/0300131830.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:585.30": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-585.30.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "c31f92a6ea297e1ade67caf8209f5b6d2a2b24fda0f245fd7f849b6e9dc8162e",
+      "title": "FGO U-Olga battle animation at 585.30s",
+      "timestamp_seconds": 585.3,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:96.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-096.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "e8692d4dc251cb09853e6541d63985cf3b0102f9ae97a273170b6ac3f22e8c82",
+      "title": "FGO U-Olga battle animation at 96.50s",
+      "timestamp_seconds": 96.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back171301_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back171301_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back171301_1344_626.png",
+      "sha256": "5f0734cb0ea276c28e1101102e5f50ebc30a22c530e923ec4296d75032eae70d",
+      "title": "FGO JP story asset back171301_1344_626",
+      "script_ids": [
+        "0300130130"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/03/0300130130.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:644.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-644.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "02f339f1d3f21802dae5107fe024ea8487c7c1acfe3ed81a47b1fd17d5444a71",
+      "title": "FGO U-Olga battle animation at 644.50s",
+      "timestamp_seconds": 644.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:140.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-140.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "54da3474a89cea5357079653d1a3dc7c8e76245a906565389a16c859ba4bb75b",
+      "title": "FGO U-Olga battle animation at 140.50s",
+      "timestamp_seconds": 140.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:582.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-582.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "ab88ca7582ad36a4ba523f61216a5d3b7cf24e94dc98141af884abe6b7e6a524",
+      "title": "FGO U-Olga battle animation at 582.50s",
+      "timestamp_seconds": 582.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:693.20": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-693.20.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "0a049dcfa1627ef99c1e4882682f7e1fb7a537af0383f98ccc1416fc24e4e3f6",
+      "title": "FGO U-Olga battle animation at 693.20s",
+      "timestamp_seconds": 693.2,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:571.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-571.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "4d4c9b06a94e407287045b78479bc1f6936ad5cb43a945d819e5ba959f1d6cd3",
+      "title": "FGO U-Olga battle animation at 571.50s",
+      "timestamp_seconds": 571.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:GsXNlGUYccg:3.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-003.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "731bbba360629f35f73fd98d66701054bcf3e604aef4fe50429863779c204ba9",
+      "title": "FGO U-Olga Noble Phantasm at 3.50s",
+      "timestamp_seconds": 3.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:vt33RAQp9kE:63.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-063.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "f8a9e2652ab74d4af7ce9f2aae397cdb32e55edf9d42051d78fc53da715e7e59",
+      "title": "FGO U-Olga battle animation at 63.50s",
+      "timestamp_seconds": 63.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:GsXNlGUYccg:12.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-012.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "806e2ffa80fdb34876d6f418c60d2406938674734b173367142ec817348bd87d",
+      "title": "FGO U-Olga Noble Phantasm at 12.50s",
+      "timestamp_seconds": 12.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    },
+    "CAPTURE:vt33RAQp9kE:167.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-167.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "ecb109bf01a97c16c8c06c3ecff6e82bbebec2b73dba02a313a521e20572ffc3",
+      "title": "FGO U-Olga battle animation at 167.50s",
+      "timestamp_seconds": 167.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:138.65": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-138.65.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "0f484690fa9d9e23b60f3dcb56c29786f1ad012cf62c46c14c769bab0203638e",
+      "title": "FGO U-Olga battle animation at 138.65s",
+      "timestamp_seconds": 138.65,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:675.10": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-675.10.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "ebe84677e8429aa66c1ba042d6d6bd95ff74fab9cb595166085fe42d9cd9d0e4",
+      "title": "FGO U-Olga battle animation at 675.10s",
+      "timestamp_seconds": 675.1,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:151.00": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-151.00.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "a9e2f5b5ad8a42b9971804eb3cefbce5ee081cbed270727fb6a515183de21b90",
+      "title": "FGO U-Olga battle animation at 151.00s",
+      "timestamp_seconds": 151.0,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:502.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-502.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "754d2f73df97e4493d9569d6b90db7e1139700bf9fd1486c25be8eee1c65bd0b",
+      "title": "FGO U-Olga battle animation at 502.50s",
+      "timestamp_seconds": 502.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:580.90": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-580.90.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "09c854b0a3cffaff156704c2b6e84c12dd51267da8e3188bfa2c5767e9908b6f",
+      "title": "FGO U-Olga battle animation at 580.90s",
+      "timestamp_seconds": 580.9,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "SCENE:back262201_1344_626": {
+      "kind": "story",
+      "file": "assets/reference/scenes/uolga/back262201_1344_626.png",
+      "url": "https://static.atlasacademy.io/JP/Back/back262201_1344_626.png",
+      "sha256": "9122b55d52de9276ee0f787a2239d4cfbe0beb2d7e2735c48e16bf4c6dff7f0c",
+      "title": "FGO JP story asset back262201_1344_626",
+      "script_ids": [
+        "9414722910"
+      ],
+      "context_urls": [
+        "https://static.atlasacademy.io/JP/Script/94/9414/9414722910.txt"
+      ]
+    },
+    "CAPTURE:vt33RAQp9kE:640.15": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-640.15.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "98efc5fe83b1c157e8fa98be067381b642e0c522f964370268519c76515bc6c5",
+      "title": "FGO U-Olga battle animation at 640.15s",
+      "timestamp_seconds": 640.15,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:342.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-342.50.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "e66fb7fa7a00183feae5af88aa55794edf149015b423d37224921e45721b999a",
+      "title": "FGO U-Olga battle animation at 342.50s",
+      "timestamp_seconds": 342.5,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:vt33RAQp9kE:169.00": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/gameplay-uolga-169.00.png",
+      "url": "https://www.youtube.com/watch?v=vt33RAQp9kE",
+      "sha256": "f46668d38d334dff883656a431aea1b2fed9d830131242c9fbd9e6c3b850efd4",
+      "title": "FGO U-Olga battle animation at 169.00s",
+      "timestamp_seconds": 169.0,
+      "uploader": "bys Game ch",
+      "official_channel": false,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing."
+    },
+    "CAPTURE:GsXNlGUYccg:8.50": {
+      "kind": "capture",
+      "file": "assets/reference/scenes/uolga/official-np-008.50.png",
+      "url": "https://www.youtube.com/watch?v=GsXNlGUYccg",
+      "sha256": "5eb5fbc82f9f6ce032a4720ac2db0301454260b6bc0fe9ae04a3eebdd05c0f4a",
+      "title": "FGO U-Olga Noble Phantasm at 8.50s",
+      "timestamp_seconds": 8.5,
+      "uploader": "【公式】Fate/Grand Order チャンネル",
+      "official_channel": true,
+      "content": "Original FGO client artwork and animation; cropped recording, no redrawing.",
+      "context_url": "https://news.fate-go.jp/2025/10th_pickup/"
+    }
+  }
+}

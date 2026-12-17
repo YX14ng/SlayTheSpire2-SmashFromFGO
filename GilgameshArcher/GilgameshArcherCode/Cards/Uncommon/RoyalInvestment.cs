@@ -16,7 +16,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Uncommon;
 /// y recargado por la Apertura del Tesoro — NO el oro de la run. Patrón CollectorsGreed (IsPlayable =
 /// CanAfford, ShouldGlowGoldInternal, early-return, TrySpend).
 /// </summary>
-public sealed class RoyalInvestment() : GilgameshCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class RoyalInvestment() : GilgameshCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     private const int TreasureCost = 2;
     private const int NpGain = 30;

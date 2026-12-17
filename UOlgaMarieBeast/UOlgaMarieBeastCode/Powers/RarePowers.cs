@@ -1,3 +1,4 @@
+using BaseLib.Patches.Localization;
 using FGOCore.FGOCoreCode.Cleanse;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -6,6 +7,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -18,7 +20,7 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 /// Mejorada: además, al jugar un Decreto ganás 10 Estrellas de Crítico (<see cref="StarsOnDecree"/>).
 /// El Decreto lo lee al computar su daño (cap +15 interno, Lote 2).
 /// </summary>
-public sealed class DelegatedAuthorityPower : OlgaPower
+public sealed class DelegatedAuthorityPower : OlgaPower, IAddDumbVariablesToPowerDescription
 {
     public const int StarsOnDecree = 10;
 
@@ -28,6 +30,13 @@ public sealed class DelegatedAuthorityPower : OlgaPower
 
     /// <summary>La versión mejorada de la carta activa el rider de estrellas.</summary>
     public bool GrantsStars { get; set; }
+
+    public void AddDumbVariablesToPowerDescription(LocString description)
+    {
+        var extra = new LocString("powers", Id.Entry + ".upgradeDescription");
+        extra.Add("Stars", StarsOnDecree);
+        description.Add("UpgradeEffect", IsMutable && GrantsStars ? extra.GetFormattedText() : "");
+    }
 }
 
 /// <summary>
@@ -109,13 +118,18 @@ public sealed class RulerOfThisPlanetPower : OlgaPower, IMalPower
     public override decimal ModifyDamageAdditiveFgo(
         Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (dealer != Owner || !props.IsPoweredAttack() || CritBonus <= 0) return 0m;
-        if (cardPlay == null || !Criticals.IsCritical(cardPlay)) return 0m;
+        if (dealer != Owner || !props.IsPoweredAttack() || CritBonus <= 0 || cardSource == null) return 0m;
+        // MAIN reenvía estos hooks con `cardPlay` SIEMPRE null (FGOCorePower, rama #else): sin este
+        // fallback por carta el bono valía +0 en toda la rama MAIN.
+        if (!IsCriticalNow(cardSource, cardPlay)) return 0m;
         if (FgoCombatState.GetTurn(Owner, OlgaTurnBits.RulerCritSpent) == 1) return 0m;
         if (_play == null) return CritBonus;
-        if (_hitUsed || _play.Card != cardSource || cardPlay != _play) return 0m;
+        if (_hitUsed || _play.Card != cardSource || (cardPlay != null && cardPlay != _play)) return 0m;
         return CritBonus;
     }
+
+    private bool IsCriticalNow(CardModel cardSource, CardPlay? cardPlay) =>
+        cardPlay != null ? Criticals.IsCritical(cardPlay) : Criticals.IsCritical(Owner, cardSource);
 
     public override async Task AfterDamageGiven(
         PlayerChoiceContext context, Creature? dealer, DamageResult result, ValueProp props,
@@ -168,16 +182,16 @@ public sealed class AllThatSavedUpManaPower : OlgaPower, IMeterConsumedListener
 /// Protectora el escalado se cambia por <see cref="GuardianBlock"/> de Bloqueo, que no tiene tope.
 /// Mejorada, además, +<see cref="NpOnTrigger"/> de Carga NP en la misma cláusula.
 ///
-/// <para>El tope vive en un contador propio (<c>_strengthGranted</c>) y no en el Amount del power ni
-/// en la Fuerza del dueño: la Fuerza es un buff común y otras cartas la mueven, así que compararla
-/// mentiría. El combate no se serializa (FINDINGS), así que un campo alcanza.</para>
+/// <para>El tope vive en un bit de combate de <c>FgoCombatState</c>
+/// (<see cref="OlgaCombatBits.FutileStrengthGranted"/>) y no en el Amount del power ni en la Fuerza
+/// del dueño: la Fuerza es un buff común y otras cartas la mueven, así que compararla mentiría. Va
+/// por <c>PowerCmd</c> —y no en un campo privado— porque DECISIONS lo exige para todo flag
+/// «una vez por combate»: así participa de los snapshots y checksums de multiplayer.</para>
 /// </summary>
-public sealed class FutileStrugglePower : OlgaPower, IMalPower
+public sealed class FutileStrugglePower : OlgaPower, IMalPower, IAddDumbVariablesToPowerDescription
 {
     public const int StrengthCap = 1;
     public const int GuardianBlock = 3;
-
-    private int _strengthGranted;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -185,6 +199,20 @@ public sealed class FutileStrugglePower : OlgaPower, IMalPower
 
     /// <summary>La carta mejorada enciende el rider de Carga NP.</summary>
     public int NpOnTrigger { get; set; }
+
+    public void AddDumbVariablesToPowerDescription(LocString description)
+    {
+        var guardian = IsMutable && Owner?.HasPower<GuardianFormPower>() == true;
+        var form = new LocString("powers", Id.Entry + (guardian ? ".guardianDescription" : ".beastDescription"));
+        form.Add("Remaining", IsMutable && Owner != null
+            ? Math.Max(0, StrengthCap - FgoCombatState.GetCombat(Owner, OlgaCombatBits.FutileStrengthGranted))
+            : StrengthCap);
+        form.Add("Block", GuardianBlock);
+        description.Add("FormEffect", form.GetFormattedText());
+        var extra = new LocString("powers", Id.Entry + ".upgradeDescription");
+        extra.Add("NpCharge", NpOnTrigger);
+        description.Add("UpgradeEffect", IsMutable && NpOnTrigger > 0 ? extra.GetFormattedText() : "");
+    }
 
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
@@ -197,9 +225,10 @@ public sealed class FutileStrugglePower : OlgaPower, IMalPower
         {
             await CreatureCmd.GainBlock(Owner, GuardianBlock, ValueProp.Unpowered, null);
         }
-        else if (_strengthGranted < StrengthCap)
+        else if (FgoCombatState.GetCombat(Owner, OlgaCombatBits.FutileStrengthGranted) < StrengthCap)
         {
-            _strengthGranted++;
+            await FgoCombatState.SetCombat(
+                context, Owner, OlgaCombatBits.FutileStrengthGranted, StrengthCap, null);
             await PowerCmd.Apply<StrengthPower>(context, Owner, 1m, Owner, null);
         }
         if (NpOnTrigger > 0) await NpCharge.Gain(context, Owner, NpOnTrigger, null);
@@ -211,7 +240,7 @@ public sealed class FutileStrugglePower : OlgaPower, IMalPower
 /// carta(s) extra cada turno. <c>ModifyHandDraw</c> ABSOLUTO (devuelve <c>count + Amount</c>, no un
 /// delta). Mejorada, además, +<see cref="NpOnTurnStart"/> de Carga NP al inicio de tu turno.
 /// </summary>
-public sealed class MorningBriefingPower : OlgaPower
+public sealed class MorningBriefingPower : OlgaPower, IAddDumbVariablesToPowerDescription
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -219,6 +248,13 @@ public sealed class MorningBriefingPower : OlgaPower
 
     /// <summary>La carta mejorada enciende el rider de Carga NP.</summary>
     public int NpOnTurnStart { get; set; }
+
+    public void AddDumbVariablesToPowerDescription(LocString description)
+    {
+        var extra = new LocString("powers", Id.Entry + ".upgradeDescription");
+        extra.Add("NpCharge", NpOnTurnStart);
+        description.Add("UpgradeEffect", IsMutable && NpOnTurnStart > 0 ? extra.GetFormattedText() : "");
+    }
 
     public override decimal ModifyHandDraw(Player player, decimal count) =>
         player != Owner.Player ? count : count + Amount;
@@ -269,11 +305,10 @@ public sealed class DirectorsCustodyPower : OlgaPower
 }
 
 /// <summary>
-/// Tres, Dos, Uno (三、二、一！) — la cuenta regresiva: el contador baja 1 al final de cada uno de tus
-/// turnos y al llegar a cero entrega <see cref="NpPayload"/> de Carga NP y se va. El turno en que se
-/// juega NO cuenta (<c>AmountOnTurnStart == 0</c>), así el «dentro de 3 turnos» son tres turnos
-/// enteros. El pago se resuelve ANTES de decrementar porque un contador que llega a 0 se auto-quita
-/// (<c>PowerCmd.ModifyAmount → ShouldRemoveDueToAmount</c>) y se llevaría el premio con él.
+/// Tres, Dos, Uno (三、二、一！) — cada copia tiene su reloj. Cobra al inicio del tercer/segundo
+/// turno siguiente, antes del robo. AmountOnTurnStart excluye también una aplicación por autoplay
+/// durante ese mismo inicio. El contador es el estado sincronizado del power; no hay un reloj
+/// paralelo. Al vencer se retira antes de cobrar: los hooks de ganar NP ya no ven un reloj vencido.
 /// </summary>
 public sealed class ThreeTwoOnePower : OlgaPower
 {
@@ -281,20 +316,22 @@ public sealed class ThreeTwoOnePower : OlgaPower
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
     public override bool ShouldScaleInMultiplayer => false;
 
-    public override async Task AfterSideTurnEnd(
-        PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeHandDraw(
+        Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
     {
-        if (!participants.Contains(Owner) || Owner.IsDead || AmountOnTurnStart <= 0) return;
+        if (player != Owner.Player || Owner.IsDead || AmountOnTurnStart <= 0 || Amount <= 0) return;
         if (Amount > 1)
         {
             await PowerCmd.Decrement(this);
             return;
         }
         Flash();
-        await NpCharge.Gain(context, Owner, NpPayload, null);
+        var owner = Owner;
         await PowerCmd.Remove(this);
+        await NpCharge.Gain(choiceContext, owner, NpPayload, null);
     }
 }
 

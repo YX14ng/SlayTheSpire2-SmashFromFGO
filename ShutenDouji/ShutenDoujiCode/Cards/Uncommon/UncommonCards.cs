@@ -79,7 +79,7 @@ public sealed class PresenceConcealmentC() : ShutenCard(
 }
 
 public sealed class OniSpeciesMagicA() : ShutenCard(
-    2, CardType.Skill, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Assassin)
+    2, CardType.Skill, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Assassin), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -98,7 +98,7 @@ public sealed class OniSpeciesMagicA() : ShutenCard(
         await SakeBank.Gain(context, Owner.Creature, DynamicVars["Sake"].IntValue, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Strength"].UpgradeValueBy(1m);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
 public sealed class HeadlessOni() : ShutenCard(
@@ -156,8 +156,9 @@ public sealed class PoisonedTable() : ShutenCard(
 }
 
 public sealed class AntiquitiesCollection() : ShutenCard(
-    1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Assassin)
+    0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Assassin)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardsVar(2), new DynamicVar("PutBack", 1), new DynamicVar("Sake", 10)];
 
@@ -271,21 +272,22 @@ public sealed class LastDrop() : ShutenCard(
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<NextPoisonAmplifierPower>("PoisonBonus", 5m), new DynamicVar("Sake", 10)];
+        [new PowerVar<NextPoisonAmplifierPower>("PoisonBonus", 5m), new DynamicVar("SakeCost", 20), new EnergyVar(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<PoisonPower>(), HoverTipFactory.FromPower<SakePower>()];
+    protected override bool ShouldGlowGoldInternal =>
+        SakeBank.CanSpend(Owner.Creature, DynamicVars["SakeCost"].IntValue);
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
         if (!Owner.Creature.HasPower<NextPoisonAmplifierPower>())
             await PowerCmd.Apply<NextPoisonAmplifierPower>(context, Owner.Creature,
                 DynamicVars["PoisonBonus"].BaseValue, Owner.Creature, this);
-        await SakeBank.Gain(context, Owner.Creature, DynamicVars["Sake"].IntValue, this);
+        if (await SakeBank.Spend(context, Owner.Creature, DynamicVars["SakeCost"].IntValue, this))
+            await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
     }
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars["PoisonBonus"].UpgradeValueBy(3m);
-        DynamicVars["Sake"].UpgradeValueBy(10m);
-    }
+    protected override void OnUpgrade() => DynamicVars.Energy.UpgradeValueBy(1m);
 }
 
 public sealed class DaughterOfTheDragonGod() : ShutenCard(
@@ -347,7 +349,7 @@ public sealed class SlaughterClubB() : ShutenCard(
 }
 
 public sealed class ArtsBusterReinforcement() : ShutenCard(
-    1, CardType.Power, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Caster)
+    1, CardType.Power, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Caster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("ArtsNp", 10), new DynamicVar("BusterDamage", 3)];
@@ -429,7 +431,7 @@ public sealed class WhiteFamiliarGuard() : ShutenCard(
 }
 
 public sealed class DemonSlayingBlow() : ShutenCard(
-    2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, ShutenStyle.Caster), ICommandTyped
+    2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, ShutenStyle.Caster), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -489,7 +491,7 @@ public sealed class OniReprimand() : ShutenCard(
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        await Cleanse.RemoveOffensiveBuffs(cardPlay.Target, DynamicVars["Buffs"].IntValue);
+        await Cleanse.RemoveOffensiveBuffs(context, cardPlay.Target, this, DynamicVars["Buffs"].IntValue);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
     protected override void OnUpgrade()
@@ -512,7 +514,7 @@ public sealed class HakuWarning() : ShutenCard(
         var empowered = SakeBank.CanSpend(Owner.Creature, DynamicVars["SakeCost"].IntValue);
         var block = DynamicVars.Block.BaseValue + (empowered ? DynamicVars["Bonus"].BaseValue : 0m);
         await CreatureCmd.GainBlock(target, block, ValueProp.Move, cardPlay);
-        await Cleanse.RemoveDebuffs(target, DynamicVars["Debuffs"].IntValue);
+        await Cleanse.RemoveDebuffs(context, target, this, DynamicVars["Debuffs"].IntValue);
         if (empowered) await SakeBank.Spend(context, Owner.Creature, DynamicVars["SakeCost"].IntValue, this);
     }
 
@@ -524,7 +526,7 @@ public sealed class HakuWarning() : ShutenCard(
 }
 
 public sealed class CauldronSweep() : ShutenCard(
-    2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies, ShutenStyle.Caster), ICommandTyped
+    2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies, ShutenStyle.Caster), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -534,7 +536,7 @@ public sealed class CauldronSweep() : ShutenCard(
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        var enemies = Owner.Creature.CombatState!.HittableEnemies.ToList();
+        var enemies = Owner.Creature.CombatState!.HittableEnemies;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCardFgoCompatibility(this, cardPlay)
             .TargetingAllOpponents(Owner.Creature.CombatState).WithHitFx("vfx/vfx_attack_lightning").Execute(context);
         foreach (var enemy in enemies.Where(e => !e.IsDead))
@@ -570,7 +572,7 @@ public sealed class GohoLesson() : ShutenCard(
 }
 
 public sealed class BreakDivineProtection() : ShutenCard(
-    1, CardType.Power, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Caster)
+    1, CardType.Power, CardRarity.Uncommon, TargetType.Self, ShutenStyle.Caster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("DamageBonus", 5), new DynamicVar("NpCharge", 10)];

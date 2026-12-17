@@ -1,6 +1,7 @@
 using FGOCore.FGOCoreCode.CardTypes;
 using FGOCore.FGOCoreCode.Cleanse;
 using FGOCore.FGOCoreCode.Combat;
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -25,7 +26,7 @@ namespace TiamatBeast.TiamatCode.Cards.Special;
 /// ventana (Counter=duración) y devuelve recursos (+1⚡, robar 2). El AoE es fijo a propósito (no
 /// ConsumeAll) para NO apilarse con el cierre (Pluma de la Bestia).
 /// </summary>
-public sealed class NammuDuranki() : TiamatCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), ICommandTyped
+public sealed class NammuDuranki() : TiamatCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -51,6 +52,7 @@ public sealed class NammuDuranki() : TiamatCard(0, CardType.Attack, CardRarity.E
         HoverTipFactory.FromPower<TiamatBeastWindowPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
@@ -59,11 +61,13 @@ public sealed class NammuDuranki() : TiamatCard(0, CardType.Attack, CardRarity.E
         var creature = Owner.Creature;
 
         // 1) Consume TODA la carga; tier = lo consumido (>= 100). La ventana dura clamp(tier/100,1,3).
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/nammu_duranki.ogv");
         var duration = Math.Clamp(tier / 100, 1, 3);
 
         // 2) Limpia TODOS tus debuffs (preserva recursos y formas vía Cleanse).
-        await Cleanse.RemoveDebuffs(creature);
+        await Cleanse.RemoveDebuffs(choiceContext, creature, this);
 
         // 3) AoE FIJO + Sello de Habilidad a todos los enemigos.
         var damage = DynamicVars["BaseDamage"].IntValue + tier / DynamicVars["PerTen"].IntValue;

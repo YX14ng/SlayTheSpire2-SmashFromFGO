@@ -14,7 +14,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// y «???»: con ItemConstructionPower activo el Vulnerable aplica un stack extra (lectura pura del
 /// owner). El up sube el NP; el Vulnerable base queda en 1 (anti-apilado). Patrón Mongrel.
 /// </summary>
-public sealed class IronEyes() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class IronEyes() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

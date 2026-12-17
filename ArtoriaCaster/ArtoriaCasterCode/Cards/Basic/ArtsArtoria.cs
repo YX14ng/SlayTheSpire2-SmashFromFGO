@@ -9,7 +9,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Basic;
 
 /// <summary>Carta de Comando: Arts — daño bajo + Carga NP (30: la denominación de comando del proyecto (WORKFLOW-FGO 4.6.1)).</summary>
-public sealed class ArtsArtoria() : ArtoriaCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped
+public sealed class ArtsArtoria() : ArtoriaCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;

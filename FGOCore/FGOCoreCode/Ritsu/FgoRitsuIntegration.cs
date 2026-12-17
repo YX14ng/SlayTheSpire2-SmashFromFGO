@@ -172,31 +172,31 @@ public static class FgoRitsuIntegration
 
     private static void AuditRegisteredCommandCards()
     {
-        var commandCards = ModelDb.AllCards.OfType<ICommandTyped>()
-            .Select(static typed => (Card: (CardModel)typed, Typed: typed))
-            .ToArray();
-
-        var invalid = commandCards
-            .Where(static entry => !HasExactlyOneMatchingTag(entry.Card, entry.Typed.CommandType))
-            .Select(static entry => entry.Card.Id.Entry)
-            .OrderBy(static id => id, StringComparer.Ordinal)
-            .ToArray();
-
-        string[] registeredMods;
-        lock (Sync)
-            registeredMods = RegisteredCharacterMods.OrderBy(static id => id, StringComparer.Ordinal).ToArray();
-
-        if (invalid.Length > 0)
+        var commandCardCount = 0;
+        List<string> invalid = [];
+        foreach (var card in ModelDb.AllCards)
         {
+            if (card is not ICommandTyped typed) continue;
+            commandCardCount++;
+            if (!HasExactlyOneMatchingTag(card, typed.CommandType))
+                invalid.Add(card.Id.Entry);
+        }
+
+        if (invalid.Count > 0)
+        {
+            invalid.Sort(StringComparer.Ordinal);
             MainFile.Logger.ErrorNoTrace(
-                $"RitsuLib audit: {invalid.Length} carta(s) FGO sin un unico tag de comando correcto: " +
+                $"RitsuLib audit: {invalid.Count} carta(s) FGO sin un unico tag de comando correcto: " +
                 string.Join(", ", invalid));
             return;
         }
 
+        string registeredMods;
+        lock (Sync)
+            registeredMods = string.Join(", ", RegisteredCharacterMods.Order(StringComparer.Ordinal));
+
         MainFile.Logger.Info(
-            $"RitsuLib audit OK: {commandCards.Length} carta(s) de comando; " +
-            $"mods activos: {string.Join(", ", registeredMods)}.");
+            $"RitsuLib audit OK: {commandCardCount} carta(s) de comando; mods activos: {registeredMods}.");
     }
 
     private static bool HasExactlyOneMatchingTag(CardModel card, CommandType expected)

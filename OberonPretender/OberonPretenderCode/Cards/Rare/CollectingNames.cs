@@ -11,7 +11,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// Acumular Nombres (收集名号 / Collecting Names) — DESIGN-OBERON §6.4. 2⚡ Habilidad: robá 3; +20 Carga
 /// NP (Robin Goodfellow, Príncipe del Invierno…) (up robá 4). La cava grande + batería.
 /// </summary>
-public sealed class CollectingNames() : OberonCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class CollectingNames() : OberonCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Draw", 3), new DynamicVar("Charge", 20)];

@@ -10,7 +10,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 /// umbral en la misma jugada). 0⚡ Hab Exhaust: +100 Estrellas de Crítico (auto-proc del umbral 100 →
 /// Crítico Listo inmediato vía FGOCore). up: además +20 Carga NP. Las Estrellas NO escalan con el up;
 /// el upgrade añade el +20 NP (gateado por IsUpgraded).</summary>
-public sealed class CollectorsAbsorption() : GilgameshCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class CollectorsAbsorption() : GilgameshCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

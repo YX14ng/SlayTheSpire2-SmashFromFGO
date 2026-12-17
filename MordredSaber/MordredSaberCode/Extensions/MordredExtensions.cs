@@ -1,7 +1,5 @@
-using MegaCrit.Sts2.Core.Commands;
+using FGOCore.FGOCoreCode.Cleanse;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 
 namespace MordredSaber.MordredSaberCode.Extensions;
@@ -22,16 +20,5 @@ public static class MordredExtensions
     public static bool VersusAuthority(this Creature creature) =>
         creature.CombatState?.Encounter?.RoomType is RoomType.Elite or RoomType.Boss;
 
-    /// <summary>
-    /// Remueve TODOS los debuffs del owner (el cleanse del casco: «Secreto de Cuna EX» y el
-    /// Amuleto de Resistencia Mágica B). Espejo de ArtoriaCard.RemoveOwnDebuffs — el ÚNICO
-    /// vector de cleanse permitido del pool (regla negativa §2), por eso vive centralizado.
-    /// </summary>
-    public static async Task RemoveAllDebuffs(this Creature creature)
-    {
-        foreach (var debuff in creature.GetPowerInstances<PowerModel>().Where(p => p.Type == PowerType.Debuff).ToList())
-        {
-            await PowerCmd.Remove(debuff);
-        }
-    }
+    public static Task RemoveAllDebuffs(this Creature creature) => Cleanse.RemoveDebuffs(creature);
 }

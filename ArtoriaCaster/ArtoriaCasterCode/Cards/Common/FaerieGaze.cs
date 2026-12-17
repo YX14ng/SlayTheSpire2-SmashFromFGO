@@ -9,8 +9,8 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>
-/// Mirada Feérica — Habilidad 0⚡: aplica 1 de Débil. Mejorada: además ganás 1★
-/// (el var "Stars" arranca en 0 y sube con el upgrade).
+/// Mirada Feérica — 0E: aplica 1/2 Débil y gana 10/20 estrellas. Mejorada se Retiene;
+/// sigue siendo reutilizable, sin el robo gratuito que permitía ciclar dos copias.
 /// </summary>
 public sealed class FaerieGaze() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
@@ -32,9 +32,7 @@ public sealed class FaerieGaze() : ArtoriaCard(0, CardType.Skill, CardRarity.Com
         {
             await Stars.Gain(choiceContext, Owner.Creature, DynamicVars["Stars"].IntValue, this);
         }
-        // v0.1.21: el reporter señaló que el problema era la EFICIENCIA DE CARTA (gastar un slot de
-        // mano por 1 Débil no paga), no el número. El robo de la mejora lo ataca de frente; Agotar
-        // —la otra vía vanilla— sería peor acá porque Débil es un efecto que querés re-aplicar.
+        // Cards se conserva por compatibilidad; la mejora nativa ya no añade robo.
         if (DynamicVars.Cards.IntValue > 0)
         {
             await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
@@ -44,6 +42,7 @@ public sealed class FaerieGaze() : ArtoriaCard(0, CardType.Skill, CardRarity.Com
     protected override void OnUpgrade()
     {
         DynamicVars["Weak"].UpgradeValueBy(1m);
-        DynamicVars.Cards.UpgradeValueBy(1m);
+        DynamicVars["Stars"].UpgradeValueBy(10m);
+        AddKeyword(CardKeyword.Retain);
     }
 }

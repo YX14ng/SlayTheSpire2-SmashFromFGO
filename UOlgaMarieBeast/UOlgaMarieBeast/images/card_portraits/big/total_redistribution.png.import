@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/total_redistribution.png-e26c4e4322cdf89d9177
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

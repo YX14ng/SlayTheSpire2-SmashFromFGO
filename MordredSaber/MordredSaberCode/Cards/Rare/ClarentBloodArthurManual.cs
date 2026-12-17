@@ -17,7 +17,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// Nicho: disparar la ulti ANTES de cruzar el auto-manifestado a 100 (a 70 ya pega). Como la token
 /// «Desatado», desenmascara PRIMERO (la regla de oro lore) y usa NpLevels.Scale + VersusAuthority().
 /// </summary>
-public sealed class ClarentBloodArthurManual() : MordredCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), IMordredNpCard, ICommandTyped
+public sealed class ClarentBloodArthurManual() : MordredCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), IMordredNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -41,16 +41,17 @@ public sealed class ClarentBloodArthurManual() : MordredCard(2, CardType.Attack,
         HoverTipFactory.FromPower<OverchargeBlessingPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         // Regla de oro lore: enmascarada no puede gritar su rebelión → el yelmo cae PRIMERO.
         await Forms.UnmaskForUlt(choiceContext, Owner.Creature, this);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
         var overcharge = (tier - ChargeCost) / OverchargePer;
         var authority = Owner.Creature.VersusAuthority() ? DynamicVars["Authority"].IntValue : 0;
 

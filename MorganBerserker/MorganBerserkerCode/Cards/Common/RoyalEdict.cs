@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
 /// <summary>#15 Edicto Real (女王敕令) — retocada v2: roba 2 + Carga NP 10. (up: +10 NP)</summary>
-public sealed class RoyalEdict() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class RoyalEdict() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

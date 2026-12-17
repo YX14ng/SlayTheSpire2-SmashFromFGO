@@ -9,12 +9,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MashShielder.MashShielderCode.Powers;
 
-/// <summary>
-/// Cobertura — until Mash's next turn, any damage that pierces an allied player's
-/// defenses is taken by Mash instead (her own Block applies). Multiplayer mechanic:
-/// the ally's HP loss is negated at the HP-loss stage and re-dealt to Mash right after.
-/// </summary>
-public sealed class CoverPower : MashShielderPower
+/// <summary>Mash takes the damage that gets through an allied player's defenses. Her own Block applies.</summary>
+public sealed class CoverPower : MashShielderPower, IBeforeOstyLate
 {
     public override PowerType Type => PowerType.Buff;
 
@@ -22,100 +18,82 @@ public sealed class CoverPower : MashShielderPower
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
 
-    private readonly Stack<PendingDamage> _candidates = [];
-    private readonly Dictionary<Creature, Stack<PendingDamage>> _pendingTransfers = [];
+    private List<IncomingHit> _hits = [];
+    private static Creature? _transferTarget;
 
-    // Guard de re-entrancia (audit 2026-07-04): dos Mash en co-op con Cobertura MUTUA (A cubre a B y
-    // B cubre a A) recursionaban hasta colgar el juego — el traspaso de A es un Damage que el Cover de
-    // B vuelve a anular y traspasar, y así al infinito. Mientras un traspaso está en vuelo, NINGÚN
-    // CoverPower cubre (estático per-cliente: el traspaso corre inline en el flujo sincronizado).
-    private static bool _transferring;
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        _hits = [];
+    }
 
     private bool Covers(Creature target, Creature? dealer) =>
-        !_transferring &&
-        target != Owner && target.IsPlayer && !target.IsDead &&
-        dealer != null && dealer.IsMonster && !Owner.IsDead;
+        target != Owner && target != _transferTarget && target.IsPlayer && target.IsAlive &&
+        dealer is { IsMonster: true } && dealer.Side != target.Side && Owner.IsAlive;
 
-    // BeforeDamageReceived sólo corre durante una resolución real (no en previews). Guardamos allí
-    // el daño entrante; ModifyHpLost queda puro y AfterModifying confirma únicamente al Cover que
-    // efectivamente cambió el monto. Los stacks toleran daño reentrante.
-    public override Task BeforeDamageReceived(
-        PlayerChoiceContext choiceContext,
-        Creature target,
-        decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource)
+    public override Task BeforeDamageReceived(PlayerChoiceContext choiceContext, Creature target, decimal amount,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (Covers(target, dealer) && amount > 0)
-        {
-            _candidates.Push(new PendingDamage(target, amount));
-        }
+        if (Covers(target, dealer))
+            _hits.Add(new IncomingHit(choiceContext, target, props, dealer!, cardSource));
         return Task.CompletedTask;
     }
 
-    // OJO: los hooks ModifyHpLost* devuelven el monto ABSOLUTO resultante (no un delta).
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource) => ApplyCover(target, amount, dealer, preview: false);
+
+    public decimal ApplyCover(Creature target, decimal amount, Creature? dealer, bool preview)
     {
-        return Covers(target, dealer) && amount > 0 ? 0m : amount;
+        if (amount <= 0 || !Covers(target, dealer)) return amount;
+
+        // Both branches recalculate after BeforeDamageReceived. The preliminary pass
+        // in 0.115 and damage previews must not create or overwrite a pending transfer.
+        if (!preview && _hits.Count > 0)
+        {
+            var hit = _hits[^1];
+            if (hit.Target == target && hit.Dealer == dealer) hit.Loss = amount;
+        }
+        return 0;
     }
 
-    public override Task AfterModifyingHpLostBeforeOsty()
+    public override async Task AfterModifyingHpLostBeforeOsty()
     {
-        if (_candidates.TryPop(out var candidate))
-        {
-            if (!_pendingTransfers.TryGetValue(candidate.Target, out var transfers))
-            {
-                transfers = [];
-                _pendingTransfers[candidate.Target] = transfers;
-            }
-            transfers.Push(candidate);
-        }
-        return Task.CompletedTask;
-    }
-
-    public override async Task AfterDamageReceivedLate(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
-    {
-        // Si este Cover no fue el que modificó el daño (otro Cover/protección llegó antes), su
-        // candidato real sigue sin confirmar y se descarta al cerrar esta resolución.
-        if (_candidates.TryPeek(out var candidate) && candidate.Target == target)
-        {
-            _candidates.Pop();
-        }
-
-        if (!_pendingTransfers.TryGetValue(target, out var transfers) || !transfers.TryPop(out var pending)) return;
-        if (transfers.Count == 0) _pendingTransfers.Remove(target);
-        var dmg = Math.Max(pending.Amount - result.BlockedDamage, 0m);
-        if (dmg <= 0 || result.UnblockedDamage > 0 || !Covers(target, dealer)) return;
-
-        Flash();
-        _transferring = true;
+        var hit = _hits[^1];
+        _hits.RemoveAt(_hits.Count - 1);
+        var previousTarget = _transferTarget;
+        _transferTarget = Owner;
         try
         {
-            await CreatureCmdCompatibility.Damage(
-                choiceContext,
-                Owner,
-                dmg,
-                ValueProp.Move,
-                dealer,
-                cardSource,
-                null);
+            Flash();
+            await CoverDamage.Deal(hit.Context, Owner, hit.Loss, hit.Props, hit.Dealer, hit.Card);
         }
         finally
         {
-            _transferring = false;
+            _transferTarget = previousTarget;
         }
+    }
+
+    public override Task AfterDamageReceivedLate(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        // Fully blocked hits and hits intercepted by another ally never confirm this power.
+        // Area attacks resolve every target before they emit the results.
+        for (var i = _hits.Count - 1; i >= 0; i--)
+        {
+            if (_hits[i].Target != target || _hits[i].Dealer != dealer) continue;
+            _hits.RemoveAt(i);
+            break;
+        }
+        return Task.CompletedTask;
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (Owner.Side != side)
-        {
-            _candidates.Clear();
-            _pendingTransfers.Clear();
-            await PowerCmd.Remove(this);
-        }
+        if (Owner.Side != side) await PowerCmd.Remove(this);
     }
 
-    private readonly record struct PendingDamage(Creature Target, decimal Amount);
+    private sealed record IncomingHit(PlayerChoiceContext Context, Creature Target, ValueProp Props, Creature Dealer, CardModel? Card)
+    {
+        public decimal Loss { get; set; }
+    }
 }

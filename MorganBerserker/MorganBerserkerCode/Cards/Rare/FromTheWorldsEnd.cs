@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 /// Desde el Confín del Mundo (来自止境) — Morgan's S3: gain Guts (when it fires:
 /// survive at 1 HP, +3 Strength, NP +50) and apply 1 Weak to ALL enemies.
 /// </summary>
-public sealed class FromTheWorldsEnd() : MorganCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class FromTheWorldsEnd() : MorganCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -24,7 +24,7 @@ public sealed class FromTheWorldsEnd() : MorganCard(2, CardType.Skill, CardRarit
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<WorldsEndGutsPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
-        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature).ToArray())
         {
             if (!enemy.IsDead)
             {

@@ -32,7 +32,7 @@
   "TIAMATBEAST-OVERTIDE.title": "넘치는 파도",
   "TIAMATBEAST-OVERTIDE.description": "#가장 저주받은 적의 저주를 최대 !Curse! 소모해 NP 충전을 !NpCharge!, 양육을 !Nurture! 얻습니다.",
   "TIAMATBEAST-ELEVEN_BEL_LAHMU.title": "열한 벨 라흐무",
-  "TIAMATBEAST-ELEVEN_BEL_LAHMU.description": "#라흐무를 최대 !Lahmu!마리 낳습니다. 채운 자리 하나당 양육을 !NurturePerSpawn! 얻습니다.",
+  "TIAMATBEAST-ELEVEN_BEL_LAHMU.description": "#라흐무를 최대 !Lahmu!마리 낳습니다. 채운 자리 하나당 양육을 !NurturePerSpawn! 얻습니다.+ 한 자리 이상 채웠다면 양육을 !BonusNurture! 더 얻습니다.+",
   "TIAMATBEAST-BROKEN_HORN.title": "부러진 뿔",
   "TIAMATBEAST-BROKEN_HORN.description": "#내 라흐무를 모두 삼킵니다. 삼킨 하나마다 모든 적에게 !PerHorn!의 피해를 주며, 양육마다 !PerNurture! 증가합니다. 라흐무 하나당 NP 충전을 !NpPerLahmu! 얻습니다.",
   "TIAMATBEAST-LARVAL_SURGE.title": "유생의 격류",

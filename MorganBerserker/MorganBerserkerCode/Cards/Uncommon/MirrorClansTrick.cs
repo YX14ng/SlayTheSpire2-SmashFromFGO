@@ -9,7 +9,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// <summary>Truco del Clan del Espejo (镜之氏族的把戏) — re-pool V2 (M2/§3.3): baja a COMÚN —
 /// el toggle anti-atrapado debe aparecer en cada run. 1⚡: cambiá a tu forma opuesta, robá 2.
 /// Mejora (parche J1-1: la mejora a 0⚡ queda PROHIBIDA): además +10 NP.</summary>
-public sealed class MirrorClansTrick() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class MirrorClansTrick() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

@@ -9,7 +9,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Common;
 /// <summary>Reunir Bravura — setup-burst del motor con EXHAUST como cooldown (§3): de un saque acerca
 /// el medidor (20 NP) y el umbral SdD≥3 de Balmung (+2 SdD). El Exhaust evita el loop de generación de
 /// SdD (un uso/combate). El up sube SOLO el NP (+10); el SdD es FIJO +2.</summary>
-public sealed class GatherProwess() : SiegfriedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class GatherProwess() : SiegfriedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

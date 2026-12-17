@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// Aplica <see cref="TheMostRadiantSwordPower"/> y fija CritBonus desde el DynamicVar (el +Crítico se
 /// dobla con el ×2; el +NP/consumo va por ICritConsumedListener). El up sube SOLO el daño-crítico.
 /// </summary>
-public sealed class TheMostRadiantSword() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class TheMostRadiantSword() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("CritBonus", 8), new DynamicVar("NpCharge", 10)];

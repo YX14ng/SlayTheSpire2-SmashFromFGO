@@ -59,7 +59,6 @@ public sealed class ArmsPlayedPower : GilgameshPower
         {
             ThisTurn++;
             ThisCombat++;
-            Flash();
         }
         return Task.CompletedTask;
     }

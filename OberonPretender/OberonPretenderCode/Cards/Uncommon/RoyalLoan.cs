@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// robá 1. Deuda 2 (up robá 2). El préstamo estándar de batería con cava. <see cref="ILoanCard"/> →
 /// endulzante del Rey + «Interés a Mi Favor»; crédito cortado a Deuda ≥ 5.
 /// </summary>
-public sealed class RoyalLoan() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ILoanCard
+public sealed class RoyalLoan() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ILoanCard, INpDependentCard
 {
     public const int Debt = 2;
 

@@ -11,7 +11,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// Rediseño v2: +50 NP (up +50 → 100: la Última Orden invoca la ult al instante;
 /// antes el up era +25 — denominación fija 50/100).
 /// </summary>
-public sealed class LastOrder() : MashShielderCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class LastOrder() : MashShielderCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

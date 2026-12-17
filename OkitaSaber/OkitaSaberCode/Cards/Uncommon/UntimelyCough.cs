@@ -13,7 +13,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// una *Tos en tu mano: +20★ y +10 Carga NP (up: 6 / +30★ / +10). La enfermedad como combustible.
 /// Glow cuando hay una Tos en mano.
 /// </summary>
-public sealed class UntimelyCough() : OkitaCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class UntimelyCough() : OkitaCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(4m, ValueProp.Move), new DynamicVar("Stars", 20), new DynamicVar("NpCharge", 10)];

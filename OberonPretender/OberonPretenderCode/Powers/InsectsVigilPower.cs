@@ -19,7 +19,7 @@ public sealed class InsectsVigilPower : OberonPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         await NpCharge.Gain(choiceContext, Owner, Charge, null);
         if (Stars > 0) await CritStars.Gain(choiceContext, Owner, Stars, null);

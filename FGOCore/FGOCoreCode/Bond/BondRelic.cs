@@ -1,3 +1,4 @@
+using System.Reflection;
 using BaseLib.Abstracts;
 using FGOCore.FGOCoreCode.CardTypes;
 using FGOCore.FGOCoreCode.Np;
@@ -27,6 +28,8 @@ namespace FGOCore.FGOCoreCode.Bond;
 /// </summary>
 public abstract class BondRelic : CustomRelicModel
 {
+    private static ReadOnlySpan<int> DefaultThresholds => [5, 12, 20, 30, 40, 52, 64, 76, 88, 100];
+    private readonly bool _usesDefaultThresholds;
     private int _points;
 
     // 2026-06-12: ELIMINADO el multiplicador global de daño/bloqueo (×1.4) y la regen
@@ -41,7 +44,17 @@ public abstract class BondRelic : CustomRelicModel
 
     public override int DisplayAmount => Level;
 
-    protected virtual int[] Thresholds => [5, 12, 20, 30, 40, 52, 64, 76, 88, 100];
+    protected BondRelic()
+    {
+        // Third-party relics may override the array getter, including as a function of the run.
+        _usesDefaultThresholds = GetType().GetProperty(nameof(Thresholds),
+            BindingFlags.Instance | BindingFlags.NonPublic, null, typeof(int[]), Type.EmptyTypes, null)
+            ?.DeclaringType == typeof(BondRelic);
+    }
+
+    protected virtual int[] Thresholds => DefaultThresholds.ToArray();
+
+    private ReadOnlySpan<int> LevelThresholds => _usesDefaultThresholds ? DefaultThresholds : Thresholds;
 
     [SavedProperty]
     public int Points
@@ -67,9 +80,10 @@ public abstract class BondRelic : CustomRelicModel
         get
         {
             var extra = 0;
-            foreach (var relic in Owner.Relics)
+            var relics = Owner.Relics;
+            for (var i = 0; i < relics.Count; i++)
             {
-                if (relic is ILimitBreaker breaker) extra += breaker.ExtraBondLevels;
+                if (relics[i] is ILimitBreaker breaker) extra += breaker.ExtraBondLevels;
             }
             return extra;
         }
@@ -80,14 +94,16 @@ public abstract class BondRelic : CustomRelicModel
         get
         {
             var lv = 0;
-            foreach (var t in Thresholds)
+            var thresholds = LevelThresholds;
+            foreach (var t in thresholds)
             {
                 if (Points >= t) lv++;
             }
-            if (lv >= Thresholds.Length)
+            if (lv >= thresholds.Length)
             {
-                var t = Thresholds[^1];
-                for (var i = 0; i < ExtraLevels; i++)
+                var t = thresholds[^1];
+                var extraLevels = ExtraLevels;
+                for (var i = 0; i < extraLevels; i++)
                 {
                     t += ExtraThresholdStep;
                     if (Points >= t) lv++;
@@ -217,7 +233,7 @@ public abstract class BondRelic : CustomRelicModel
     /// <summary>Max HP del regalo de nivel <paramref name="lv"/>, eligiendo entre la curva base
     /// (<see cref="MaxHpGainAt"/>, dentro del tope) y la de Santo Grial (<see cref="MaxHpGainBeyondCap"/>,
     /// más allá del tope). Punto único que decide qué curva aplica. ADITIVO.</summary>
-    protected decimal MaxHpGiftAt(int lv) => lv <= Thresholds.Length ? MaxHpGainAt(lv) : MaxHpGainBeyondCap;
+    protected decimal MaxHpGiftAt(int lv) => lv <= LevelThresholds.Length ? MaxHpGainAt(lv) : MaxHpGainBeyondCap;
 
     public override async Task BeforeCombatStartLate()
     {

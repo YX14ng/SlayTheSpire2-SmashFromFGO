@@ -10,7 +10,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 /// <summary>Servomotores del Ortinax — Power: aggression feeds the wall AND the gauge.
 /// Rediseño v2: al final de tu turno, si jugaste 2+ Ataques: +6 Bloqueo (up +2) y +10 NP
 /// (fijo). Gastás Bloqueo atacando y los servos lo reponen — deja de ser borderline.</summary>
-public sealed class OrtinaxServos() : MashShielderCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class OrtinaxServos() : MashShielderCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

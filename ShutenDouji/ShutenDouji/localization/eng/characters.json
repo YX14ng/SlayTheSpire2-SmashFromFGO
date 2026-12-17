@@ -12,5 +12,6 @@
   "SHUTENDOUJI-SHUTEN.cardsModifierTitle": "Banquet of Mount Ooe",
   "SHUTENDOUJI-SHUTEN.cardsModifierDescription": "Play with Shuten Douji's card pool.",
   "SHUTENDOUJI-SHUTEN.banter.alive.endTurnPing": "Drink slowly. The last cup is the dangerous one.",
-  "SHUTENDOUJI-SHUTEN.banter.dead.endTurnPing": "Do not leave the banquet unfinished."
+  "SHUTENDOUJI-SHUTEN.banter.dead.endTurnPing": "Do not leave the banquet unfinished.",
+  "SHUTENDOUJI-SHUTEN.shortTitle": "Shuten Douji"
 }

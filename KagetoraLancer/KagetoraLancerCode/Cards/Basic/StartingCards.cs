@@ -29,7 +29,7 @@ public sealed class Buster() : KagetoraCard(
 }
 
 public sealed class Arts() : KagetoraCard(
-    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -96,7 +96,7 @@ public sealed class Defender() : KagetoraCard(
 }
 
 public sealed class FortuneIsInHeaven() : KagetoraCard(
-    1, CardType.Skill, CardRarity.Basic, TargetType.Self, Precept.Heaven)
+    1, CardType.Skill, CardRarity.Basic, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 20), new CardsVar(1)];
@@ -135,7 +135,7 @@ public sealed class FortuneIsInHeaven() : KagetoraCard(
 /// pierde la rebaja de coste de Infinite Upgrades. Aceptado por el panel.
 /// </summary>
 public sealed class IncarnationOfBishamonten() : KagetoraCard(
-    0, CardType.Power, CardRarity.Basic, TargetType.Self), BaseLib.Abstracts.ITranscendenceCard
+    0, CardType.Power, CardRarity.Basic, TargetType.Self), BaseLib.Abstracts.ITranscendenceCard, INpDependentCard
 {
     public MegaCrit.Sts2.Core.Models.CardModel GetTranscendenceTransformedCard() =>
         MegaCrit.Sts2.Core.Models.ModelDb.Card<Rare.ManifestationOfBishamonten>();

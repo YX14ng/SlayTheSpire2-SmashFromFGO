@@ -10,7 +10,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 /// perdé 50 Estrellas de Crítico → ganá 50 Carga NP (up: consume 30). Glow cuando pagable. El up baja
 /// SOLO el costo de Estrellas (−20). Patrón BattleInstinct (IsPlayable = CritStars.CanPay,
 /// ShouldGlowGoldInternal, early-return, CritStars.Gain(-costo)).</summary>
-public sealed class CollectorsGreed() : GilgameshCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class CollectorsGreed() : GilgameshCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("StarCost", 50), new DynamicVar("Np", 50)];

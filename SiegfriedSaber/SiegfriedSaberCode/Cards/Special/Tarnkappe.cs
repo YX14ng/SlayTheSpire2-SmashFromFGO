@@ -13,7 +13,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Special;
 /// la SdD como cualquier otro, las escamas dejan de traspasarse y la Hoja de Tilo no te da NP por golpes que
 /// alcanzan. El antitanque hecho seguridad — a costa de apagar el motor de NP de la espalda expuesta.
 /// </summary>
-public sealed class Tarnkappe() : SiegfriedCard(2, CardType.Power, CardRarity.Ancient, TargetType.Self)
+public sealed class Tarnkappe() : SiegfriedCard(2, CardType.Power, CardRarity.Ancient, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

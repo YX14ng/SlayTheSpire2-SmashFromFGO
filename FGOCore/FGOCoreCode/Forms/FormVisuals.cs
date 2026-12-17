@@ -32,17 +32,25 @@ public static class FormVisuals
     // Paths whose background load failed once: never re-requested (a broken FramesPath would
     // otherwise re-request every frame → hundreds of "load failed" log lines per form switch).
     private static readonly HashSet<string> Failed = [];
+    private sealed class PendingApply(ulong spriteId, ulong combatId, string path)
+    {
+        public ulong SpriteId { get; } = spriteId;
+        public ulong CombatId { get; } = combatId;
+        public string Path { get; } = path;
+    }
+    private static readonly Dictionary<ulong, PendingApply> PendingApplications = [];
+    private static readonly HashSet<string> Draining = [];
 
-    // Per-sprite generation stamp (Godot meta): a later Apply supersedes earlier ones so a slow
-    // load can't overwrite the sprite with a stale form. Meta lives/dies with the node (no leak).
-    private const string GenMeta = "fgo_form_gen";
     private const string BaseScaleMeta = "fgo_form_base_scale";
 
     /// <summary>Register one character's form frame resources (call once at mod init).
     /// Registration identifies paths eligible for adaptive quality; only the visible path loads.</summary>
     public static void RegisterFrames(params string[] paths)
     {
-        foreach (var path in paths.Where(p => !string.IsNullOrEmpty(p))) RegisteredPaths.Add(path);
+        foreach (var path in paths)
+        {
+            if (!string.IsNullOrEmpty(path)) RegisteredPaths.Add(path);
+        }
     }
 
     /// <summary>
@@ -52,9 +60,9 @@ public static class FormVisuals
     /// </summary>
     public static void RegisterFramesWithSpriteX(params (string Path, float SpriteX)[] forms)
     {
-        var valid = forms.Where(f => !string.IsNullOrEmpty(f.Path)).ToArray();
-        foreach (var form in valid)
+        foreach (var form in forms)
         {
+            if (string.IsNullOrEmpty(form.Path)) continue;
             RegisteredPaths.Add(form.Path);
             SpriteXOf[form.Path] = form.SpriteX;
         }
@@ -68,9 +76,9 @@ public static class FormVisuals
     public static void RegisterFramesWithSpritePosition(
         params (string Path, float SpriteX, float SpriteY)[] forms)
     {
-        var valid = forms.Where(f => !string.IsNullOrEmpty(f.Path)).ToArray();
-        foreach (var form in valid)
+        foreach (var form in forms)
         {
+            if (string.IsNullOrEmpty(form.Path)) continue;
             RegisteredPaths.Add(form.Path);
             SpriteXOf[form.Path] = form.SpriteX;
             SpriteYOf[form.Path] = form.SpriteY;
@@ -85,9 +93,9 @@ public static class FormVisuals
     public static void RegisterFramesWithSpriteTransform(
         params (string Path, float SpriteX, float SpriteY, float UniformScale)[] forms)
     {
-        var valid = forms.Where(f => !string.IsNullOrEmpty(f.Path)).ToArray();
-        foreach (var form in valid)
+        foreach (var form in forms)
         {
+            if (string.IsNullOrEmpty(form.Path)) continue;
             RegisteredPaths.Add(form.Path);
             SpriteXOf[form.Path] = form.SpriteX;
             SpriteYOf[form.Path] = form.SpriteY;
@@ -104,9 +112,9 @@ public static class FormVisuals
         params (string Path, float SpriteX, float SpriteY, float UniformScale,
             float HighQualityScaleMultiplier)[] forms)
     {
-        var valid = forms.Where(f => !string.IsNullOrEmpty(f.Path)).ToArray();
-        foreach (var form in valid)
+        foreach (var form in forms)
         {
+            if (string.IsNullOrEmpty(form.Path)) continue;
             RegisteredPaths.Add(form.Path);
             SpriteXOf[form.Path] = form.SpriteX;
             SpriteYOf[form.Path] = form.SpriteY;
@@ -120,19 +128,6 @@ public static class FormVisuals
         return HighQualityScaleOf.TryGetValue(logicalPath, out var highQualityScale)
             ? FgoVisualQuality.ResolveFrames(logicalPath, tier, highQualityScale)
             : FgoVisualQuality.ResolveFrames(logicalPath, tier);
-    }
-
-    private static void PreloadGroup(IEnumerable<FrameResourceSelection> selections)
-    {
-        foreach (var selection in selections)
-        {
-            var p = selection.ResourcePath;
-            if (Cache.ContainsKey(p) || Requested.Contains(p) || Failed.Contains(p)) continue;
-            if (ResourceLoader.LoadThreadedRequest(p, "SpriteFrames", useSubThreads: true) == Error.Ok)
-            {
-                Requested.Add(p);
-            }
-        }
     }
 
     [System.Obsolete("Preloading is now scoped per-character inside Apply; this is a no-op kept for binary compatibility.")]
@@ -152,20 +147,13 @@ public static class FormVisuals
 
         if (!Requested.Contains(path))
         {
-            // Defensive: Apply already kicks the load via PreloadGroup, but if we got here cold,
-            // request it in the background and report "not ready yet" without blocking.
-            if (ResourceLoader.LoadThreadedRequest(path, "SpriteFrames", useSubThreads: true) == Error.Ok)
+            if (ResourceLoader.LoadThreadedRequest(path, "SpriteFrames", useSubThreads: true) != Error.Ok)
             {
-                Requested.Add(path);
-            }
-            else
-            {
-                // Request rechazado (path inválido/recurso inexistente): marcar Failed — si no, cada
-                // poll del ApplyWhenReady re-intentaba el request completo frame a frame.
                 Failed.Add(path);
                 MainFile.Logger.Error($"FormVisuals: LoadThreadedRequest rejected for {path} (won't retry)");
+                return null;
             }
-            return null;
+            Requested.Add(path);
         }
 
         var status = ResourceLoader.LoadThreadedGetStatus(path);
@@ -197,41 +185,27 @@ public static class FormVisuals
         return frames;
     }
 
-    // --- Evicción de VRAM por combate (audit 2026-07-04) ---
-    // El Cache pineaba los frames DE POR VIDA: entre runs/personajes distintos se acumulaban cientos
-    // de MB de VRAM por grupo. Al detectar un combate NUEVO (otro NCombatRoom), los grupos activos del
-    // combate anterior pasan a "prev" y se evicta todo lo que no esté en activo∪prev — la ventana de
-    // dos combates evita evictar al compañero de co-op que aún no hizo su primer Apply del combate
-    // nuevo. El mismo personaje run adelante nunca se evicta (siempre está en el set activo).
     private static ulong _activeCombatId;
-    private static HashSet<string> _activePaths = [];
-    private static HashSet<string> _prevPaths = [];
+    private static readonly HashSet<string> ActivePaths = [];
 
-    private static void TrackCombatAndEvict(IEnumerable<FrameResourceSelection> selections)
+    private static void TrackCombatAndEvict(ulong combatId, string path)
     {
-        var room = NCombatRoom.Instance;
-        if (room == null) return;
-        var id = room.GetInstanceId();
-        if (id != _activeCombatId)
+        if (combatId != _activeCombatId)
         {
-            _activeCombatId = id;
-            _prevPaths = _activePaths;
-            _activePaths = [];
-        }
-        foreach (var selection in selections) _activePaths.Add(selection.ResourcePath);
+            // During a room transition, co-op partners may still use their previous frames.
+            // Keep those paths until they have had one combat to request the new set.
+            var before = Cache.Count;
+            foreach (var key in Cache.Keys)
+            {
+                if (key != path && !ActivePaths.Contains(key)) Cache.Remove(key);
+            }
+            if (Cache.Count < before)
+                MainFile.Logger.Info($"FormVisuals: evicted {before - Cache.Count} cached frame set(s) from inactive character groups");
 
-        List<string>? evict = null;
-        foreach (var key in Cache.Keys)
-        {
-            if (!_activePaths.Contains(key) && !_prevPaths.Contains(key)) (evict ??= []).Add(key);
+            ActivePaths.Clear();
+            _activeCombatId = combatId;
         }
-        if (evict == null) return;
-        foreach (var key in evict)
-        {
-            Cache.Remove(key);
-            Requested.Remove(key);
-        }
-        MainFile.Logger.Info($"FormVisuals: evicted {evict.Count} cached frame set(s) from inactive character groups");
+        ActivePaths.Add(path);
     }
 
     /// <summary>
@@ -247,9 +221,9 @@ public static class FormVisuals
         var released = Cache.Count;
         Cache.Clear();
         _activeCombatId = 0;
-        _activePaths = [];
-        _prevPaths = [];
-        DrainFinishedRequests();
+        ActivePaths.Clear();
+        PendingApplications.Clear();
+        foreach (var path in Requested.ToArray()) DrainWhenUnclaimed(path, exitingRoom.GetTree());
         FgoVisualQuality.ReleaseCombatSelection(exitingCombatId);
 
         if (released > 0)
@@ -259,32 +233,48 @@ public static class FormVisuals
     }
 
     /// <summary>
-    /// Un LoadThreadedRequest que quedó en vuelo al terminar el combate deja el recurso cargado
-    /// pinneado en el cache interno del loader hasta que alguien haga LoadThreadedGet. Acá se
-    /// descargan los que ya terminaron; los InProgress se dejan (Get bloquearía el hilo) y se
-    /// drenan en el próximo release o cuando GetFrames los reclame.
+    /// Consume abandoned requests even if they finish after room teardown. A new application
+    /// can reclaim the same request while this coroutine waits; it then owns its cleanup.
     /// </summary>
-    private static void DrainFinishedRequests()
+    private static void DrainWhenUnclaimed(string path, SceneTree? tree)
     {
-        foreach (var path in Requested.ToArray())
+        if (tree == null || !Requested.Contains(path) || !Draining.Add(path)) return;
+        _ = DrainWhenUnclaimedAsync(path, tree);
+    }
+
+    private static async Task DrainWhenUnclaimedAsync(string path, SceneTree tree)
+    {
+        try
         {
-            var status = ResourceLoader.LoadThreadedGetStatus(path);
-            if (status == ResourceLoader.ThreadLoadStatus.Loaded)
+            while (Requested.Contains(path))
             {
-                // Dispose inmediato: sin él, el unref queda diferido al GC del wrapper y los
-                // cientos de MB del frames set siguen pinneados un rato indeterminado.
-                ResourceLoader.LoadThreadedGet(path)?.Dispose();
-                Requested.Remove(path);
-            }
-            else if (status is ResourceLoader.ThreadLoadStatus.Failed or ResourceLoader.ThreadLoadStatus.InvalidResource)
-            {
-                Requested.Remove(path);
-                // Mismo memo que GetFrames: sin esto, un path roto re-encolaba la carga completa
-                // en el próximo combate.
-                Failed.Add(path);
-                MainFile.Logger.Error($"FormVisuals: background load failed for {path} (won't retry)");
+                foreach (var pending in PendingApplications.Values)
+                    if (pending.Path == path) return;
+
+                var status = ResourceLoader.LoadThreadedGetStatus(path);
+                if (status == ResourceLoader.ThreadLoadStatus.Loaded)
+                {
+                    // Release the loader's reference, but do not Dispose the shared wrapper:
+                    // another mod may hold that same managed object without a native owner.
+                    _ = ResourceLoader.LoadThreadedGet(path);
+                    Requested.Remove(path);
+                    return;
+                }
+                if (status is ResourceLoader.ThreadLoadStatus.Failed or ResourceLoader.ThreadLoadStatus.InvalidResource)
+                {
+                    Requested.Remove(path);
+                    Failed.Add(path);
+                    MainFile.Logger.Error($"FormVisuals: background load failed for {path} (won't retry)");
+                    return;
+                }
+                await tree.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
             }
         }
+        catch (System.Exception e)
+        {
+            MainFile.Logger.Error($"FormVisuals: abandoned load cleanup failed for {path}: {e.Message}");
+        }
+        finally { Draining.Remove(path); }
     }
 
     public static void Apply(Creature creature, FormPower form)
@@ -296,31 +286,31 @@ public static class FormVisuals
 
     private static void Apply(Creature creature, string logicalPath)
     {
+        var room = NCombatRoom.Instance;
+        var node = room?.GetCreatureNode(creature);
+        if (node?.FindChild("Sprite", recursive: true, owned: false) is not AnimatedSprite2D sprite) return;
+
         // Load only what is visible. Some HD groups contain hundreds of 1024 px frames; warming all
         // alternates at room entry can reserve several GiB before the first turn. A later form switch
         // remains asynchronous and keeps the old sprite visible until the requested form is ready.
         var isMultiplayer = creature.Player?.RunState.Players.Count > 1;
         var tier = FgoVisualQuality.GetFrameTier(isMultiplayer);
         var current = Resolve(logicalPath, tier);
-        FrameResourceSelection[] visible = [current];
-        TrackCombatAndEvict(visible);
-        PreloadGroup(visible);
+        var combatId = room!.GetInstanceId();
+        TrackCombatAndEvict(combatId, current.ResourcePath);
 
-        var node = NCombatRoom.Instance?.GetCreatureNode(creature);
-        if (node?.FindChild("Sprite", recursive: true, owned: false) is not AnimatedSprite2D sprite) return;
-
-        // Stamp a new generation: a later Apply on this sprite supersedes this one, so an earlier
-        // slow load can't resolve last and overwrite the sprite with the previous form (race).
-        var gen = (sprite.HasMeta(GenMeta) ? sprite.GetMeta(GenMeta).AsInt32() : 0) + 1;
-        sprite.SetMeta(GenMeta, gen);
-        _ = ApplyWhenReadyAsync(sprite, current, gen);
+        // The application identity supersedes an older slow load for this sprite.
+        var pending = new PendingApply(sprite.GetInstanceId(), combatId, current.ResourcePath);
+        PendingApplications[pending.SpriteId] = pending;
+        _ = ApplyWhenReadyAsync(sprite, current, pending);
     }
 
     /// <summary>
     /// Applies quality selection after ally nodes exist. Form characters prefer their saved active
     /// form; single-form characters are identified from the SpriteFrames path embedded in their
-    /// scene. This keeps every FGO model on the same asynchronous quality path without requiring a
-    /// gameplay power or starter relic solely for presentation.
+    /// scene, or from the optional per-sprite fgo_initial_frames metadata when the scene uses a
+    /// lightweight bootstrap. This keeps every FGO model on the same asynchronous quality path
+    /// without requiring a gameplay power or starter relic solely for presentation.
     /// </summary>
     internal static void ApplyRegisteredInitialFrames(NCombatRoom room)
     {
@@ -334,7 +324,10 @@ public static class FormVisuals
             if (logicalPath is null
                 && node.FindChild("Sprite", recursive: true, owned: false) is AnimatedSprite2D sprite)
             {
-                logicalPath = sprite.SpriteFrames?.ResourcePath;
+                var initialPath = sprite.GetMeta("fgo_initial_frames", "").AsString();
+                logicalPath = string.IsNullOrEmpty(initialPath)
+                    ? sprite.SpriteFrames?.ResourcePath
+                    : initialPath;
             }
 
             if (logicalPath is not null && RegisteredPaths.Contains(logicalPath))
@@ -352,29 +345,22 @@ public static class FormVisuals
     private static async Task ApplyWhenReadyAsync(
         AnimatedSprite2D sprite,
         FrameResourceSelection selection,
-        int gen)
+        PendingApply pending)
     {
         var path = selection.ResourcePath;
+        var tree = sprite.GetTree();
         try
         {
-            var frames = GetFrames(path);
-            if (frames == null)
+            SpriteFrames? frames;
+            for (var polls = 0; ; polls++)
             {
-                if (Failed.Contains(path)) return;
-                var tree = sprite.GetTree();
-                // Bound the wait (~20s @60fps) so a never-finishing load can't spin forever.
-                for (var i = 0; i < 1200 && frames == null; i++)
-                {
-                    if (tree == null || !GodotObject.IsInstanceValid(sprite)) return;
-                    if (Failed.Contains(path)) return; // load failed → stop waiting.
-                    if (sprite.GetMeta(GenMeta, 0).AsInt32() != gen) return; // superseded by a newer Apply.
-                    await tree.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
-                    frames = GetFrames(path);
-                }
+                if (!IsCurrentApplication(sprite, pending)) return;
+                frames = GetFrames(path);
+                if (frames != null) break;
+                if (Failed.Contains(path) || polls == 1200) return;
+                await tree.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
             }
 
-            if (frames == null || !GodotObject.IsInstanceValid(sprite)) return;
-            if (sprite.GetMeta(GenMeta, 0).AsInt32() != gen) return; // a newer Apply won; don't stomp it.
             var position = sprite.Position;
             var hasPositionOverride = false;
             if (SpriteXOf.TryGetValue(selection.LogicalPath, out var spriteX))
@@ -404,7 +390,18 @@ public static class FormVisuals
         {
             MainFile.Logger.Error($"FormVisuals: deferred apply failed for {path}: {e.Message}");
         }
+        finally
+        {
+            if (PendingApplications.TryGetValue(pending.SpriteId, out var current) && current == pending)
+                PendingApplications.Remove(pending.SpriteId);
+            DrainWhenUnclaimed(path, tree);
+        }
     }
+
+    private static bool IsCurrentApplication(AnimatedSprite2D sprite, PendingApply pending) =>
+        _activeCombatId == pending.CombatId
+        && PendingApplications.TryGetValue(pending.SpriteId, out var current) && current == pending
+        && GodotObject.IsInstanceValid(sprite) && sprite.IsInsideTree();
 }
 
 [HarmonyPatch(typeof(NCombatRoom), "CreateAllyNodes")]

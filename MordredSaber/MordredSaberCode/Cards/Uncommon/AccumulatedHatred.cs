@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// por este poder). Aplica <see cref="AccumulatedHatredPower"/>; el tope por turno es campo settable
 /// que la carta fija desde su DynamicVar. Patrón WeightOfExpectations (campo settable + tope P3).
 /// </summary>
-public sealed class AccumulatedHatred() : MordredCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class AccumulatedHatred() : MordredCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("MaxProcs", 2)];
 

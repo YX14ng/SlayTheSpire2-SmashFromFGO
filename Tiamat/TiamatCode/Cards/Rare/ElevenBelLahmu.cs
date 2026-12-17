@@ -15,11 +15,15 @@ public sealed class ElevenBelLahmu() : TiamatCard(2, CardType.Skill, CardRarity.
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DynamicVar("Lahmu", 6),
-        new DynamicVar("NurturePerSpawn", 1)
+        new DynamicVar("NurturePerSpawn", 1),
+        new DynamicVar("BonusNurture", 0)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<LahmuSwarmPower>(), HoverTipFactory.FromPower<LahmuNurturePower>()];
+
+    protected override bool ShouldGlowGoldInternal =>
+        IsMutable && Owner?.Creature is { } creature && Lahmu.Count(creature) < LahmuSwarmPower.MaxSwarm;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -27,10 +31,10 @@ public sealed class ElevenBelLahmu() : TiamatCard(2, CardType.Skill, CardRarity.
         var spawned = await Lahmu.Spawn(choiceContext, Owner.Creature, DynamicVars["Lahmu"].IntValue, this);
         if (spawned > 0)
         {
-            await Lahmu.Feed(choiceContext, Owner.Creature, spawned * DynamicVars["NurturePerSpawn"].IntValue, this);
+            var nurture = spawned * DynamicVars["NurturePerSpawn"].IntValue + DynamicVars["BonusNurture"].IntValue;
+            await Lahmu.Feed(choiceContext, Owner.Creature, nurture, this);
         }
     }
 
-    // Mejora: +1 Crianza por hueco rellenado (escala el motor de población más rápido).
-    protected override void OnUpgrade() => DynamicVars["NurturePerSpawn"].UpgradeValueBy(1m);
+    protected override void OnUpgrade() => DynamicVars["BonusNurture"].UpgradeValueBy(2m);
 }

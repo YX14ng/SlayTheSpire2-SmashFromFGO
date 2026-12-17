@@ -40,7 +40,7 @@ public sealed class WinterQueenFormPower : MorganFormPower, ICursePreserver, ICu
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null) return;
+        if (player != Owner.Player) return;
         if (Owner.CombatState is not { } combatState) return;
         Flash();
         foreach (var enemy in combatState.GetOpponentsOf(Owner).Where(e => !e.IsDead).ToList())
@@ -57,6 +57,7 @@ public sealed class WinterQueenFormPower : MorganFormPower, ICursePreserver, ICu
         // la Maldición acá, o su consumo da 0 y no hacen daño (reporte de player). La carta la usa.
         if (cardPlay.Card is IUsesTargetCurse) return;
         if (cardPlay.Target is not { } target || target == Owner || target.IsDead) return;
+        if (!NpCharge.CanFundPlay(Owner, cardPlay.Card)) return;
 
         // Detonar (helper compartido): con Cernunnos re-especificada consume solo la mitad;
         // el bono de daño sigue siendo la Maldición completa (REDESIGN-MORGAN-V2 §3.2/M5).

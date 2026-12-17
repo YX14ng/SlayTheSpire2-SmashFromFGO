@@ -14,7 +14,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// activo de la Deuda. Reusa <see cref="DebtPower.PayActively"/> (que dispara los IDebtPaidListener,
 /// compartiendo el cap de 3 procs/turno con el cobro automático). Glow si tenés Deuda.
 /// </summary>
-public sealed class EarlyCollection() : OberonCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class EarlyCollection() : OberonCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     private const int MaxPaid = 3;
 

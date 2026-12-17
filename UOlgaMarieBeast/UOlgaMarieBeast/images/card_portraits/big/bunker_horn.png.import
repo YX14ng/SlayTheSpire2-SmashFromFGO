@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/bunker_horn.png-44aa7e5802d960fffeb1ca75e2f9c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

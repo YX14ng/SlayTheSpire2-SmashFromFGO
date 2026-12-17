@@ -4,6 +4,7 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -11,6 +12,7 @@ using STS2RitsuLib;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Special;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Character;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Visuals;
 
 namespace UOlgaMarieBeast.UOlgaMarieBeastCode;
 
@@ -22,6 +24,8 @@ public partial class MainFile : Node
     public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } =
         RitsuLibFramework.CreateLogger(ModId);
 
+    private static readonly PileType[] NpPiles = [PileType.Hand, PileType.Draw, PileType.Discard];
+
     public static void Initialize()
     {
         FgoRitsuIntegration.RegisterCharacterMod<
@@ -31,14 +35,17 @@ public partial class MainFile : Node
             Cards.Basic.GrandOrder,
             Cards.Rare.DelegatedAuthority>(ModId, "mana_reactor_core");
         new Harmony(ModId).PatchAll();
+        Compatibility.CardUpgraderCompatibility.Initialize();
         Meta.OlgaProgress.Register();
 
-        // Poses estáticas (charaFigure asc. 1 = Diosa Foránea, asc. 3 = Protectora), importadas con
-        // size_limit 1024 (viven en character/, no en character/frames): escala = 362 / (768 · 1024/ancho),
-        // pivote Y = −181 (WORKFLOW-FGO §3.4). Recalibrar si se cambia el lienzo.
+        // Rigs oficiales 4000100/4000120. La escena sólo referencia el fotograma de arranque;
+        // FormVisuals carga la forma visible y resuelve su variante Balanced/High bajo demanda.
+        // Los mismos pivotes medidos se usan en los idles de tienda y fogata.
         FormVisuals.RegisterFramesWithSpriteTransform(
-            ($"{ResPath}/character/olga_frames.tres", 0f, -181.0f, 0.753f),
-            ($"{ResPath}/character/guardian_frames.tres", 0f, -181.0f, 0.835f));
+            ($"{ResPath}/character/olga_frames.tres", OlgaVisuals.OlgaSpriteX,
+                OlgaVisuals.OlgaSpriteY, OlgaVisuals.OlgaSpriteScale),
+            ($"{ResPath}/character/guardian_frames.tres", OlgaVisuals.GuardianSpriteX,
+                OlgaVisuals.GuardianSpriteY, OlgaVisuals.GuardianSpriteScale));
 
         // La pareja manifestada (acta §2): al cruzar 100 llegan JUNTAS la carta-NP y la conversión;
         // jugar una (el medidor cae) agota a la hermana (parche impl. 3). Marcador por pico, patrón Mash.
@@ -57,18 +64,18 @@ public partial class MainFile : Node
         // P4: nada de manifestar la pareja sobre el cadáver del último enemigo. El marcador tampoco
         // se arma, así que el próximo combate la entrega por el cruce normal (OlgaNpManifestedPower
         // es IResourcePower y muere con el CombatState).
-        if (!state.HittableEnemies.Any(enemy => !enemy.IsDead)) return;
+        if (state.HittableEnemies.Count == 0) return;
 
         await PowerCmd.Apply<OlgaNpManifestedPower>(context, creature, 1m, creature, null, silent: true);
-        if (!HasLive<PlanetOlgaMarieUnleashed>(creature))
+        if (!HasLive<PlanetOlgaMarieUnleashed>(player))
             await ManifestCards.ManifestToHand<PlanetOlgaMarieUnleashed>(creature);
-        if (!HasLive<ConversionCard>(creature))
+        if (!HasLive<ConversionCard>(player))
         {
             // Creada a mano (no ManifestToHand<T>) para hornearle el presupuesto antes de que entre.
-            var conversion = creature.HasPower<GuardianFormPower>()
-                ? state.CreateCard(ModelDb.Card<UltimateUEx>(), player)
-                : state.CreateCard(ModelDb.Card<FlawlessnessEx>(), player);
-            if (conversion is ConversionCard budget) budget.BakeBudget(creature);
+            ConversionCard conversion = creature.HasPower<GuardianFormPower>()
+                ? state.CreateCard<UltimateUEx>(player)
+                : state.CreateCard<FlawlessnessEx>(player);
+            conversion.BakeBudget(creature);
             await ManifestCards.ManifestToHand(creature, conversion);
         }
     }
@@ -96,21 +103,19 @@ public partial class MainFile : Node
     public static async Task ExhaustSister(PlayerChoiceContext context, Creature creature, CardModel played)
     {
         if (creature.Player is not { } player) return;
-        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        foreach (var pile in NpPiles)
         {
             foreach (var card in pile.GetPile(player).Cards
                          .Where(card => card != played && card is PlanetOlgaMarieUnleashed or ConversionCard).ToList())
             {
-                if (card == played) continue;
                 await CardCmdCompatibility.Exhaust(context, card);
             }
         }
     }
 
-    private static bool HasLive<T>(Creature creature) where T : CardModel
+    private static bool HasLive<T>(Player player) where T : CardModel
     {
-        if (creature.Player is not { } player) return false;
-        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        foreach (var pile in NpPiles)
             if (pile.GetPile(player).Cards.Any(card => card is T)) return true;
         return false;
     }

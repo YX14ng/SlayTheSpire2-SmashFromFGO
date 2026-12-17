@@ -25,7 +25,7 @@ public sealed class Buster() : AstolfoCommandCard(
 }
 
 public sealed class Arts() : AstolfoCommandCard(
-    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts)
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(6m, ValueProp.Move), new DynamicVar("NpCharge", 30)];

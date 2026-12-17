@@ -1,18 +1,20 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Project overview shared by Claude Code and Codex. Start with `AGENTS.md`; current skills live in
+`skills/sts2-fgo-mod-development/` and `skills/sts2-deckbuilder-design/`. Historical Claude Workflow
+scripts are references only in Codex; the active process is `docs/WORKFLOW-FGO.md` §8.
 
 ## Project
 
-Custom character mods for **Slay the Spire 2** (Early Access, Godot 4 / C#), building **Fate/Grand Order Servants** as playable characters. ("Smash" in the repo name is a pun on Mash, the first character — no FGO Servant is literally named Smash.) The same Workshop artifacts target **MAIN v0.107.1 and BETA v0.111.0**. They compile against **BaseLib 3.4.5** (latest NuGet) and require runtime **BaseLib 3.4.5+**.
+Custom character mods for **Slay the Spire 2** (Early Access, Godot 4 / C#), building **Fate/Grand Order Servants** as playable characters. ("Smash" in the repo name is a pun on Mash, the first character — no FGO Servant is literally named Smash.) The same Workshop artifacts target **MAIN v0.111.1 and BETA v0.115.0** and require **BaseLib 3.4.10+** and **RitsuLib 0.6.23+**.
 
-The repo is a **multi-mod monorepo**: one shared mechanics library (`FGOCore/`) and twelve character
-mods that depend on it. Every gameplay artifact depends on BaseLib and RitsuLib; characters also
+The repo is a **multi-mod monorepo**: one shared mechanics library (`FGOCore/`) and one mod per character
+(including U-Olga under development). Every gameplay artifact depends on BaseLib and RitsuLib; characters also
 depend on FGOCore.
 
-All 13 projects compile against MAIN v0.107.1 and BETA v0.111.0. FGOCore and all twelve characters
-are public on Steam Workshop; Kagetora, Shuten and Astolfo remain in runtime/playtest validation
-despite already having public items (see STATUS.md).
+The intended compatibility targets are recorded in `Sts2Compatibility.props`. Current build,
+reference availability and Workshop state live in `docs/STATUS.md`; do not infer universal
+compatibility from historical builds.
 
 | Folder | Mod id (manifest) | Servant | Status |
 |---|---|---|---|
@@ -29,6 +31,7 @@ despite already having public items (see STATUS.md).
 | `KagetoraLancer/` | `KagetoraLancer` | Nagao Kagetora → Uesugi Kenshin | published + two animated forms; runtime playtest pending |
 | `ShutenDouji/` | `ShutenDouji` | Shuten-Douji (Assassin/Caster styles) | published + animated; runtime playtest pending |
 | `AstolfoRider/` | `AstolfoRider` | Astolfo (Rider) | published + animated; runtime playtest pending |
+| `UOlgaMarieBeast/` | `UOlgaMarieBeast` | U-Olga Marie | MAIN/BETA builds pass; closing fixes, runtime validation and release pending |
 
 > **Estado + orden de lectura** (método adoptado de `iryuko/sts2-mod-dev`): al retomar una sesión, leé PRIMERO [docs/STATUS.md](docs/STATUS.md) (estado vivo, sobreescribe la tabla de arriba), [docs/DECISIONS.md](docs/DECISIONS.md) (reglas cerradas, no re-discutir) y [docs/FINDINGS.md](docs/FINDINGS.md) (hallazgos verificados). Las conclusiones van a esos docs de alta densidad, **no al chat**; marcá lo no verificado como *(probable)*/*(a confirmar)* y no escribas especulación como hecho. [docs/HANDOFF.md](docs/HANDOFF.md) queda como handoff histórico/cross-máquina.
 
@@ -42,11 +45,11 @@ The user communicates in Spanish — **respond in Spanish**. Card/mechanic names
 `FGOCore/FGOCoreCode/` holds engine-level mechanics that every character reuses by **subclassing base powers/relics** and overriding image paths and tuning (see `MashFormPower`, `MashBond`). Core icons live in the FGOCore `.pck`; character subclasses re-override the image routes. Major subsystems (one folder each): `Np` (Carga NP / Overcharge gauge with `GaugeFilled`/`GaugeDropped` events, `Max=300`, `ManifestThreshold=100`; `NpLevels` is the dupe NP-level store that raises the per-run cap), `Forms` (`FormPower`/`FormSwitch`/`FormVisuals` stance switching, now **lazy per-character** preload — see VRAM fix in STATUS), `Block` (Baluarte retention via `IBlockRetentionSource`), `Bond` (好感度 `BondRelic` abstract — `ServantDamageMultiplier`/`ServantBlockMultiplier`/`ServantRegenPerTurn` lifts inherited by every Servant), `CardTypes` (Buster/Arts/Quick command-card typing → `CommandType`/`ICommandTyped`/`CommandBonusPower`), `Combat` (`ManifestCards` — manifest the ult card at 100 Overcharge; `NpWindow`), `Stars` (crit stars → `CritReadyPower`), `Evasion`, `SureHit`, `Seal`, `Curses`, `DragonScales`, `Lahmu`, `Cleanse`, `Memes` (colorless FGO meme cards + the 8 draftable 5★ Craft Essences: Kaleidoscope, Black Grail, 2030, Prisma Cosmos, Imaginary Element, Heaven's Feel, Formal Craft, Zero Over), `Extensions`. Cross-cutting interfaces let relics/cards hook the engine: `ILimitBreaker` (Holy Grail — raise level caps), `IGutsFloorBooster`, `IFormChangeListener`, `INpLevelStore`/`INpCard` (dupe mechanic). `MainFile.cs` is the `[ModInitializer]` and runs `Harmony.PatchAll()`.
 
 ### Character mod anatomy
-Each character is a Godot mod project: `<Name>.csproj` + `<Name>.json` (manifest) + `project.godot` + an inner `<Name>/` asset folder (`character/`, `images/{card_portraits,powers,relics}/` with `big/` variants, `localization/<lang>/*.json`, `mod_image.png`) + `<Name>Code/` C# source. The csproj wires the dependencies two ways that must agree: a `<Reference Include="FGOCore">` with **`Private=false`** (compile against `dist/FGOCore/FGOCore.dll` via `$(StagingPath)`, don't redistribute it), PackageReferences to BaseLib/RitsuLib, and a manifest `dependencies` list in object format — `[{"id":"BaseLib","min_version":"v3.4.5"}, {"id":"STS2-RitsuLib","min_version":"v0.5.10"}, {"id":"FGOCore","min_version":"v0.1.28"}]` (each character keeps its own FGOCore minimum; U-Olga requires v0.1.28). The game install's other character mods (e.g. `JeanneAlter`) are structural references; `decompiled/` is the decompiled game used to find/verify base classes and VFX paths.
+Each character is a Godot mod project: `<Name>.csproj` + `<Name>.json` (manifest) + `project.godot` + an inner `<Name>/` asset folder (`character/`, `images/{card_portraits,powers,relics}/` with `big/` variants, `localization/<lang>/*.json`, `mod_image.png`) + `<Name>Code/` C# source. The csproj wires the dependencies two ways that must agree: a `<Reference Include="FGOCore">` with **`Private=false`** (compile against `dist/FGOCore/FGOCore.dll` via `$(StagingPath)`, don't redistribute it), PackageReferences to BaseLib/RitsuLib, and a manifest `dependencies` list in object format — `[{"id":"BaseLib","min_version":"v3.4.10"}, {"id":"STS2-RitsuLib","min_version":"v0.6.23"}, {"id":"FGOCore","min_version":"v0.1.39"}]`. The game install's other character mods (e.g. `JeanneAlter`) are structural references; `decompiled/` is the decompiled game used to find/verify base classes and VFX paths.
 
 ### RitsuLib integration
-All 13 gameplay mods require RitsuLib 0.5.10. MAIN compiles against
-`STS2.RitsuLib.Compat.0.107.1`; BETA compiles against the regular `STS2.RitsuLib` package. FGOCore
+Gameplay mods use the RitsuLib baseline in `Sts2Compatibility.props`. MAIN compiles against
+`STS2.RitsuLib.Compat.0.111.0`; BETA compiles against the regular `STS2.RitsuLib` package. FGOCore
 registers stable dynamic card tags for Buster, Arts and Quick through a model capability, exposes
 NP/Stars through the secondary-resource API, and registers both Ancient mappings for every
 character. RitsuLib remains an external Workshop
@@ -70,14 +73,14 @@ Requires **.NET 9 SDK** and a **MegaDot 4.5.1** export binary (the game won't lo
 - First build of a new character template emits localization errors — fix via the `Alchyr.Sts2.ModAnalyzers` "Generate localization" quick-fix and move strings into the localization JSON.
 
 ## Asset pipeline (`tools/`)
-FGO battle models are **Unity 2D puppets / 3D FBX rigs, NOT frame spritesheets** — animations are re-rigged and rendered in Godot. `tools/render_project/render.gd` defines per-Servant render windows (the gotcha-prone part). Reusable PowerShell scripts: `render_all*.ps1` (render frames), `make_*_frames_tres.ps1` (Godot SpriteFrames), `make_*_icons.ps1` / `make_card_art.ps1` (icons + CE art crops), `scaffold_fgo_character.ps1` (new character skeleton). `assets/reference/` holds Atlas Academy art/atlases and balance baselines. CE-art matching: `.claude/workflows/match-ce-art.js` + the `match-ce-art` skill.
+FGO battle models are **Unity 2D puppets / 3D FBX rigs, NOT frame spritesheets** — animations are re-rigged and rendered in Godot. `tools/render_project/render.gd` defines per-Servant render windows (the gotcha-prone part). Reusable PowerShell scripts: `render_all*.ps1` (render frames), `make_*_frames_tres.ps1` (Godot SpriteFrames), `make_*_icons.ps1` / `make_card_art.ps1` (icons + CE art crops), `scaffold_fgo_character.ps1` (new character skeleton). `assets/reference/` holds Atlas Academy art/atlases and balance baselines. CE-art matching and Linux/Pillow commands: `skills/sts2-fgo-mod-development/references/art-workflow.md`. Verify catalog entries, global deduplication and the actual crop.
 
 ## Where to read more
 - [docs/WORKFLOW-FGO.md](docs/WORKFLOW-FGO.md) — **the playbook**: end-to-end process for building an FGO character (pipeline, renderer, art matching, the gotcha table). Read FIRST for any new character or pipeline change.
 - [docs/HANDOFF.md](docs/HANDOFF.md) — live pending tasks + cross-machine handoff (NP cap 300, dupe mechanic, Holy Grail, balance passes).
 - [docs/MODDING.md](docs/MODDING.md) — toolchain, mod format, BaseLib API, resource links.
 - [docs/ANIMATIONS.md](docs/ANIMATIONS.md) / [docs/ANIM-TODO.md](docs/ANIM-TODO.md) — animation pipeline + remaining fine-tuning.
-- `docs/DESIGN.md` (Mash) and `docs/DESIGN-<NAME>.md` / `docs/REDESIGN-<NAME>.md` — per-character mechanics, card pools, relics. Design any new card/character/relic with the [.claude/skills/sts2-mechanics-design](.claude/skills/sts2-mechanics-design/SKILL.md) skill (it has the real vanilla balance baselines).
+- `docs/DESIGN.md` (Mash) and `docs/DESIGN-<NAME>.md` / `docs/REDESIGN-<NAME>.md` — per-character mechanics, card pools, relics. Use [sts2-deckbuilder-design](skills/sts2-deckbuilder-design/SKILL.md) for new rules or balance. The old `sts2-mechanics-design` file contains historical 0.103.x baselines that require revalidation.
 
 ## Key facts & gotchas
 - StS2 runs on **MegaDot** (Mega Crit's Godot 4 fork). Gameplay mods normally ship `<Id>.json` + `<Id>.dll` + `<Id>.pck`; a DLL-only companion can set `has_pck: false`. The standard framework is **BaseLib** (NuGet `Alchyr.Sts2.BaseLib`, docs https://alchyr.github.io/BaseLib-Wiki/): `CustomCharacterModel`/`CustomCardModel`/`CustomRelicModel`, custom keywords/enums, localization, automatic ID prefixing.

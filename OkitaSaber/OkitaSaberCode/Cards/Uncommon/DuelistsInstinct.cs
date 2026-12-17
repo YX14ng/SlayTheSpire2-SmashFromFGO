@@ -10,7 +10,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// Instinto de Duelista (决斗者直觉) — DESIGN-OKITA §5.3. 1⚡ Hab: robá 2; si tenés ≥10★: +10 Carga NP
 /// (up: robá 3). Robo + NP. Glow cuando ≥10★.
 /// </summary>
-public sealed class DuelistsInstinct() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class DuelistsInstinct() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     private const int StarThreshold = 10;
 

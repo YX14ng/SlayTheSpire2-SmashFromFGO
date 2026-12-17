@@ -14,7 +14,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// tenés CRÍTICO LISTO, +20 Carga NP (up 10 / +30). El que cose estrellas → NP: el Crítico Listo se lee
 /// ANTES de pegar (el golpe lo consume vía CritReadyPower). Glow con Crítico Listo.
 /// </summary>
-public sealed class MidnightAssault() : OberonCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class MidnightAssault() : OberonCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7m, ValueProp.Move), new DynamicVar("Charge", 20)];

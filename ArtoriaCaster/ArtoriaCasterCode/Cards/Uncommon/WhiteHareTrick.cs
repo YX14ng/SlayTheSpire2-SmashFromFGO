@@ -8,13 +8,16 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers.Forms;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 
 /// <summary>
-/// Truco de la Liebre Blanca — cambiá a tu forma opuesta; robás 1. Mejorada: robás 2.
+/// Truco de la Liebre Blanca — cambiá a tu forma opuesta; robás 2/3. Agotar limita
+/// la extensión del turno y evita que dos copias se roben indefinidamente.
 /// (Espejo del Truco del Clan del Espejo de Morgan; en Avalon —forma permanente—
 /// FormSwitch.Enter es no-op y la carta solo roba.)
 /// </summary>
 public sealed class WhiteHareTrick() : ArtoriaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<ProphecyCasterFormPower>(), HoverTipFactory.FromPower<SummerBerserkerFormPower>()];

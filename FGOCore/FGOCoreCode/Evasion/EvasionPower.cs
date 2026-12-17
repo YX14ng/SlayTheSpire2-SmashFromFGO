@@ -22,7 +22,7 @@ public interface IEvasionConsumedListener
 /// Block resolves before HP-loss hooks and Buffer is deliberately allowed to resolve first.
 /// Each damaging hit consumes one charge; self-loss and environmental damage pass through.
 /// </summary>
-public sealed class EvasionPower : FGOCorePower
+public sealed class EvasionPower : FGOCorePower, IAfterOstyLate
 {
     public const int MaxStacks = 3;
 
@@ -65,7 +65,6 @@ public sealed class EvasionPower : FGOCorePower
         Creature? applier,
         CardModel? cardSource)
     {
-        await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         if (power != this || _isClamping || Amount <= MaxStacks) return;
 
         // try/finally: ver CritStarsPower — una excepción de un listener ajeno dejaría el guard

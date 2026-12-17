@@ -12,7 +12,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// de Carga NP (up: 2/2). Control + feed de medidor (exigir el duelo baja la guardia del rival). El +NP
 /// NO sube con el up. Patrón LoudmouthsTaunt (debuffs a AnyEnemy) + carga NP.
 /// </summary>
-public sealed class DemandedDuel() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class DemandedDuel() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

@@ -156,7 +156,7 @@ public sealed class GoodDeedsWithoutThinkingPower : AstolfoPower, ICapriceFulfil
     {
         if (f.Owner != Owner || f.NumberThisTurn != 1) return;
         var target = Owner.CombatState?.PlayerCreatures.Where(x => !x.IsDead)
-            .OrderBy(x => x.MaxHp <= 0 ? 1m : x.CurrentHp / x.MaxHp).FirstOrDefault() ?? Owner;
+            .OrderBy(x => x.MaxHp <= 0 ? 1m : (decimal)x.CurrentHp / x.MaxHp).FirstOrDefault() ?? Owner;
         Flash();
         await CreatureCmd.GainBlock(target, Amount, ValueProp.Unpowered, null);
     }

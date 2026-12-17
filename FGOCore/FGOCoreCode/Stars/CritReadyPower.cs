@@ -27,7 +27,6 @@ public sealed class CritReadyPower : FGOCorePower
         PlayerChoiceContext context, PowerModel power, decimal amount,
         Creature? applier, CardModel? cardSource)
     {
-        await base.AfterPowerAmountChanged(context, power, amount, applier, cardSource);
         if (power != this || _isClamping) return;
 
         if (Amount > MaxStacks)

@@ -1,12 +1,12 @@
 [h1]FGO Core — Shared Servant Systems[/h1]
-The common foundation behind all 12 Fate/Grand Order character mods in this collection: one consistent system for Noble Phantasms, Command Cards, Critical Stars, forms and persistent progression.
+The common foundation behind all 13 Fate/Grand Order character mods in this collection: one consistent system for Noble Phantasms, Command Cards, Critical Stars, forms and persistent progression.
 
-[b]LIBRARY MOD — v0.1.28[/b]
+[b]LIBRARY MOD — v0.1.41[/b]
 FGO Core does not add a playable character by itself. Install it together with any supported FGO character.
 
 [h2]Shared systems[/h2]
 [list]
-[*][b]NP and Overcharge:[/b] gain NP Charge, manifest Noble Phantasm cards and carry excess charge into effects designed for Overcharge.
+[*][b]NP and Overcharge:[/b] gain NP Charge, manifest Noble Phantasm cards and carry excess charge into effects designed for Overcharge. Show all NP cinematics, only yours in co-op, or none.
 [*][b]Command Cards and Criticals v2:[/b] Buster, Arts and Quick keep a common identity across the roster. Quick attacks generate Stars; 50 Stars prepare an eligible Attack for ×1.5 damage across all of its hits.
 [*][b]FGO attributes:[/b] Man, Earth, Sky, Star and Beast affinities provide a shared matchup layer with encounter defaults and character-specific overrides.
 [*][b]Forms and combat state:[/b] asynchronous form changes, animation groups and synchronized saved counters support transformations without reactivating once-per-turn or once-per-combat effects after loading.
@@ -17,21 +17,21 @@ FGO Core does not add a playable character by itself. Install it together with a
 
 [h2]Coverage[/h2]
 [list]
-[*]Required by 12 playable FGO characters
+[*]Required by 13 playable FGO characters
 [*]Spanish, English, Simplified Chinese, Korean and Russian localization
 [*]Designed for solo play and multiplayer synchronization
-[*]One artifact set for MAIN 0.107.1 and public BETA 0.111.0
+[*]Compatibility verified on MAIN 0.111.1 and BETA 0.115.0.
 [*]Shared safeguards for card rewards, events, custom scenes, save/load and mixed-mod environments
 [/list]
 
 [h2]Requirement[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.6.23+[/url]
 [/list]
 
 [h2]Validation[/h2]
-Compatibility, localization, asset and animation checks pass for MAIN and BETA; in-game testing continues.
+Localization, resource and animation checks pass on BETA. In-game testing continues.
 
 [h2]Source and feedback[/h2]
 [url=https://github.com/YX14ng/SlayTheSpire2-SmashFromFGO]Source code and issue tracker[/url]
@@ -41,14 +41,14 @@ Unofficial fan-made library. Fate/Grand Order characters and official visual ass
 
 [hr][/hr]
 [h1]ESPAÑOL[/h1]
-La base común de los 12 personajes de Fate/Grand Order de esta colección: un único sistema coherente para Noble Phantasms, Command Cards, Estrellas de Crítico, formas y progresión persistente.
+La base común de los 13 personajes de Fate/Grand Order de esta colección: un único sistema coherente para Noble Phantasms, Command Cards, Estrellas de Crítico, formas y progresión persistente.
 
-[b]MOD BIBLIOTECA — v0.1.28[/b]
+[b]MOD BIBLIOTECA — v0.1.41[/b]
 FGO Core no añade un personaje jugable por sí solo. Instalalo junto con cualquier personaje FGO compatible.
 
 [h2]Sistemas compartidos[/h2]
 [list]
-[*][b]NP y Sobrecarga:[/b] obtené Carga NP, manifestá cartas de Noble Phantasm y convertí la carga sobrante en efectos de Sobrecarga.
+[*][b]NP y Sobrecarga:[/b] obtené Carga NP, manifestá cartas de Noble Phantasm y convertí la carga sobrante en efectos de Sobrecarga. Podés ver todas las cinemáticas, solo las tuyas en cooperativo o ninguna.
 [*][b]Command Cards y Críticos v2:[/b] Buster, Arts y Quick conservan una identidad común. Los Ataques Quick generan Estrellas; 50 Estrellas preparan un Ataque elegible para causar ×1,5 en todos sus impactos.
 [*][b]Atributos FGO:[/b] Hombre, Tierra, Cielo, Estrella y Bestia forman una capa compartida de afinidades, con valores predeterminados por encuentro y ajustes propios de cada personaje.
 [*][b]Formas y calidad visual:[/b] cambios asíncronos y calidad automática, equilibrada o HD. Sólo carga la forma visible y libera sus texturas al salir del combate.
@@ -58,21 +58,21 @@ FGO Core no añade un personaje jugable por sí solo. Instalalo junto con cualqu
 
 [h2]Cobertura[/h2]
 [list]
-[*]Obligatorio para 12 personajes FGO jugables
+[*]Obligatorio para 13 personajes FGO jugables
 [*]Localización en español, inglés, chino simplificado, coreano y ruso
 [*]Diseñado para juego individual y sincronización multijugador
-[*]Un solo conjunto de archivos para MAIN 0.107.1 y BETA pública 0.111.0
+[*]Compatibilidad verificada en MAIN 0.111.1 y BETA 0.115.0.
 [*]Protecciones compartidas para recompensas, eventos, escenas, guardado/carga y entornos con muchos mods
 [/list]
 
 [h2]Requisito[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.6.23+[/url]
 [/list]
 
 [h2]Validación[/h2]
-Las comprobaciones de compatibilidad, idiomas, recursos y animaciones pasan en MAIN y BETA; las pruebas dentro del juego continúan.
+Las comprobaciones de idiomas, recursos y animaciones pasan en BETA. Continúan las pruebas en partida.
 
 [h2]Código y reportes[/h2]
 [url=https://github.com/YX14ng/SlayTheSpire2-SmashFromFGO]Código fuente y seguimiento de problemas[/url]
@@ -82,14 +82,14 @@ Biblioteca fan no oficial, sin afiliación con TYPE-MOON, Lasengle ni Mega Crit.
 
 [hr][/hr]
 [h1]简体中文[/h1]
-本合集 12 名《Fate/Grand Order》角色共用的基础机制库：统一处理宝具、指令卡、暴击星、形态切换与跨局成长。
+本合集 13 名《Fate/Grand Order》角色共用的基础机制库：统一处理宝具、指令卡、暴击星、形态切换与跨局成长。
 
-[b]机制库 MOD — v0.1.28[/b]
+[b]机制库 MOD — v0.1.41[/b]
 FGO Core 本身不提供可玩角色，请与任一受支持的 FGO 角色一同安装。
 
 [h2]共用系统[/h2]
 [list]
-[*][b]宝具与过充能：[/b]积累 NP、显现宝具牌，并让多余充能转化为过充能效果。
+[*][b]宝具与过充能：[/b]积累 NP、显现宝具牌，并让多余充能转化为过充能效果。可显示所有宝具演出、联机仅显示自己的，或全部关闭。
 [*][b]指令卡与暴击 v2：[/b]Buster、Arts、Quick 在所有角色间保持统一定位。Quick 攻击生成暴击星；消耗 50 星可使符合条件的攻击全部段数获得 ×1.5 伤害。
 [*][b]FGO 属性：[/b]人、地、天、星、兽组成共用的相性系统，并支持敌方默认值与角色专属调整。
 [*][b]形态与画质：[/b]支持异步切换及自动、均衡或高清资源。仅加载当前形态，并在离开战斗后释放贴图。
@@ -99,21 +99,21 @@ FGO Core 本身不提供可玩角色，请与任一受支持的 FGO 角色一同
 
 [h2]覆盖范围[/h2]
 [list]
-[*]12 名 FGO 可玩角色的必需依赖
+[*]13 名 FGO 可玩角色的必需依赖
 [*]支持西班牙语、英语、简体中文、韩语与俄语
 [*]兼顾单人游戏与多人同步
-[*]同一套文件兼容正式版 0.107.1 与公开测试版 0.111.0
+[*]已验证兼容 MAIN 0.111.1 和 BETA 0.115.0。
 [*]为卡牌奖励、事件、自定义场景、存档及多 Mod 环境提供共用防护
 [/list]
 
 [h2]依赖[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.6.23+[/url]
 [/list]
 
 [h2]验证[/h2]
-MAIN 与 BETA 的兼容性、本地化、资源和动画自动检查均通过；游戏内测试仍在继续。
+BETA 上的本地化、资源与动画检查均已通过。游戏内测试仍在继续。
 
 [url=https://github.com/YX14ng/SlayTheSpire2-SmashFromFGO]源代码与问题反馈[/url]
 [url=https://steamcommunity.com/workshop/filedetails/discussion/3747876334/571542161324009444/]Steam 错误反馈帖[/url]

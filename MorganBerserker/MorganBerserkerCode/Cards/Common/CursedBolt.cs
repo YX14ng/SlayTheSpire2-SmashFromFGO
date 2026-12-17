@@ -29,7 +29,7 @@ public sealed class CursedBolt() : MorganCard(1, CardType.Attack, CardRarity.Com
             .TargetingAllOpponents(Owner.Creature.CombatState!)
             .WithHitFx("vfx/vfx_dramatic_stab")
             .Execute(choiceContext);
-        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature).ToArray())
         {
             if (!enemy.IsDead)
             {

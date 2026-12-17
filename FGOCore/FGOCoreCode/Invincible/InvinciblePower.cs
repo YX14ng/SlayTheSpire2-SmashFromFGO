@@ -61,7 +61,6 @@ public sealed class InvinciblePower : FGOCorePower
         Creature? applier,
         CardModel? cardSource)
     {
-        await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         if (power != this || _isClamping || Amount <= MaxStacks) return;
 
         // try/finally (patrón CritStarsPower/EvasionPower): una excepción de un listener ajeno

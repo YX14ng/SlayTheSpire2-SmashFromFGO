@@ -11,7 +11,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 /// Ojos Feéricos (妖精眼, pasiva real del Berserker) — Poder: cada golpe enemigo
 /// anulado por completo: ganás 1★ y Carga NP +5. Mejorada: 1★ y +8.
 /// </summary>
-public sealed class FaerieEyes() : ArtoriaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class FaerieEyes() : ArtoriaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -26,7 +26,7 @@ public sealed class FaerieEyes() : ArtoriaCard(1, CardType.Power, CardRarity.Unc
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<FaerieEyesPower>(choiceContext, Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, this);
-        var power = Owner.Creature.GetPowerInstances<FaerieEyesPower>().FirstOrDefault();
+        var power = Owner.Creature.GetPower<FaerieEyesPower>();
         if (power != null)
         {
             // Math.Max (audit 2026-07-04): una copia base tras la mejorada degradaba la propiedad.

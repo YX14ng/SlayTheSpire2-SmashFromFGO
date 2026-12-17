@@ -11,7 +11,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// El 高速咏唱 de Mash. Antes Bloqueo+robo, triplicado funcional de
 /// GuardStep/TrainingSimulation.
 /// </summary>
-public sealed class ReinforcementOrder() : MashShielderCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class ReinforcementOrder() : MashShielderCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

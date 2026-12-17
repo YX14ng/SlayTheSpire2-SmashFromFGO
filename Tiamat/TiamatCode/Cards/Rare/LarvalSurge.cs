@@ -12,7 +12,7 @@ namespace TiamatBeast.TiamatCode.Cards.Rare;
 /// <see cref="OverchargeBlessingPower.TierPerStack"/> al tier que consume el NP; la ventana dura
 /// clamp(tier/100,1,3), así que +1 turno = +100 de tier). Premia banquear hacia las ventanas
 /// largas en vez del daño plano.</summary>
-public sealed class LarvalSurge() : TiamatCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class LarvalSurge() : TiamatCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     // +1 turno de ventana = +100 de tier. Derivado de TierPerStack para seguir correcto si se tunea.
     private static int BlessingStacks => 100 / OverchargeBlessingPower.TierPerStack;

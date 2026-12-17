@@ -12,7 +12,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// denominación). Parche P2: el power proca máximo 2 veces por turno (sin motor de
 /// robo 0E con FormDrill). Con FormDrill por fin tiene gasolina para el ping-pong.
 /// </summary>
-public sealed class HomunculusHeart() : MashShielderCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class HomunculusHeart() : MashShielderCard(1, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<HomunculusHeartPower>("HomunculusHeart", 1m)];
 

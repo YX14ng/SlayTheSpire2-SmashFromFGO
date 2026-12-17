@@ -25,7 +25,7 @@ public sealed class NextAttackBoostPower : ArtoriaPower
     // ModifyDamageAdditive es DELTA (default 0).
     public override decimal ModifyDamageAdditiveFgo(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (Owner != dealer || !props.IsPoweredAttack()) return 0m;
+        if (Owner != dealer || cardSource?.Type != CardType.Attack || !props.IsPoweredAttack()) return 0m;
         return Amount;
     }
 

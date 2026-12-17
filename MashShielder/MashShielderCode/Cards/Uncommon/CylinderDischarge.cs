@@ -14,7 +14,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 /// Rediseño v2 (AUDITORÍA): 4 de daño por cada 10 consumidos (up 5; antes 10 —
 /// la conversión 1:1 NP→daño rompía la tasa). A 300 = 120/150: dump all-in.
 /// </summary>
-public sealed class CylinderDischarge() : MashShielderCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class CylinderDischarge() : MashShielderCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     private const int ChargePerHit = 10;
 

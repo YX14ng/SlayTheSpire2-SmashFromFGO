@@ -1,0 +1,12 @@
+{
+  "UOLGAMARIEBEAST-MAL.title": "Evil",
+  "UOLGAMARIEBEAST-MAL.description": "#A Beast power. When you rise as the *Guardian, your *Evil powers in play are removed and from then on they work in diminished mode.",
+  "UOLGAMARIEBEAST-PROTECTORA.title": "Guardian",
+  "UOLGAMARIEBEAST-PROTECTORA.description": "#Your form after rising, 人理の防人. The *Guardian riders turn on, *Evil powers work diminished and your *Decrees hit every enemy.",
+  "UOLGAMARIEBEAST-DECRETO.title": "Decree",
+  "UOLGAMARIEBEAST-DECRETO.description": "#Навык стоимостью 0: выберите урон, Блок или по 2 Силы и Ловкости до конца боя. Сила и бонусы Указа увеличивают урон и Блок суммарно не более чем на 15, но не усиливают положительные эффекты. Не наносит критический урон, не тратит готовый критический удар, не даёт NP и не запускает эффекты Атак или типа команды. Уязвимость не влияет на его урон.",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.title": "Man attribute",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.description": "#Man: enemies from normal rooms.",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.title": "Star attribute",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.description": "#Star: enemies from other mods."
+}

@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// turno, +10 Carga NP (up: además +5 Estrellas). Aplica <see cref="InsectsVigilPower"/> y le fija los
 /// riders (el up enciende el +Estrellas).
 /// </summary>
-public sealed class InsectsVigil() : OberonCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class InsectsVigil() : OberonCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 10), new DynamicVar("Stars", 0)];

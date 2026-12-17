@@ -13,7 +13,7 @@ namespace TiamatBeast.TiamatCode.Cards.Special;
 /// escalado por la Crianza (× la forma Bestia = +50%, vía IDevourAmplifier) y recargás NP por cabeza
 /// (clave para recargar dentro de la ventana y armar el cierre con Pluma de la Bestia).
 /// </summary>
-public sealed class BrokenHornBeast() : TiamatCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IBeastEphemeral
+public sealed class BrokenHornBeast() : TiamatCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IBeastEphemeral, INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

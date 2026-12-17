@@ -8,7 +8,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// <summary>
 /// Canción de Cuna del Fin (终焉的摇篮曲 / Lullaby of the End) — DESIGN-OBERON §6.4. 2⚡ Habilidad ·
 /// Exhaust: un enemigo se DUERME (el stun disfrazado; respeta Insomnio vía <see cref="Sleep.TryApply"/>).
-/// El up sube la duración 1 → 2.
+/// La mejora reduce el coste a 1 energía.
 /// </summary>
 public sealed class LullabyOfTheEnd() : OberonCard(2, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
 {
@@ -22,5 +22,5 @@ public sealed class LullabyOfTheEnd() : OberonCard(2, CardType.Skill, CardRarity
         await Sleep.TryApply(choiceContext, cardPlay.Target, DynamicVars["Duration"].IntValue, Owner.Creature, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Duration"].UpgradeValueBy(1m);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

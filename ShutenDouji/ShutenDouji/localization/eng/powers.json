@@ -1,6 +1,6 @@
 {
   "SHUTENDOUJI-SAKE_POWER.title": "Sake",
-  "SHUTENDOUJI-SAKE_POWER.description": "#Personal combat resource, up to 100. Assassin effects preserve or gain it; Caster effects spend it for stronger results.",
+  "SHUTENDOUJI-SAKE_POWER.description": "#Personal combat resource, up to 100. Some effects automatically spend Sake for their bonus when you have enough.",
   "SHUTENDOUJI-SAKE_POWER.smartDescription": "#You have {Amount} Sake, up to 100.",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.title": "Style History",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.description": "#Tracks Assassin and Caster cards played this turn to enable Cross.",

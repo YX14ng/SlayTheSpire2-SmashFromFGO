@@ -45,7 +45,7 @@ internal static class UncommonRules
 }
 
 public sealed class EvaporatedReasonD() : AstolfoCard(
-    1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<EvaporatedReasonDPower>("Reason", 1m)];
@@ -70,7 +70,7 @@ public sealed class ChooseWithoutThinking() : AstolfoCard(
 }
 
 public sealed class ChangingCaprice() : AstolfoCard(
-    0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 10)];
@@ -115,7 +115,7 @@ public sealed class PaladinsInstinct() : AstolfoCard(
 }
 
 public sealed class BestRouteMaybe() : AstolfoCard(
-    1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardsVar(2), new DynamicVar("NpCharge", 10)];
@@ -235,7 +235,7 @@ public sealed class ZigzagCharge() : AstolfoCommandCard(
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         ArgumentNullException.ThrowIfNull(p.Target);
-        var fulfills = MatchesCaprice;
+        var fulfills = CanFulfillCaprice;
         await DamageCmd.Attack(WithCapriceDamage(DynamicVars.Damage.BaseValue, Hits))
             .FromCardFgoCompatibility(this, p).Targeting(p.Target).WithHitCount(Hits)
             .OnlyPlayAnimOnce().WithHitFx("vfx/vfx_starry_impact").Execute(c);
@@ -294,7 +294,7 @@ public sealed class UnstableTakeoff() : AstolfoCard(
 }
 
 public sealed class DimensionalLeap() : AstolfoCard(
-    1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(9m, ValueProp.Move), new DynamicVar("NpCharge", 20)];
@@ -405,7 +405,7 @@ public sealed class LunaBreakManual() : AstolfoCard(
         [new DynamicVar("Debuffs", 1), new PowerVar<ArtifactPower>("Artifact", 1m)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
-        await Cleanse.RemoveDebuffs(Owner.Creature, 1);
+        await Cleanse.RemoveDebuffs(c, Owner.Creature, this, 1);
         await PowerCmd.Apply<ArtifactPower>(c, Owner.Creature,
             DynamicVars["Artifact"].BaseValue, Owner.Creature, this);
     }
@@ -413,14 +413,14 @@ public sealed class LunaBreakManual() : AstolfoCard(
 }
 
 public sealed class PagesToTheWind() : AstolfoCard(
-    1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+    1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Buffs", 1), new BlockVar(7m, ValueProp.Move), new DynamicVar("NpCharge", 20)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         ArgumentNullException.ThrowIfNull(p.Target);
-        var removed = await Cleanse.RemoveOffensiveBuffs(p.Target, 1);
+        var removed = await Cleanse.RemoveOffensiveBuffs(c, p.Target, this, 1);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, p);
         if (removed > 0) await NpCharge.Gain(c, Owner.Creature, 20, this);
     }
@@ -434,7 +434,7 @@ public sealed class BlackLuna() : AstolfoCommandCard(
         [new DamageVar(9m, ValueProp.Move), new PowerVar<WeakPower>("Weak", 1m)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
-        var targets = Owner.Creature.CombatState?.HittableEnemies.ToList() ?? [];
+        var targets = Owner.Creature.CombatState?.HittableEnemies ?? [];
         var portions = Math.Max(1, targets.Count);
         await DamageCmd.Attack(WithCapriceDamage(DynamicVars.Damage.BaseValue, portions))
             .FromCardFgoCompatibility(this, p).TargetingAllOpponents(Owner.Creature.CombatState!)
@@ -454,7 +454,7 @@ public sealed class HomunculusRescue() : AstolfoCard(
     {
         var target = p.Target ?? Owner.Creature;
         await CreatureCmd.GainBlock(target, DynamicVars.Block, p);
-        if (target.CurrentHp * 2 <= target.MaxHp) await Cleanse.RemoveDebuffs(target, 1);
+        if (target.CurrentHp * 2 <= target.MaxHp) await Cleanse.RemoveDebuffs(c, target, this, 1);
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }
@@ -475,7 +475,7 @@ public sealed class SharedAdventure() : AstolfoCard(
 }
 
 public sealed class DifferentAdventureEveryTime() : AstolfoCard(
-    2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    2, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<DifferentAdventureEveryTimePower>("Adventure", 1m)];

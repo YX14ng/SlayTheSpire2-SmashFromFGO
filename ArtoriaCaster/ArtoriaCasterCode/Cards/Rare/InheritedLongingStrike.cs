@@ -9,7 +9,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Rare;
 
 /// <summary>
-/// Golpe del Anhelo Heredado — Ataque 2⚡: 16 de daño; con un Crítico Listo: +8 (mejora 20/+10).
+/// Golpe del Anhelo Heredado — Ataque 2⚡: 16 de daño; si este Ataque es Crítico: +8 (mejora 20/+10).
 /// Rebalance 2026-08-15 (docs/REBALANCE-TIAMAT-ARTORIA.md A3): el 14 plano era la mitad base de
 /// la tabla de crítico propia (14/32) podada en Critical v2; el rider devuelve el payoff de rara
 /// dentro del sistema global — con crítico: (16+8)×1.5 = 36, cerca del intent original.
@@ -25,14 +25,14 @@ public sealed class InheritedLongingStrike() : ArtoriaCard(2, CardType.Attack, C
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<CriticalStarsPower>(), HoverTipFactory.FromPower<CritReadyPower>()];
 
-    protected override bool ShouldGlowGoldInternal => Owner?.Creature?.HasPower<CritReadyPower>() == true;
+    protected override bool ShouldGlowGoldInternal => Owner?.Creature is { } creature && Criticals.WillCrit(creature, this);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
         var damage = DynamicVars.Damage.BaseValue;
-        if (Owner.Creature.HasPower<CritReadyPower>())
+        if (Criticals.IsCritical(cardPlay))
         {
             damage += DynamicVars["Bonus"].BaseValue;
         }

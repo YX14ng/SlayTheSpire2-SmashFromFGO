@@ -10,7 +10,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 /// Hada del Verano B (skill real S2 del Berserker de verano) — Carga NP +15; 2 de
 /// Bendición de Sobrecarga. Co-op: un aliado aleatorio gana Carga NP +10. Exhaust.
 /// </summary>
-public sealed class SummerFaerie() : ArtoriaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class SummerFaerie() : ArtoriaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

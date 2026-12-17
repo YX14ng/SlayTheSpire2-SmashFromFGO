@@ -28,7 +28,7 @@ public sealed class DragonsBloodPower : MordredPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         await NpCharge.Gain(choiceContext, Owner, NpPerTurn * (int)Amount, null);
         await CreatureCmd.GainBlock(Owner, BlockPerTurn * (int)Amount, ValueProp.Unpowered, null);

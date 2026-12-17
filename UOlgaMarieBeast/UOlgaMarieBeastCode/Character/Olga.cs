@@ -51,11 +51,13 @@ public sealed class Olga : PlaceholderCharacterModel
     public override string CustomVisualPath => $"{MainFile.ResPath}/character/olga_visuals.tscn";
     public override NCreatureVisuals? CreateCustomVisuals() =>
         NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualPath);
-    protected override IEnumerable<string> ExtraAssetPaths =>
-        [$"{MainFile.ResPath}/character/olga_frames.tres"];
+    // Las escenas sólo precargan un fotograma de arranque. OlgaVisuals selecciona la forma de
+    // cada jugador y FormVisuals carga sus animaciones bajo demanda, incluida la variante HD.
     public override string CustomCharacterSelectBg => $"{MainFile.ResPath}/character/olga_select_bg.tscn";
     public override string CustomMerchantAnimPath => $"{MainFile.ResPath}/character/olga_merchant.tscn";
     public override string CustomRestSiteAnimPath => $"{MainFile.ResPath}/character/olga_rest.tscn";
+    public override string CustomEnergyCounterPath => $"{MainFile.ResPath}/character/olga_energy_counter.tscn";
+    public override Color EnergyLabelOutlineColor => new("260b10");
 
     public override Control CustomIcon
     {

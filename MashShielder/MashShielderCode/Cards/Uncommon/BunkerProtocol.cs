@@ -12,7 +12,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 /// <summary>Protocolo Bunker — adapts to your form: Shielder charges NP, Ortinax/Paladin builds the wall.
 /// Rediseño v2: en forma Shielder +30 NP (up +10; antes 25/35 — denominación fija); si no, 14 Bloqueo (up +4).
 /// Glow dorado en Shielder (el modo NP es el titular de la carta).</summary>
-public sealed class BunkerProtocol() : MashShielderCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class BunkerProtocol() : MashShielderCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

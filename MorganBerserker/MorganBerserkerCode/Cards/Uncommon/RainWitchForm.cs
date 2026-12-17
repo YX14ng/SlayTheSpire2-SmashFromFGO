@@ -6,17 +6,22 @@ using MorganBerserker.MorganBerserkerCode.Powers.Forms;
 
 namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 
-/// <summary>Cambio: Bruja de la Lluvia (切换：雨之魔女) — enter Rain Witch form + NP 10.</summary>
-public sealed class RainWitchForm() : MorganCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Bruja de la Lluvia — 20/30 NP al cambiar realmente de forma; 10 si no cambia.
+/// Repetir la misma forma no financia por sí solo el ciclo gratuito de Memoria del Fresno.</summary>
+public sealed class RainWitchForm() : MorganCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 20)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("NpCharge", 20), new DynamicVar("FallbackCharge", 10)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        var wasRainWitch = Owner.Creature.HasPower<RainWitchFormPower>();
         await FormSwitch.Enter<RainWitchFormPower>(choiceContext, Owner.Creature, this);
-        await NpCharge.Gain(choiceContext, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+        var changed = !wasRainWitch && Owner.Creature.HasPower<RainWitchFormPower>();
+        var charge = DynamicVars[changed ? "NpCharge" : "FallbackCharge"].IntValue;
+        await NpCharge.Gain(choiceContext, Owner.Creature, charge, this);
     }
 
     protected override void OnUpgrade()

@@ -9,7 +9,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers.Forms;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>Golpe de Bastón — Ataque 0⚡: 4 de daño; en forma Caster: Carga NP +5.</summary>
-public sealed class StaffStrike() : ArtoriaCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class StaffStrike() : ArtoriaCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

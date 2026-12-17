@@ -56,16 +56,13 @@ public sealed class HakuBell : ShutenRelic, IStylePlayedListener
     }
 }
 
-public sealed class PoisonedCup : ShutenRelic
+public sealed class PoisonedCup : ShutenRelic, IPoisonDamageListener
 {
     public override RelicRarity Rarity => RelicRarity.Uncommon;
 
-    public override async Task AfterDamageGiven(
-        PlayerChoiceContext context, Creature? dealer, DamageResult result, ValueProp props,
-        Creature target, CardModel? cardSource)
+    public async Task AfterEnemyPoisonDamage(PlayerChoiceContext context)
     {
-        if (Owner.Creature.HasPower<PoisonedCupUsedPower>() || target.Side == Owner.Creature.Side ||
-            !PoisonDamageRules.IsPoisonTick(dealer, result, props, target, cardSource)) return;
+        if (Owner.Creature.HasPower<PoisonedCupUsedPower>()) return;
         await PowerCmd.Apply<PoisonedCupUsedPower>(context, Owner.Creature, 1m,
             Owner.Creature, null, silent: true);
         Flash();
@@ -144,12 +141,9 @@ public sealed class AntiquitiesTreasure : ShutenRelic
         if (Owner.Creature.HasPower<AntiquitiesTreasureChosenPower>() || Owner.Creature.CombatState is not { } state)
             return;
         var context = new BlockingPlayerChoiceContext();
-        var options = new List<CardModel>
-        {
-            state.CreateCard(ModelDb.Card<ChooseAntiquityNp>(), Owner),
-            state.CreateCard(ModelDb.Card<ChooseAntiquitySake>(), Owner),
-            state.CreateCard(ModelDb.Card<ChooseAntiquityStars>(), Owner)
-        };
+        var options = NpCardEligibility.ForRecipient(Owner,
+            [ModelDb.Card<ChooseAntiquityNp>(), ModelDb.Card<ChooseAntiquitySake>(), ModelDb.Card<ChooseAntiquityStars>()])
+            .Select(card => state.CreateCard(card, Owner)).ToList();
         var selected = await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false);
         if (selected is not IAntiquityChoice choice) return;
         await PowerCmd.Apply<AntiquitiesTreasureChosenPower>(context, Owner.Creature, 1m,

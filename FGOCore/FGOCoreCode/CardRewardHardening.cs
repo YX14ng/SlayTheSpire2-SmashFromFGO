@@ -8,27 +8,8 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace FGOCore.FGOCoreCode;
 
-/// <summary>
-/// Toda recompensa de cartas del juego (fin de combate, eventos como "El futuro de las pociones",
-/// rerolls de Driftwood, eventos de otros mods) pasa por el privado
-/// <c>CardFactory.CreateForReward(player, blacklist, options)</c>, que elige las N opciones (típico 3)
-/// UNA POR UNA metiendo cada elegida en <c>blacklist</c> para que sean distintas. Si el pool filtrado
-/// menos la blacklist queda vacío, <c>Rng.NextItem</c> devuelve null y el método tira
-/// <c>InvalidOperationException("couldn't generate a valid card")</c> → la pantalla de recompensa queda
-/// rota ("无法选牌", reportado en Tiamat con el evento de pociones y con un evento de otro mod).
-/// El juego vanilla nunca lo pisa porque cada personaje base tiene ≥3 cartas por (rareza × tipo); un
-/// pool custom chico (Tiamat: 1 Poder infrecuente, 2 raras por tipo) lo pisa con cualquier filtro
-/// rareza+tipo como el del evento de pociones.
-///
-/// Fix general: finalizer que, ante esa excepción, reintenta el MISMO método con blacklist vacía — la
-/// recompensa puede ofrecer duplicados (igual que <c>GetForCombat</c>, que los admite por diseño) en vez
-/// de reventar. Reutiliza el 100% de la lógica original (odds de rareza, hooks, filtro multiplayer);
-/// el guard por hilo <c>_retrying</c> corta la recursión (el delegado re-entra por el detour de
-/// Harmony). Si hasta
-/// el reintento falla (pool genuinamente vacío), se propaga la excepción original como en vanilla.
-/// Determinista en MP: la condición de fallo y el reintento consumen el mismo stream de RNG en todos
-/// los clientes.
-/// </summary>
+/// <summary>Small filtered pools can run out of distinct reward cards. Allow duplicates for
+/// the remaining slots when CardFactory reports that it exhausted its candidates.</summary>
 [HarmonyPatch(typeof(CardFactory), "CreateForReward",
     new[] { typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardCreationOptions) })]
 internal static class CardRewardHardening
@@ -41,27 +22,27 @@ internal static class CardRewardHardening
             [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardCreationOptions)])
         .CreateDelegate<CreateForRewardDelegate>();
 
-    [ThreadStatic]
-    private static bool _retrying;
-
     private static Exception? Finalizer(Exception? __exception, ref CardModel? __result,
-        Player player, CardCreationOptions options)
+        Player player, IEnumerable<CardModel> blacklist, CardCreationOptions options)
     {
-        if (__exception is not InvalidOperationException || _retrying) return __exception;
+        if (!IsEmptyPoolFailure(__exception) || !blacklist.Any()) return __exception;
 
-        _retrying = true;
         try
         {
             __result = Original(player, Array.Empty<CardModel>(), options);
-            return __result != null ? null : __exception;
+            return null;
         }
-        catch
+        catch (Exception retryFailure)
         {
-            return __exception;
+            return IsEmptyPoolFailure(retryFailure) ? __exception : retryFailure;
         }
-        finally
-        {
-            _retrying = false;
-        }
+    }
+
+    private static bool IsEmptyPoolFailure(Exception? error)
+    {
+        const string prefix = "Tried to create a card for a reward, but we couldn't generate a valid ";
+        return error is InvalidOperationException &&
+               (error.Message.StartsWith(prefix + "rarity!", StringComparison.Ordinal) ||
+                error.Message.StartsWith(prefix + "card!", StringComparison.Ordinal));
     }
 }

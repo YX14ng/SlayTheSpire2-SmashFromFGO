@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// <see cref="MemoryOfTrifasPower"/> y fija HealPerTurn/NpPerTurn desde sus DynamicVars (patrón
 /// WeightOfExpectations). El up sube SOLO la cura por activación.
 /// </summary>
-public sealed class MemoryOfTrifas() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class MemoryOfTrifas() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Heal", 2), new DynamicVar("NpCharge", 5)];

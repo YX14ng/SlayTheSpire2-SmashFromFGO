@@ -11,7 +11,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// (up: 9 / +20). Sustain conectado al hilo NP (su lealtad al Rey, nunca correspondida). El Exhaust es
 /// el cooldown del curado. Patrón Palingenesis/MapoTofu (HealVar) + carga NP.
 /// </summary>
-public sealed class IllRepaidLoyalty() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class IllRepaidLoyalty() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

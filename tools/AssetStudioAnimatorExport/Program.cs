@@ -1,14 +1,15 @@
 using AssetStudio;
 
-if (args.Length is < 2 or > 3)
+if (args.Length is < 2 or > 4 || (args.Length == 4 && args[3] != "--bake-streamed-curves"))
 {
-    Console.Error.WriteLine("Uso: AssetStudioAnimatorExport <bundle> <carpeta-salida> [animator=chr]");
+    Console.Error.WriteLine("Uso: AssetStudioAnimatorExport <bundle> <carpeta-salida> [animator=chr] [--bake-streamed-curves]");
     return 2;
 }
 
 var bundlePath = Path.GetFullPath(args[0]);
 var outputDir = Path.GetFullPath(args[1]);
-var wantedAnimator = args.Length == 3 ? args[2] : "chr";
+var wantedAnimator = args.Length >= 3 ? args[2] : "chr";
+var bakeStreamedCurves = args.Length == 4;
 if (!File.Exists(bundlePath))
 {
     Console.Error.WriteLine($"No existe el bundle: {bundlePath}");
@@ -53,6 +54,14 @@ try
     Console.WriteLine($"Animator: {selected.Name}");
     Console.WriteLine($"Clips: {clips.Count} ({string.Join(", ", clips.Select(clip => clip.m_Name))})");
 
+    if (bakeStreamedCurves)
+    {
+        foreach (var clip in clips)
+        {
+            var samples = StreamedAnimationBaker.Bake(clip);
+            Console.WriteLine($"BAKED {clip.m_Name}: {samples} samples at {clip.m_SampleRate} fps");
+        }
+    }
     var converter = new ModelConverter(selected.Animator, ImageFormat.Png, clips);
     if (converter.AnimationList.Count == 0)
     {

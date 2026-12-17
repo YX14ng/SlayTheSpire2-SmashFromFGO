@@ -21,7 +21,7 @@ public sealed class CrownOfLightningPower : MordredPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         await CritStars.Gain(choiceContext, Owner, StarsPerTurn * (int)Amount, null);
     }

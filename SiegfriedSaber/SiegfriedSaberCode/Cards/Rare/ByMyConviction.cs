@@ -15,7 +15,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Rare;
 /// y las muestra con FromChooseACardScreen; la elegida aplica su efecto vía IConvictionOption. (La 3ª opción
 /// del diseño —próximo Ataque Cazadragones ×2— queda diferida hasta tener el power con tope +12.)
 /// </summary>
-public sealed class ByMyConviction() : SiegfriedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class ByMyConviction() : SiegfriedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

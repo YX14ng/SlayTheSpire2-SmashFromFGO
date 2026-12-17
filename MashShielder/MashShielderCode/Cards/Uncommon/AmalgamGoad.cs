@@ -11,7 +11,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 /// <summary>Amalgam Goad — permanent Intercept + NP Charge.
 /// Rediseño v2: +3 Intercepción PERMANENTE (up +2; antes 6 «este turno») + 20 NP
 /// (up +10; antes 15) — segunda fuente sostenida de Intercepción (hueco del checklist).</summary>
-public sealed class AmalgamGoad() : MashShielderCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class AmalgamGoad() : MashShielderCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

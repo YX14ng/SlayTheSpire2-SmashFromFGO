@@ -32,5 +32,7 @@
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴SHUTENDOUJI-SHUTEN_CARD_POOL.title": "Сютэн-додзи",
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴SHUTENDOUJI-SHUTEN_CARD_POOL.description": "Получить {Cards} {Cards:plural(ru):карту|карты|карт} Сютэн-додзи.",
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴ASTOLFORIDER-ASTOLFO_CARD_POOL.title": "Астольфо",
-  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴ASTOLFORIDER-ASTOLFO_CARD_POOL.description": "Получить {Cards} {Cards:plural(ru):карту|карты|карт} Астольфо."
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴ASTOLFORIDER-ASTOLFO_CARD_POOL.description": "Получить {Cards} {Cards:plural(ru):карту|карты|карт} Астольфо.",
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴UOLGAMARIEBEAST-OLGA_CARD_POOL.title": "U-Ольга Мари",
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴UOLGAMARIEBEAST-OLGA_CARD_POOL.description": "Получить {Cards} {Cards:plural(ru):карту|карты|карт} U-Ольги Мари."
 }

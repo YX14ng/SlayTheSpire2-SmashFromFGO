@@ -17,9 +17,11 @@ Hunt **latent correctness bugs** — not style, not formatting. In scope:
 - **Resource / VRAM / netcode** issues (synchronous loads, unbounded caches).
 
 Rules of engagement:
-- **Verify every finding against the decompiled game in `decompiled/`** before reporting — confirm
-  the real hook signature/semantics and game behavior. Don't trust comments or memory.
-- **Fix only High-confidence findings** with a minimal diff. Flag Medium/Low as items, don't guess.
+- Confirm engine-dependent findings against source or assemblies of the identified target version.
+  `decompiled/` may point at BETA; verify provenance. Static evidence can demonstrate a defect,
+  but does not establish that a runtime test passed.
+- When fixes are requested, apply only well-supported findings with a minimal diff. A review-only
+  request remains read-only. Report uncertainty and missing evidence rather than guessing.
 - Respect the immutability + publish-together rules in §3/§4 — a "fix" that renames an ID or changes
   an FGOCore signature can break saves or silently unload every mod.
 
@@ -27,31 +29,17 @@ Rules of engagement:
 
 ## 2. What this repo is NOW
 
-> If `AGENTS.md` says "a single Mash mod for v0.103.x", that's stale. This is the current truth
-> (also in `CLAUDE.md`).
-
-- **Multi-mod monorepo**: one shared mechanics library **`FGOCore/`** (~88 `.cs`) + **12 character
-  mods** (MashShielder, MorganBerserker, ArtoriaCaster, MordredSaber, GilgameshArcher, OkitaSaber,
-  OberonPretender, SiegfriedSaber, Tiamat→`TiamatBeast`, KagetoraLancer, ShutenDouji y
-  AstolfoRider). ~1,068 `.cs`
-  across the character mods.
-- Each top-level folder with a `*.csproj` is an **independent mod**. Gameplay characters have their
-  own manifest/assets/localization and depend on FGOCore + BaseLib + RitsuLib.
-- Targets **MAIN v0.107.1 and BETA v0.110.1** with one artifact set, compiled against **BaseLib
-  3.4.0** (latest NuGet), runtime minimum 3.4.1, plus RitsuLib 0.5.10. FGOCore contains a narrow
-  compatibility guard for BaseLib 3.4.3's BETA-only `StartRunLobby.LocalPlayer` signature on MAIN.
-- **`decompiled/`** = the decompiled game (incl. a full BaseLib decompile under
-  `decompiled/_baselib_full/`). This is the **ground truth** for hook signatures, VFX paths, and
-  base-class behavior.
-- **There is no conventional unit-test suite.** No `*.Tests`, xunit or nunit. Correctness = reasoning
-  + decompiled cross-reference + the compatibility probe. The probe resolves every metadata type
-  and member referenced in sts2/BaseLib/RitsuLib/FGOCore/Harmony/Godot, resolves Harmony targets
-  (including dynamic branch bridges), and verifies the stable RitsuLib command-tag bridge, the
-  two stable FGO secondary-resource IDs, the twelve official Touch of Orobas mappings, the twelve
-  official Archaic Tooth mappings, Colorful Philosophers,
-  Sea Glass fallback, the shared Yummy Cookie registration and a direct RitsuLib reference from
-  every artifact. (The `decompiled/` test stubs are vanilla
-  game code, not ours.)
+- One shared mechanics library `FGOCore/` and one independent project per character. Enumerate
+  top-level csproj/manifests and compare audit/build lists; include UOlgaMarieBeast. Tiamat's
+  folder differs from its project/manifest name `TiamatBeast`.
+- Read targets and package baselines in `Sts2Compatibility.props`, and runtime minimums in each
+  manifest. `STATUS` records the actual verification state. Historical MAIN/BETA successes do not
+  validate current changes or a machine that silently resolved a different reference.
+- Use the identified game/BaseLib source to confirm hook signatures, VFX and lifecycle. If a
+  reference is unavailable, complete independent analysis and disclose the unresolved branch.
+- Existing auditable contracts include metadata binding, Harmony targets, RitsuLib resource/tag
+  bridges, Ancient mappings and vanilla consumers. Reuse tools under `tools/`; a probe is not a
+  complete behavioral test suite. Add a regression only at a seam that exercises the real defect.
 
 ---
 
@@ -59,19 +47,23 @@ Rules of engagement:
 
 - **Build** (code-only changes): `dotnet build <Mod>/<Mod>.csproj -c Release` → copies dll/json to
   `dist/<Mod>/`.
-- **Publish** (any non-code change — localization JSON, images, scenes): `dotnet publish
+- **Publish** (packaged resources — localization JSON, images, scenes): `dotnet publish
   <Mod>/<Mod>.csproj -c Release` → dll **+** MegaDot `--export-pack` `.pck` to `dist/<Mod>/`. The
-  export prints benign warnings (`no solution file`, `MSB3077 ExitCode -1`) but still produces a
-  valid `.pck` — **verify by content, not exit code**. `tools/audit_pck_packages.ps1` compara el
-  manifiesto interno con staging y rechaza DLL embebidas.
+  export can print warnings (`no solution file`, `MSB3077 ExitCode -1`); check the actual outcome
+  and a newly produced PCK's contents before accepting it. An old package does not prove success.
+  `tools/audit_pck_packages.ps1` compares internal/staged manifests and rejects embedded DLLs;
+  it audits all staging by default; `-Mods` and `-StagingPath` scope it to affected packages.
+  Distinguish a scoped result from verification of the full release batch.
+  Documentation and scripts outside the package do not require publish.
 - RitsuLib is an external dependency; its DLL must not be copied into any gameplay staging directory.
 - Machine-local paths (`GodotPath`, `Sts2Path`) live in each project's `Directory.Build.props`
   (**gitignored**); `Sts2PathDiscovery.props` autodetects when possible. There is no `.sln` — build
   each project from its own dir. **.NET 9 SDK** + a **MegaDot 4.5.1** export binary are required.
-- **Compile-green is not the only automated gate.** Build a changed character csproj (and `FGOCore`
-  first), then run the relevant localization, asset, VFX, animation and context audits under `tools/`.
+- **Compile-green is not the only automated gate.** Build a changed character csproj (`FGOCore`
+  first if changed or a compatible DLL is missing), then run audits relevant to the change under
+  `tools/`. See the skill's environment reference for preflight, exact commands and coverage.
 - `tools/audit_vanilla_contracts.ps1` is the drift gate for closed vanilla consumers and dynamic
-  calls. It checks all twelve pools plus both decompilations, inventories reflection, rejects new
+  calls. It checks the listed pools plus both decompilations, inventories reflection, rejects new
   direct `AttackCommand.FromCard`/synchronous resource loads, and requires the Colorful
   Philosophers localization keys. `tools/build_compat_matrix.ps1` runs it automatically before any
   build, then probes MAIN→MAIN, MAIN→BETA and BETA→BETA.
@@ -175,14 +167,20 @@ why it bites, where to look.
 
 ## 6. Review method
 
-- Work **per subsystem** (FGOCore) and **per character**; don't try to hold it all at once.
-- For each suspect hook/effect: open the matching **decompiled** hook in `decompiled/` (and
-  `decompiled/_baselib_full/` for BaseLib behavior) to confirm the real signature, whether it's
-  DELTA vs ABSOLUTE, and whether it runs in preview. Reproduce the logic mentally with a concrete
-  example (multi-hit card, preview-then-play, two players).
-- Classify each finding **High / Medium / Low** by player impact + confidence.
-- Precedent / bar: `docs/AUDIT-2026-06-15.md` — a 13-reviewer parallel audit with adversarial
-  verification that found 37 verified bugs (5 High). Match that rigor; many of those classes recur.
+- Establish the requested target: commit, branch or current working tree. For uncommitted work,
+  inspect `git status --short`, `git diff HEAD`, staged/unstaged layers and every relevant path from
+  `git ls-files --others --exclude-standard`. A commit-only diff misses new files and pending fixes.
+- Use the existing design and user decisions as the spec; no issue-tracker setup is required.
+- Work per subsystem and character. Trace concrete scenarios through code and identified engine
+  contracts: preview then play, multi-hit, power removal, turn resets, two players, save boundaries.
+- For broad closing reviews, use independent read-only readers of hooks/state, co-op/save and
+  design conformity when collaboration is available. Small changes can be reviewed locally.
+  See [review/diagnosis](../skills/sts2-fgo-mod-development/references/review-and-debugging.md) and
+  [coordination](../skills/sts2-fgo-mod-development/references/collaboration.md).
+- Collect all requested coverage. Missing output is incomplete, not a clean pass. Validate each
+  finding against the final tree and recheck corrected behavior and affected interactions.
+- Report impact and confidence separately. Use the historical audits for known bug classes,
+  not as a required number of reviewers or findings.
 
 ---
 
@@ -196,11 +194,11 @@ Produce a findings list. For each finding:
   fix: <minimal proposed change>
 ```
 
-- **Apply** only High-confidence fixes (minimal diff; no ID/signature renames without honoring the
-  publish-together rule). Rebuild the affected mod(s) green; if FGOCore changed, rebuild all.
-- **Flag** Medium/Low for the user to decide.
-- After verifying, append confirmed findings (with the rule learned) to `docs/FINDINGS.md` in its
-  existing high-density style.
+- In a fix task, apply confirmed corrections and verify affected contracts. Public FGOCore API
+  changes require rebuilding all consumers; an internal change uses the affected scope.
+- In a review-only task, return findings and verification gaps without modifying files.
+- Record reusable confirmed lessons in `FINDINGS` when maintaining project docs is in scope.
+  Keep numerical balance proposals separate from deviations from accepted behavior.
 
 ---
 

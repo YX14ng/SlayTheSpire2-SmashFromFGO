@@ -56,12 +56,13 @@ Black Grail = +daño NP −HP, The Imaginary Element/Formal Craft = +daño Arts,
 Drive = +★, Limited/Zero Over, Golden Sumo, etc.) + sus efectos + cuántas. Arte = el del CE (pipeline
 match-ce-art ya existe). **DECISIÓN ABIERTA**: ¿cuántas y cuáles para empezar?
 
-## F. Consolación de dupe estilo mod Miyabi (cuando NO sale dupe)
-Hoy `NpLevels.TryRollDupe` falla silencioso (solo sube `DupePity`). Como en el mod **Miyabi**, cuando no
-sale dupe dar una recompensa: **oro, carta a elección, mejora de carta, encantamiento**, etc.
-**A investigar**: el mod Miyabi instalado (`G:\SteamLibrary\...\workshop\content\2868840\` o el repo) para
-ver cómo lo ofrece. **A definir**: el menú de consolación + cuándo se ofrece (¿al fin de combate? ¿en el
-roll de dupe?).
+## F. Consolación por intentos fallidos de dupe
+
+La probabilidad de subir de nivel de NP es **50 %** en el primer intento, **75 %** después de un
+fallo y **100 %** después de dos. El primer fallo da 30 de oro. El segundo permite mejorar una
+carta del mazo. Si ninguna admite mejora, se ofrece Afilado 1 a un ataque que admita el encantamiento.
+El siguiente éxito reinicia el contador. Con estas probabilidades nunca se llega al premio de
+piedad alta mencionado en el registro de junio.
 
 ## Plan por etapas (propuesto)
 1. **B** (bug del cap por dupes) — fix acotado + decisión de fórmula. Foundational.

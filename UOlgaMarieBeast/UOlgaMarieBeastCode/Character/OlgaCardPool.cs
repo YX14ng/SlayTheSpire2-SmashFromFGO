@@ -9,8 +9,8 @@ public class OlgaCardPool : CustomCardPoolModel,
 {
     public override string Title => Olga.CharacterId;
 
-    public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();
-    public override string TextEnergyIconPath => "charui/text_energy.png".ImagePath();
+    public override string BigEnergyIconPath => "charui/energy/female_command_seal_card.tres".ImagePath();
+    public override string TextEnergyIconPath => "charui/energy/female_command_seal_text.tres".ImagePath();
 
     public override float H => 1f;
     public override float S => 1f;

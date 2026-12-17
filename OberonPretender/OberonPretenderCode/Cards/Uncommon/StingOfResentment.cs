@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// Aguijón del Resentimiento (怨恨之刺 / Sting of Resentment) — DESIGN-OBERON §6.3. 1⚡ Ataque: 12 de
 /// daño; +5 Carga NP (up 16 / +10 NP). El golpe limpio que también empuja el medidor.
 /// </summary>
-public sealed class StingOfResentment() : OberonCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class StingOfResentment() : OberonCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(12m, ValueProp.Move), new DynamicVar("Charge", 5)];

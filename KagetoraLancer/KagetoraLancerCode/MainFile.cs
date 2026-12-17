@@ -1,13 +1,13 @@
 using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using Godot;
-using HarmonyLib;
 using KagetoraLancer.KagetoraLancerCode.Cards.Special;
 using KagetoraLancer.KagetoraLancerCode.Character;
 using KagetoraLancer.KagetoraLancerCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -31,7 +31,6 @@ public partial class MainFile : Node
             Relics.GreatPagodaOfBishamonten,
             Cards.Basic.IncarnationOfBishamonten,
             Cards.Rare.ManifestationOfBishamonten>(ModId, "jeweled_pagoda_of_bishamonten");
-        new Harmony(ModId).PatchAll();
         NpCharge.GaugeFilledWithContext += EnsureNpInCombat;
         NpCharge.GaugeDroppedWithContext += DisarmManifest;
 
@@ -45,8 +44,8 @@ public partial class MainFile : Node
 
     public static async Task EnsureNpInCombat(PlayerChoiceContext context, Creature creature)
     {
-        if (creature.Player?.Character is not Kagetora || creature.CombatState == null) return;
-        if (!NpCharge.IsOvercharged(creature) || HasLiveNp(creature)) return;
+        if (creature.Player is not { Character: Kagetora } player || creature.CombatState == null) return;
+        if (!NpCharge.IsOvercharged(creature) || HasLiveNp(player)) return;
 
         if (!creature.HasPower<NpManifestedPower>())
         {
@@ -64,11 +63,10 @@ public partial class MainFile : Node
     public static Task EnsureNpInCombat(Creature creature) =>
         EnsureNpInCombat(new BlockingPlayerChoiceContext(), creature);
 
-    private static bool HasLiveNp(Creature creature)
+    private static bool HasLiveNp(Player player)
     {
-        var player = creature.Player;
-        if (player == null) return false;
-        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        ReadOnlySpan<PileType> piles = [PileType.Hand, PileType.Draw, PileType.Discard];
+        foreach (var pile in piles)
         {
             foreach (var card in pile.GetPile(player).Cards)
             {

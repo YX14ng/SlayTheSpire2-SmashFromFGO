@@ -18,7 +18,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// Black Barrel/Unblockable (decisión, no accidente: CritReadyPower no distingue).
 /// A banco 300 con up: (49 + 20×6) × 2 = 338, el all-in legítimo del hilo de estrellas.
 /// </summary>
-public sealed class RhongomyniadReplica() : MashShielderCard(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IMashNpCard, ICommandTyped
+public sealed class RhongomyniadReplica() : MashShielderCard(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IMashNpCard, ICommandTyped, INpChargeCard
 {
     // Tipo de comando FGO de la ulti (audit 2026-07-05): el bono reforzado de CommandBonusPower
     // solo existia en LordCamelotUnleashed; el resto de las 7 cartas NP no lo recibia.
@@ -40,6 +40,7 @@ public sealed class RhongomyniadReplica() : MashShielderCard(3, CardType.Attack,
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<VulnerablePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -48,7 +49,7 @@ public sealed class RhongomyniadReplica() : MashShielderCard(3, CardType.Attack,
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + bonus);
 

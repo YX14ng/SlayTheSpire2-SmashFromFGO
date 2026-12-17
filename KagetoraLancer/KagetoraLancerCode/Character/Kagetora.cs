@@ -45,17 +45,11 @@ public sealed class Kagetora : PlaceholderCharacterModel
 
     // Evita depender del parche global de conversión de BaseLib, que otro mod puede sobrescribir.
     public override NCreatureVisuals? CreateCustomVisuals()
-        => string.IsNullOrEmpty(CustomVisualPath)
-            ? null
-            : NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualPath);
+        => NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualPath);
 
-    // Mantiene ambas formas en el conjunto de recursos de la run. FormVisuals limita la carga
-    // residente por personaje y, en cooperativo, aplica el cambio de forma de manera asincrona.
+    // FormVisuals carga las transformaciones al activarlas. La forma inicial se precarga con la partida.
     protected override IEnumerable<string> ExtraAssetPaths =>
-    [
-        $"{MainFile.ResPath}/character/kagetora_frames.tres",
-        $"{MainFile.ResPath}/character/kenshin_frames.tres",
-    ];
+        [$"{MainFile.ResPath}/character/kagetora_frames.tres"];
 
     public override string CustomCharacterSelectBg => $"{MainFile.ResPath}/character/kagetora_select_bg.tscn";
     public override string CustomMerchantAnimPath => $"{MainFile.ResPath}/character/kagetora_merchant.tscn";

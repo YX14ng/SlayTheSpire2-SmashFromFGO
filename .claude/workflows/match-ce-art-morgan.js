@@ -1,3 +1,5 @@
+// Historical Claude Workflow script: requires that host. For Codex use
+// skills/sts2-fgo-mod-development/references/art-workflow.md and docs/WORKFLOW-FGO.md section 8.
 export const meta = {
   name: 'match-ce-art-morgan',
   description: 'Matchea las cartas de Morgan con arte oficial de Craft Essences (lotes embebidos)',

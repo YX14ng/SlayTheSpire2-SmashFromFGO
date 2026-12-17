@@ -68,19 +68,29 @@ public sealed class GoldenArgaliaPoint : AstolfoRelic
     }
 }
 
-public sealed class DoodledManual : AstolfoRelic
+public sealed class DoodledManual : AstolfoRelic, ICardCleanseListener
 {
     public override RelicRarity Rarity => RelicRarity.Uncommon;
-    public override async Task AfterPowerAmountChanged(
-        PlayerChoiceContext context, PowerModel power, decimal amount,
-        Creature? applier, CardModel? cardSource)
+    public Task AfterCardCleanse(PlayerChoiceContext context, PowerModel removed, CardModel source) =>
+        RewardRemoval(context, removed, removed.Amount, source);
+
+    public override Task AfterPowerAmountChanged(
+        PlayerChoiceContext context, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (amount >= 0m || cardSource?.Owner != Owner ||
-            Owner.Creature.HasPower<DoodledManualUsedPower>()) return;
-        var removedOwnDebuff = power.Owner == Owner.Creature &&
-                               power.TypeForCurrentAmount == PowerType.Debuff && power is not IResourcePower;
-        var removedEnemyBuff = power.Owner.Side != Owner.Creature.Side && Cleanse.IsOffensiveBuff(power);
-        if (!removedOwnDebuff && !removedEnemyBuff) return;
+        var previous = power.Amount - (int)amount;
+        if (cardSource?.Owner != Owner || previous == 0 ||
+            (!power.ShouldRemoveDueToAmount() && power.GetTypeForAmount(previous) == power.TypeForCurrentAmount))
+            return Task.CompletedTask;
+        return RewardRemoval(context, power, previous, cardSource);
+    }
+
+    private async Task RewardRemoval(PlayerChoiceContext context, PowerModel power, decimal previous, CardModel cardSource)
+    {
+        if (Owner.Creature.HasPower<DoodledManualUsedPower>()) return;
+        var qualifies = power.Owner == Owner.Creature
+            ? power.GetTypeForAmount(previous) == PowerType.Debuff && power is not IResourcePower
+            : power.Owner.Side != Owner.Creature.Side && Cleanse.IsOffensiveBuff(power, previous);
+        if (!qualifies) return;
         await PowerCmd.Apply<DoodledManualUsedPower>(
             context, Owner.Creature, 1m, Owner.Creature, cardSource, silent: true);
         Flash();
@@ -135,12 +145,9 @@ public sealed class AdventureBag : AstolfoRelic
         if (Owner.Creature.HasPower<AdventureBagChosenPower>() ||
             Owner.Creature.CombatState is not { } state) return;
         var context = new BlockingPlayerChoiceContext();
-        var options = new List<CardModel>
-        {
-            state.CreateCard(ModelDb.Card<ChooseAdventureNp>(), Owner),
-            state.CreateCard(ModelDb.Card<ChooseAdventureStars>(), Owner),
-            state.CreateCard(ModelDb.Card<ChooseAdventureCaprice>(), Owner)
-        };
+        var options = NpCardEligibility.ForRecipient(Owner,
+            [ModelDb.Card<ChooseAdventureNp>(), ModelDb.Card<ChooseAdventureStars>(), ModelDb.Card<ChooseAdventureCaprice>()])
+            .Select(card => state.CreateCard(card, Owner)).ToList();
         var selected = await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false);
         if (selected is not IAdventureBagChoice choice) return;
         await PowerCmd.Apply<AdventureBagChosenPower>(

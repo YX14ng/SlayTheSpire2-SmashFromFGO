@@ -1,6 +1,8 @@
 {
-  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-0r.char": "A Director who bills every wound to her own budget. My halls collect debts, not decrees.",
-  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-0r.next": "Fire the gauge or convert it. Either way, the ledger closes inside my design.",
-  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-1r.ancient": "Your reactor now runs at its original output. Note how little that changes the outcome.",
-  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-attack": "Sign it, then. Even a decree needs a hand to hold the pen."
+  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-0.ancient": "A Director who bills every wound to her own budget. My halls collect debts, not decrees.",
+  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-0.next": "Continue",
+  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.0-1.ancient": "Fire the gauge or convert it. Either way, the ledger closes inside my design.",
+  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.1-0r.ancient": "Your reactor now runs at its original output. Note how little that changes the outcome.",
+  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.1-0r.next": "Continue",
+  "THE_ARCHITECT.talk.UOLGAMARIEBEAST-OLGA.1-1r.ancient": "Sign it, then. Even a decree needs a hand to hold the pen."
 }

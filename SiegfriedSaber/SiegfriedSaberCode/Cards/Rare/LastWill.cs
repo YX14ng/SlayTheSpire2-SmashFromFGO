@@ -11,7 +11,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Rare;
 /// Base: 1⚡, +50 NP. Up: cuesta 0 y da +100 (P5: NO hornear 0⚡/+100 en la base — se gana con la mejora).
 /// Reusa NpCharge.Gain 100% (cap 300 dentro del helper).
 /// </summary>
-public sealed class LastWill() : SiegfriedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class LastWill() : SiegfriedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

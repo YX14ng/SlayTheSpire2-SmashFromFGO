@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// + el reparto) que carga el medidor contra grupos — el ejército de insectos del Lostbelt. El up
 /// sube SOLO el daño; el NP queda en su denominación.
 /// </summary>
-public sealed class MarchOfInsectFae() : OberonCard(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
+public sealed class MarchOfInsectFae() : OberonCard(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(4m, ValueProp.Move), new DynamicVar("Np", 10)];

@@ -6,4 +6,4 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards;
 /// Babilonia: Andanada del Rey). Lo leen las reliquias/poderes que reaccionan a «la primera carta-NP
 /// del turno» o al clímax (Recital de la Creación). Patrón ISiegfriedNpCard / IMashNpCard / IArtoriaNpCard.
 /// </summary>
-public interface IGilgameshNpCard;
+public interface IGilgameshNpCard : INpDependentCard;

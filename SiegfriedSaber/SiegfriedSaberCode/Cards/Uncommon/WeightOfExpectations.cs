@@ -14,7 +14,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Uncommon;
 /// P3). Auto-limitada: la ult (Ataque) no la deja procar el turno que la usás. El up sube el NP/trigger
 /// (20→30), no el tope ni el SdD (conserva el techo P3). Fija NpPerTrigger desde el DynamicVar al aplicar.
 /// </summary>
-public sealed class WeightOfExpectations() : SiegfriedCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class WeightOfExpectations() : SiegfriedCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpGain", 20)];
 

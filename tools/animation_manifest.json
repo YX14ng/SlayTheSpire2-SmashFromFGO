@@ -7,7 +7,13 @@
       "form": "Base",
       "frames": "MashShielder/MashShielder/character/frames",
       "overrides": {
-        "cast": { "source": "cast", "first": 0, "last": 29, "step": 1, "speed": 20 }
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 29,
+          "step": 1,
+          "speed": 20
+        }
       },
       "resource": "MashShielder/MashShielder/character/mash_frames_base.tres"
     },
@@ -17,7 +23,13 @@
       "form": "Ortinax",
       "frames": "MashShielder/MashShielder/character/frames_ortinax",
       "overrides": {
-        "cast": { "source": "cast", "first": 0, "last": 22, "step": 1, "speed": 15 }
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 22,
+          "step": 1,
+          "speed": 15
+        }
       },
       "resource": "MashShielder/MashShielder/character/mash_frames_ortinax.tres"
     },
@@ -27,7 +39,13 @@
       "form": "Paladín",
       "frames": "MashShielder/MashShielder/character/frames_paladin",
       "overrides": {
-        "cast": { "source": "cast", "first": 0, "last": 32, "step": 1, "speed": 24 }
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 32,
+          "step": 1,
+          "speed": 24
+        }
       },
       "resource": "MashShielder/MashShielder/character/mash_frames_paladin.tres"
     },
@@ -58,8 +76,20 @@
       "form": "Caster",
       "frames": "ArtoriaCaster/ArtoriaCaster/character/frames_caster",
       "overrides": {
-        "attack": { "source": "attack", "first": 0, "last": 36, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 36, "step": 1, "speed": 25 }
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 36,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 36,
+          "step": 1,
+          "speed": 25
+        }
       },
       "resource": "ArtoriaCaster/ArtoriaCaster/character/artoria_frames_caster.tres"
     },
@@ -69,7 +99,13 @@
       "form": "Berserker",
       "frames": "ArtoriaCaster/ArtoriaCaster/character/frames_berserker",
       "overrides": {
-        "cast": { "source": "cast", "first": 0, "last": 37, "step": 1, "speed": 26 }
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 37,
+          "step": 1,
+          "speed": 26
+        }
       },
       "resource": "ArtoriaCaster/ArtoriaCaster/character/artoria_frames_berserker.tres"
     },
@@ -79,8 +115,20 @@
       "form": "Avalon",
       "frames": "ArtoriaCaster/ArtoriaCaster/character/frames_avalon",
       "overrides": {
-        "attack": { "source": "attack", "first": 0, "last": 35, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 11, "step": 1, "speed": 15 }
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 35,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 11,
+          "step": 1,
+          "speed": 15
+        }
       },
       "resource": "ArtoriaCaster/ArtoriaCaster/character/artoria_frames_avalon.tres"
     },
@@ -90,8 +138,20 @@
       "form": "Base",
       "frames": "MordredSaber/MordredSaber/character/frames",
       "overrides": {
-        "attack": { "source": "attack", "first": 0, "last": 31, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 44, "step": 1, "speed": 30 }
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 31,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 44,
+          "step": 1,
+          "speed": 30
+        }
       },
       "resource": "MordredSaber/MordredSaber/character/mordred_frames.tres"
     },
@@ -101,8 +161,20 @@
       "form": "Base",
       "frames": "GilgameshArcher/GilgameshArcher/character/frames",
       "overrides": {
-        "attack": { "source": "cast", "first": 0, "last": 30, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 44, "step": 1, "speed": 30 }
+        "attack": {
+          "source": "cast",
+          "first": 0,
+          "last": 30,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 44,
+          "step": 1,
+          "speed": 30
+        }
       },
       "resource": "GilgameshArcher/GilgameshArcher/character/gilgamesh_frames.tres"
     },
@@ -112,10 +184,34 @@
       "form": "Base",
       "frames": "OkitaSaber/OkitaSaber/character/frames",
       "overrides": {
-        "attack": { "source": "cast", "first": 0, "last": 22, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 22, "step": 1, "speed": 15 },
-        "hurt": { "source": "hurt", "first": 0, "last": 1, "step": 1, "speed": 8 },
-        "die": { "source": "hurt", "first": 1, "last": 1, "step": 1, "speed": 1 }
+        "attack": {
+          "source": "cast",
+          "first": 0,
+          "last": 22,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 22,
+          "step": 1,
+          "speed": 15
+        },
+        "hurt": {
+          "source": "hurt",
+          "first": 0,
+          "last": 1,
+          "step": 1,
+          "speed": 8
+        },
+        "die": {
+          "source": "hurt",
+          "first": 1,
+          "last": 1,
+          "step": 1,
+          "speed": 1
+        }
       },
       "resource": "OkitaSaber/OkitaSaber/character/okita_frames.tres"
     },
@@ -125,8 +221,20 @@
       "form": "Base",
       "frames": "OberonPretender/OberonPretender/character/frames",
       "overrides": {
-        "attack": { "source": "attack", "first": 0, "last": 28, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 28, "step": 1, "speed": 20 }
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 28,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 28,
+          "step": 1,
+          "speed": 20
+        }
       },
       "resource": "OberonPretender/OberonPretender/character/oberon_frames.tres"
     },
@@ -136,8 +244,20 @@
       "form": "Invierno",
       "frames": "OberonPretender/OberonPretender/character/frames_winter",
       "overrides": {
-        "attack": { "source": "attack", "first": 0, "last": 28, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 28, "step": 1, "speed": 20 }
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 28,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 28,
+          "step": 1,
+          "speed": 20
+        }
       },
       "resource": "OberonPretender/OberonPretender/character/oberon_frames_winter.tres"
     },
@@ -155,7 +275,13 @@
       "form": "Base",
       "frames": "SiegfriedSaber/SiegfriedSaber/character/frames",
       "overrides": {
-        "cast": { "source": "cast", "first": 0, "last": 44, "step": 1, "speed": 30 }
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 44,
+          "step": 1,
+          "speed": 30
+        }
       },
       "resource": "SiegfriedSaber/SiegfriedSaber/character/siegfried_frames.tres"
     },
@@ -179,7 +305,13 @@
       "form": "Femme Fatale",
       "frames": "Tiamat/TiamatBeast/character/frames_femme",
       "overrides": {
-        "cast": { "source": "cast", "first": 0, "last": 21, "step": 1, "speed": 15 }
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 21,
+          "step": 1,
+          "speed": 15
+        }
       },
       "resource": "Tiamat/TiamatBeast/character/tiamat_frames_human.tres"
     },
@@ -189,8 +321,20 @@
       "form": "Bestia",
       "frames": "Tiamat/TiamatBeast/character/frames_beast",
       "overrides": {
-        "attack": { "source": "attack", "first": 0, "last": 35, "step": 1, "speed": 30 },
-        "cast": { "source": "cast", "first": 0, "last": 21, "step": 1, "speed": 15 }
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 35,
+          "step": 1,
+          "speed": 30
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 21,
+          "step": 1,
+          "speed": 15
+        }
       },
       "resource": "Tiamat/TiamatBeast/character/tiamat_frames_beast.tres"
     },
@@ -207,12 +351,134 @@
       "form": "Rider",
       "frames": "AstolfoRider/AstolfoRider/character/frames",
       "overrides": {
-        "idle": { "source": "idle", "first": 0, "last": 77, "step": 1, "speed": 30 },
-        "attack": { "source": "attack", "first": 0, "last": 54, "step": 1, "speed": 48 },
-        "cast": { "source": "cast", "first": 0, "last": 29, "step": 1, "speed": 20 },
-        "hurt": { "source": "hurt", "first": 0, "last": 16, "step": 1, "speed": 30 }
+        "idle": {
+          "source": "idle",
+          "first": 0,
+          "last": 77,
+          "step": 1,
+          "speed": 30
+        },
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 54,
+          "step": 1,
+          "speed": 48
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 29,
+          "step": 1,
+          "speed": 20
+        },
+        "hurt": {
+          "source": "hurt",
+          "first": 0,
+          "last": 16,
+          "step": 1,
+          "speed": 30
+        }
       },
       "resource": "AstolfoRider/AstolfoRider/character/astolfo_frames.tres"
+    },
+    {
+      "id": "4000100",
+      "character": "U-Olga Marie",
+      "form": "Bestia",
+      "frames": "UOlgaMarieBeast/UOlgaMarieBeast/character/frames",
+      "resource": "UOlgaMarieBeast/UOlgaMarieBeast/character/olga_frames.tres",
+      "overrides": {
+        "idle": {
+          "source": "idle",
+          "first": 0,
+          "last": 154,
+          "step": 1,
+          "speed": 30,
+          "loop": true
+        },
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 33,
+          "step": 1,
+          "speed": 30,
+          "loop": false
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 30,
+          "step": 1,
+          "speed": 24,
+          "loop": false
+        },
+        "hurt": {
+          "source": "hurt",
+          "first": 0,
+          "last": 16,
+          "step": 1,
+          "speed": 30,
+          "loop": false
+        },
+        "die": {
+          "source": "hurt",
+          "first": 0,
+          "last": 6,
+          "step": 1,
+          "speed": 20,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "4000120",
+      "character": "U-Olga Marie",
+      "form": "Protectora",
+      "frames": "UOlgaMarieBeast/UOlgaMarieBeast/character/frames_guardian",
+      "resource": "UOlgaMarieBeast/UOlgaMarieBeast/character/guardian_frames.tres",
+      "overrides": {
+        "idle": {
+          "source": "idle",
+          "first": 0,
+          "last": 154,
+          "step": 1,
+          "speed": 30,
+          "loop": true
+        },
+        "attack": {
+          "source": "attack",
+          "first": 0,
+          "last": 33,
+          "step": 1,
+          "speed": 30,
+          "loop": false
+        },
+        "cast": {
+          "source": "cast",
+          "first": 0,
+          "last": 33,
+          "step": 1,
+          "speed": 30,
+          "loop": false
+        },
+        "hurt": {
+          "source": "hurt",
+          "first": 0,
+          "last": 16,
+          "step": 1,
+          "speed": 30,
+          "loop": false
+        },
+        "die": {
+          "source": "hurt",
+          "first": 0,
+          "last": 6,
+          "step": 1,
+          "speed": 20,
+          "loop": false
+        }
+      }
     }
   ]
 }

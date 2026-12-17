@@ -8,11 +8,11 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MashShielder.MashShielderCode.Cards.Common;
 
 /// <summary>
-/// Reagrupar — retoque v2: 1E Habilidad, 5 Bloqueo (up +2); si no tenías Bloqueo:
+/// Reagrupar — recuperación gratuita: 0E Habilidad, 5 Bloqueo (up +2); si no tenías Bloqueo:
 /// +20 de Carga NP (up +10; antes 12/18 — denominación fija). El arranque tras un
 /// turno con el muro caído.
 /// </summary>
-public sealed class Regroup() : MashShielderCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Regroup() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

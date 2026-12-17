@@ -8,6 +8,8 @@ namespace FGOCore.FGOCoreCode.Memes;
 /// <summary>圣杯转临 — pour the Grail into yourself. Level cap raised.</summary>
 public sealed class Palingenesis() : MemeCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
+    public override bool CanBeGeneratedInCombat => false;
+
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new HealVar(4m)];

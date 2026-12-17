@@ -1,0 +1,12 @@
+{
+  "UOLGAMARIEBEAST-MAL.title": "Evil",
+  "UOLGAMARIEBEAST-MAL.description": "#A Beast power. When you rise as the *Guardian, your *Evil powers in play are removed and from then on they work in diminished mode.",
+  "UOLGAMARIEBEAST-PROTECTORA.title": "Guardian",
+  "UOLGAMARIEBEAST-PROTECTORA.description": "#Your form after rising, 人理の防人. The *Guardian riders turn on, *Evil powers work diminished and your *Decrees hit every enemy.",
+  "UOLGAMARIEBEAST-DECRETO.title": "Decree",
+  "UOLGAMARIEBEAST-DECRETO.description": "#비용 0인 스킬입니다. 피해, 방어도, 또는 이번 전투 동안 힘과 민첩 각각 2 중에서 선택합니다. 피해와 방어도에는 힘과 결재 보너스가 합계 /+15까지 적용됩니다. 강화 수치는 늘어나지 않습니다. 치명타가 발생하지 않고 치명타 준비를 소모하지 않으며, NP를 생성하거나 공격 및 커맨드 효과를 발동하지 않습니다. 취약은 피해에 영향을 주지 않습니다.",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.title": "Man attribute",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.description": "#Man: enemies from normal rooms.",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.title": "Star attribute",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.description": "#Star: enemies from other mods."
+}

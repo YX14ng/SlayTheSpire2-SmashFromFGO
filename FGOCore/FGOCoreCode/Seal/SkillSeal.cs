@@ -37,7 +37,10 @@ public static class SkillSeal
     {
         if (target.IsDead || duration <= 0) return false;
 
+        var previousAmount = target.GetPowerAmount<TPower>();
         await PowerCmd.Apply<TPower>(context, target, duration, applier, source);
+        if (target.GetPowerAmount<TPower>() <= previousAmount) return false;
+
         if (IntendsToUseSkill(target)) await CreatureCmd.Stun(target);
         return true;
     }

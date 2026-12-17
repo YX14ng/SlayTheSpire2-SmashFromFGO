@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 /// por punto consumido (los vasallos tributan su maldición a la Corona como maná). Glow si hay
 /// campo sembrado. (up: consume hasta 12)
 /// </summary>
-public sealed class Vassalage() : MorganCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Vassalage() : MorganCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

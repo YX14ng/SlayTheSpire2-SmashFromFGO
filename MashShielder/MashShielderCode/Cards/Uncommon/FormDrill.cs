@@ -11,9 +11,9 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 /// <summary>Simulacro de Cambio — NUEVA del rediseño v2, reemplaza a TrainingSimulation
 /// (hereda su slot de arte: el simulador de entrenamiento).
 /// 0E Hab: cambia a la otra forma (Shielder↔Ortinax; en Paladín: +10 NP en su lugar).
-/// Up (parche P2 del juez): roba 1 — el robo NO va en base para que el ping-pong con
-/// HomunculusHeart no sea un motor de robo a 0E. EL pan-y-manteca de formas que faltaba.</summary>
-public sealed class FormDrill() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+/// Mejorada gana Retener para reservar el cambio de postura. El robo gratuito anterior
+/// permitía ciclar dos copias en Paladín y generar NP sin límite.</summary>
+public sealed class FormDrill() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -52,6 +52,6 @@ public sealed class FormDrill() : MashShielderCard(0, CardType.Skill, CardRarity
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1m);
+        AddKeyword(CardKeyword.Retain);
     }
 }

@@ -9,7 +9,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>
-/// Tajo de la Espada Sagrada (圣剑斩击) — Ataque común 1⚡: 9 de daño; con un Crítico Listo: +4.
+/// Tajo de la Espada Sagrada (圣剑斩击) — Ataque común 1⚡: 9 de daño; si este Ataque es Crítico: +4.
 /// Rebalance 2026-08-09: base 6→9 (reporte «pega como un Strike»). Rebalance 2026-08-15
 /// (REBALANCE-TIAMAT-ARTORIA.md A6): ese buff la dejó duplicada con Proyección de Caliburn
 /// (1⚡: 9 plano, señalado por el reporte chino); el rider de Crítico Listo la diferencia
@@ -28,14 +28,14 @@ public sealed class SacredSwordSlash() : ArtoriaCard(1, CardType.Attack, CardRar
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<CriticalStarsPower>(), HoverTipFactory.FromPower<CritReadyPower>()];
 
-    protected override bool ShouldGlowGoldInternal => Owner?.Creature?.HasPower<CritReadyPower>() == true;
+    protected override bool ShouldGlowGoldInternal => Owner?.Creature is { } creature && Criticals.WillCrit(creature, this);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
         var damage = DynamicVars.Damage.BaseValue;
-        if (Owner.Creature.HasPower<CritReadyPower>())
+        if (Criticals.IsCritical(cardPlay))
         {
             damage += DynamicVars["Bonus"].BaseValue;
         }

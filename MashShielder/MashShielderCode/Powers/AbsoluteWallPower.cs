@@ -19,7 +19,7 @@ namespace MashShielder.MashShielderCode.Powers;
 /// bloqueado de verdad (el motor marca WasFullyBlocked cuando el resto se anula aquí y
 /// había Bloqueo de por medio), los listeners normales ya dispararon y este power calla.
 /// </summary>
-public sealed class AbsoluteWallPower : MashShielderPower
+public sealed class AbsoluteWallPower : MashShielderPower, IAfterOstyLate
 {
     public override PowerType Type => PowerType.Buff;
 

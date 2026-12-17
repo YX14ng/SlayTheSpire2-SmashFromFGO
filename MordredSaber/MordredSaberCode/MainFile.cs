@@ -1,7 +1,6 @@
 using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using Godot;
-using HarmonyLib;
 using FGOCore.FGOCoreCode.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -30,8 +29,6 @@ public partial class MainFile : Node
             Relics.ClarentOverloadedWithHatred,
             Cards.Basic.Rebellion,
             Cards.Rare.CoupDEtat>(ModId, "clarent_the_stolen_sword");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
         // Mordred SÍ tiene formas (3 looks de las ascensiones del modelo único 100900, vía
         // attach/detach del casco) y SÍ tiene ulti auto-manifestada (Clarent Blood Arthur a 100 NP).

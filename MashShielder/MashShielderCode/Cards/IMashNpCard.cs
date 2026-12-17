@@ -7,6 +7,6 @@ namespace MashShielder.MashShielderCode.Cards;
 /// PioneerOfTheStarsPower (+Estrellas de Crítico por cada carta NP jugada — rediseño v2).
 /// Same pattern as ArtoriaCaster's IArtoriaNpCard.
 /// </summary>
-public interface IMashNpCard
+public interface IMashNpCard : INpDependentCard
 {
 }

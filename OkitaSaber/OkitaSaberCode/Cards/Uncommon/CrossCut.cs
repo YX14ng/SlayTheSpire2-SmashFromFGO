@@ -13,7 +13,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// +10★ y +10 Carga NP (up: 11). Rider Shukuchi (injerto B). Lee <see cref="AttacksThisTurnPower"/>
 /// (>0 ⇒ ya jugaste un Ataque). Glow cuando se cumple.
 /// </summary>
-public sealed class CrossCut() : OkitaCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class CrossCut() : OkitaCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(8m, ValueProp.Move), new DynamicVar("Stars", 10), new DynamicVar("NpCharge", 10)];

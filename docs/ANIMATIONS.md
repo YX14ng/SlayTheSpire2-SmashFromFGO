@@ -2,6 +2,37 @@
 
 Investigado y validado el 2026-06-10; automatizado el 2026-07-28. Estado: **pipeline confirmado de punta a punta y reproducible por CLI**, incluido el FBX animado.
 
+## Cinemáticas de las ultis generadas con NP
+
+El video se activa cuando se juega la carta manifestada por el medidor. En solitario, el efecto de la carta continúa al terminar el recorte o al saltarlo con clic, espacio, Escape, A/B del mando o un toque. En cooperativo, FGOCore resuelve el combate enseguida y reproduce en orden las cinemáticas que cada jugador habilitó en sus preferencias. El modo instantáneo también las omite.
+
+Cada personaje distribuye sus videos con audio en `res://<ModId>/cinematics/`. FGOCore carga la escena compartida y el video elegido bajo demanda. En Mash se usa la identidad de la carta que se conservó en la mano. En Artoria, Oberon y U-Olga Marie también cuenta la forma al resolver. La carta de apoyo que hoy manifiesta Artoria en postura de verano usa Around Caliburn. Para Pluma de la Bestia, un remate creado para el mod, se eligió el ataque de la Bestia II del combate de Babilonia.
+
+| Personaje o forma | Movimiento | Tramo en la grabación (s) | Fuente |
+|---|---|---|---|
+| Artoria Caster | Around Caliburn | 9,90–14,34 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=eRDoK2VlYWY) |
+| Artoria Avalon | Round of Avalon | 43,03–47,67 | [Sikailoxye](https://www.youtube.com/watch?v=qr3pbF2u9ng) |
+| Astolfo Rider | Hippogriff | 5,45–10,15 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=PM2uKdFXDbI) |
+| Gilgamesh Archer | Enuma Elish | 14,65–18,45 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=Nejs7r77kog) |
+| Nagao Kagetora | Biten Hassou Kuruma Gakari no Jin | 7,47–11,83 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=TH1YZSW3bWQ) |
+| Uesugi Kenshin | Biten Hassou Shiranui | 16,27–20,80 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=mmciVJjYZco) |
+| Mash Shielder | Lord Camelot | 57,00–61,66 | [Nameless999 Game Channel](https://www.youtube.com/watch?v=8Gbfeyr-UlM) |
+| Mash Ortinax | Black Barrel | 5,33–9,87 | [Shiro Games](https://www.youtube.com/watch?v=iX-R5CIURqY) |
+| Mash Paladín | Lord Chaldeas | 11,60–16,10 | [Famakung](https://www.youtube.com/watch?v=iu43HmJ1-28) |
+| Mordred Saber | Clarent Blood Arthur (ambas cartas) | 6,40–11,10 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=BYv6CbV8uCo) |
+| Morgan Berserker | Roadless Camelot (Sentencia de la Reina) | 4,84–9,32 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=0zzL-9vKo_Y) |
+| Oberon, Rey de las Hadas | Rye Rhyme Goodfellow | 2,70–6,70 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=QUQE3_UeeFE) |
+| Oberon, Príncipe de Invierno | Rye Rhyme Goodfellow | 19,73–23,73 | [JasonDoesWhatever](https://www.youtube.com/watch?v=sr4HCSe2bdU) |
+| Oberon Vortigern | Lie Like Vortigern | 10,53–15,03 | [odds18](https://www.youtube.com/watch?v=XVd6fkURuZ4) |
+| Okita Saber | Mumyou Sandanzuki | 7,80–12,47 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=64CurmcuLxs) |
+| Shuten Assassin | Senji Banko Shinpen Kidoku | 5,80–10,23 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=hqmGZk2Bp9U) |
+| Shuten Caster | Goho Shojo Kuzuryu Osatsu | 14,80–19,20 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=z7DqZIMCXtg) |
+| Siegfried Saber | Balmung | 11,80–16,57 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=UB81q3mBizs) |
+| Larva / Tiamat | Nammu Duranki | 5,00–9,70 | [FGO Japón (oficial)](https://www.youtube.com/watch?v=N0sOQoI2HkM) |
+| Tiamat, Bestia II | Pluma de la Bestia | 305,00–308,38 + 309,42–310,37 | [瓦尼哇你](https://www.youtube.com/watch?v=ckiv8XsR0IU) |
+| U-Olga Marie, Bestia | Planet Olga Marie | 16,30–20,70 | [Neo FGO](https://www.youtube.com/watch?v=8FQ0xOnScqA) |
+| U-Olga Marie, Protectora | Planet Olga Marie | 58,05–62,52 | [Neo FGO](https://www.youtube.com/watch?v=8FQ0xOnScqA) |
+
 ## Hallazgos clave
 
 1. **Los bundles de Atlas Academy son UnityFS estándar SIN cifrar** (Unity 2022.3). Descargados en `assets/reference/bundles/` (base `800100`, Ortinax `800150`, Paladín `800200`).

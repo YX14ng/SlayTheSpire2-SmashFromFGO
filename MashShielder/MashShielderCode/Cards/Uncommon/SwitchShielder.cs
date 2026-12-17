@@ -9,7 +9,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 
 /// <summary>Cambio: ¡Shielder! — return to the defensive form, recovering NP Charge.
 /// Rediseño v2: 20 NP (up +10; antes 15/25 — denominación fija).</summary>
-public sealed class SwitchShielder() : MashShielderCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class SwitchShielder() : MashShielderCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 20)];
 

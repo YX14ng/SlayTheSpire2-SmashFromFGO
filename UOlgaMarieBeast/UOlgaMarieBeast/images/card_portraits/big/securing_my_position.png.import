@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/securing_my_position.png-14823785e228930449fb
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

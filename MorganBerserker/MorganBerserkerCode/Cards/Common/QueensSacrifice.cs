@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 /// perdés 2 HP; +10 NP (mejora 12 de Bloqueo). El blood-Defend de la línea D — deja de ser dupe
 /// del payoff de Guts de Lanza de la Tirana; la pérdida dispara el cetro y Realce de Locura.
 /// </summary>
-public sealed class QueensSacrifice() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class QueensSacrifice() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

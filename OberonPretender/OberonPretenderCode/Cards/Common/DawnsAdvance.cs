@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// cobro toma 20 al amanecer). El préstamo estándar de batería a 0⚡: cruzás los 100 antes que nadie.
 /// <see cref="ILoanCard"/> → endulzante del Rey + «Interés a Mi Favor»; crédito cortado a Deuda ≥ 5.
 /// </summary>
-public sealed class DawnsAdvance() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), ILoanCard
+public sealed class DawnsAdvance() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), ILoanCard, INpDependentCard
 {
     private const int Charge = 50;
     public const int Debt = 2;

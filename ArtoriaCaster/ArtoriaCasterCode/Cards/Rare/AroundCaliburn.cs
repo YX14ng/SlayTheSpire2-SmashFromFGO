@@ -16,7 +16,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Rare;
 /// SOBRECARGA: +1 Anti-Purga por cada 20 sobre el mínimo (tope 5).
 /// Mejora: 3 Fuerza; 12 Bloqueo.
 /// </summary>
-public sealed class AroundCaliburn() : ArtoriaCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), IArtoriaNpCard, ICommandTyped
+public sealed class AroundCaliburn() : ArtoriaCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), IArtoriaNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => true;
@@ -35,17 +35,18 @@ public sealed class AroundCaliburn() : ArtoriaCard(2, CardType.Skill, CardRarity
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<AntiPurgePower>(), HoverTipFactory.FromPower<OverchargeBlessingPower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var extraAp = (tier - ChargeCost) / 20 * DynamicVars["PerTwenty"].IntValue;
         var ap = Math.Min(AntiPurgePower.Max, DynamicVars["AntiPurge"].IntValue + extraAp);
 
-        await RemoveOwnDebuffs();
+        await RemoveOwnDebuffs(choiceContext);
         await PowerCmd.Apply<AntiPurgePower>(choiceContext, Owner.Creature, ap, Owner.Creature, this);
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars["Strength"].BaseValue, Owner.Creature, this);
         var block = NpLevels.Scale(Owner, DynamicVars.Block.BaseValue);
@@ -54,7 +55,7 @@ public sealed class AroundCaliburn() : ArtoriaCard(2, CardType.Skill, CardRarity
         // Co-op: aliados remueven debuffs y ganan 1 de Fuerza.
         await ForEachAlly(async ally =>
         {
-            await Cleanse.RemoveDebuffs(ally);
+            await Cleanse.RemoveDebuffs(choiceContext, ally, this);
             await PowerCmd.Apply<StrengthPower>(choiceContext, ally, 1m, Owner.Creature, this);
         });
     }

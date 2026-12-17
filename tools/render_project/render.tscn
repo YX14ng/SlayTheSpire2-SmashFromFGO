@@ -2,5 +2,11 @@
 
 [ext_resource type="Script" path="res://render.gd" id="1"]
 
-[node name="Root" type="Node3D"]
+[node name="Preview" type="SubViewportContainer"]
+
+[node name="Capture" type="SubViewport" parent="."]
+size = Vector2i(2048, 2048)
+render_target_update_mode = 4
+
+[node name="Root" type="Node3D" parent="Capture"]
 script = ExtResource("1")

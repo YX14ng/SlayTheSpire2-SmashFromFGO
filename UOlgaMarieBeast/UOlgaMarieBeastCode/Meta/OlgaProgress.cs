@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
@@ -5,6 +6,7 @@ using STS2RitsuLib;
 using STS2RitsuLib.Data;
 using STS2RitsuLib.Utils.Persistence;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Character;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Threats;
 
 namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Meta;
 
@@ -56,13 +58,21 @@ public static class OlgaProgress
         }
     }
 
-    /// <summary>Máscara de appends del perfil actual (0 si no hay datos).</summary>
-    public static int CurrentMask() => Get()?.Mask ?? 0;
+    /// <summary>
+    /// Máscara de appends del perfil actual, o <c>null</c> si el store no se pudo leer (perfil aún
+    /// sin inicializar, JSON corrupto…). Devolver 0 ahí horneaba «sin appends» para toda la run sin
+    /// aviso ni reintento: con null el llamador deja la máscara en <c>Unset</c> y reintenta.
+    /// </summary>
+    public static int? CurrentMask() => Get()?.Mask;
 
     private static void OnRunEnded(RunEndedEvent ended)
     {
         try
         {
+            // Los overrides de atributo son estáticos de PROCESO: si la run termina en derrota (o
+            // con U-Olga muerta) `ManaReactorCore.AfterCombatEnd` nunca corre y la run siguiente de
+            // otro personaje FGO vería Estrellas fantasma (§20.8).
+            ThreatMarking.Clear();
             AwardFor(ended.Run, ended.IsVictory, ended.IsAbandoned);
         }
         catch (Exception e)
@@ -75,9 +85,16 @@ public static class OlgaProgress
     public static bool AwardFor(SerializableRun run, bool isVictory, bool isAbandoned)
     {
         if (isAbandoned) return false;
-        if (run.GameMode != GameMode.Standard) return false;
+        if (run.GameMode != GameMode.Standard || RunRulesCompatibility.IsCustomGame(run)) return false;
         var olgaId = ModelDb.GetId<Olga>();
-        if (run.Players == null || !run.Players.Any(player => player.CharacterId == olgaId)) return false;
+        // §19 #19: en co-op acredita SÓLO el cliente que juega U-Olga. El evento de fin de run se
+        // publica en todos los peers, así que sin comparar con el NetId local el compañero también
+        // sumaba puntos de U-Olga sin jugarla. Sin NetId (solitario) vale el comportamiento viejo.
+        var me = LocalContext.NetId;
+        if (run.Players == null ||
+            !run.Players.Any(player => player.CharacterId == olgaId &&
+                                       (me is not { } netId || player.NetId == netId)))
+            return false;
 
         var data = Get();
         if (data == null) return false;

@@ -8,8 +8,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 namespace ArtoriaCaster.ArtoriaCasterCode.Powers;
 
 /// <summary>
-/// Dos Caras del Verano — cada vez que cambiás de forma: robás <see cref="Draws"/>,
-/// +1★ y Carga NP +5. Notificado por el FormSwitch de FGOCore vía IFormChangeListener
+/// Dos Caras del Verano — los dos primeros cambios de forma de cada turno roban
+/// <see cref="Draws"/>, dan 10 estrellas y 5 NP. Notificado vía IFormChangeListener
 /// (patrón Soberana de Dos Rostros de Morgan). El robo solo ocurre en cambios
 /// iniciados por el jugador (choiceContext != null).
 /// </summary>
@@ -17,6 +17,8 @@ public sealed class TwoFacesOfSummerPower : ArtoriaPower, IFormChangeListener
 {
     public const int StarsGain = 10;
     public const int NpGain = 5;
+    public const int MaxTriggers = 2;
+    private const int TriggerOffset = 11;
 
     public override PowerType Type => PowerType.Buff;
 
@@ -33,6 +35,9 @@ public sealed class TwoFacesOfSummerPower : ArtoriaPower, IFormChangeListener
 
     public async Task OnFormChanged(PlayerChoiceContext? choiceContext)
     {
+        var context = choiceContext ?? new BlockingPlayerChoiceContext();
+        if (FgoCombatState.GetTurn(Owner, TriggerOffset, 2) >= MaxTriggers) return;
+        await FgoCombatState.IncrementTurn(context, Owner, TriggerOffset, MaxTriggers, width: 2);
         Flash();
         var player = Owner.Player;
         if (choiceContext != null && player?.PlayerCombatState is { } playerCombatState)
@@ -44,8 +49,7 @@ public sealed class TwoFacesOfSummerPower : ArtoriaPower, IFormChangeListener
             // en AfterCardPlayed: ahí la carta en curso sigue en la pila Play (el reshuffle sólo
             // toma Descarte+Mazo, no puede tocarla) y el precedente vanilla es GamePiece, que
             // roba con CardPileCmd.Draw en ese mismo hook.
-            var inDeck = playerCombatState.AllPiles
-                .FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
+            var inDeck = playerCombatState.DrawPile.Cards.Count;
             var toDraw = System.Math.Min(Draws, inDeck);
             if (toDraw > 0)
             {
@@ -53,7 +57,6 @@ public sealed class TwoFacesOfSummerPower : ArtoriaPower, IFormChangeListener
             }
             _pendingDraws += Draws - toDraw;
         }
-        var context = choiceContext ?? new BlockingPlayerChoiceContext();
         await Stars.Gain(context, Owner, StarsGain, null);
         await NpCharge.Gain(context, Owner, NpGain, null);
     }

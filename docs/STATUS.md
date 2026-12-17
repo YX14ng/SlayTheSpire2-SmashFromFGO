@@ -2,11 +2,1432 @@
 
 Backlog canónico de futuros personajes: [`CHARACTER-TODO.md`](CHARACTER-TODO.md).
 
+## 2026-12-16 — FGOCore 0.1.41, U-Olga 0.1.16 y actualización del plantel
+
+Steam aceptó 14 paquetes para MAIN 0.111.1 y [BETA 0.115.0](https://store.steampowered.com/news/app/2868840/view/737064457493021249).
+La API confirmó los 14 cambios de contenido y sus tamaños. Al cierre, la vista de autor de las
+14 fichas indicaba que la última versión esperaba aprobación de un moderador. Steamworks confirmó
+también el título y el texto chino de U-Olga. Los paquetes enviados coinciden con `dist/`.
+Requieren BaseLib 3.4.10 y RitsuLib 0.6.23. Los 13 personajes requieren FGOCore 0.1.41.
+
+La [ficha de U-Olga](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221) recibió
+una actualización de texto en inglés y chino simplificado. Ambas versiones aclaran al inicio
+que 82 de las 85 ilustraciones se generaron con IA mediante ChatGPT Images. Steamworks confirmó
+los dos textos y conservó el paquete 0.1.16, los títulos, la portada y las dependencias.
+La vista de autor aún indicaba que faltaba la aprobación de moderación.
+
+La beta añadió `DamagePreviewTiming` a los modificadores de pérdida de vida. La DLL universal de
+MAIN usa sus métodos originales en MAIN y adapta las tres fases afectadas en BETA. La cobertura de
+Mash conserva el daño en cada golpe confirmado y evita que una vista previa lo sobrescriba.
+Se probaron también Evasión, Alzarse, Guardiana, Escamas, Corona, Sueño, Pared Absoluta y Amuleto de Fou.
+
+U-Olga incorporó [82 ilustraciones aprobadas](ART-AUDIT.md) en dos tamaños. Buster, Arts y Quick
+conservan el arte original de FGO. Los ejecutables oficiales con Proton cargaron los 14 mods.
+Las 172 texturas coincidieron en ambas ramas. U-Olga eligió una recompensa de Neow y llegó al
+mapa con ella en las dos versiones. Pasaron las 269 regresiones, 84 casos adicionales de pérdida
+de vida, la validación de las 952 cartas y los 14 PCK. No se repitieron una partida completa,
+el cooperativo en red ni la visita a la tienda. Los registros conservan el aviso del adaptador
+de tienda y mensajes del motor durante la precarga y el cierre del entorno de prueba.
+
+[Informe, versiones y fichas](/home/Fujimaru/Reports/sts2-fgo-update-20261216-hWVvWw/informe.md) · [Comprobación de Steam](/home/Fujimaru/Reports/sts2-fgo-update-20261216-hWVvWw/publicacion/result.json)
+
 ## 2026-12-15 — Llamarada Solar de U-Olga Marie
 
 Se aprobó la v8 como ilustración final y referencia visual para las próximas cartas de U-Olga.
 El [proceso con Claude y ChatGPT Images](ART-CARDS-CLAUDE.md) documenta cómo verificar el ataque
-en FGO, preparar las referencias y corregir la imagen. El retrato empaquetado sigue sin cambios.
+en FGO, preparar las referencias y corregir la imagen. El retrato se incorporó en v0.1.16.
+
+## 2026-11-26 — correcciones de Workshop en FGOCore 0.1.40 y los trece personajes
+
+Steam aceptó las 14 actualizaciones para MAIN 0.111.1 y BETA 0.114.0. En los 14 ítems se verificaron la nueva versión en la ficha, el cambio de identificador de contenido y el tamaño exacto del paquete. Black Barrel de Mash conserva los poderes que controlan encuentros y entrega Estrellas por las mejoras que retiró. Mordred, Kagetora y Shuten reconocen Fuerza negativa. El Manual de Astolfo reconoce las limpiezas completas. Polilla Halcón reconoce la primera Quick del turno y los tres efectos de Oberon reconocen los NP de otros personajes. Vuelo de la Polilla usa Quick y paga 10 Estrellas una vez. El Póster de Okita paga al gastar el último Aliento y el Refuerzo de Locura de Morgan funciona desde el turno en que se juega.
+
+Los contadores de efectos prestados usan estados separados por personaje. Los guardados previos conservan el estado nativo. Heaven’s Feel, Muro Móvil y el bono del próximo Ataque de Artoria aplican el mismo criterio al cálculo del daño y al consumo. El nivel de Vínculo reutiliza los umbrales predeterminados. Pasaron 81 casos con las DLL de la entrega en cada rama. Las 18 clases de marcadores conservan IDs propios y comparten seis claves de localización de FGOCore.
+
+En los 13 personajes se conservaron los cuatro parlamentos del Arquitecto, repartidos entre primera visita y regreso, con botones de avance en los cinco idiomas. El analizador de compilación 0.2.1 admite el hablante que reconoce el juego. Astolfo recuperó la punta de la lanza con un render del modelo 400400 en un lienzo independiente de la resolución del monitor. Se retiraron 530 fotogramas sin uso de ocho paquetes. La vista de autor de las 14 fichas indicó que la última versión espera aprobación de un moderador antes de hacerse visible a otros usuarios. [Correcciones y pruebas](/home/Fujimaru/Reports/sts2-correcciones-workshop-2OXb9V/informe.md) · [Publicación por ítem](/home/Fujimaru/Reports/sts2-correcciones-workshop-2OXb9V/publicacion/publicacion.md)
+
+## 2026-11-26 — FGOCore 0.1.39 y verificación cooperativa
+
+Steam aceptó los archivos de los 14 ítems. La vista de autor del 26 de noviembre indicaba que la última versión esperaba aprobación antes de hacerse visible a otros usuarios. Los paquetes requieren RitsuLib 0.6.16 para MAIN 0.111.1 y BETA 0.114.0. En BETA, RitsuLib 0.6.15 revertía 433 parches al iniciar. Los trece personajes requieren FGOCore 0.1.39. Se conservaron las DLL verificadas y se actualizaron los manifiestos de los 14 paquetes. El cargador rechazó la dependencia antigua y aceptó la nueva en ambas ramas.
+
+Astolfo y Okita terminaron dos partidas cooperativas con dos procesos del ejecutable oficial en una PC. Perdieron ante Vantom en el piso 16 de MAIN y ante Ruby Raiders en el piso 10 de BETA. Coincidieron los 402 y 227 checksums, respectivamente, incluida la ejecución de Hippogriff y los tramos posteriores a cargar la partida. Queda pendiente la conexión de Steam entre dos equipos físicos.
+
+Neow habilitó sus tres opciones, entregó la reliquia elegida y permitió continuar al mapa con Astolfo y Kagetora en ambas ramas. Kagetora volvió a obtener Booming Conch en la semilla de regresión de BETA. [Pruebas y publicación](/home/Fujimaru/Reports/sts2-cooperativo-mFlPXhCn/cooperativo.md)
+
+## 2026-11-26 — segunda revisión publicada, FGOCore 0.1.38
+
+Steam confirmó las catorce actualizaciones de Workshop. Los trece personajes requieren FGOCore 0.1.38 para el pago de Noble Phantasms en jugadas automáticas y repeticiones. Se verificaron las DLL enviadas en MAIN 0.111.1 y BETA 0.114.0, con exenciones, sobrecarga y reembolsos. Se corrigieron los Caprichos de Astolfo, el robo de Oberon, el recuento de ataques de Okita y Siegfried, las activaciones por Veneno y los bonos de área de Shuten. Cuatro poderes conservan el valor de las mejoras repetidas con Infinite Upgrades.
+
+La vista previa de crítico y la actualización del sprite en reposo asignaron cero bytes en las mediciones. Las cinemáticas siguen el bus SFX. La preparación de Workshop verifica el contenido que se enviará y las huellas de la DLL y los recursos de cada exportación. Los escenarios de combate corrieron en un proceso. Queda pendiente una partida multijugador completa entre dos equipos.
+
+Versiones, ítems y pruebas en `/home/Fujimaru/Reports/sts2-correcciones-segunda-QzcSOlUi/publicacion.md`.
+
+## 2026-11-26 — correcciones publicadas en MAIN 0.111.1 y BETA 0.114.0
+
+Steam confirmó las actualizaciones de [FGOCore 0.1.37](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334), Mash, Morgan, Artoria, Okita, Oberon, Tiamat y Kagetora. Las mismas DLL se verificaron contra las dos versiones oficiales, incluidos los seis personajes que conservan la publicación del 24 de noviembre. Se cotejaron contenido, tamaños, versiones y visibilidad de los ocho ítems con la API pública.
+
+Morgan completa los efectos de área si un enemigo muere durante la resolución. Fou salva a Mash una vez incluso a 1 PV. Cobertura respeta las defensas del aliado y de Mash. Velo de la Noche reconoce los Noble Phantasms de los trece Servants. Herencia de Galahad y Arma del Caballero generan cartas mejoradas en las dos ramas. Los efectos compartidos de las reliquias fundidas respetan la regla de Toy Box. El duplicado conserva su garantía en la tercera tirada y el fallback de pools deja pasar los errores ajenos.
+
+Se probaron la carga y la liberación de las ocho formas alternativas, las consultas de disponibilidad de NP y de brillo de Okita, y el rechazo de paquetes obsoletos o incompletos antes de sustituir una entrega anterior. La verificación multijugador cubrió roles simulados de anfitrión y cliente. Queda pendiente una partida entre dos equipos.
+
+Versiones por ítem y resultados en `/home/Fujimaru/Reports/sts2-correcciones-noviembre26-UwtMVa/publicacion.md`.
+
+## 2026-11-24 — limpieza publicada en los 14 ítems de Workshop
+
+SteamCMD actualizó [FGOCore 0.1.36](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334)
+y los 13 personajes. En cada ítem la API pública confirmó la nueva versión, un identificador
+de contenido distinto y el tamaño exacto de la DLL, el manifiesto y el PCK enviados. Los títulos
+y las portadas coinciden con los que tenía cada publicación antes de la actualización.
+
+La prueba de enlace de BETA 0.113.1 pasó para los 14 módulos con Card Upgrader 0.9.3.
+Las DLL y 23.742 entradas de recursos coinciden por SHA-256 con el staging probado el 23 de
+noviembre. Sólo cambió la versión de los manifiestos. La prueba de MAIN 0.111.1 queda pendiente
+por falta de la instalación, al igual que una partida cooperativa completa.
+
+Steamworks confirmó el título original y la descripción 0.1.12 en chino simplificado de U-Olga.
+
+Versiones, tamaños y enlaces por ítem en `/home/Fujimaru/Reports/sts2-workshop-limpieza-Mz2oGrzz/publicacion.md`.
+
+## 2026-11-23 — limpieza local de FGOCore y los 13 personajes
+
+Los 14 proyectos comparten la detección de rutas y los targets de build y exportación.
+Se retiraron 11 escaneos de Harmony en ensamblados sin parches y 98 consultas de existencia
+de imágenes. En MegaDot, las 3.140 consultas a rutas de arte devolvieron el mismo recurso
+que en Workshop. En los siete personajes que emitían 253 avisos al buscar retratos alternativos,
+la misma prueba terminó sin avisos de retratos.
+
+Los PCK de BETA 0.113.1 contienen 1.177 fuentes C# y 28 imágenes obsoletas menos que los
+publicados y pesan 10.352.480 bytes menos en total. El auditor de paquetes comprueba que
+la DLL se distribuye por separado y que el PCK excluye código .NET y archivos de proyecto.
+MegaDot emitió avisos de exportación. Los 14 PCK pasaron el auditor y se montaron juntos
+para cargar recursos y cotejar sus 405 tablas localizadas.
+El inventario queda en 952 cartas de personaje. Las siete cartas compartidas que figuraban
+también en Mash siguen en FGOCore con su arte y sus textos en los cinco idiomas.
+
+En FGOCore se probaron la carga y liberación de formas, el reintento de recompensas con un
+pool agotado y la sincronización de NP y estrellas ante llamadas simultáneas. La comparación
+de Neow reprodujo las mismas opciones en 32 semillas por personaje con Astolfo, Kagetora e
+Ironclad. Pasó la matriz de los 14 mods en BETA. U-Olga admite Card Upgrader 0.9.3 y las tres
+versiones anteriores verificadas. Esta limpieza está en staging local. Quedan pendientes la
+prueba en MAIN 0.111.1 y una partida cooperativa completa.
+
+## 2026-11-23 — corrección de Neow publicada para Astolfo y Kagetora
+
+En BETA 0.113.1, los paquetes publicados 0.1.17 de Astolfo y Kagetora fallaron al generar
+las opciones iniciales de Neow. La ayuda de Booming Conch intentaba cargar un icono de energía
+ausente incluso si la reliquia no iba a salir sorteada. Con las DLL y los PCK 0.1.18,
+Neow generó tres opciones desbloqueadas para cada personaje en las mismas 32 semillas que
+fallaban con 0.1.17. Cuatro semillas ofrecieron Booming Conch. Ironclad ofreció tres opciones
+en las 32 semillas con ambos lotes. Filósofos de Colores conserva las claves propias de los dos.
+En la prueba de interfaz de MegaDot, la sala habilitó los tres botones de recompensa y recibió
+el índice y la opción esperados al pulsar cada uno con Astolfo, Kagetora e Ironclad.
+La sonda registró la elección al recibirla en la sala, antes de otorgar la reliquia.
+
+El control de recursos abarcó los 39 pools de cartas, reliquias y pociones de los 13 Servants.
+Con el arreglo, MegaDot cargó los iconos grandes y de texto de los 39. El ZIP local contiene
+ambos mods. Se verificaron las seis piezas y se comparó cada PCK con el publicado.
+El exportador emitió avisos de su editor y los dos paquetes resultantes pasaron el auditor.
+La prueba en MAIN 0.111.1 queda pendiente por falta de esa instalación.
+
+SteamCMD publicó la versión **0.1.18** de ambos mods. La API pública confirmó la versión,
+un nuevo identificador de contenido y el tamaño exacto de cada paquete. [Astolfo](https://steamcommunity.com/sharedfiles/filedetails/?id=3774222236) · [Kagetora](https://steamcommunity.com/sharedfiles/filedetails/?id=3773261707).
+
+Paquete en `/home/Fujimaru/Reports/sts2-neow-hotfix-sy1Zp3/FGO-Neow-BETA-0.113.1.zip`.
+Se repitieron las semillas con las DLL instaladas de Workshop de BaseLib 3.4.8 y RitsuLib 0.6.15.
+Resultados en `/home/Fujimaru/Reports/sts2-neow-workshop-deps-cb6ncnsc/summary.json`,
+recursos en `/home/Fujimaru/Reports/sts2-neow-resources-oQqlXQ/` y pruebas del formateador
+de iconos en `/home/Fujimaru/Reports/sts2-neow-inline-xSse8h/new.json`.
+La comprobación de los botones figura en `/home/Fujimaru/Reports/sts2-neow-buttons-kwaISk/`.
+
+## 2026-11-20 — ajustes de balance publicados para BETA 0.113.1
+
+Steam Workshop recibió FGOCore **0.1.35**, U-Olga **0.1.11**, Okita **0.1.23**, Oberon **0.1.24**,
+Tiamat **0.1.25**, Mash **0.1.27** y Artoria **0.1.27**.
+
+- Okita conserva el robo de las dos primeras jugadas de Paso y las dos primeras de Velocidad por
+  jugador y turno. Las siguientes conservan sus demás efectos. Los cuatro ciclos anteriores
+  terminaron en 5, 3, 3 y 6 jugadas, también con Flor activa cuando correspondía.
+- Planet Olga Marie concede el bono Buster por cada ejecución que sí paga. Contra un blanco
+  neutral, una duplicación con 100 NP pidió 35 de daño y 2 Fuerza. Con una recarga entre
+  las dos ejecuciones pidió 70 de daño base y 4 Fuerza. La prueba interceptó el daño y la
+  aplicación de Fuerza para contar cada efecto independientemente de los modificadores.
+- Artefacto impide que Sello o Sueño cancelen la intención cuando bloquea el estado.
+  Canción de Cuna del Fin+ cuesta 1 energía y mantiene un turno de Sueño.
+- Palingénesis y QP insuficientes salen de la generación en combate. Las copias adquiridas
+  siguen funcionando. QP también sale de las ofertas de Blitz.
+- Once Bel Laḫmu+ da 1 Crianza por larva creada y 2 adicionales si creó alguna. La primera
+  mordida del caso de cinco huecos pasó de 72 a 54. Mantenimiento del Ortinax+ exige sacrificar
+  al menos 10 Bloqueo para la segunda energía. Plegaria Viajera da 10/13 Bloqueo en Berserker
+  y 8/11 en Caster y Avalon, antes de Destreza.
+
+La matriz de BETA compiló los 14 módulos y comprobó su enlace. En MegaDot se verificaron los
+23 casos de Okita, 73 comprobaciones de control, 60 de cartas y textos, las repeticiones de NP,
+las incoloras adquiridas y el pool de Spectrum Shift. Se actualizaron los textos en cinco idiomas
+y la descripción del Tesoro de Gilgamesh. El [análisis previo](BALANCE-ROSTER-0.113.1.md)
+conserva los valores publicados que motivaron el ajuste. Quedan por medir la frecuencia de los
+picos en partidas y el resultado en MAIN 0.111.1, sin fixture local.
+
+Los siete PCK se montaron juntos en MegaDot. Se cotejaron sus entradas con las del lote publicado
+y sus manifiestos y textos con los del proyecto. El editor de exportación emitió avisos por las
+soluciones C# ausentes y el socket del editor. La validación del contenido y la carga se hicieron
+directamente sobre los paquetes obtenidos. El ZIP local contiene las 21 piezas verificadas
+(DLL, PCK y manifiesto por mod). Evidencia y paquete en
+`/home/Fujimaru/Reports/sts2-balance-cambios-CWQrj8/`.
+
+SteamCMD confirmó las siete subidas a sus ítems públicos. En cada uno, la API pública confirmó
+la versión en la descripción, el cambio de identificador de contenido y el tamaño exacto del
+paquete. Los enlaces y tamaños están en `/home/Fujimaru/Reports/sts2-balance-cambios-CWQrj8/workshop-WAfu6a/publicacion.txt`.
+
+La ficha pública de Gilgamesh **0.1.26** explica el Tesoro y la Puerta de Babilonia en los tres
+idiomas. La API confirmó el texto y el mismo identificador de contenido. Steamworks confirmó
+la descripción de U-Olga **0.1.11** en chino simplificado y su título localizado original.
+
+## 2026-11-20 — balance del roster frente a vanilla en BETA 0.113.1
+
+El [informe de balance](BALANCE-ROSTER-0.113.1.md) compara los 13 Servants con los seis personajes
+vanilla de la beta. El [inventario](BALANCE-CARTAS-0.113.1.csv) contiene 1.511 modelos con costes,
+mejoras y referencias al código. Las pruebas en motor reprodujeron cuatro ciclos de Okita, la
+generación de dos incoloras con recompensas permanentes y el bono Buster de una ulti que U-Olga
+abandonó por falta de NP. Los ajustes de cifras están propuestos para pruebas emparejadas.
+Las sondas y sus resultados están en `/home/Fujimaru/Reports/sts2-balance-20261120-3qWfta/`.
+
+## 2026-11-20 — cinemáticas de NP para los 13 personajes
+
+FGOCore v0.1.34 y los 13 personajes comparten un reproductor para las 20 cartas de ulti que
+se generan con NP. El lote suma 21 videos al de Gilgamesh. Cada mod incluye sus propios
+recortes de 720p a 30 fps. Las preferencias de FGOCore se aplican antes de cargar el video.
+En cooperativo, dos jugadores pueden lanzar sus ultis seguidas y cada cliente ve en orden
+las que eligió mostrar. [Movimientos, variantes y créditos](ANIMATIONS.md#cinemáticas-de-las-ultis-generadas-con-np).
+
+La matriz BETA 0.113.1 compiló los 14 módulos. En MegaDot se montaron los 14 PCK, se
+reprodujeron los 22 videos hasta el final y se capturó un fotograma de cada uno.
+La prueba de cartas instrumentó el pago y comprobó qué video y jugador entregan las 20
+implementaciones de `OnPlay`, incluidas las variantes de forma. Se probaron el salto,
+la salida de la sala, el modo instantáneo y los filtros de anfitrión y cliente en un proceso.
+Quedan pendientes MAIN 0.111.1 y una partida por red entre dos equipos.
+
+ZIP instalable, vista previa y resultados locales en `/home/Fujimaru/Reports/sts2-roster-cinematics-6QvO7l/`.
+SteamCMD confirmó la publicación de los 14 ítems. La API pública de Steam confirmó para cada uno la versión, un identificador de contenido nuevo y el tamaño exacto del paquete. El listado de versiones y enlaces está en `/home/Fujimaru/Reports/sts2-roster-cinematics-6QvO7l/workshop-IH5nLE/publicacion.txt`.
+
+## 2026-11-20 — preferencias de cinemáticas de NP en FGOCore
+
+En FGOCore v0.1.33, **Cinemáticas de Noble Phantasm** permite elegir entre todas (predeterminada),
+solo las mías en multijugador y desactivadas. En solitario las dos primeras
+permiten ver la ulti. Si Enuma Elish estaba desactivada en el paquete anterior de Gilgamesh,
+FGOCore conserva esa elección al actualizar. Una elección posterior en FGOCore tiene prioridad.
+
+Gilgamesh Archer v0.1.25 filtra por el jugador que lanzó la carta antes de cargar el video o el audio.
+La carga de la escena es asíncrona. Cada cliente sigue resolviendo el combate con independencia
+de su preferencia. Se verificaron los 14 módulos en la matriz BETA 0.113.1 y las 63 comprobaciones
+en MegaDot cubrieron el filtro en los modos anfitrión y cliente, la persistencia, el consumo de NP
+y los impactos. La prueba de red fue en un proceso. Faltan dos equipos y las referencias exactas
+de MAIN 0.111.1. Los paquetes son locales.
+
+Pruebas y paquetes en `/home/Fujimaru/Reports/sts2-np-cinematic-settings-eysTHW/`.
+
+## 2026-11-20 — cinemática local de Enuma Elish
+
+Gilgamesh Archer v0.1.24 reproduce la cinemática al jugar **Enuma Elish: Desatado**, después
+de consumir la carga y una vez por jugada. En solitario el impacto se resuelve al final del
+clip y se puede adelantar. En cooperativo la presentación es local. La opción de Gilgamesh y el
+modo instantáneo permiten omitirla. Workshop sigue en v0.1.23.
+
+El recorte conserva el audio y el formato 16:9 del video oficial, del segundo 14,65 al 18,45,
+en Theora/Vorbis a 720p y 30 fps. [Video de FGO](https://www.youtube.com/watch?v=Nejs7r77kog)
+· [Página de origen](https://news.fate-go.jp/2019/binny2019_pu/).
+
+La prueba en MegaDot con BETA 0.113.1 montó el PCK de distribución y ejecutó las dos cartas
+de Enuma Elish contra dos objetivos con los comandos de pago y daño instrumentados. Se comprobó
+el orden del impacto, los controles para saltar, el volumen, la salida de la sala y un
+decodificador detenido. Se probaron los modos anfitrión y cliente en un proceso. Quedan pendientes
+una partida cooperativa entre dos equipos y la comprobación en MAIN 0.111.1.
+
+Los manifiestos japoneses de los 25 modelos del pipeline contienen recursos de Unity 6000.0.68f1.
+Los atlas principales miden 2048 × 2048. Para Gilgamesh (200200) se extrajeron y se importaron
+23 clips del rig actual. En la misma pose de reposo, el modelo actual y el sprite del mod en Alta
+tienen un 99,98 % de coincidencia de silueta. Se conserva el sprite existente. [Modelo de Gilgamesh](https://static.atlasacademy.io/JP/Servants/200200/manifest.json).
+
+Paquete, capturas y evidencia en `/home/Fujimaru/Reports/sts2-enuma-cine-XNFOcl/`.
+
+## 2026-11-20 — cartas de NP según el destinatario
+
+FGOCore v0.1.32 reconoce los personajes que registran el recurso de NP. La elegibilidad se
+evalúa para el jugador que recibe la carta, incluso con carga cero y tras reemplazar sus
+reliquias. Las cuatro incoloras de NP y 363 cartas de personaje declaran esta dependencia.
+El filtro se aplica antes del sorteo de recompensas, tiendas, cartas temporales y transformaciones,
+incluidos los efectos que mezclan varios pools. También se filtran las opciones de reliquias,
+el arsenal de Gilgamesh y las cartas que se crean directamente en la mano, como Mold Camelot
+con Herencia de Galahad. La biblioteca y la carga de mazos guardados siguen usando los modelos originales.
+
+Los 14 paquetes locales se verificaron en BETA 0.113.1. En una prueba automatizada con tres
+jugadores en la misma partida, 86 de 150 comprobaciones fallaron con el lote de FGOCore v0.1.31 y
+las 150 pasaron con el de v0.1.32. La verificación del catálogo cubrió los 952 modelos de personaje.
+Los 13 personajes requieren FGOCore v0.1.32. La comprobación de MAIN 0.111.1 requiere sus referencias exactas.
+
+SteamCMD confirmó la actualización de los 14 ítems existentes. La última se publicó el 20 de noviembre
+a las 14:09:32 de Argentina. La API pública de Steam confirmó las 14 versiones, con un identificador de
+contenido nuevo y el tamaño exacto del paquete en cada caso. El listado de versiones y enlaces está en
+`/home/Fujimaru/Reports/sts2-np-card-eligibility-UtIVsi/workshop-c3ixxhp8/publicacion.txt`.
+
+Paquetes y evidencia en `/home/Fujimaru/Reports/sts2-np-card-eligibility-UtIVsi/` (`staging/build-beta/`, `native/` y `catalog-probe/`).
+
+## 2026-11-20 — actualización pública de FGOCore y los 13 personajes
+
+SteamCMD confirmó las 14 actualizaciones en los ítems existentes. La API de Steam confirmó las
+14 versiones en las descripciones públicas, con títulos y portadas conservados. Cada ítem tiene
+un identificador de contenido nuevo y el tamaño remoto coincide con la suma de su DLL, JSON y PCK.
+La última actualización fue a las 03:35:40 de Argentina.
+
+Se publicó [FGOCore v0.1.31](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334)
+y el lote de personajes verificado en BETA 0.113.1. Las fichas predeterminadas indican BaseLib
+3.4.8+, RitsuLib 0.6.14+ y la verificación pendiente de MAIN 0.111.1. Para los personajes se
+requiere también FGOCore 0.1.31+. SteamCMD actualizó el campo de descripción predeterminado.
+El listado de versiones y enlaces está en `/home/Fujimaru/Reports/sts2-workshop-roster-2026-11-20-TcbVCA/publicacion.txt`.
+Las copias enviadas, los hashes y el comprobante de Steam quedaron en el mismo directorio.
+
+## 2026-11-20 — limpieza de código y rendimiento del roster
+
+Se revisaron FGOCore y los 13 personajes sobre el árbol de trabajo actual. Se retiraron tres
+parches Harmony para la rama antigua 0.107 y 16 archivos `.cs.uid` huérfanos. Se usan las
+llamadas nativas compartidas por MAIN/BETA para daño, pérdida de Bloqueo y agotamiento. Los
+puentes para las firmas que todavía difieren entre ramas siguen en FGOCore.
+
+- Las cargas asíncronas de formas se invalidan al salir de la sala. Una petición abandonada
+  puede ser reutilizada por otro sprite o se consume al terminar. En la prueba de MegaDot, el
+  código anterior fallaba 11 de 24 casos y el actual pasa los 24.
+- En el controlador de animación, las asignaciones administradas por fotograma medidas en
+  MegaDot bajaron de aproximadamente 385 a 96 bytes en reposo y de 710 a 96 en ataque.
+  Se comprobaron 432 casos de comportamiento. Los listeners compartidos evitan crear listas
+  cuando nadie escucha. También se redujeron recorridos en recompensas de NP, pilas de cartas
+  y Ráfaga de Okita, y colecciones temporales en la vista previa de U-Olga.
+- BETA 0.113.1 compiló los 14 proyectos sin advertencias. La sonda resolvió los 30 destinos de
+  Harmony. Pasaron 180 casos de críticos y 30 de las correcciones anteriores de personajes.
+  Las DLL de los 14 paquetes coinciden con las compiladas y conservan la superficie pública y
+  protegida comparada. Los PCK pasaron la verificación de contenido pese a los avisos del
+  exportador por sockets y soluciones ausentes.
+
+El informe y el lote BETA local están en `/home/Fujimaru/Reports/sts2-roster-performance-review/`
+(`informe.txt` y `staging/build-beta/`). Quedan pendientes MAIN 0.111.1, que requiere sus
+referencias exactas, y la prueba de rendimiento en una partida completa y en cooperativo.
+
+## 2026-11-20 — adaptación local a BETA 0.113.1 y correcciones del roster
+
+Pedido: adaptar estructura/API a la versión oficial nueva, aprovechar sus contratos y corregir
+los hallazgos de revisión. Se conserva el diseño del Grial: evento de Acto 2 por 200 de oro;
+Blitz no recibe una ruta alternativa. IDs persistentes y RNG de recompensas preservados.
+
+- Dependencias mínimas BaseLib 3.4.8 y RitsuLib 0.6.14. FGOCore v0.1.31 y los 13 consumidores
+  reconstruidos en un lote; manifiestos alineados. Matriz descubre proyectos con manifiesto,
+  acepta únicamente main/beta y rechaza referencias ausentes. MAIN 0.111.1 no está
+  disponible localmente: no se sustituye por otra versión ni se declara probado.
+- Puentes compartidos cacheados para VFX y LoseMaxHp; selección de hooks por capacidad CardPlay.
+  Adaptados ambos parches CreateForMerchant a la nueva blacklist; el fallback de tipo la respeta.
+  La sonda comprueba firmas Harmony además del enlace CLR y resuelve Ritsu por assembly y ruta
+  explícita, sin heredar accidentalmente el runtime BETA del deps.json del ejecutable.
+- Críticos reservados por CardPlay sobreviven a autoplay anidado, incluso de la misma carta.
+  Kagetora conserva Cortina/Contraataque hasta su siguiente turno. Anti-Purga conserva el contador
+  tras consumir la última carga mediante un power oculto con Amount. Astolfo compara porcentajes
+  de Vida con decimales. Morgan usa BlockVar también para su Bloqueo alternativo.
+- Todos los Griales son Event y quedan excluidos de generación aleatoria por un filtro común;
+  corregidos también los Rare de Astolfo/Kagetora/Shuten además de U-Olga. La metaprogresión de
+  U-Olga excluye Standard con IsCustomGame. Añadidos shortTitle para Dread en los 65 archivos
+  de personajes. El auditor de assets reconoce iconos reutilizados explícitamente y verifica
+  el archivo referenciado.
+
+**Selección final de versiones:** se consultó el feed oficial y se retiraron los targets y enlaces
+anteriores a pedido del usuario. Sólo MAIN 0.111.1/BETA 0.113.1; `decompiled/` apunta ahora a BETA
+0.113.1. El candidato final usa las DLL BETA con hooks nativos; los lotes viejos son evidencia
+externa, no targets mantenidos ni una prueba de MAIN actual.
+
+Verificación y paquetes: ver el informe externo. Los 14 proyectos y la sonda pasan en BETA 0.113.1.
+Antes de retirar targets se hicieron regresiones con 0.107.1 y 0.111.0; se conservan como evidencia
+histórica del arreglo, no del candidato final. Prueba de críticos:
+baseline 180/27 fallos, candidato 180/0 en los tres motores reales con límites instrumentados.
+Otros cuatro arreglos: baseline 30/17 fallos, candidato 30/0 con dobles del motor. Paridad en cinco
+idiomas, SimpleLoc sin ambigüedades, VFX, contratos vanilla, contextos de elección e iconos correctos.
+La sonda completa del lote BETA pasa; la evidencia histórica conserva los cruces antiguos:
+2.092 tipos y 2.659 miembros resueltos por cruce; 30/33 destinos Harmony, 13 Griales Event y
+casos de tienda/custom-run correctos. La integración opcional Card Upgrader no se ejecutó.
+Los 14 PCK nuevos contienen manifiestos/textos exactos, MD5 válidos y ninguna DLL embebida.
+El exportador emitió advertencias por sockets restringidos y ausencia de soluciones .sln; por eso
+los paquetes se comprobaron directamente, sin equiparar el exit 0 de publish a un export limpio.
+
+Staging aislado: `/home/Fujimaru/Reports/sts2-beta113-adaptation-2026-11-20/staging/candidate/`.
+Evidencia: `/home/Fujimaru/Reports/sts2-beta113-adaptation-2026-11-20/` (baseline preservado,
+logs, pruebas y hashes). Sin instalar ni publicar. Falta playtest de partida completa/cooperativo,
+preview renderizado de Morgan y referencia exacta MAIN 0.111.1. Un harness no reemplaza esos checks.
+
+## 2026-10-08 (2) — Shuten v0.1.12 publicada
+
+Pedido explícito: «subi la update». SteamCMD confirmó **1/1 update**, exit 0, en el ítem público
+existente [Shuten 3774222164](https://steamcommunity.com/sharedfiles/filedetails/?id=3774222164).
+La API confirmó v0.1.12 y la descripción enviada a las **23:09:22 UTC** (20:09:22 Argentina).
+Título y portada conservados. Los 14 ítems siguen públicos; los otros 13 conservan sus metadatos.
+
+DLL/JSON/PCK coinciden por SHA-256 con el candidato verificado del bloque (1), el contenido enviado
+y el snapshot, antes y después de publicar. Se reutilizaron las pruebas MAIN/BETA del mismo estado;
+no hubo recompilación ni cambios de gameplay. Descripción combinada ENG/ESP/ZHS y notas actualizadas;
+auditor de las 15 fichas correcto. Los campos localizados independientes de Workshop no se modifican
+con SteamCMD. La descripción ya no atribuye procedencia oficial al nuevo fondo ni anuncia una
+publicación futura; conserva el aviso de playtest.
+
+Incluye los siete ajustes, arreglos de texto/energía/debuffs y el fondo solicitado. El reporte del
+botón ausente sigue sin causa confirmada: multijugador requiere al menos dos jugadores listos y
+al confirmar oculta el botón mientras espera; no se incluyó un parche del arranque. Siguen los
+límites de partida real/UI/cooperativo del bloque (1). Evidencia y confirmación remota:
+`/home/Fujimaru/Reports/sts2-workshop-shuten-2026-10-08/`.
+
+## 2026-10-08 (1) — Shuten v0.1.12 local: fluidez, textos, energía y fondo de selección
+
+El usuario reanudó explícitamente Shuten, con diseño delegado en paralelo al diagnóstico del
+botón Iniciar/Listo. Revisados los 80 modelos y las 68 recompensas; aplicados siete ajustes en
+[REDESIGN-ROSTER-2026-10.md](REDESIGN-ROSTER-2026-10.md) y [DESIGN-SHUTEN.md](DESIGN-SHUTEN.md).
+Aliento, Agarre y Antigüedades pasan a 0E; Aliento/Antigüedades Agotan. Última Gota convierte
+20 Sake en 1/2 Energía, conservando +5 al próximo Veneno. Trago Protector y Magia Oni mejoran
+reduciendo coste; Banquete cuesta 2/1E y mantiene su pago y energía diferida. No cambian IDs,
+rareza, formas, recursos ni los NP.
+
+Fallos confirmados y corregidos: 375 descripciones con Estilos que rompían BBCode; los tres pools
+resolvían iconos de Energía inexistentes; Fuerza negativa no habilitaba los bonos de Agarre/Copa.
+Los cinco tooltips de Sake ya no restringen su gasto a Caster. KOR/RUS de cartas conservan el
+fallback inglés existente. A pedido del usuario, el fondo usa `酒吞童子.jpeg`, copiado sin editar:
+524×381, procedencia registrada, con la pérdida de nitidez esperable al ampliarlo.
+
+**Botón ausente: causa no confirmada.** El log del jugador (Windows MAIN 0.107.1, BaseLib 3.4.7,
+RitsuLib 0.6.7) muestra dos partidas individuales iniciadas y una sala multijugador de un solo
+participante que confirma Listo dos veces, sin excepción de selección. La captura tiene menos
+anchura que la resolución registrada; podría faltar la franja derecha, pero el usuario no sabe
+si fue recortada. No se añadió un parche de visibilidad ni se declara solucionado. Si persiste,
+falta captura completa y momento antes/después de Listo. El log contiene además un fallo del
+bridge de animación que activa el guard existente de FGOCore; queda documentado aparte en FINDINGS.
+
+Verificación del candidato:
+
+- Builds MAIN 0.107.1 y BETA 0.111.0: cero warnings/errores. DLL de entrega MAIN y BETA aislada.
+- **5.777 comprobaciones por cruce** MAIN→MAIN, MAIN→BETA y BETA→BETA: modelos, guardado/clones,
+  efectos instrumentados, pagos, glows, Infinite Upgrades real hasta +5, formato/BBCode en cinco
+  idiomas y rutas de Energía. Baseline con 759 fallos de comprobación; candidato sin fallos.
+- Paridad y SimpleLoc correctos, cero ambigüedades. Pruebas nativas con las dependencias mínimas
+  del proyecto (BaseLib 3.4.5/RitsuLib 0.5.10); dependencias del reporte examinadas por decompilación.
+- PCK **1.373 entradas, 43.104.316 bytes**, SHA-256 `e42d73a0…d881a50`: textos/manifiesto exactos,
+  hashes de entradas correctos, ningún archivo eliminado ni DLL embebida. El recurso nuevo es
+  el JPEG importado y su UID; sólo cambia además la escena de selección, textos y manifiesto.
+- Carga y render gráfico de la escena desde el PCK final a 1920×1080: textura 524×381 correcta,
+  sin errores de recursos. Es un fondo aislado con el layout nativo, no el menú completo.
+- Los 128 archivos de fuentes/manifiesto/locales y DLL/JSON/PCK de FGOCore conservan sus hashes
+  respecto al inicio de esta tarea. El paquete final conserva las DLL probadas.
+
+Preparado inicialmente en `dist/ShutenDouji/`, sin publicar ni instalar; publicación posterior en
+el bloque (2). Las pruebas instrumentan límites
+de animación/red/selección; faltan partidas de balance, UI y cooperativo real. Los otros siete
+rediseños siguen en pausa. Evidencia, log privado y copia verificada del paquete fuera del repo:
+`/home/Fujimaru/Reports/sts2-shuten-start-design-2026-10-08/`.
+
+## 2026-10-06 (6) — Mash, Morgan, Artoria y Mordred publicados
+
+Pedido explícito: «subilos todos», referido a las cuatro actualizaciones enumeradas en el turno
+anterior. SteamCMD confirmó **4/4 updates**, exit 0, en sus ítems públicos existentes:
+
+| Personaje | Versión | Workshop |
+|---|---|---|
+| Mash | v0.1.23 | [3747876464](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876464) |
+| Morgan | v0.1.22 | [3747876731](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876731) |
+| Artoria Caster | v0.1.23 | [3747876956](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876956) |
+| Mordred | v0.1.21 | [3751610432](https://steamcommunity.com/sharedfiles/filedetails/?id=3751610432) |
+
+La API de Steam confirmó versiones y descripciones entre **01:54:41 y 01:55:08 UTC del 07/10**
+(22:54–22:55 del 06/10 en Argentina). Se conservaron títulos y portadas. Los 14 ítems siguen
+públicos y sin bloqueo; los otros diez, incluidos FGOCore y U-Olga, conservan sus metadatos.
+
+DLL/JSON/PCK coinciden por SHA-256 con los paquetes y snapshots verificados durante el rediseño,
+antes y después del envío. Auditor de PCK: 4/4, manifiestos idénticos y cero DLL internas.
+Se reutilizó la evidencia funcional MAIN/BETA del mismo estado; no hubo recompilación ni nuevos
+cambios de gameplay. Notas de cambios y descripción predeterminada actualizadas; los campos
+separados por idioma de Workshop no se modificaron con SteamCMD.
+
+Continúan los límites de partida real/UI/cooperativo documentados en el bloque (5). El rediseño
+permanece detenido después de Mordred; no se iniciaron los ocho personajes restantes.
+Evidencia y confirmación remota: `/home/Fujimaru/Reports/sts2-workshop-roster-2026-10-06/`.
+
+## 2026-10-06 (5) — cuatro candidatos locales verificados; detenido tras Mordred
+
+Pedido: aplicar el rediseño de fluidez/claridad a los doce personajes distintos de U-Olga,
+uno por uno. Diseño y resultados: [REDESIGN-ROSTER-2026-10.md](REDESIGN-ROSTER-2026-10.md).
+Mash v0.1.23: seis cartas ajustadas, builds MAIN/BETA y pruebas nativas de efectos,
+guardado y mejoras repetidas correctas; textos en cinco idiomas y PCK verificados.
+Morgan v0.1.22 también cerrado: siete cartas, contador apilable de Soberana y bono de ventana
+NP limitado por turno; builds, pruebas nativas y PCK verificados. Artoria v0.1.23 cerrada:
+ocho ajustes de diseño, tres riders críticos corregidos y contador de Recarga; 3.838 pruebas
+nativas por cruce, 240 de formato y PCK verificado. Mordred v0.1.21 cerrado: siete cartas
+rediseñadas, pago de Cien Espadas y previews críticos corregidos, contador de Odio sin overflow.
+Builds MAIN/BETA, 3.444 comprobaciones nativas por cruce, 380 de formato y PCK de 1.519 entradas
+verificados. Las cuatro entregas quedaron inicialmente en dist; publicación posterior en el
+bloque (6). La partida real sigue pendiente.
+Por pedido del usuario, el trabajo se detuvo después de Mordred. Gilgamesh, Okita, Oberon,
+Siegfried, Tiamat, Kagetora, Shuten y Astolfo no se iniciaron y conservan fuentes/artefactos.
+FGOCore y U-Olga conservan los artefactos publicados; no forman parte de la subida del bloque (6).
+Evidencia y snapshot anterior: `/home/Fujimaru/Reports/sts2-roster-redesign-2026-10-06/`.
+
+## 2026-10-06 (4) — Oberon v0.1.20 y U-Olga v0.1.7 publicados; Steam reiniciado
+
+Pedido explícito: «subilos a steam y reinicia steam». SteamCMD confirmó **2/2 updates**, exit 0,
+sobre los ítems existentes [Oberon 3751610867](https://steamcommunity.com/sharedfiles/filedetails/?id=3751610867)
+y [U-Olga 3801388221](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221).
+La API pública confirmó las versiones/descripciones y actualizaciones a las **20:57:27 UTC**
+y **20:57:36 UTC**, respectivamente. Los 14 ítems continúan públicos y sin bloqueo; los otros
+12 conservan sus metadatos. Se preservaron los títulos y portadas de ambos ítems.
+
+DLL/JSON/PCK de ambas entregas coinciden por SHA-256 con los paquetes verificados en los bloques
+(2) y (3), antes y después del envío. No hubo recompilación ni cambios adicionales de gameplay.
+Descripción predeterminada y notas actualizadas; los campos independientes por idioma no se
+modifican mediante SteamCMD. La ficha ZHS local de U-Olga sigue disponible para el editor web.
+
+Steam se cerró mediante `steam -shutdown` (exit 0) y se abrió de nuevo: proceso anterior terminado,
+PID nuevo y ventanas del cliente comprobados. La suscripción local de U-Olga ya descargó v0.1.7
+y sus tres archivos coinciden con lo publicado. Se mantienen los límites de playtest de los
+bloques anteriores. Evidencia de publicación, hashes, API y reinicio:
+`/home/Fujimaru/Reports/sts2-workshop-oberon-uolga-2026-10-06/`.
+
+## 2026-10-06 (3) — Oberon v0.1.20 local: cabeza separada al atacar
+
+Reproducido el reporte de Workshop en los frames publicados de Rey del Cuento (2800100)
+y Príncipe del Invierno (2800110). El export antiguo perdía los coeficientes cúbicos Unity;
+desactivar sólo el optimizador de MegaDot no corregía la separación. El muestreo de las curvas
+originales a 30 fps, ya disponible para U-Olga, conserva la unión de cabeza/cuerpo en ambas formas.
+El renderer ahora exige el comprobante de ese export y valida también el FBX conductor de Invierno.
+
+Regenerados **300 fotogramas usados**, copiados a normal/High (**600 texturas**). Se preservaron
+los encuadres publicados, pivotes, escalas, duraciones, recursos SpriteFrames y límites 768/1024.
+Vortigern y la DLL de Oberon permanecen idénticos. FGOCore v0.1.30 y el candidato U-Olga v0.1.7
+también conservan los tres archivos de entrega por SHA-256.
+
+Verificación: comparación nativa del ataque fuente 28 con export antiguo, optimización desactivada
+y curvas muestreadas; revisión visual de las ocho secuencias; auditor de frames sin
+errores/avisos. **13 tests** del renderer pasan, con fallo previo observado de la regresión nueva.
+MegaDot cargó el PCK final: **3.826 comprobaciones**, 600 texturas visibles/sin recortes, ocho
+capturas de ataque/habilidad normal y High. Los cinco nombres de animación y sus tiempos coinciden.
+
+PCK de **2.238 entradas, 116.553.584 bytes**, SHA-256 `a8f96fb4…c6ebd7e`: exactamente
+600 texturas importadas y el manifiesto cambiados; ninguna alta/baja. Se verificaron los hashes
+de todas las entradas, los 1.032 imports intactos y la ausencia de DLLs internas. Export exit 0
+con los avisos conocidos de GodotTools/System.Runtime 10, ausencia de solución C# y sockets
+restringidos; la carga gráfica posterior no tuvo errores de recursos. No se recompiló C#.
+
+Preparado en `dist/OberonPretender/`, inicialmente sin publicar; publicación posterior en el
+bloque (4). La descripción local lleva v0.1.20.
+Pendiente comprobar el ataque dentro de una partida real; la prueba visual aislada no ejecuta
+el combate ni el cambio de forma de FGOCore. Evidencia, fuentes, hashes y copia del paquete:
+`/home/Fujimaru/Reports/sts2-oberon-head-2026-10-06/`.
+
+## 2026-10-06 (2) — U-Olga v0.1.7 local: energía y mejoras aplicadas
+
+Pedido explícito: «aplica el cambio recomendado». Aplicadas las cuatro cartas de
+[`DESIGN-UOLGA-ENERGY-REVIEW.md`](DESIGN-UOLGA-ENERGY-REVIEW.md):
+
+- Requisitoria: coste 0; gana 1 Energía (2 mejorada) y 20 NP; conserva Agotar.
+- Evacuación de Personal: mejora a coste 0 y conserva 10 Bloqueo.
+- Apuntar y Derribar: mejora quita Agotar; conserva coste 1, un Crítico Listo y 10 estrellas.
+- Hora del Discurso: mejora a coste 0; conserva robo 2 al equipo, 20 NP propios y Agotar.
+
+Pool intacto de 68 recompensas/85 modelos, ahora 10 recompensas gratuitas base y 13 mejoradas.
+Las inversiones guardadas conservan claves/orden, descuentos aplicables y ganancias; la Energía
+de Requisitoria no entra en la ruleta. Se habilitó Card Upgrader **0.9.1**, instalado actualmente,
+tras comparar su DLL con la 0.9.0 y verificar contratos. Guard exacto y validación de firmas activos.
+FGOCore v0.1.30, arte, modelos y animaciones no cambian.
+
+Verificación del artefacto final:
+
+- Builds MAIN 0.107.1/BETA 0.111.0: cero warnings/errores. DLL MAIN final
+  `8e1423e8…e66f8f`; BETA aislada, sin sobrescribir la entrega MAIN.
+- **94/94** comprobaciones de efectos por combinación MAIN→MAIN, MAIN→BETA y BETA→BETA:
+  ambas formas, recursos al propietario, robo al equipo vivo, repetición finita, destinos de
+  pila, clonación, guardado/carga y mejoras repetidas hasta +5 con Infinite Upgrades.
+- **2.646/2.646** por combinación MAIN→MAIN / MAIN→BETA con cada Card Upgrader 0.4.3,
+  0.9.0 y 0.9.1: perfiles, inversiones anteriores, descuentos, Agotar, reconstrucción y downgrade.
+- **214/214**, 40 capturas de `NCard` nativas: cuatro cartas base/mejoradas en cinco idiomas,
+  sin desbordes ni tokens crudos. Se inspeccionaron las seis vistas ZHS relevantes; Requisitoria
+  muestra uno/dos sellos femeninos. KOR/RUS conservan su fallback inglés documentado.
+- Paridad y SimpleLoc correctos, cero ambigüedades. Descripciones locales de Workshop ENG/ZHS
+  actualizadas a v0.1.7; auditor de 15 fichas correcto.
+- PCK **2.588 entradas, 149.029.868 bytes**, SHA-256 `dae663ed…cbb4e9`. Exactamente diez
+  entradas cambiadas (cuatro C#, cinco JSON de cartas y manifiesto), ninguna alta/baja.
+  Los 40 JSON y 49 C# empaquetados coinciden con el árbol, se preservaron 1.231 imports y los
+  tres archivos de FGOCore coinciden con la entrega previa. No hay DLLs embebidas.
+
+Paquete preparado en `dist/UOlgaMarieBeast/` y copia verificada en
+`/home/Fujimaru/Reports/sts2-uolga-energy-implementation-2026-10-06/package/`.
+Al cerrar la implementación aún no se había publicado y Workshop seguía en v0.1.6; ver la
+publicación posterior en el bloque (4). Durante la implementación no se abrió Steam,
+instaló al juego ni modificó ninguna partida. El export registró errores conocidos del editor
+(System.Runtime 10 en GodotTools y sockets restringidos), terminó en 0 y su contenido se comprobó
+íntegramente. No aparecieron en las pruebas de ejecución del mod. Xvfb aislado mostró avisos de
+entrada X11/cache, sin errores de recursos.
+
+Las pruebas instrumentan límites de comandos/UI y persistencia nativa; no sustituyen partidas
+completas ni cooperativo en red. Pendiente: comparar ritmo/picks en primeras vueltas, élites y
+jefes largos; persiste el riesgo anterior de ciclos de Maná Tan Bien Guardado descrito en el
+estudio. Evidencia, hashes y comandos en el directorio de Reports indicado arriba.
+
+## 2026-10-06 (1) — U-Olga: revisión previa de energía y mejoras por comentarios de Workshop
+
+El usuario comparte el feedback de pocas cartas gratuitas/recuperación de energía y mejoras
+demasiado centradas en cifras; confirmó alcance U-Olga. Revisión contra v0.1.6: 68 recompensas,
+9 de coste 0 base/11 mejoradas, ninguna gratuita con daño o Bloqueo inmediato; tres mejoras
+bajan energía y ninguna quita Agotar. Reasignación es la única recompensa con devolución de
+energía inmediata. El porcentaje gratuito se parece al de algunos personajes vanilla; la
+carencia concreta es la distribución de funciones y el coste de arrancar el motor.
+
+Propuesta documentada, **sin implementar**: Requisitoria 0E, +1/2 energía y 20 NP/Agotar;
+Evacuación mejora a 0E conservando 10 Bloqueo; Apuntar mejora quitando Agotar, conservando 10★;
+Discurso mejora a 0E conservando 20 NP y robo 2 al equipo/Agotar. Pasarían a 10 gratuitas base/13
+mejoradas. Partida de Defensa gratuita se descarta para esta ronda por su NP recurrente;
+abaratar Presupuesto Auxiliar permitiría reciclar dos copias a coste 0. Maná Tan Bien Guardado
+mantiene un riesgo anterior de ciclos que no queda resuelto por esta revisión.
+
+Detalle, precedentes MAIN/BETA, estados de papel y contratos de compatibilidad en
+[`DESIGN-UOLGA-ENERGY-REVIEW.md`](DESIGN-UOLGA-ENERGY-REVIEW.md). Segunda lectura independiente
+de economía/ciclos; inventario con hashes en `Reports/sts2-uolga-energy-2026-10-06/`.
+En esa revisión no hubo pruebas de combate, cambios de código, build ni upload; el paquete
+seguía idéntico a v0.1.6 publicada. La aplicación y verificación posteriores están en el bloque (2).
+
+## 2026-10-04 (9) — U-Olga v0.1.6 publicada y pública
+
+Pedido explícito: «subilo». SteamCMD confirmó **1/1 actualización**, exit 0, sobre el ítem
+existente [3801388221](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221).
+La API pública confirmó **v0.1.6**, actualización a las **20:23:08 UTC** y visibilidad 0.
+El paquete incluye el lote de cartas v0.1.5 y los cambios del bloque (8): tercera firma de
+Decreto (+2 Fuerza/+2 Destreza), localización/tooltip y sello de energía femenino original.
+
+DLL/JSON/PCK coinciden por SHA-256 con el paquete que pasó las pruebas, tanto antes como después
+de subir: DLL `b8efd493…e2fd5`, PCK `193fa51c…b9a635`. Se conservaron título y portada remotos.
+Descripción predeterminada y notas actualizadas; SteamCMD no modifica campos de idiomas
+independientes, por lo que el texto ZHS local sigue disponible para el editor de Workshop.
+
+Los **14 ítems siguen públicos y sin bloqueo**. Sólo se actualizó U-Olga; FGOCore v0.1.30 y los
+otros 12 personajes conservan sus metadatos y fechas de actualización. No se recompiló,
+instaló al juego ni modificó ninguna partida. Se mantienen los límites de playtest del bloque (8).
+Evidencia de hashes, envío y consulta posterior:
+`/home/Fujimaru/Reports/sts2-workshop-uolga-v016-2026-10-04/`.
+
+## 2026-10-04 (8) — U-Olga v0.1.6 local: Guardiana, tooltips, sello femenino y Refuerzo
+
+Pedido del usuario: corregir 防人 consultando la wiki china, resolver los tokens crudos del
+power de Autoridad, usar el sello de comando de la protagonista femenina como energía y dar
+buffs mediante la conversión. Aplicado **人理的守护者 / 守护者** en las 39 apariciones de ZHS y
+la descripción local de Workshop, con fuente Mooncell. IDs persistentes intactos.
+
+Cada Decreto ofrece ahora **daño, Bloqueo o 2 Fuerza + 2 Destreza durante el combate**.
+Refuerzo no escala por NP, mejoras, appends ni bonos de daño; conserva Anexo y cobra las estrellas
+de Autoridad Delegada+. Duplicaciones nativas pueden repetirlo. La entrega sigue limitada a una
+por turno; reconvertir reemplaza lo pendiente y conserva el vencimiento de los tokens recibidos.
+85 modelos / 68 recompensas; nueva opción Event con retrato oficial ya aprobado reutilizado.
+Ver diseño vigente en `DESIGN-UOLGA.md` §14.2–14.3 y `DECISIONS.md`.
+
+Causa del tooltip: SimpleLoc convierte `!Variable!` a `diff()`, que exige `DynamicVar`, mientras
+Authority/Guts entregaban números ordinarios. Turns/Magnitude/Floor ahora usan DynamicVar;
+37 usos por idioma de Amount pasan al contrato decimal vanilla `{Amount}`. Barrido de los
+26 poderes y cinco idiomas; baseline reproduce los fallos. Descripciones de conversión más
+cortas conservan presupuesto, momento de entrega, tres alternativas y reemplazo. Se detectó y
+corrigió un desborde de ZHS Guardiana con pendientes; el render final usa fuente 12 en ese caso.
+ENG Guardiana con pendientes cabe con fuente 11; comodidad a escala de mano requiere playtest.
+
+Energía: `CommandSpell/cs_0002.png` original de FGO/Atlas, variante femenina corroborada contra
+Bandai oficial y el sello masculino. PNG byte-idéntico, blanco con halo rojo; AtlasTexture128/74/24
+para contador/coste/texto. Nueva escena NEnergyCounter con sello fijo y borde numérico opaco;
+no cambia el máximo de Energía. El normalizador preserva los atlas148/48. Se corrigió el auditor
+para leer AtlasTexture y para distinguir títulos de modelo de subtítulos UI. Fuentes permanentes
+en `assets/reference/command_spells/` y `ART-AUDIT.md`.
+
+Verificación del candidato final:
+
+- Compilación MAIN y BETA sin warnings/errores. DLL MAIN final `b8efd493…e2fd5`; DLL BETA
+  aislada `87fd05fc…ed7f32`. FGOCore v0.1.30 (fuentes y paquete) no cambia.
+- **396/396** comprobaciones de efectos por combinación MAIN→MAIN, MAIN→BETA y BETA→BETA:
+  tres firmas, bonos, Anexo/Delegada, duplicaciones vanilla, guardas, entrega y vencimiento.
+- **380/380** por runtime MAIN/BETA: formatting nativo de powers/canonical/live con BaseLib.
+  **32/32** por runtime: NEnergyCounter real, conversión de escena y 3/3→0/3→3/3.
+- **259/259**, 45 capturas `NCard` nativas del paquete final: 30 estados de conversión y 15
+  Decree/AreaDecree/Refuerzo, en cinco idiomas. Cero desbordes o tokens sin resolver en el lote.
+- Contratos vanilla **728/728**; paridad de cinco idiomas; SimpleLoc sin ambigüedades.
+  Arte **959/959** con referencia, tamaños y procedencia; cobertura de 13 personajes sin
+  errores. Auditor AtlasTexture con nueve tests focalizados; escena/inventario con siete.
+- PCK **2.588 entradas, 149.029.308 bytes**; 28 cambios esperados y 18 recursos añadidos,
+  ninguna baja ni DLL interna. 40 JSON y 49 C# empaquetados idénticos al árbol; 1.229 imports
+  existentes preservados. Arte y animaciones existentes sin cambios. Nuevos dos imports de
+  retratos conservan compresión sin pérdida, mipmaps y límite1024. Hash PCK `193fa51c…b9a635`.
+
+**Preparado en `dist/UOlgaMarieBeast/`, sin publicar.** Workshop sigue en v0.1.4; el paquete
+local incluye también los cambios de cartas v0.1.5 del bloque anterior. Descripciones locales
+ENG/ZHS preparadas para v0.1.6. No se abrió Steam, no se instalaron mods ni se tocaron partidas.
+Exportador Mono conserva avisos de solución C# ausente y sockets del sandbox; las exportaciones
+terminaron en 0 y el contenido se comprobó. Xvfb necesitó ejecución local fuera del sandbox;
+las capturas usan proyectos y datos aislados.
+
+Evidencia, hashes, fuentes, capturas y revisión:
+`/home/Fujimaru/Reports/sts2-uolga-seals-buffs-2026-10-04/`.
+Pendiente: balance y legibilidad en una partida completa solo/co-op. Las sondas ejecutan motor
+nativo con fixtures; no demuestran diversión, balance global ni una sesión de red completa.
+
+## 2026-10-04 (7) — U-Olga v0.1.5 local: primera ronda de cartas y texto de Autoridad
+
+Pedido aprobado: aclarar la carta de la captura y aplicar los siete cambios propuestos en (6).
+Implementados Gazer 9/12 +30 NP; ¡No Te Muevas! 8/11 +10 NP y 1 Débil si el objetivo iba a
+atacar; Cañón 12/16 área con Retener, sin NP propio; Segunda Línea 5/7 Bloqueo ahora y próximo
+turno; Auditoría +10 estrellas por cualquier descarte; Cierre a 1E; Sin Precedentes a 0E/Agotar
+con deuda fija de un robo. Mismas rarezas, 68 recompensas y 84 modelos.
+
+Conversión en cinco idiomas: informa cuántas cartas de coste 0 compra, su elección de daño o
+Bloqueo, primer momento de entrega y cargas pendientes reemplazadas. Presupuesto incluye
+preparaciones de sobrecarga sin gastarlas en preview; un autoplay sin 100 NP ya no abre una
+ventana gratuita. El Decreto retenido muestra su vencimiento. NP muestra daño por impacto o
+rango según objetivos, con atributo antes de los modificadores; su tooltip conserva fórmula,
+desglose por enemigo y Fuerza posterior del Buster. El compendio base/+ muestra 7/9.
+Tooltips de cartas NP/estrellas usan saldo/cap actuales y prioridad de Crítico Listo.
+
+P2/Guts: la DLL anterior reproduce el fallo por debajo de 10 HP; corrección local de U-Olga en
+el hook de resolución, sin mutar previews ni tocar Guts compartido. Respeta máxima restante,
+HealBlock y protege de repetir la transformación por daño anidado del coste. FGOCore mantiene
+fuentes y artefactos publicados de v0.1.30. Preparar BETA para pruebas no reemplazó su DLL en dist.
+
+Card Upgrader admite 0.4.3 y 0.9.0 verificadas. Migra inversiones condicionales retiradas a NP;
+conserva NP legado de Cañón y clave/posición de GuardianBlock como bloqueo del próximo turno.
+Mantiene metadatos del ledger y pago de claves extremas. Ver `CARD-UPGRADER-COMPATIBILITY.md`.
+
+Verificación del paquete final:
+
+- Build U-Olga MAIN y BETA, cero errores/avisos. Enlace MAIN→MAIN, MAIN→BETA y BETA→BETA,
+  incluida ABI externa 0.9.0; auditor de contratos 728/728, paridad de cinco idiomas y SimpleLoc
+  sin ambigüedades. El probe BETA final usa Core y U-Olga compilados ambos contra BETA.
+- Sondas nativas: **310/310 por combinación** MAIN→MAIN, MAIN→BETA y BETA→BETA. Ejecutan
+  efectos reales con comandos instrumentados, Guts, presupuesto/guardas y previews. Guts contra
+  v0.1.4 falla en diez assertions esperadas; la nueva versión pasa las 39 de ese grupo.
+- Card Upgrader: **2.278/2.278 por combinación** MAIN→MAIN / MAIN→BETA × 0.4.3 / 0.9.0,
+  con el SHA definitivo. Incluye save/clone/+1…+4/downgrade, migración y efectos de apuestas.
+- `NCard`/`MegaRichTextLabel` nativos: **226/226**, **34 capturas**. Conversión en cinco idiomas
+  (100, 300 y reconversión; ambas formas), NP base/+ sin Run. Sin recortes ni glifos ausentes;
+  ENG/ESP/ZHS con pendientes usan fuente 11: la comodidad en mano requiere prueba en partida.
+- Revisión independiente sin hallazgos abiertos; sus dos fallos de preview NP se corrigieron y
+  verificaron. `git diff --check` acotado al lote pasa; el global mantiene CRLF de CSV artísticos
+  preexistentes, que no se modificaron en esta tarea.
+- PCK **2.570 entradas, 148.000.012 bytes**; 32 cambios esperados (manifiesto, 15 JSON y 16 C#
+  ya presentes como recursos), sin altas/bajas ni DLL internas. Los 40 JSON y 49 fuentes del
+  paquete coinciden con el árbol. Arte, animaciones y 1.226 imports sin cambios.
+
+**Preparado en `dist/UOlgaMarieBeast/`, no subido a Workshop.** DLL `946d721b…`, PCK `0a8ee2db…`.
+`dotnet publish` produjo avisos del exportador Mono (sin solución C#, scripts distribuidos en DLL);
+la exportación directa con runtime .NET 9 salió 0 y el contenido final se auditó por hashes.
+Los logs conservan también un restore de red fallido, resuelto con cache local, y un build del
+harness abortado (-11), repetido secuencialmente sin alterar el mod.
+
+Evidencia, baseline, comandos, hashes y galería:
+`/home/Fujimaru/Reports/sts2-uolga-design-implementation-2026-10-04/`.
+Pendiente: partida comparativa solo/co-op (ritmo, bucles, lectura a escala real y secuencia completa
+Alzarse/coste/emergencia); segunda ronda y prototipo del selector siguen como propuestas. No se
+midió diversión ni balance global con estas sondas. La publicación requiere pedido del usuario.
+
+## 2026-10-04 (6) — Estudio de cartas originales y propuesta de diseño para U-Olga
+
+Revisados los catálogos completos de las versiones soportadas: **578 modelos MAIN 0.107.1 y
+596 BETA 0.111.0**, incluido el placeholder DeprecatedCard. Comparados efectos/mejoras y deltas
+de versión, con fuentes descompiladas identificadas por hashes y localización original BETA.
+Cada personaje base tiene 82/85 recompensas por rareza, antes de filtros de co-op/desbloqueos;
+U-Olga tiene 68 recompensas, seis modelos básicos y diez generados/de elección.
+
+Síntesis en [`DESIGN-UOLGA-VANILLA-REVIEW.md`](DESIGN-UOLGA-VANILLA-REVIEW.md) y evaluación de
+las **84 cartas** en [`DESIGN-UOLGA-CARD-REVIEW.csv`](DESIGN-UOLGA-CARD-REVIEW.csv). Recomendación:
+conservar NP frente a Autoridad, P1–P5, crítico compartido, transformación y appends; mejorar
+resultados/saldos visibles y comparar siete cambios de cartas, sin reducir las 68 recompensas.
+Tres cartas quedan para una segunda ronda. Cifras candidatas, pendientes de prueba y decisión;
+no se sustituyó el diseño aprobado ni se modificaron reglas, paquete o Workshop.
+
+Hallazgos para esa evaluación: NP1 tiene banco de 100, Autoridad puede entregar inmediatamente,
+Expuesta cuenta pérdidas reales distintas del filtro del Reactor. Guts conserva HP menor a 10
+si el golpe letal llega por debajo de ese valor, en discrepancia con P2/tooltip: **corrección
+pendiente**, no aplicada aquí. Tres escenarios calculados respaldan las decisiones del motor;
+no se ejecutaron partidas ni se midió diversión. Evidencia y cobertura por carta:
+`/home/Fujimaru/Reports/sts2-card-design-2026-10-04/`.
+
+## 2026-10-04 (5) — U-Olga v0.1.4 publicada: arte de 80 cartas
+
+Pedido explícito: actualizar Workshop con la revisión artística del bloque (4). SteamCMD
+confirmó **1/1 actualización**, exit 0, en el ítem existente y público de U-Olga
+([3801388221](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221)). La API pública
+confirmó la actualización a las **14:15:37 UTC**, descripción v0.1.4 y visibilidad 0.
+
+Los tres archivos DLL/JSON/PCK coinciden por SHA-256 con el paquete artístico verificado, antes
+y después de subir. Conservados título y portada remotos; no se enviaron campos de idiomas
+independientes. Los **14 ítems siguen públicos**, sin bloqueo. Sólo se subió U-Olga; FGOCore
+permanece en v0.1.30 y los otros ítems conservan su fecha de actualización y metadatos publicados.
+
+Evidencia: `/home/Fujimaru/Reports/sts2-workshop-uolga-art-2026-10-04/`.
+Pendiente: revisar el arte dentro de una partida real; la publicación no sustituye esa prueba.
+
+## 2026-10-04 (4) — U-Olga: arte de cartas revisado, v0.1.4 local
+
+Pedido: rehacer las ilustraciones con **arte y escenas oficiales de FGO**, sin cambiar el modelo
+de combate ni las mecánicas. Revisadas las 84 cartas; **80 cambian de fuente o encuadre**.
+Se conservan los PNG de Buster/Arts/Quick y la CE de vínculo de `directors_custody`.
+
+Selección: 47 capturas de animaciones originales, 25 escenas/inserts de Nahui Mictlan y U-Summer,
+cinco CEs pertinentes, cuatro CharaGraph ya autorizados con nuevo encuadre y tres Commands.
+Los ataques muestran sus efectos; presupuesto usa billetes/documentos propios; las cuatro
+opciones de elección distinguen bloqueo, carga y daño. Se sustituyen las CEs elegidas sólo por
+el título y se retiran cinco excepciones CharaGraph que ya no se usan.
+
+Recetas reproducibles en `assets/reference/ce/mapping_uolga_{pool,spine,choices}.csv`, con 73
+fuentes, URLs, hashes, tiempos y créditos en `assets/reference/card_scene_sources.json`.
+Los originales de historia proceden del cliente de FGO conservado por Atlas Academy; las
+grabaciones acreditan por separado el canal oficial de FGO y **bys Game ch**. Los inserts
+compuestos sólo usan assets oficiales y se distinguen de capturas literales. Normal/grande se
+generan desde la fuente, no desde el retrato ya instalado. Detalles en `ART-AUDIT.md`.
+
+**v0.1.4 preparada en `dist/UOlgaMarieBeast/`**. Conservada por SHA-256 la DLL publicada de
+v0.1.3: no cambian código, localizaciones, animaciones ni FGOCore. PCK de 147.969.196 bytes,
+2.570 entradas sin altas/bajas; sólo cambian el manifiesto y 162 texturas. Los 162 imports del
+proyecto usan compresión sin pérdida para los retratos modificados y el fallback, con mipmaps y tamaños
+500×380 / 1000×760 preservados. El mayor paquete conserva los píxeles de las fuentes; no es
+una ampliación que reconstruya detalle original. Exportación exit 0, con avisos de sockets del
+entorno; paquete verificado directamente y sin DLLs incrustadas.
+
+Verificación: **170/170 texturas cargadas desde el PCK con MegaDot**, 154 comparaciones RGBA
+exactas y ocho con RGB idéntico y sólo alfa 254→255 en 8–90 píxeles por imagen al importar.
+Quince tests de arte/procedencia aprobados; auditor global de 958 cartas y cobertura sin errores.
+Lanzador PowerShell reproduce las ocho salidas de las cuatro opciones; ejecución nativa en
+Windows pendiente. Descripciones locales ENG/ZHS v0.1.4 coherentes, auditor 15 textos/14 mods OK.
+Galería antes/después verificada en Chromium: 84 imágenes, filtro de 80 cambios, búsqueda,
+comparación y vista móvil. Evidencia: `/home/Fujimaru/Reports/sts2-uolga-card-art-2026-10-04/`.
+
+Pendiente: revisión dentro de una partida. La publicación posterior de **v0.1.4** consta en el
+bloque (5); incluye esta revisión artística.
+
+## 2026-10-04 (3) — U-Olga v0.1.3 publicada
+
+Pedido explícito: actualizar Workshop con los ajustes de diseño y animación de los bloques (1)
+y (2). SteamCMD confirmó **1/1 actualización**, exit 0, en el ítem existente y público de U-Olga
+([3801388221](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221)). La API pública
+confirmó la actualización a las **06:24:18 UTC**, la descripción v0.1.3 y visibilidad 0.
+
+Los tres archivos DLL/JSON/PCK coinciden por SHA-256 con el paquete verificado del bloque (2),
+antes y después de subir. Conservados título y portada remotos; no se enviaron campos de idiomas
+independientes. Auditor de descripciones: 15 textos/14 mods aprobado. Los **14 ítems siguen
+públicos**, sin bloqueo; los otros 13, incluido FGOCore v0.1.30, no cambiaron.
+
+Evidencia: `/home/Fujimaru/Reports/sts2-workshop-uolga-2026-10-04/`.
+Pendiente: partida real solo/co-op. La publicación no sustituye esa verificación. El pedido
+posterior de rehacer las ilustraciones de cartas no está incluido en esta versión.
+
+## 2026-10-04 (2) — U-Olga: piezas unidas y animaciones regeneradas
+
+Corregidas dos causas de la separación durante ataques/habilidades: simplificación excesiva de
+curvas al importar el rig en MegaDot y pérdida de tangentes Unity al exportar con AssetStudio.
+Ahora se muestrean las curvas oficiales a 30 fps y se conserva su precisión al importar. No se
+añadieron desplazamientos manuales de manos ni se cambiaron las armas flotantes del personaje.
+
+Regenerados los 477 frames de Bestia/Protectora; integrados en normal y High (954 archivos).
+MSAA 4×, cobertura alfa y fuentes WebP sin pérdida. Conservados canvas 2521×1500, perfiles,
+duraciones, pivotes y límites de textura 768/1024. No hay píxeles cortados por los bordes.
+
+**U-Olga v0.1.3 actualizada en `dist/UOlgaMarieBeast/`**, incluyendo los cambios de diseño del
+bloque (1). El PCK cambia exclusivamente 954 texturas `.ctex`: ninguna entrada añadida/eliminada,
+40 tablas de localización coincidentes y recursos/manifiesto idénticos. Se retiene la DLL v0.1.3
+ya verificada en MAIN/BETA; FGOCore no cambia. El rebuild compila; el exportador vuelve a emitir
+sus advertencias conocidas de sockets/ausencia de solución y salida -1, por lo que el paquete
+se verificó directamente. Restaurados cinco imports ajenos reescritos por el exportador.
+
+Verificación: 70 comprobaciones de curvas, 12 pruebas CLI, auditor de presentación aprobado y
+**341/341 comprobaciones del PCK con MegaDot gráfico**. Se cargaron los 954 recursos de textura,
+se verificaron escala/pies, retorno a idle, caída y 12 cambios de forma. Revisadas secuencias
+de ataque/habilidad del PCK. Vista interactiva con controles y reproducción verificados en Chromium.
+Evidencia y preview: `/home/Fujimaru/Reports/sts2-uolga-animation-polish-2026-10-04/`.
+
+Pendiente: comprobación en una partida real, incluidos los ajustes de diseño solo/co-op. La subida
+posterior consta en el bloque (3); no se instaló al juego. No se afirma igualdad visual con FGO.
+
+## 2026-10-04 (1) — U-Olga: Energía accesible y apoyo del NP en Protectora
+
+Aplicado el ajuste aprobado tras los comentarios de Workshop. **U-Olga v0.1.3** preparada en
+`dist/UOlgaMarieBeast/` (DLL/JSON/PCK), con FGOCore v0.1.30 sin cambios de código/API.
+
+- Reasignación de Fondos conserva coste 0, pago de 20/10★ y robo de 1. Añade 1 Energía una vez
+  por turno personal entre todas sus copias, clones y repeticiones; los usos siguientes siguen
+  pagando estrellas y robando. Marca en `FgoTurnStatePower`, bit 12, sin nuevo ID persistente.
+- El NP conserva sus cinco impactos y todas sus cifras. Como Protectora, después del daño da
+  2 de Fuerza temporal este turno y 1 Energía en el próximo turno de cada jugador vivo, incluida
+  U-Olga. Usa poderes existentes con expiración por destinatario; no afecta invocaciones. Lee la
+  forma al resolver, así que funciona con un NP retenido desde Bestia. Sigue compitiendo con
+  Autoridad y agotando a su hermana; no se genera una tercera carta.
+- La resolución del NP verifica nuevamente los 100 NP mínimos: Eco/autoplay no dan daño ni apoyo
+  gratis tras vaciar el medidor. Las cinco tablas de cartas están actualizadas; kor/rus mantienen
+  su fallback inglés documentado. Card Upgrader conserva claves/orden; la Energía fija de
+  Reasignación no se apuesta y el NP sigue excluido. Appends intactos.
+
+Verificación: builds Release MAIN 0.107.1/BETA 0.111.0 sin advertencias C#; **207/207** controles
+nativos en MAIN→MAIN, MAIN→BETA y BETA→BETA, con comandos instrumentados. Cubren pagos, copias,
+clonación/serialización de cartas, reentrada durante el retorno de Energía, turnos extra, daño
+base/mejorado a 100/200/300 NP, apoyo/expiración por jugador, retención y formato nativo en cinco
+idiomas. Las DLL anteriores dan **52 fallos esperados, 99 aciertos y cero errores del fixture**.
+MAIN usa BaseLib 3.4.5/RitsuLib 0.5.10; BETA usa los instalados 3.4.7/0.6.5.
+
+Paridad, SimpleLoc (cero ambigüedades), contratos y descripciones aprobados. PCK: 2.570 entradas,
+40 JSON de localización idénticos a fuente, cero DLL internas; sólo cambian manifiesto, cinco
+tablas de cartas y tres fuentes C#. Se verificó el paquete tras las advertencias conocidas del
+exportador (sockets y ausencia de solución); restaurados cinco imports reescritos por él.
+Evidencia: `/home/Fujimaru/Reports/sts2-uolga-feedback-2026-10-04/`.
+
+**Calidad visual investigada:** rigs oficiales 4000100/4000120, atlas 2048×2048, 477 fotogramas
+2521×1500; imports Balanced 768 y High 1024. La configuración local ya usa High. La inspección
+del fotograma fuente muestra bordes escalonados: ampliar sólo el import conserva esos bordes.
+El renderer usa recorte alfa a 0,4, un punto concreto para probar junto con antialiasing y orden
+de transparencias. Cargar todo a 1536 elevaría la estimación RGBA+mipmaps de ~0,74 a ~1,66 GiB
+por forma; es una estimación, no VRAM medida. Para acercarse al original conviene primero probar
+el render y después decidir entre fotogramas mejores o integrar el rig animado directamente.
+Los recursos visuales del paquete son idénticos a v0.1.2; no se presenta esta revisión como una
+mejora gráfica aplicada ni como equivalencia visual con FGO.
+
+**Pendiente:** playtest real solo/co-op del ritmo y de la competencia NP/Autoridad, y prototipo
+visual comparativo. El paquete está en staging; no hubo instalación, commit ni subida a Workshop.
+
+## 2026-09-25 (4) — Compatibilidad con Card Upgrader publicada
+
+Pedido explícito: subir los cambios del bloque (3). SteamCMD confirmó **2/2 actualizaciones**,
+exit 0, en los ítems existentes y públicos: FGOCore **v0.1.30**
+([3747876334](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334)) y U-Olga **v0.1.2**
+([3801388221](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221)). Incluyen el
+adaptador opcional para Card Upgrader 0.4.3, el orden de descuentos y los suelos de mejora repetida.
+
+Los seis archivos DLL/JSON/PCK de staging y dist coinciden por SHA-256 con los paquetes probados
+del bloque (3), antes y después de la subida. Auditor de descripciones aprobado: 15 textos/14 mods.
+Se conservaron títulos remotos y portadas; las descripciones default reflejan las versiones y
+requisitos actuales. Los campos de idiomas independientes no se sobrescribieron.
+
+La API pública confirmó ambas actualizaciones (19:38:42 y 19:38:51 UTC), las descripciones enviadas
+y **14/14 ítems públicos, sin bloqueo**. Los otros doce ítems permanecen idénticos a la consulta
+previa. Evidencia: `/home/Fujimaru/Reports/sts2-workshop-card-upgrader-2026-09-25/`.
+**Pendiente:** playtest gráfico de la ruleta y cooperativo; la publicación no sustituye esas pruebas.
+
+## 2026-09-25 (3) — Compatibilidad opcional con Card Upgrader preparada
+
+Pedido: aplicar los ajustes del análisis del ítem **3805727667**, Card Upgrader **0.4.3**.
+FGOCore **v0.1.30** y U-Olga **v0.1.2** en `dist/` (DLL/JSON/PCK); U-Olga requiere Core 0.1.30.
+La publicación de este lote se completó por pedido posterior, como consta en el bloque (4).
+
+- Core ordena los parches de coste con `cardupgrader`: retira descuento → mejora nativa y
+  política FGO → repone descuento. Se conserva la primera mejora; no cambia la API pública.
+- U-Olga incorpora 74 perfiles explícitos y un adaptador opcional, sin dependencia de compilación.
+  **73 cartas** tienen ahora un atributo numérico funcional, frente a 38 antes; la restante,
+  `FutileStruggle`, sólo ofrece Energía porque sus números son constantes del power. La mejora
+  +1 mantiene 73 con atributos funcionales. Excluidos NP manifestados, Decretos y elecciones.
+- NP/estrellas en tramos de 10, familias y límites por parámetro, etiquetas en los cinco idiomas
+  y registro de la tabla nueva en BaseLib. Las claves propias evitan cambiar atributos de otros
+  mods. Multigolpes de Olga Cutter/Double Sanction/UFO valorados como 2/2/3, sin consultar combate.
+- La ruleta conserva suelo 10 en sus rebajas de recursos y 1 en cuenta regresiva; el ledger se
+  ajusta al mejorar/cargar. Reparados además los reductores nativos de **3, 2, 1** y
+  **Sin Precedentes EX**: nunca quedan en 0 turnos o fatiga negativa con Infinite Upgrades.
+  No se cambian appends, IDs, cartas normales +1 ni formato de guardado del mod externo.
+
+Verificación: builds MAIN/BETA sin errores/advertencias C#; **1.884/1.884** comprobaciones nativas
+en MAIN→MAIN, MAIN→BETA y BETA→BETA. MAIN usa BaseLib 3.4.5/RitsuLib 0.5.10; las dos pruebas BETA
+usan 3.4.7/0.6.2 instalados. Cubren costes en ambos órdenes, atributos, familias, índices estables,
+límites y tramos de UI, clonación, serialización real de cartas, downgrade, mejoras sucesivas,
+rasgos Eco/Inagotable/Despertar y entradas a efectos. Regresión sobre las DLL anteriores:
+**56 fallos esperados / 449 aciertos / 0 errores del fixture**. La prueba adicional de fatiga
+reprodujo cuatro valores negativos antes de la corrección. Los efectos de comandos están
+instrumentados: no es una partida ni prueba de red/animación de ruleta.
+
+Sonda de enlace de los 14 assemblies y contrato opcional de Card Upgrader aprobados en ambas
+ramas; auditores de contratos **728**, paridad, SimpleLoc y descripciones aprobados. Los PCK
+contienen manifiestos actuales y ningún DLL interno; localización contrastada con fuente.
+Los exports producen los paquetes, con las advertencias conocidas de MegaDot/sockets del sandbox.
+Se preservan los imports/UIDs previos. Los otros personajes conservan sus DLL actuales.
+
+Contrato y límites: [`CARD-UPGRADER-COMPATIBILITY.md`](CARD-UPGRADER-COMPATIBILITY.md).
+Evidencia: `/home/Fujimaru/Reports/sts2-card-upgrader-implementation-2026-09-25/`.
+**Pendiente:** playtest gráfico y cooperativo. Los perfiles
+de los demás personajes y las versiones futuras de Card Upgrader requieren revisión propia.
+
+## 2026-09-25 (2) — Arreglos publicados; los 14 ítems son públicos
+
+Pedido explícito: actualizar Workshop con los arreglos y mantener **todos los mods públicos**.
+La consulta previa a Steam ya devolvía `visibility = 0` para los 14 ítems, incluida U-Olga;
+la excepción privada del 09-13 queda levantada por la nueva instrucción.
+
+SteamCMD publicó **8/8 actualizaciones**, exit 0, en los ítems existentes: FGOCore **v0.1.29**,
+U-Olga **v0.1.1**, Mash **v0.1.22**, Morgan **v0.1.21**, Artoria **v0.1.22**, Mordred **v0.1.20**,
+Gilgamesh **v0.1.21** y Kagetora **v0.1.14**. Incluyen los nombres canónicos de comandos,
+el botón de invocación localizado y NP/Estrellas en los powers nativos sin filas duplicadas.
+
+Los 24 archivos DLL/JSON/PCK coinciden por SHA-256 con los paquetes verificados del bloque
+anterior, tanto antes como después de la subida. No se recompilaron ni se instalaron al juego.
+Auditor de descripciones aprobado: 15 textos/14 mods. Se conservaron los títulos remotos
+(incluido el sufijo Testing de U-Olga) y las portadas; las descripciones default sólo cambian
+versiones y requisitos. No se sobrescribieron campos localizados independientes.
+
+La API pública confirmó los ocho timestamps nuevos, las descripciones enviadas y **14/14 ítems
+públicos, sin bloqueo**. Los otros seis ítems permanecen idénticos a la consulta previa.
+Evidencia: `/home/Fujimaru/Reports/sts2-workshop-ui-fixes-2026-09-25/`.
+**Pendiente:** comprobar visualmente los iconos en partida real; la publicación no sustituye
+ese playtest. La descripción china independiente de U-Olga y sus enlaces de dependencias de
+Workshop no se verificaron en esta subida; las dependencias sí están declaradas en el manifiesto.
+
+## 2026-09-25 — Nombres de comando, invocación y recursos bajo la Vida corregidos
+
+Reporte con tres capturas de U-Olga en BETA 0.111.0. El log actual confirma FGOCore v0.1.28 y
+U-Olga v0.1.0, idénticos a los DLL publicados; BaseLib 3.4.7, RitsuLib 0.6.2 y Remilia v1.0.3.
+Registra las filas `FGO_CORE_NODEATTACHMENT_COMBAT_COUNTER_ROW` y
+`REMILIA_NODEATTACHMENT_BLOOD_POOL_ROW`, además de la clave ausente `OPTION_UOLGA_DUPE.name`.
+
+- Buster/Arts/Quick conservan esos términos en los cinco idiomas. Corregidos Arts/Quick en
+  chino de U-Olga y Gilgamesh; términos coreanos de Mash, Morgan, Artoria, Mordred, Gilgamesh
+  y Kagetora, junto con las etiquetas comunes de FGOCore y referencias de texto relacionadas.
+  Los calificadores propios de los nombres se conservan. Inglés, español y ruso ya cumplían.
+- `OPTION_UOLGA_DUPE.name` añadido a las cinco tablas compartidas `card_reward_ui` de FGOCore,
+  siguiendo las opciones de invocación existentes. Faltaba en todos los idiomas, por lo que
+  la antigua comprobación de paridad no lo detectaba.
+- NP/Estrellas vuelven a los powers visibles en la fila nativa de buffs bajo la Vida del dueño.
+  Retirada la fila FGO anclada a Energía y su estado de visibilidad dependiente del primer render.
+  El filtro de RitsuLib excluye únicamente los dos recursos FGO de la UI de combate compartida:
+  una fila ajena que consume el snapshot global ya no puede dibujarlos otra vez. Se conservan
+  IDs, getters públicos, cantidades y puente de sincronización; no se modifica Remilia.
+
+FGOCore **v0.1.29** y U-Olga **v0.1.1** preparados; U-Olga exige el nuevo Core para estos arreglos.
+Los ocho mods afectados tienen DLL/JSON/PCK nuevos en `dist/`, con backups previos. Los demás
+seis conservan sus versiones actuales hasta preparar una publicación. Los exports de Gilgamesh
+y Morgan incluyen además correcciones anteriores que ya estaban en fuente; no descartarlas.
+Los recursos visuales de Core/U-Olga son idénticos al paquete anterior. Preservados imports/UIDs;
+se restauraron cinco imports de U-Olga que el exportador reescribió.
+
+Verificación: Core/U-Olga Release MAIN/BETA, cero errores/advertencias de C#; enlace de los 14
+assemblies MAIN→MAIN y MAIN→BETA aprobado. Prueba nativa de componentes: **59/59** en MAIN,
+MAIN→BETA, BETA→BETA y MAIN→BETA con BaseLib 3.4.7/RitsuLib 0.6.2 instalados. La misma prueba
+con DLL/tablas anteriores reproduce **30 fallos esperados, 29 aciertos y cero errores de fixture**.
+Comprueba visibilidad directa y snapshots retenidos, saldos 0/40/100/300 NP y 0/20/50/100★,
+recursos ajenos, dos dueños y resolución nativa del texto de invocación. Siembra estado controlado;
+no constituye una partida, prueba gráfica completa ni sesión de red.
+
+Auditor de contratos ampliado para nombres y alternativas derivadas del código: 29 fallos antes,
+**727 checks aprobados** después. Paridad 14 proyectos × 5 idiomas y SimpleLoc sin hallazgos;
+descripciones coherentes; ocho PCK aprobados, 240 JSON localizados idénticos a fuente.
+Evidencia: `/home/Fujimaru/Reports/sts2-ui-localization-2026-09-25/`.
+**Cierre posterior:** los ocho paquetes se publicaron con visibilidad pública en el bloque (2).
+Sigue pendiente confirmar la disposición visual en partida real.
+
+## 2026-09-14 — FGOCore v0.1.28 actualizado en Workshop público
+
+Pedido explícito del usuario: actualizar también FGOCore. Actualizado el ítem existente
+[`3747876334`](https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334), conservando
+`visibility = 0`. SteamCMD confirmó `Committing update...Success`, exit 0; nuevo manifest del
+depot: `9210373922883803187`. La API pública de Steam confirmó la visibilidad pública, el ítem
+sin bloqueo y la descripción v0.1.28 idéntica al texto enviado (2026-09-14 22:29:15 UTC).
+
+Subidos los tres archivos de `dist/FGOCore/` verificados en el bloque 09-13 (3), sin recompilar
+ni modificar el paquete: DLL de 229.376 bytes, JSON de 831 y PCK de 14.341.988 (294 entradas).
+Staging y dist coinciden por SHA-256 antes y después de la subida. Auditores PCK/descripciones
+aprobados. Incluye soporte compartido para U-Olga, Invencible/Bloqueo de Curación, bonos críticos,
+correcciones de Guts y cambios de forma/animación.
+
+Reverificada la compatibilidad binaria del Core enviado con los 13 personajes en MAIN 0.107.1
+y BETA 0.111.0: 14 assemblies, 2.072 tipos y 2.612 miembros resueltos en cada rama, BaseLib 3.4.5
+y RitsuLib 0.5.10. Consumidores: Morgan/Tiamat instalados desde Workshop, diez DLL conservadas
+del staging de publicación del 09-02 y U-Olga idéntica a la subida privada. Las diez copias
+retenidas no se descargaron nuevamente de Steam. Cambios aditivos con las firmas anteriores
+conservadas; las 28 reconstrucciones MAIN/BETA del roster constan en el bloque 09-11.
+Esta comprobación de enlace y publicación no sustituye una partida real.
+
+U-Olga conserva su ítem privado; su staging permanece idéntico y no se modificaron sus metadatos.
+La dependencia FGOCore v0.1.28 ya está publicada: resuelto ese pendiente del bloque siguiente.
+El chino de U-Olga se entregó al usuario para carga manual; no ejecutar el helper `--apply`
+sin comprobar primero el contenido remoto, porque podría sobrescribir una edición posterior.
+Siguen sin verificarse esa carga manual, sus tres enlaces de dependencias y el playtest.
+Evidencia: `/home/Fujimaru/Reports/sts2-fgocore-workshop-2026-09-14/`.
+
+## 2026-09-13 (5) — U-Olga subida a Workshop en privado; metadatos localizados pendientes
+
+Pedido explícito del usuario: subir U-Olga en modo privado. Creado el ítem
+[`3801388221`](https://steamcommunity.com/sharedfiles/filedetails/?id=3801388221), versión `v0.1.0`,
+con `visibility = 2`. SteamCMD confirmó `Committing update...Success` y terminó con exit 0.
+Subidos DLL, JSON y PCK del bloque (3), portada y descripción inglesa del bloque (4).
+El staging coincide con `dist` por SHA-256; PCK de 72.394.180 bytes y 2.563 entradas,
+manifiesto interno idéntico y cero DLL embebidas. El auditor de descripciones aprueba 15 textos.
+Manifest del depot: `3817914680870995470`.
+
+ID persistido en `tools/.workshop_id_UOlgaMarieBeast.txt` y añadido a la herramienta de dependencias.
+DECISIONS registra la excepción privada hasta nueva instrucción. No crear otro ítem ni cambiar
+su visibilidad al continuar. El paquete incluye las animaciones oficiales y los ajustes de cartas
+ya verificados; esta subida no prueba una partida.
+
+**Pendiente de reconexión de Steam:** descripción `schinese`, los tres enlaces de dependencias
+y lectura posterior de visibilidad/descripciones mediante Steamworks. SteamCMD reemplazó la
+sesión de escritorio; la API local inicializa con la cuenta correcta pero devuelve `LoggedOn=False`.
+Se pidió al usuario reconectar, sin solicitar contraseña ni códigos. Preparado un helper acotado
+en `/home/Fujimaru/Reports/sts2-uolga-workshop-private-2026-09-13/workshop_metadata.py`:
+por defecto consulta; `--apply` agrega los enlaces y el chino sólo a este ítem, mantiene privado
+y verifica ambos textos. No se ha ejecutado una mutación con ese helper. Para los metadatos no
+volver a iniciar sesión en SteamCMD, porque volvería a desconectar el cliente.
+
+En esta operación, U-Olga exigía FGOCore `v0.1.28` y la copia instalada desde Workshop era `v0.1.27`.
+FGOCore `v0.1.28` estaba preparado y pasó el auditor de paquetes; se publicó por pedido posterior
+el 09-14, como consta arriba. Antes de jugar, Steam debe descargar esa dependencia compatible.
+Evidencia: `/home/Fujimaru/Reports/sts2-uolga-workshop-private-2026-09-13/`.
+
+## 2026-09-13 (4) — Workshop de U-Olga: originales extensos en inglés y chino simplificado
+
+Rehechos desde cero por separado, sin texto base español ni traducción entre las dos versiones,
+y revisados con humanizer. El fragmento de Tiphera aportado por el usuario guía la presentación
+de estilos y combinaciones; las reglas y los nombres se contrastan con C# y cada localización.
+El inglés desarrolla unas 900 palabras y el chino unos 1.500 caracteres chinos. Ambos explican
+críticos e intercambio NP/Estrellas, Planet Olga Marie/Decretos, Expuesta, Protectora y progresión.
+Declaran 68 cartas de recompensa, 12 reliquias, dos formas animadas y cinco Habilidades Adicionales.
+Requisitos, idiomas del juego y playtest pendiente aparecen en cada texto.
+
+Default inglés: `tools/workshop_desc/UOlgaMarieBeast.txt`. Campo Simplified Chinese (`schinese`):
+`tools/workshop_desc/localized/schinese/UOlgaMarieBeast.txt`. Cada archivo ocupa menos de 6.000
+bytes UTF-8; no concatenarlos. La [guía editorial](WORKSHOP-DESCRIPTIONS.md) documenta la excepción
+de U-Olga al formato combinado EN/ES/ZHS de las otras fichas y el uso de cada campo. El uploader
+conserva su lectura del default; el chino se carga por editor web o API cuando se publique.
+
+Auditor actualizado y aprobado: 15 textos para 14 mods. Seis casos de rechazo comprobados en
+copias temporales, además de la copia válida: chino ausente, exceso de bytes, versión incorrecta,
+español faltante en una ficha combinada, varios idiomas en un campo independiente y archivo
+localizado inesperado. Verificados UTF-8, anidamiento BBCode, enlaces y ausencia de encabezados
+españoles en ambos originales. No se modifican gameplay, assets ni paquetes; sin publicación.
+Evidencia: `/home/Fujimaru/Reports/sts2-uolga-workshop-native-2026-09-13/`.
+
+## 2026-09-13 (3) — Ajustes de cartas de U-Olga implementados y empaquetados
+
+Aplicadas las siete recomendaciones aprobadas en [DESIGN-UOLGA](DESIGN-UOLGA.md): Mi Estrella
+da +20★ adicionales si estás Expuesta; Oficina retiene; Marine devuelve 30/40★ propias al criticar;
+Anexo conserva +10 al Decreto y su mejora agrega +10★; Grand Order da 20/40 NP, mejorada 30/50;
+Forcejeo cuesta 1. Tres, Dos, Uno paga al inicio del tercer/segundo turno siguiente, con relojes
+independientes por copia. Parte de Batalla conserva sus pagos y limita cada copia a una jugada
+por turno personal, incluida repetición/autoplay; el estado se guarda en la carta.
+
+Cálculo y Decreto muestran cifras con los modificadores y el contexto originales; Protectora
+desglosa el daño por enemigo. Tooltips de poderes muestran los pagos mejorados y el uso de Fuerza
+restante de Forcejeo. Paridad de cinco idiomas y SimpleLoc aprobados; `kor`/`rus` conservan su
+fallback inglés. Se mantienen los caps, las decisiones P1–P5 y los rediseños diferidos.
+
+FGOCore y U-Olga compilan Release MAIN 0.107.1/BETA 0.111.0 sin errores ni advertencias de C#.
+Sondas de enlace aprobadas en MAIN→MAIN, MAIN→BETA y BETA→BETA. Pruebas de componentes con DLLs
+reales: **165/165 en cada combinación**, mismo fixture; el checkpoint anterior de animación da
+73 aciertos, 53 fallos esperados y cero errores de fixture. Cubren límite por copia, serialización
+nativa, reentrada, relojes, mejoras y cálculos de elección; interceptan recursos/VFX y no son una
+partida ni una prueba de red. Auditor de contratos: 487 comprobaciones; contexto: cero hallazgos.
+Dos revisiones independientes del delta cerradas sin defectos accionables.
+
+Paquetes MAIN actualizados en `dist/FGOCore/` y `dist/UOlgaMarieBeast/`; DLLs idénticas a las
+probadas. U-Olga: **72.394.180 bytes, 2.563 entradas**, SHA256
+`9e5b6a1eb0c7fa7b1a2edbff3ea9152db226ac33a0fbedc7b6e1152cc9d710c4`.
+Los 35 JSON coinciden con fuente; los 1.226 recursos de textura compilada y todos los visuales
+son idénticos al paquete de animación del bloque anterior. FGOCore también tiene PCK fresco;
+ambos pasan el auditor de paquetes. El exportador mantiene advertencias de `.sln`/sockets:
+se verificó contenido y hashes; no se afirma una ejecución gráfica nueva. Preservados los
+1.274 imports/UIDs de U-Olga y el resto del WIP.
+
+Evidencia: `/home/Fujimaru/Reports/sts2-uolga-card-changes-2026-09-13/result.md`.
+**Pendiente:** playtest del ritmo NP/Estrellas, elección con varios enemigos/nombres largos y
+partida real solo/co-op con guardar/cargar. Sin instalación ni Workshop.
+
+## 2026-09-13 (2) — Modelos oficiales de U-Olga animados e integrados
+
+Bestia usa el rig oficial **4000100** y Protectora **4000120**. Corregida la confusión histórica
+con 4000110, la segunda apariencia: `spriteModel.ascension` indexa `limitCount` 0..4, distinto
+de CharaGraph 1..4. Los bundles, FBX y atlas originales se conservan con hashes en la caché Linux
+`~/.local/share/sts2-tools/fgo-models/`; reproducción documentada en TOOLCHAIN-LINUX.
+
+Render nativo MegaDot: **477 WebP de 2521×1500**, ninguno vacío ni cortado por el borde, con copias
+HD idénticas. Reposo completo 155 frames a 30 fps; ataque 34, habilidad 31/34, daño 17 por forma.
+Caída reutiliza siete frames de impacto y mantiene el último: los rigs no incluyen muerte.
+Se corrigió la interpolación cúbica de selectores binarios sólo en copias temporales de estos FBX;
+las fuentes permanecen intactas. El último frame del reposo elimina el salto introducido por
+truncar la duración flotante del clip. No se re-renderizaron otros personajes.
+
+Escenas calibradas por altura corporal de 362 px y aros completos; pivotes por forma, Bounds, intent
+y Hitbox ajustados. Combate, tienda y fogata arrancan con un fotograma ligero. `FormVisuals`
+acepta metadata inicial opcional sin cambiar su API pública, respeta el power guardado y carga
+la forma visible. `OlgaVisuals` resuelve la Protectora persistida por reliquia y por dueño; fuera
+de combate sólo solicita el reposo. Cargas compartidas en vuelo con cancelación por sala y
+drenaje hasta terminar. Corregido el signo de X fuera del combate tras revisar el motor/BaseLib;
+el callback GDScript vuelve a reposo aunque el suavizado esté desactivado.
+
+Verificación: 11 tests del CLI; FGOCore y U-Olga Release MAIN 0.107.1/BETA 0.111.0, cero errores
+y advertencias de compilación. Sondas del contrato asíncrono: MAIN 36/36, MAIN→BETA 31/31,
+BETA 31/31; la calibración posterior se probó con las texturas finales. Auditores de perfiles,
+presentación 13/13, HD 23 recursos/3.801 frames y PCK aprobados. Auditor de animaciones: cero errores,
+tres advertencias revisadas visualmente y explicadas por el aro flotante de Protectora.
+
+PCK nuevo: **72.379.268 bytes, 2.563 entradas**, SHA256
+`c1aeb7e08c2d361311427b0fc097453fda0095d110fd0c3929e5f28faa2c2528`.
+954 texturas compiladas y 35 JSON coinciden con fuente; 170 retratos de cartas idénticos al paquete
+anterior. El exportador advierte la ausencia de `.sln`; el paquete se acepta por contenido y
+prueba nativa: **341/341**, siete SpriteFrames, tres escenas, callbacks naturales, caída detenida,
+12 cambios interrumpidos y 12 casos de alineación Balanced/HD. Error de pies ≤0,543 px; ningún error
+de carga/script. Conservados los 272 imports anteriores y el WIP ajeno al alcance.
+
+Evidencia, visor y staging MAIN/BETA: `/home/Fujimaru/Reports/sts2-uolga-animation-2026-09-13/`.
+**Pendiente:** partida real en solitario/co-op, incluyendo transformación y persistencia entre
+salas; las sondas de componentes/escenas no prueban esa partida. Sin instalación ni Workshop.
+
+## 2026-09-13 — Procedencia completa y fuentes de pinturas recuperadas
+
+Completados los puntos 2 y 3 del cierre de arte: 330 filas añadidas y una fila retirada de Artoria
+eliminada del inventario, conservando sus imágenes. La procedencia cubre ahora 958/958 cartas de
+los 13 personajes. Se añadieron 688 referencias limpias después de contrastar los retratos con
+sus commits Git/LFS. Las 73 excepciones CharaGraph quedan explícitas por proyecto/carta/asset,
+mapping y commit. Corregido el campo CSV de `spear_wall`, cuyo nombre Commons contiene una coma.
+
+Recuperados los 17 originales que faltaban de Morgan: catálogo completo 23/23, 106.041.364 bytes.
+También recuperados los dos originales de Kagetora y tres CEs faltantes; otras 32 fuentes se
+copiaron del disco anterior con SHA256 idéntico. La revisión recuperó otras cuatro fuentes de
+Commands, completó 18 rutas de procedencia y corrigió tres etiquetas históricas de Mordred:
+sus cartas básicas usan las CEs 9301850, 9307770 y 9310900, conservando los retratos. Las
+25 pinturas coinciden con tamaño, SHA1 y dimensiones publicados por Commons y decodifican
+correctamente. No se usaron miniaturas.
+
+El auditor exige cobertura completa y clasificación coherente; protege referencias normal/grande
+también en Command Cards. Resultado Linux: 958 filas/localizaciones, cero errores de inventario,
+pares, dimensiones, fuentes, fallbacks, excepciones o referencias. Diez tests Python aprobados;
+las regresiones de cobertura fallaron previamente con el auditor anterior. El adaptador
+PowerShell también pasa en Linux; revisión independiente cerrada con dos hallazgos de procedencia
+corregidos y revalidados, ninguno pendiente. Las 958 filas tienen ruta de fuente registrada. Contrato:
+[ART-AUDIT](ART-AUDIT.md). Evidencia: `/home/Fujimaru/Reports/sts2-art-provenance-2026-09-11/`.
+
+Este bloque sólo cambia procedencia, referencias/cachés y auditoría/documentación. Conserva los
+retratos, gameplay, localización, imports y staging del checkpoint anterior. Siguen pendientes
+el playtest cooperativo real de U-Olga y la ejecución del tooling en Windows. Sin commit,
+instalación ni Workshop.
+
+## 2026-09-11 (3) — Inventario reconciliado y iconos de Morgan empaquetados
+
+Añadidos los dos iconos `woodwose_loyalty_power` desde el escudo oficial ya usado por Baluarte;
+receta Python por CSV y tabla histórica de Morgan actualizada. Imports nuevos normalizados sin
+reescribir los anteriores. Cobertura: 13 personajes, 958 cartas, 284 poderes y 137 reliquias, sin
+recursos faltantes ni dimensiones incorrectas.
+
+Recuperadas 401 fuentes originales del disco anterior (264.438.560 bytes, SHA256 idénticos),
+además del icono y el CharaGraph de Morgan. Las 50 discrepancias eran referencias obsoletas:
+los 25 pares de Morgan coinciden con los OID LFS de `c356fe5e`. Actualizados el inventario y las
+referencias limpias, conservando todos los retratos. El auditor admite sólo las 23 pinturas de su
+catálogo y el CharaGraph exacto de `fairy_queen_form`; mantiene el chequeo de ambos tamaños.
+Astolfo/Kagetora/Shuten usan Quick como fallback: corregidos los seis falsos positivos sin tocar
+imágenes. El wrapper PowerShell comparte el auditor Python; el generador legado rechaza Morgan
+antes de escribir para no perder los recortes curados. Contrato: [ART-AUDIT](ART-AUDIT.md).
+
+Cinco tests Python aprobados, con fallos observados previamente; dos casos de rechazo temprano
+del generador sin crear salidas. Revisión independiente de código, 25 filas y 50 hashes cerrada
+sin hallazgos. Publicado a staging el PCK Morgan: 182.998.872 bytes, 3.097 entradas, 35 JSON de
+localización idénticos; los dos iconos compilados coinciden con fuente y cargan en MegaDot.
+El publish registró advertencias por acceso a NuGet, sockets y solución C# del exportador; se
+acepta por el contenido verificado. DLL/json/pdb de los 14 mods: los 42 archivos son idénticos al
+lote MAIN anterior, por lo que conserva sus sondas MAIN/BETA. Auditor PCK aprobado para los tres
+paquetes preparados: FGOCore, U-Olga y Morgan. No se probó Windows ni una partida real.
+
+**Pendientes de este checkpoint, resueltos el 09-13:** seis originales de pinturas recuperados;
+faltaban 17. Commons respondió HTTP 429
+y la revisión automática de aprobación bloqueó el siguiente intento de descarga por límite de
+uso. El auditor conserva esos 17 errores de fuente; diferencias de referencias y fallbacks: cero.
+La procedencia sólo cubre 629 filas de nueve personajes: faltan 330 cartas actuales (Astolfo 80,
+Kagetora 82, Shuten 80, U-Olga 84 y Morgan 4), y hay una fila histórica de Artoria por revisar.
+También sigue pendiente el playtest cooperativo real de U-Olga indicado abajo.
+
+Evidencia y staging actual: `/home/Fujimaru/Reports/sts2-art-inventory-2026-09-11/`.
+Sin cambios de gameplay, commit, instalación ni Workshop.
+
+## 2026-09-11 (2) — Appends cooperativos implementados y verificados en transporte de prueba
+
+`OlgaAppendSync` transmite máscara y dos contadores de puntos del perfil dueño por el canal vanilla
+de elecciones; la starter los guarda como tres `[SavedProperty]`. Inicializa fuera de combate,
+después de `Launch`. El Informe de la Dirección usa esa foto para elegibilidad/opciones y sólo el
+dueño escribe el perfil; éxito y fallo se propagan a los peers. Orobas conserva los tres campos.
+Se cerró la restricción a solitario del WIP, preservando el diseño §6/§17 y el balance aprobado.
+
+No se espera red en `AfterObtained` (buffer de arranque) ni se inicia el perfil entrando directamente
+a combate (snapshot del replay ya tomado). Saves viejos/debug sin foto esperan la próxima sala no
+combativa; conservan cualquier máscara existente. Los replays no leen perfiles ni reservan elecciones.
+Excepciones o un perfil con `Levels:null` producen un resultado de fallo sincronizado.
+
+U-Olga recompilada MAIN/BETA; sondas con los 14 artefactos MAIN→MAIN, MAIN→BETA y BETA→BETA aprobadas.
+24 comprobaciones nuevas pasan en cada combinación con dos sincronizadores vanilla y serialización
+real de paquetes sobre transporte en memoria. Cubren perfiles distintos, llegada anticipada, errores,
+hook de sala, persistencia de la foto y guard de replay. Las 36 regresiones anteriores también pasan
+en cada combinación. Auditor de contexto: cero hallazgos. Revisión independiente cerrada tras corregir
+la excepción que podía dejar esperando al receptor. Esto no prueba una partida co-op real.
+
+PCK actual de U-Olga: 20.820.560 bytes, 642 entradas; sus 35 JSON de localización y la nueva fuente
+de sincronización coinciden con el árbol. FGOCore conserva el PCK verificado del checkpoint anterior.
+Auditor PCK aprobado para ambos; cinco imports del exportador restaurados a sus bytes previos.
+
+Evidencia y staging actual: `/home/Fujimaru/Reports/sts2-uolga-coop-2026-09-11/`. Falta playtest de
+dos clientes (host no-Olga, dos Olgas, evento, guardar/cargar y reemplazo Orobas), además del cierre
+de inventario de arte registrado el 09-09. Sin commit ni Workshop.
+
+## 2026-09-11 — Tres correcciones de U-Olga verificadas; checkpoint anterior a co-op
+
+Decreto conserva un reloj propio copiado de su ventana: vence en mano/mazo/descarte aunque la
+última carga quite Autoridad, sin afectar al Decreto de emergencia ni renovar tokens al reconvertir.
+FGOCore compone el crítico con `ICriticalDamageBonus` antes de multiplicar el daño; U-Olga aporta
+0,1/0,2 y obtiene ×1,6/×1,7 exactos, también en preview. El resolver conserva el factor por CardPlay.
+`AfterObtained` en solitario ya no depende de `LocalContext`, que se inicializa después de las starters.
+
+Nueva API aditiva: reconstruidos FGOCore y los 13 personajes contra MAIN y BETA (28 builds sin
+errores/advertencias). Sondas MAIN→MAIN, MAIN→BETA y BETA→BETA aprobadas. Prueba con DLLs reales
+en MegaDot y estado controlado: 36 comprobaciones pasan en cada combinación; las DLL previas fallan
+en diez casos de la misma prueba. Se interceptan gasto de estrellas y agotamiento para observar las
+solicitudes sin animaciones: prueba de componentes, no playtest de combate ni de red. Revisión
+independiente de los seis diffs concluida sin defectos nuevos confirmados.
+
+Completadas las diez claves del pool U-Olga en Colorful Philosophers. Auditor vanilla: 485 checks,
+13 personajes, dos runtimes. Paridad y SimpleLoc de FGOCore/U-Olga: cinco idiomas, cero ambigüedades.
+Dos PCK nuevos en staging aislado: FGOCore 14.341.700 bytes y U-Olga 20.815.548 bytes; manifiestos
+idénticos, cero DLL embebidas, 25/35 JSON de localización idénticos a fuente. El export conserva las
+advertencias conocidas de solución C# ausente y sockets del sandbox; se verificó el contenido real.
+Cinco imports reescritos por el exportador se respaldaron y restauraron a sus bytes previos.
+El auditor PCK admite `-Mods`/`-StagingPath` y compara las claves del evento con fuente, sin fijar 24.
+
+Evidencia, backups, reproducción y paquetes: `/home/Fujimaru/Reports/sts2-uolga-closing-2026-09-10/`.
+Sin commit ni Workshop. **Pendiente en este checkpoint, resuelto en código arriba:** sincronizar appends y puntos del perfil en co-op;
+el gate solitario del WIP contradice §17 y no es una decisión de balance aprobada. Se investiga el
+canal vanilla `PlayerChoiceSynchronizer` antes de combate. Siguen pendientes playtest y los problemas
+de inventario de arte registrados el 09-09.
+
+## 2026-09-10 — Render nativo y corrección de identidad de la muestra
+
+Los ocho `render_all*.ps1` y `probe_animation_clips.ps1` ahora delegan en `tools/render_fgo.py`:
+MegaDot detectado por plataforma, entradas explícitas, proyectos aislados y salidas en staging.
+Conservan los presets y el renderer existente; ya no modifican `const PASS` ni reemplazan frames
+del mod. Detectan errores del motor, secuencias incompletas y timeouts. Guía: [TOOLCHAIN-LINUX](TOOLCHAIN-LINUX.md).
+
+Diez tests de orquestación aprobados; propagación de errores comprobada en los nueve adaptadores.
+La revisión independiente encontró seis problemas, corregidos y re-revisados sin hallazgos abiertos.
+Prueba real con PowerShell/MegaDot Linux: Mash 800100, 19 clips y 152 WebP visibles de 1110×1709.
+Xvfb local y acceso gráfico aprobado; backend OpenGL/NVIDIA. No se ejecutó Windows ni todo el roster.
+
+**Errata:** el bundle 9937130 probado el 09-09 es Lahmu, no U-Olga. La inspección visual detectó
+el error y los metadatos de Atlas lo confirmaron. U-Olga es 4000100; el bundle de prueba 4000110
+se descargó, exportó e importó con 22 clips y seis snapshots de `wait`/`damage_01`. **Corrección
+del 09-13:** corresponde a la segunda apariencia, no a la primera; el par aprobado usa 4000100
+y 4000120 (ver `TOOLCHAIN-LINUX.md`).
+Los informes históricos conservan sus rutas originales con una errata; no se instaló ningún modelo
+de prueba en los mods. Evidencia: `/home/Fujimaru/Reports/sts2-render-port-2026-09-10/`.
+
+Este checkpoint conserva el WIP de gameplay/localización previo. Continúan los pendientes de
+U-Olga e inventario enumerados abajo; el siguiente paso es corregir Decreto y appends contra los
+contratos MAIN/BETA y verificar el comportamiento afectado.
+
+## 2026-09-09 (2) — Herramientas Linux verificadas y referencias locales
+
+**Arte.** Los cinco productores Python/Pillow se ejecutaron en salidas aisladas: ocho invocaciones,
+272 PNGs y 722 comprobaciones aprobadas. Corregido `make_icons.py`: el CDN de `Shieldergold.png`
+entrega WebP; ahora se convierte a PNG conservando píxeles y alfa. Los PNG verdaderos se conservan
+byte a byte. Regresión observada fallando con el código anterior y pasando con el corregido.
+MegaDot 4.5.1-m.13 importó, normalizó, empaquetó y cargó las 272 texturas desde un PCK nuevo.
+Fue necesario regenerar sólo los dos imports inválidos del intento anterior. No se reemplazó arte
+de los mods ni se tocaron sus imports durante estas pruebas.
+
+**Animaciones.** `tools/export_fgo_animator.py` compila y ejecuta el helper con AssetStudioMod
+0.19.0 portable y librerías Linux. Usa libxml2.so.2 local sin modificar bibliotecas del sistema.
+Extraídos Mash 800100 (19 clips) y Lahmu 9937130 (9; identidad corregida el 09-10); ambos FBX importados en MegaDot con cambios
+de huesos comprobados en 24 muestras de idle/ataque/spell/daño. La GUI de Windows deja de ser un
+requisito para extraerlos. Guía reproducible: [TOOLCHAIN-LINUX.md](TOOLCHAIN-LINUX.md).
+
+**Referencias.** Copiados y contrastados por SHA256 los assemblies MAIN 0.107.1 (`59260271`) y los
+fixtures/decompilados históricos que dependían de `/mnt/Programs`. BETA 0.111.0 (`41cef1ea`) ya era
+local. `ilspycmd` 10.1.1.8388 disponible en PATH; nuevos decompilados de MAIN, BETA y BaseLib 3.4.5
+con manifiestos de procedencia. `decompiled/` ahora corresponde a MAIN; BETA vive en
+`.compat/decompiled-beta-0.111.0/`. DecompilerServer MCP sigue sin estar expuesto; funciona la CLI.
+Los caches históricos de bundles/extracciones de arte aún pueden requerir el disco externo o una
+descarga/copia local de la entrada. Las referencias de compilación ya no dependen de ese disco.
+
+**Compilación y límites.** FGOCore y U-Olga compilaron Release contra MAIN y BETA: cuatro builds,
+cero errores y cero advertencias, staging aislado. Confirmado estáticamente `BeforeHandDraw(Player,
+PlayerChoiceContext, ICombatState)` en las dos ramas y su llamada antes de `BeforeHandDrawLate`.
+Esto cierra la duda de existencia/firma en MAIN; no demuestra el orden de efectos de Olga en combate.
+El primer restore necesitó NuGet para el analizador faltante. No se ejecutó publish de mods ni Workshop.
+
+**Pendientes del producto.** Siguen abiertos el vencimiento propio del Decreto, el redondeo del
+append de crítico, el gate de solitario en `AfterObtained` y la discrepancia de appends co-op con §17
+del diseño. Después hacen falta validación de runtime, paquete y playtest. Además, los auditores
+operativos detectan diez claves de `COLORFUL_PHILOSOPHERS` ausentes en FGOCore (título/descripción
+del pool U-Olga × cinco idiomas), dos iconos `woodwose_loyalty_power` faltantes en Morgan y
+problemas del inventario de arte: 610 fuentes sin caché, seis fallbacks y 50 diferencias respecto
+de referencias limpias. Los 93 grupos duplicados entre personajes son informativos. No se
+alteraron traducciones ni referencias para ocultar estos resultados.
+
+Evidencia, comandos, hashes, backups y pruebas aisladas:
+`/home/Fujimaru/Reports/sts2-linux-toolchain-2026-09-09/`. Workflow y referencias de la skill FGO
+actualizados al procedimiento probado. El WIP de gameplay/localización de Claude permanece intacto.
+
+## 2026-09-09 — Flujo actualizado para Codex y punto de reanudación de U-Olga
+
+**Workflow y skills.** Actualizadas las dos skills FGO canónicas y sus referencias de diseño,
+revisión, diagnóstico, arte y coordinación. `WORKFLOW-FGO`, `CODEX-REVIEW`, `AGENTS` y `CLAUDE`
+remiten al flujo vigente; los JS de Claude y el baseline de diseño 0.103 quedan como antecedentes.
+`tools/sync_fgo_skills.py` comprueba/sincroniza las copias locales de Codex y Claude: 10 archivos
+fuente × 2 destinos, sin diferencias al cierre. Ajustadas también seis skills personales de review,
+diagnóstico, TDD, verificación e entrevista, conservando políticas de invocación y configuración de modelos.
+
+**Verificación del cambio de flujo.** 41 skills locales válidas; cinco pruebas aisladas del
+sincronizador aprobadas; una pasada independiente de tres casos (review de un archivo untracked,
+errata española y excepción de appends) completada. No es un benchmark entre modelos ni evidencia
+de mejora cuantificada. Respaldos e informes de esta migración se guardaron fuera del repo.
+Este trabajo no modifica C#, localización ni arte del WIP de Claude; no requirió build/publish del mod.
+
+**Referencias disponibles ahora.** MAIN vuelve a ser legible: fixture 0.107.1, commit `59260271`,
+aún enlazado a `/mnt/Programs`. MSBuild de U-Olga resuelve ese fixture y staging `dist/`, con
+`DeployToGame=false`. BETA local declara 0.111.0 (`41cef1ea`); `decompiled/` sigue apuntando a su
+decompilado. Esto corrige la disponibilidad registrada el 09-05, no valida los binarios de staging.
+
+**Siguiente trabajo de U-Olga.** Cerrar los cuatro hallazgos abiertos: vencimiento propio del token
+Decreto, redondeo del append de crítico, gate de solitario en `AfterObtained` y contrato de
+`BeforeHandDraw` en MAIN. Contrastar además §17 del diseño (appends en co-op) con el WIP actual
+(activación desde perfil sólo en solitario); conservar las decisiones P1–P5 y la excepción de balance
+de appends. Después verificar MAIN/BETA, regenerar el PCK afectado y hacer playtest. Conviene copiar
+las referencias MAIN al disco local antes de depender de ellas. Workshop queda sujeto a pedido explícito.
+
+## 2026-09-05 (2) — U-Olga: pool completo con arte, veredicto de diversión (P1-P5 aplicados), revisión de cierre y caída del 990 PRO
+
+**Pool y arte.** Las 68 cartas, 15 powers y 6 reliquias del pool se escribieron con 4 agentes en
+paralelo + integrador (Opus); 80 retratos por matching de CEs contra el catálogo con deduplicación
+contra las 386 CEs ya usadas por los otros mods (`assets/reference/ce/mapping_uolga_pool.csv`,
+`icons_uolga*.csv`); cobertura de assets e identidad de arte en 0 para U-Olga; poses estáticas con
+pivotes recalculados para el límite de import 1024 (escala 0,753 / 0,835, Y −181); `.pck` de 19,7 MB con
+imports normalizados y manifiesto interno verificado (lector propio: `audit_pck_packages.ps1` se frena en
+Mash por el desfase pck/json del lote del 09-02, preexistente). FGOCore re-exportado con manifiesto v0.1.28
+(77 imports trackeados que el parcheador reescribió fueron restaurados: DECISIONS). Sonda OK con 14 artefactos.
+
+**Veredicto de diversión (lente 4, Fable):** [`PANEL-UOLGA-VEREDICTO-DIVERSION.md`](PANEL-UOLGA-VEREDICTO-DIVERSION.md).
+Divertida en el hilo del presupuesto, floja en la exposición (Reactor = 18 % del NP en Acto 1, Desdén sin
+disparar) y en el Alzarse (1 de Vida = «ataúd»). Decisiones del usuario: **P1** Decreto dual daño/Bloqueo
+(Garantía → +10★/carga), **P2** piso 10 al levantarse + Decreto de emergencia en área, **P3** Desdén Absoluto
+(y Redistribución/Parte de Batalla) por CONTADOR de Expuesta (reemplaza A42), P4 UI del presupuesto
+(conversión imprime cargas y magnitud vivas, Decreto imprime el total, Autoridad imprime reloj y magnitud
+vía `IAddDumbVariablesToPowerDescription`), P5 Cálculo Correcto con elección (5 Bloqueo, o 2 y +20 NP);
+**P7 rechazado** (crítico como el roster), P12 no aplicado. Commit 9afe6813; DESIGN-UOLGA §9/§11-§16 al día.
+
+**Revisión de cierre (Fable ×3 → Opus → Fable): 35 hallazgos.** Dos bloqueantes reales: (1) la ventana de
+Autoridad cerraba en el MISMO hook que entregaba el último Decreto y lo agotaba antes de poder jugarlo →
+la entrega se mudó a `BeforeHandDraw` *(a confirmar en MAIN)* y el cierre corre solo el reloj; (2) el piso
+10 hacía inmortal a Olga entre 1 y 10 de Vida contra Amenazas: `GutsPower.AfterDamageReceived` (FGOCore)
+sólo resetea `_triggered` si la Vida está por encima del piso — fix general, aditivo. Importantes: re-convertir
+ya no agota el Decreto en mano; el append anti-Amenaza y `Unpowered` se computan adentro del Decreto y de
+Veda de Regeneración; fallbacks MAIN para `Criticals.IsCritical` sin `cardPlay`; ×1,6/×1,7 total del
+append de crítico; Forcejeo Inútil con bit de combate en vez de campo privado; `DirectorateReport` y
+`AppendMask` sólo en solitario (co-op determinista: `Unset` en todos los peers); acreditación por `NetId`
+local; limpieza de Estrellas al terminar la run; re-marcado de Amenazas al empezar cada turno (adds);
+`guardian_frames.tres` en `ExtraAssetPaths`; 5 keywords con tooltip (`OlgaKeywords` + `card_keywords.json`,
+patrón Mash); textos de Desdén/Amenaza/Protectora/Contraluz/NP/Expuesta realineados al código.
+
+**⚠️ Toolchain: el 990 PRO (`/mnt/Programs`) se cayó del bus otra vez (~14:30).** `decompiled/` y
+`.compat/sts2-main-0.107.1` / `sts2-beta-0.110.1` ilegibles. Mitigación local: `.compat/sts2-beta-0.111.0` →
+`~/.local/share/sts2-compat/sts2-beta-0.111.0` (copia del juego instalado) y `decompiled` → decompilado
+ilspy de 0.111.0 (TEMPORAL). Consecuencias: **el build «main» resuelve contra el 0.111.0 instalado**
+(U-Olga compila; **FGOCore NO compila en modo main** — los overloads sin `CardPlay` no existen en BETA —
+y quedó en `dist/` compilado con `-p:Sts2TargetBranch=beta`). Sirve para playtest local en BETA 0.111.0;
+**NO es el artefacto universal**: antes de publicar hay que recompilar FGOCore y U-Olga contra MAIN 0.107.1 y
+correr la sonda MAIN/0.110.1 (pendiente hasta que vuelva el disco; luego mover TODAS las referencias a local).
+
+**Pendiente:** cerrar los 4 hallazgos abiertos de la re-verificación (vencimiento horneado en el token,
+redondeo del append de crítico, gate por solitario en `AfterObtained`, `BeforeHandDraw` en MAIN); publish
+local del `.pck` de U-Olga; playtest del usuario (watch-list §19 + verificar en runtime `MeterPreviewVar`,
+`skipVisuals: false`, la pareja, el Decreto de emergencia, appends); publish a pedido.
 
 ## 2026-09-04/05 — U-Olga Marie: panel cerrado, FGOCore v0.1.28 e implementación completa del mod (sin arte de pool ni publish)
 

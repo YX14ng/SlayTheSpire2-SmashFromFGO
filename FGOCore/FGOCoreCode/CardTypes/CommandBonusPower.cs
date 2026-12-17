@@ -1,4 +1,6 @@
+using System.Runtime.CompilerServices;
 using FGOCore.FGOCoreCode.Np;
+using FGOCore.FGOCoreCode.Cleanse;
 using FGOCore.FGOCoreCode.Stars;
 using FGOCore.FGOCoreCode.Ritsu;
 using MegaCrit.Sts2.Core.Commands;
@@ -30,8 +32,28 @@ namespace FGOCore.FGOCoreCode.CardTypes;
 /// así que el bonus se suma encima del efecto propio de la carta. Para Buster, la Fuerza llega después del
 /// golpe de ESA carta (afecta los Ataques SIGUIENTES del turno), que es el comportamiento FGO esperado.
 /// </summary>
-public sealed class CommandBonusPower : FGOCorePower
+public sealed class CommandBonusPower : FGOCorePower, IResourcePower
 {
+    private sealed class Cancellation
+    {
+        public bool NpUnpaid { get; set; }
+    }
+
+    private static readonly ConditionalWeakTable<CardPlay, Cancellation> CancelledPlays = new();
+
+    // A replay has its own CardPlay. Keying the cancellation to it also covers nested plays
+    // and lets the entry expire if combat ends before AfterCardPlayed.
+    public static void CancelBonusForPlay(CardPlay play) => CancelledPlays.GetOrCreateValue(play);
+
+    internal static void CancelNpForPlay(CardPlay play) => CancelledPlays.GetOrCreateValue(play).NpUnpaid = true;
+
+    internal static bool WasNpCancelled(CardPlay play) =>
+        CancelledPlays.TryGetValue(play, out var result) && result.NpUnpaid;
+
+    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
+        autoPlayType == AutoPlayType.None || card is not INpChargeCard cost || card.Owner.Creature != Owner ||
+        NpCharge.CanPay(Owner, cost.MinimumCharge, card);
+
     // --- Montos por defecto (tuneables) ---
     public const int BusterStrengthTemp = 1;  // Buster normal → +1 Fuerza temporal (este turno)
     public const int BusterStrengthUlt = 2;   // Buster ulti   → +2 Fuerza permanente
@@ -53,7 +75,7 @@ public sealed class CommandBonusPower : FGOCorePower
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         if (cardPlay.Card.Owner?.Creature != Owner) return;
-        if (cardPlay.Card is not ICommandTyped typed) return;
+        if (cardPlay.Card is not ICommandTyped typed || CancelledPlays.TryGetValue(cardPlay, out _)) return;
 
         await ApplyBonus(context, Owner, typed, cardPlay.Card);
     }

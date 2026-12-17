@@ -14,7 +14,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Basic;
 /// medidor; aquí es el feeder de NP del deck base. Basic (deck-only, no drafteable). Patrón
 /// BalmungSwing/InsolentGuard (daño + NpCharge.Gain), con el NP de peso.
 /// </summary>
-public sealed class ArtsCommand() : MordredCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped
+public sealed class ArtsCommand() : MordredCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;

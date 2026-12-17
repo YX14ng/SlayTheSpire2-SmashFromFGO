@@ -66,14 +66,9 @@ public class MorganBerserker : PlaceholderCharacterModel
             ? null
             : NodeFactory<NCreatureVisuals>.CreateFromScene(CustomVisualPath);
 
-    // Multiplayer/perf: precargar los frames pesados en el set residente de la run; si no, Godot
-    // los carga sincrónicamente al entrar a combate (freeze -> timeout/desconexión en MP).
+    // FormVisuals carga las transformaciones al activarlas. La forma inicial se precarga con la partida.
     protected override IEnumerable<string> ExtraAssetPaths =>
-    [
-        $"{MainFile.ResPath}/character/morgan_frames_queen.tres",
-        $"{MainFile.ResPath}/character/morgan_frames_aesc.tres",
-        $"{MainFile.ResPath}/character/morgan_frames_winter.tres",
-    ];
+        [$"{MainFile.ResPath}/character/morgan_frames_queen.tres"];
 
     public override string CustomCharacterSelectBg => $"{MainFile.ResPath}/character/morgan_select_bg.tscn";
 

@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Basic;
 /// táctico que carga. Te ponés el yelmo (entrás en Enmascarado), 4 de Bloqueo y +5 NP. El bloqueo
 /// se da YA enmascarada, así lo conserva el Baluarte de la forma (hasta 10). Up: 7 Bloqueo / +10 NP.
 /// </summary>
-public sealed class LowerTheVisor() : MordredCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public sealed class LowerTheVisor() : MordredCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

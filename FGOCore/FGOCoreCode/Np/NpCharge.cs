@@ -1,10 +1,10 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using FGOCore.FGOCoreCode.Ritsu;
+using FGOCore.FGOCoreCode.CardTypes;
 
 namespace FGOCore.FGOCoreCode.Np;
 
@@ -116,12 +116,11 @@ public static class NpCharge
     // auto-manifestadas (CardRarity.Event) — solo las cartas NP manuales del pool.
     private static INpCostWaiver? GetWaiver(Creature creature, CardModel? source)
     {
-        if (source != null && source.Rarity == MegaCrit.Sts2.Core.Entities.Cards.CardRarity.Event) return null;
-        // foreach manual (no LINQ): CanPay se re-evalúa constantemente desde IsPlayable/glow de la UI
-        // mientras el medidor está bajo el costo — OfType+FirstOrDefault alocaba en cada evaluación.
-        foreach (var p in creature.GetPowerInstances<PowerModel>())
+        if (source?.Rarity == CardRarity.Event) return null;
+        var powers = creature.Powers;
+        for (var i = 0; i < powers.Count; i++)
         {
-            if (p is INpCostWaiver { Used: false } w) return w;
+            if (powers[i] is INpCostWaiver { Used: false } waiver) return waiver;
         }
         return null;
     }
@@ -132,6 +131,13 @@ public static class NpCharge
     /// GetWaiver solo ve la rareza si le pasás la carta). Las cartas pasan <c>this</c>.</summary>
     public static bool CanPay(Creature creature, int amount, CardModel? source) =>
         amount >= 0 && (Current(creature) >= amount || GetWaiver(creature, source) != null);
+
+    /// <summary>Checks the minimum NP charge of this card before its play hooks spend resources.</summary>
+    public static bool CanFundPlay(Creature owner, CardModel card) =>
+        card is not INpChargeCard cost || CanPay(owner, cost.MinimumCharge, card);
+
+    /// <summary>Whether this particular play failed its NP payment. Each replay pays independently.</summary>
+    public static bool WasPlayCancelled(CardPlay play) => CommandBonusPower.WasNpCancelled(play);
 
     /// <summary>
     /// True when the gauge reached the 100 threshold — NP cards played now trigger their
@@ -158,7 +164,7 @@ public static class NpCharge
     /// <summary>
     /// FGO-style Overcharge: an NP card consumes ALL the gauge (at least its minimum cost)
     /// and its power scales with what was consumed. Returns the effective charge tier
-    /// (>= minCost). Parche P3: con waiver el NP sale gratis pero resuelve a tier
+    /// (>= minCost), or zero when unpaid. Parche P3: con waiver el NP sale gratis pero resuelve a tier
     /// MÍNIMO (sin doble-dip de banco lleno + medidor intacto).
     /// </summary>
     public static Task<int> ConsumeAllForNpCard(Creature creature, int minCost, CardModel source) =>
@@ -166,10 +172,24 @@ public static class NpCharge
 
     public static async Task<int> ConsumeAllForNpCard(
         PlayerChoiceContext choiceContext, Creature creature, int minCost, CardModel source)
+        => await ConsumeAll(choiceContext, creature, minCost, source) ?? 0;
+
+    /// <summary>Returns the paid tier, or null if this play cannot spend its minimum or use a waiver.</summary>
+    public static async Task<int?> TryConsumeForPlay(PlayerChoiceContext context, CardPlay play, INpChargeCard cost)
+    {
+        var card = play.Card;
+        var tier = await ConsumeAll(context, card.Owner.Creature, cost.MinimumCharge, card);
+        if (!tier.HasValue) CommandBonusPower.CancelNpForPlay(play);
+        return tier;
+    }
+
+    private static async Task<int?> ConsumeAll(
+        PlayerChoiceContext choiceContext, Creature creature, int minCost, CardModel source)
     {
         var current = Current(creature);
         var waiver = GetWaiver(creature, source);
-        var tier = waiver != null ? minCost : Math.Max(current, minCost);
+        if (minCost < 0 || (waiver == null && current < minCost)) return null;
+        var tier = waiver != null ? minCost : current;
 
         // Bendición de Rhongomyniad: +10 al tier de Sobrecarga por carga, se consume.
         var blessing = creature.GetPower<OverchargeBlessingPower>();

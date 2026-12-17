@@ -16,7 +16,7 @@ namespace TiamatBeast.TiamatCode.Cards.Uncommon;
 /// </summary>
 // Carta de PODER (2026-07-01): concede powers persistentes (Núcleo + Artefacto) → es un Poder, no una
 // Habilidad. También le da a Tiamat cartas tipo Poder, que le faltaban (sin ellas la tienda crasheaba).
-public sealed class CoreOfTheGoddess() : TiamatCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class CoreOfTheGoddess() : TiamatCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

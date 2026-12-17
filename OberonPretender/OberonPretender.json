@@ -3,21 +3,21 @@
     "name":  "Oberon - King of Avalon le Fae",
     "author":  "Chaldea",
     "description":  "Adds Oberon (Pretender) from Fate/Grand Order: the traitor fairy whose every blessing comes due as debt with interest - the loan collected when you wake.",
-    "version":  "v0.1.19",
+    "version":  "v0.1.30",
     "has_pck":  true,
     "has_dll":  true,
     "dependencies":  [
                          {
                              "id":  "BaseLib",
-                             "min_version":  "v3.4.5"
+                             "min_version":  "v3.4.10"
                          },
                          {
                              "id":  "STS2-RitsuLib",
-                             "min_version":  "v0.5.10"
+                             "min_version":  "v0.6.23"
                          },
                          {
                              "id":  "FGOCore",
-                             "min_version":  "v0.1.23"
+                             "min_version":  "v0.1.41"
                          }
                      ],
     "affects_gameplay":  true

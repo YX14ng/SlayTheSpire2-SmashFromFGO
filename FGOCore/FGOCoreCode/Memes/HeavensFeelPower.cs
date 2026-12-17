@@ -29,7 +29,7 @@ public sealed class HeavensFeelPower : FGOCorePower
 
     public override decimal ModifyDamageMultiplicativeFgo(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (Owner != dealer || !props.IsPoweredAttack()) return 1m;
+        if (Owner != dealer || cardSource?.Type != CardType.Attack || !props.IsPoweredAttack()) return 1m;
         return DamageMultiplier;
     }
 

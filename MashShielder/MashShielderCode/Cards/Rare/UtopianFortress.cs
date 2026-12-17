@@ -11,10 +11,10 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// <summary>
 /// Fortaleza Utópica — Block equal to part of your NP Charge, without spending it. Exhaust.
 /// Parche P4 del rediseño v2: con el banco de 300 el 50%/75% sin tope era ×5-7.5
-/// Impervious, así que el Bloqueo queda capado a 60 (up 90) — lee el banco sin
+/// Impervious, así que el Bloqueo queda capado a 40 (up 60) — lee el banco sin
 /// convertirlo en un combate-resuelto de una carta.
 /// </summary>
-public sealed class UtopianFortress() : MashShielderCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class UtopianFortress() : MashShielderCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

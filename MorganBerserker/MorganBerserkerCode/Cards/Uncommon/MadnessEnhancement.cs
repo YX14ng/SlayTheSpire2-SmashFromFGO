@@ -8,11 +8,9 @@ using MorganBerserker.MorganBerserkerCode.Powers;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 
 /// <summary>
-/// Refuerzo de Locura (狂化) — cada vez que pierdas HP durante tu turno: Carga NP +10
-/// (denominación), máx. 2 activaciones/turno. Rediseño v2 (lección 焰刑地狱): monto
-/// 6→10 fijo; la mejora sube el tope 2→3 activaciones/turno en vez del monto.
+/// Grants NP for the first three HP losses on the owner's turn. Upgrading adds one trigger.
 /// </summary>
-public sealed class MadnessEnhancement() : MorganCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class MadnessEnhancement() : MorganCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

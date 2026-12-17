@@ -7,8 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 
 /// <summary>
-/// Carga Temeraria (鲁莽冲锋) — DESIGN-MORDRED §5.2. 3⚡ At: 26 de daño (up +7). Pan-y-manteca grande,
-/// slot Bludgeon: single-hit puro sin riders (gran blanco del ×2). Patrón Reckless Charge / Bludgeon.
+/// Carga Temeraria: 3E, 26 de daño. La mejora reduce el coste a 2E para dejar sitio a la preparación crítica.
 /// </summary>
 public sealed class RecklessCharge() : MordredCard(3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
@@ -22,5 +21,5 @@ public sealed class RecklessCharge() : MordredCard(3, CardType.Attack, CardRarit
             .Execute(choiceContext);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(7m);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

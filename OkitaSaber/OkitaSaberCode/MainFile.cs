@@ -2,7 +2,6 @@ using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using FGOCore.FGOCoreCode.Combat;
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,8 +28,6 @@ public partial class MainFile : Node
             Relics.FlowerOfImperialCapital,
             Cards.Basic.Shukuchi,
             Cards.Rare.InfiniteInstant>(ModId, "haori_asagi");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
         // La forma final conserva el set animado oficial de Okita; su identidad mecanica se
         // representa con el poder permanente y su icono, sin duplicar los frames de combate.

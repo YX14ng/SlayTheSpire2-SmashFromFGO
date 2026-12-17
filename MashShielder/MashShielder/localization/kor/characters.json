@@ -12,5 +12,6 @@
   "MASHSHIELDER-MASH_SHIELDER.cardsModifierTitle": "실더의 무기고",
   "MASHSHIELDER-MASH_SHIELDER.cardsModifierDescription": "마슈 키리에라이트의 카드 풀로 플레이합니다.",
   "MASHSHIELDER-MASH_SHIELDER.banter.alive.endTurnPing": "선배, 여기는 맡겨 주세요. 방패는 아직 흔들리지 않았으니 두려워하지 말고 나아가세요.",
-  "MASHSHIELDER-MASH_SHIELDER.banter.dead.endTurnPing": "숨이... 이어지지 않아요... 죄송합니다, 선배. 그래도... 적어도 이 방패만은 내리지 않겠습니다."
+  "MASHSHIELDER-MASH_SHIELDER.banter.dead.endTurnPing": "숨이... 이어지지 않아요... 죄송합니다, 선배. 그래도... 적어도 이 방패만은 내리지 않겠습니다.",
+  "MASHSHIELDER-MASH_SHIELDER.shortTitle": "마슈 키리에라이트"
 }

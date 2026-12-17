@@ -11,7 +11,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Uncommon;
 /// Poder: aplica <see cref="ThroneOfTheOnlookerPower"/>. Al final de tu turno, si NO jugaste ninguna
 /// carta de Bloqueo (Owner.Block==0): +10 Estrellas y +10 Carga NP (up 15 / 15). Fija los campos
 /// Stars/Np del power desde los DynamicVars al aplicar (patrón WeightOfExpectations).</summary>
-public sealed class ThroneOfTheOnlooker() : GilgameshCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class ThroneOfTheOnlooker() : GilgameshCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Stars", 10), new DynamicVar("Np", 10)];

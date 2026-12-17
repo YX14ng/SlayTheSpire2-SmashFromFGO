@@ -12,7 +12,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// CRÍTICOS hacen +6 (<see cref="GloryEdgePower"/>) (up: +40 / +40 / +8). El turno de gloria
 /// embotellado (star gather + crit dmg +50% + NP 30%).
 /// </summary>
-public sealed class ZettouA() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ZettouA() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

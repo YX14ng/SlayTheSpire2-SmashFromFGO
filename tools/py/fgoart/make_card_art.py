@@ -3,6 +3,9 @@
 Descarga arte de Craft Essences / CharaGraphs (Atlas Academy) y lo recorta a los formatos de
 carta de StS2. Entrada: CSV con columnas ``file,assetId`` y opcionales ``cropX,cropY``
 (``assetId`` = id interno del CE, ej. 9400970, o ``CHARA:504500a@1`` para un charagraph).
+Escenas ``SCENE:`` y capturas ``CAPTURE:`` requieren el catálogo de procedencia
+``assets/reference/card_scene_sources.json``. ``cropRect`` fija el recorte en píxeles
+``x y width height``; ``backgroundAssetId`` permite un fondo oficial para inserts con alfa.
 Salida: ``<out-dir>/<file>.png`` (500x380) y ``<out-dir>/big/<file>.png`` (1000x760).
 """
 
@@ -16,6 +19,7 @@ from pathlib import Path
 
 from . import common
 from .common import ATLAS, log
+from . import scene_sources
 
 CARD = (500, 380)
 CARD_BIG = (1000, 760)
@@ -51,19 +55,35 @@ def parse_focus(value: str | None, default: float) -> float:
     return float(value.strip())
 
 
-def render_row(row: dict[str, str], out_dir: Path, cache: Path) -> None:
+def render_row(row: dict[str, str], out_dir: Path, cache: Path,
+               root: Path, sources: dict[str, dict]) -> None:
     if not (row.get("file") or "").strip():
         # el .ps1 escribiría "<out>\.png"; acá es un fallo contado en "de N"
         raise ValueError("fila sin 'file'")
-    url, cached = source_for(row["assetId"], cache)
-    common.cached_download(url, cached)
+    asset_id = row["assetId"]
+    if asset_id.startswith(scene_sources.PREFIXES):
+        cached = scene_sources.source_path(asset_id, root, sources)
+    else:
+        url, cached = source_for(asset_id, cache)
+        common.cached_download(url, cached)
     focus_x = parse_focus(row.get("cropX"), DEFAULT_FOCUS_X)
     focus_y = parse_focus(row.get("cropY"), DEFAULT_FOCUS_Y)
     src = common.open_rgba(cached)
     name = row["file"]
-    # el .ps1 no toca PixelOffsetMode → corrimiento de GdiPlus (ver common.resample_region)
-    common.save_png(common.crop_card(src, *CARD, focus_x, focus_y, gdi_offset=True), out_dir / f"{name}.png")
-    common.save_png(common.crop_card(src, *CARD_BIG, focus_x, focus_y, gdi_offset=True), out_dir / "big" / f"{name}.png")
+    rect = scene_sources.crop_rect(row["cropRect"], src.size) if row.get("cropRect") else None
+    background = None
+    if row.get("backgroundAssetId"):
+        background = common.open_rgba(scene_sources.source_path(row["backgroundAssetId"], root, sources))
+    for folder, size in ((out_dir, CARD), (out_dir / "big", CARD_BIG)):
+        # Legacy CE crops preserve the established GDI offset. Explicit scene crops
+        # use integer source pixels and render both sizes directly from that source.
+        rendered = (common.resample_region(src, rect, *size, gdi_offset=False) if rect else
+                    common.crop_card(src, *size, focus_x, focus_y, gdi_offset=True))
+        if background is not None:
+            layer = common.crop_card(background, *size, 0.5, 0.5, gdi_offset=False)
+            layer.alpha_composite(rendered)
+            rendered = layer
+        common.save_png(rendered, folder / f"{name}.png")
 
 
 def read_mapping(path: Path) -> list[dict[str, str]]:
@@ -82,11 +102,12 @@ def main(argv: list[str] | None = None) -> int:
     cache.mkdir(parents=True, exist_ok=True)
 
     rows = read_mapping(Path(args.mapping_csv))
+    sources = scene_sources.load_sources(root)
     ok = 0
     failures: list[str] = []
     for row in rows:
         try:
-            render_row(row, out_dir, cache)
+            render_row(row, out_dir, cache, root, sources)
             ok += 1
         except Exception as exc:  # noqa: BLE001 - el .ps1 acumula cualquier error por fila
             failures.append(f"{row.get('file')} ({row.get('assetId')}): {exc}")

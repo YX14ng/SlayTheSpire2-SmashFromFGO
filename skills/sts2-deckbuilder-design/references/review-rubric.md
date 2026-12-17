@@ -1,7 +1,8 @@
 # Rubrica de revision de personaje
 
 Puntuar cada dimension de 0 a 3. Un personaje no esta listo para implementacion si alguna dimension
-critica queda en 0 o si aparece una bandera roja sin mitigacion.
+crítica queda en 0 o si aparece una bandera roja sin mitigación. Las notas son juicio argumentado,
+no resultados empíricos. Respetar excepciones y alcance aprobados en `DECISIONS` y el diseño vigente.
 
 ## Dimensiones
 
@@ -15,7 +16,7 @@ critica queda en 0 o si aparece una bandera roja sin mitigacion.
 | Jefes | Colapsa ante limpieza/fases | Una sola respuesta | Respuestas distribuidas | Adaptable sin carta universal |
 | Cooperativo | Desync o escalado roto | No considerado | Determinista | Rol util y escalado defensivo correcto |
 | Claridad | Texto/estado opaco | Requiere memorizar | Keywords y contadores claros | Estado, glows y upgrades autoexplicativos |
-| Produccion | Assets/loc ausentes | Placeholders ambiguos | Trilingue y recortes viables | Arte oficial trazable y UI verificada |
+| Produccion | Assets/loc ausentes | Placeholders ambiguos | Cinco idiomas/fallbacks declarados y recortes viables | Arte oficial trazable y UI verificada |
 
 ## Banderas rojas
 
@@ -28,7 +29,8 @@ critica queda en 0 o si aparece una bandera roja sin mitigacion.
 - Una comun que siempre supera alternativas de rareza mayor.
 - Una rara que simultaneamente da frontload, defensa, energia, robo y escalado.
 - Pool que depende de debuffs frente a jefes que los limpian.
-- Cambio de forma estrictamente mejor y sin coste de salida.
+- Forma estrictamente mejor accesible sin coste, preparación ni renuncia. Una transformación
+  irreversible aprobada se evalúa con sus costes de entrada y consecuencias de run.
 - Carta o seleccion que puede esperar una entrada imposible y bloquear el combate.
 - RNG local consumiendo el stream compartido, o viceversa.
 
@@ -53,4 +55,5 @@ Entregar:
 - Tabla por carta: rareza, coste, base, mejora, conexion, analogo y riesgo.
 - Matriz de cobertura: ataque, defensa, consistencia, energia, escalado, AOE y jefes.
 - Banderas rojas encontradas y mitigacion.
-- Numeros que requieren playtest, separados de errores logicos verificables.
+- Números que requieren playtest, separados de errores lógicos verificables.
+- Escenarios usados, fuentes/versión y límites: simulación en papel, prueba automática o juego real.

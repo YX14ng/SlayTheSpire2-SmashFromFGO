@@ -15,7 +15,7 @@ public sealed class ClearTheStorm() : ArtoriaCard(1, CardType.Skill, CardRarity.
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await RemoveOwnDebuffs();
+        await RemoveOwnDebuffs(choiceContext);
         await CreatureCmd.GainBlock(Owner.Creature, (BlockVar)DynamicVars.Block, cardPlay);
     }
 

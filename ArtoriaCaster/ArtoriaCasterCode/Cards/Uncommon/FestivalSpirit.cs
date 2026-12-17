@@ -25,7 +25,7 @@ public sealed class FestivalSpirit() : ArtoriaCard(1, CardType.Power, CardRarity
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<FestivalSpiritPower>(choiceContext, Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, this);
-        var power = Owner.Creature.GetPowerInstances<FestivalSpiritPower>().FirstOrDefault();
+        var power = Owner.Creature.GetPower<FestivalSpiritPower>();
         if (power != null)
         {
             // Math.Max (audit 2026-07-04): una copia base tras la mejorada degradaba la propiedad.

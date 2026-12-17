@@ -1,97 +1,67 @@
 ---
 name: sts2-fgo-mod-development
-description: Desarrollar, depurar, revisar y empaquetar los mods C# de Fate/Grand Order para Slay the Spire 2 de este monorepo. Usar al cambiar cartas, poderes, reliquias, personajes, formas, animaciones, assets, localizacion, manifiestos, FGOCore, compatibilidad MAIN/BETA, rendimiento, logs o staging. No usar como guia generica de Godot fuera de este repositorio.
+description: Implementar, depurar, revisar y empaquetar los mods FGO de este monorepo de Slay the Spire 2. Usar para C#, FGOCore, assets, escenas, localización y compatibilidad MAIN/BETA. Para cambiar la identidad o el balance del personaje, usar sts2-deckbuilder-design.
 ---
 
 # Desarrollo de mods StS2 FGO
 
-## Objetivo
+Implementar el comportamiento pedido contra el contrato real del juego, preservando IDs, saves,
+determinismo cooperativo y compatibilidad de los artefactos afectados.
 
-Trabajar sobre el contrato real de MegaDot, BaseLib y el juego decompilado, preservando saves,
-determinismo cooperativo y compatibilidad entre los diez artefactos. Combinar este flujo con
-`systematic-debugging` para investigar fallos y con `verification-before-completion` antes de
-declarar un resultado terminado.
+## Retomar y delimitar
 
-## Preparacion obligatoria
+1. Leer `AGENTS.md`, la entrada reciente de `docs/STATUS.md`, las decisiones aplicables de
+   `docs/DECISIONS.md` y los hallazgos relevantes de `docs/FINDINGS.md`. Ampliar la lectura cuando
+   el cambio lo requiera; un registro histórico no demuestra el estado del árbol actual.
+2. Identificar el mod, los archivos y el comportamiento esperado en `docs/DESIGN-<PERSONAJE>.md`.
+   Revisar `git status --short`, cambios staged/unstaged y archivos nuevos antes de escribir.
+3. Las instrucciones del usuario y las decisiones aprobadas delimitan el trabajo. El diseño
+   vigente define el comportamiento esperado; el código y los assemblies identificados prueban
+   hechos técnicos. Señalar contradicciones; un informe de revisión no revoca una decisión.
+4. Resolver elecciones rutinarias dentro del alcance autorizado. Preguntar sólo por información
+   o decisiones que cambien el resultado y no puedan deducirse. No volver a pedir autorización
+   por una acción ya autorizada ni reabrir un diseño cerrado para corregir un bug.
 
-1. Leer `AGENTS.md` y luego `docs/STATUS.md`, `docs/DECISIONS.md` y `docs/FINDINGS.md`.
-2. Para bugs o revisiones, leer `docs/CODEX-REVIEW.md`. Para assets o un personaje nuevo, leer
-   `docs/WORKFLOW-FGO.md` y el `docs/DESIGN-<PERSONAJE>.md` correspondiente.
-3. Revisar `git status --short`. Preservar todos los cambios existentes y limitar el diff al pedido.
-4. Usar `decompiled/` y `decompiled/_baselib_full/` como fuente de verdad para hooks, enums, VFX,
-   escenas y semantica del runtime. No implementar desde memoria si el contrato se puede verificar.
-5. Resolver contradicciones documentales a favor de `docs/DECISIONS.md`, luego `docs/STATUS.md`.
+## Elegir el procedimiento
 
-## Delimitar el cambio
+| Trabajo | Referencia que leer |
+|---|---|
+| Compilar, empaquetar o verificar compatibilidad | [Entorno y validación](references/project-guardrails.md) |
+| Bug, review o corrección de hallazgos | [Review y diagnóstico](references/review-and-debugging.md) y `docs/CODEX-REVIEW.md` |
+| Arte, escenas o animaciones | [Arte y producción](references/art-workflow.md) y las secciones pertinentes de `docs/WORKFLOW-FGO.md` |
+| Trabajo grande, colaboración o sesión interrumpida | [Coordinación y recuperación](references/collaboration.md) |
+| Cambio de reglas, pool o balance | Skill `sts2-deckbuilder-design`; conservar decisiones ya aceptadas |
 
-- Identificar mod, proyecto, recursos y localizaciones afectados.
-- Determinar si cambia la superficie publica de `FGOCore`. Si cambia, el alcance de compilacion son
-  FGOCore y los nueve personajes; preferir una correccion compatible cuando sea razonable.
-- No renombrar IDs de mod, modelos, cartas, poderes o reliquias con saves activos.
-- No mover mecanicas entre mods sin una migracion deliberada.
-- No duplicar codigo compartido que pertenece a FGOCore, pero tampoco ampliar su API por comodidad.
+Las rutas `docs/` y `tools/` se resuelven desde la raíz del monorepo. Estas skills se mantienen en
+`skills/` del repo; las instalaciones son copias completas, no fuentes independientes. Tras editarlas,
+comprobar/sincronizar con `python tools/sync_fgo_skills.py` (por defecto sólo comprueba; `--apply` copia).
 
-## Implementacion
+## Contratos que preservar
 
-- Seguir precedentes existentes del mismo tipo de carta, power, reliquia o forma.
-- Mantener puros los hooks de preview como `ModifyDamage*`; comprobar en el decompilado si cada hook
-  devuelve un delta o un valor absoluto.
-- En simulacion sincronizada usar el RNG lockstep correspondiente. Para decisiones locales de un
-  jugador usar `player.PlayerRng.Rewards`; no mezclar ambos flujos.
-- No cargar `.tres` pesados sincronicamente durante combate. Usar carga threaded y aplicacion
-  diferida siguiendo `FGOCore/FGOCoreCode/Forms/FormVisuals.cs`.
-- Acotar caches estaticos por personaje y liberar o invalidar entradas fallidas. Nunca precargar
-  formas de todos los mods.
-- Validar cada ruta VFX contra `decompiled/`; una ruta inexistente puede dejar una carta sin resolver.
-- Escribir `.tscn` y `.tres` en UTF-8 sin BOM. En scripts PowerShell con CJK, respetar la excepcion
-  documentada para Windows PowerShell 5.1.
+- No renombrar IDs persistentes de mods, cartas, poderes o reliquias con saves activos.
+- Comprobar si cada hook devuelve un delta o un valor absoluto. Los hooks de preview `Modify*`
+  calculan sin consumir recursos ni mutar estado; confirmar consumo en el hook de resolución.
+- Usar el RNG sincronizado para simulación compartida; `PlayerRng.Rewards` sólo en decisiones
+  locales donde el contrato lo admita. Propagar el `PlayerChoiceContext` disponible.
+- Usar `FgoCombatState`, powers apropiados o `[SavedProperty]` según el ciclo de vida del dato.
+  Verificar cuándo se escribe, lee y limpia; no aplicar un reset genérico a todos los contadores.
+- Cargar recursos pesados mediante `FormVisuals`: forma visible por personaje, alternativas bajo
+  demanda, caches acotadas y limpieza al salir del combate.
+- `PowerVar<T>` lleva nombre explícito; cartas manifestadas/no drafteables usan `CardRarity.Event`.
+  Verificar rutas VFX y escribir `.tscn`/`.tres` en UTF-8 sin BOM.
+- Una modificación de API pública de FGOCore exige preparar FGOCore y todos sus consumidores
+  en el mismo lote. Descubrirlos en los proyectos/manifiestos actuales, sin cantidades fijas.
 
-## Assets y presentacion
+## Localización y cierre
 
-- Para personajes y animaciones, comprobar cabeza, pies, centro alfa, pivote, `flip_h`, bounds e
-  intent markers con las formulas y gotchas de `docs/WORKFLOW-FGO.md`.
-- Evitar cargas eager y texturas sin limite efectivo. Medir dimensiones importadas y memoria, no
-  inferirlas por el peso comprimido del archivo.
-- Para mods publicos, usar assets oficiales obtenidos de fuentes registradas por el proyecto o
-  material con permiso/licencia clara. No incorporar fanart de Pixiv sin autorizacion verificable.
-- Registrar procedencia y foco de recorte en los CSV de `assets/reference/` cuando corresponda.
-- Comprobar que los fondos muestran cara y silueta legibles en el viewport real; no aprobarlos solo
-  por inspeccion del archivo fuente.
+Mantener archivos, claves y variables en `eng`, `esp`, `zhs`, `kor` y `rus`. `esp` es español
+latino. Preservar traducciones existentes; usar fallback inglés sólo donde esté documentado para
+ese mod, indicando qué queda sin traducir. Los powers requieren `description` y `smartDescription`.
+Usar los auditores reales de SimpleLoc y paridad del repo.
 
-## Localizacion
+Verificar según el cambio y declarar exactamente qué demuestra cada resultado. Un build no
+confirma combate, cooperativo ni apariencia. Reutilizar evidencia del mismo estado; repetir checks
+cuando nuevos cambios, fallos o dudas la invaliden. Actualizar el estado con pendientes concretos.
 
-- Mantener paridad entre `eng`, `esp` y `zhs`; `esp` es espanol latino y `zhs` chino simplificado.
-- El codigo y sus variables dinamicas mandan. Los powers necesitan `description` y
-  `smartDescription`.
-- Usar `tools/audit_simpleloc.ps1`, no el checker web generico de `i18n-localization`.
-- Verificar escapes de SimpleLoc, nombres de variables y texto mejorado. Inspeccionar tambien que el
-  texto quepa en cartas, reliquias y pantallas de seleccion.
-
-## Diagnostico
-
-1. Leer primero `%APPDATA%/SlayTheSpire2/logs/godot.log` y conservar la excepcion completa.
-2. Establecer una reproduccion y separar carga del mod, registro, combate, UI, assets y red.
-3. Comparar con un ejemplo funcional del repositorio y con el juego decompilado.
-4. Formular una sola hipotesis verificable y hacer el cambio minimo que ataque la causa raiz.
-5. Si tres correcciones no resuelven el mismo sintoma, detener parches incrementales y revisar el
-   supuesto arquitectonico.
-
-## Verificacion proporcional
-
-- Cambio solo de codigo: compilar FGOCore primero si se usa su DLL y despues cada proyecto afectado.
-- Cambio de asset, escena o localizacion: ejecutar `dotnet publish -c Release` hacia `dist/<Id>/` y
-  verificar que el PCK contiene el recurso; no confiar solo en el exit code de MegaDot.
-- Cambio transversal o de compatibilidad: ejecutar `tools/build_compat_matrix.ps1` para MAIN/BETA.
-- Localizacion: ejecutar `tools/audit_simpleloc.ps1` y revisar paridad de claves.
-- Runtime: cuando sea posible, probar el flujo y volver a leer `godot.log`. Si el usuario difiere el
-  playtest, informar claramente que esa validacion queda pendiente.
-- No ejecutar Steam, SteamCMD ni subir al Workshop salvo pedido explicito del usuario. Que el destino
-  sea publico no autoriza una publicacion automatica.
-
-## Cierre
-
-Informar archivos cambiados, evidencia de compilacion/publicacion local, validaciones omitidas y
-riesgo residual. No afirmar que un bug visual o de runtime esta resuelto solo porque compila.
-
-La lista compacta de invariantes y comandos esta en
-[`references/project-guardrails.md`](references/project-guardrails.md).
+Build/publish local van a staging. Steam, SteamCMD y Workshop requieren pedido explícito del
+usuario; visibilidad pública no autoriza un upload. Ver [entorno y validación](references/project-guardrails.md).

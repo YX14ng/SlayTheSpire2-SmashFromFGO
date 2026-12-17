@@ -13,7 +13,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// FGO Overcharge: +damage per 10 extra charge; at a full 100 it strips ALL the target's buffs.
 /// Rediseño v2 (AUDITORÍA, economía rápida): PerTen 4 → 3 (up +1 = 4); 35 daño (up +10).
 /// </summary>
-public sealed class BlackBarrelFullBurst() : MashShielderCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IMashNpCard, ICommandTyped
+public sealed class BlackBarrelFullBurst() : MashShielderCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IMashNpCard, ICommandTyped, INpChargeCard
 {
     // Tipo de comando FGO de la ulti (audit 2026-07-05): el bono reforzado de CommandBonusPower
     // solo existia en LordCamelotUnleashed; el resto de las 7 cartas NP no lo recibia.
@@ -31,6 +31,7 @@ public sealed class BlackBarrelFullBurst() : MashShielderCard(2, CardType.Attack
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -39,14 +40,14 @@ public sealed class BlackBarrelFullBurst() : MashShielderCard(2, CardType.Attack
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + bonus);
 
         await BlackBarrel.Hit(choiceContext, cardPlay, cardPlay.Target, damage, Owner.Creature, this);
         if (tier >= NpChargePower.ManifestThreshold && !cardPlay.Target.IsDead)
         {
-            await BlackBarrel.RemoveAllBuffs(cardPlay.Target, Owner.Creature, this);
+            await BlackBarrel.RemoveBuffs(choiceContext, cardPlay.Target, int.MaxValue, Owner.Creature, this);
         }
     }
 

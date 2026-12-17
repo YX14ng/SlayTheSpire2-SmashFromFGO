@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// La Tormenta Tragada (吞下的风暴 / The Swallowed Storm) — DESIGN-OBERON §6.3. 2⚡ Habilidad · Exhaust:
 /// 20 de Bloqueo; +10 Carga NP (up 26 / +20 NP). Se traga la Tormenta entera: el muro de un solo uso.
 /// </summary>
-public sealed class TheSwallowedStorm() : OberonCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class TheSwallowedStorm() : OberonCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

@@ -11,7 +11,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Rare;
 /// <see cref="BakumatsuSpiritPower"/> con Amount 1 (al inicio de cada turno: +1 *Aliento, +10★ y
 /// +10 Carga NP) (up: coste 2⚡). Engorda los TRES hilos (patrón 龙之魔女).
 /// </summary>
-public sealed class BakumatsuSpirit() : OkitaCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class BakumatsuSpirit() : OkitaCard(3, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

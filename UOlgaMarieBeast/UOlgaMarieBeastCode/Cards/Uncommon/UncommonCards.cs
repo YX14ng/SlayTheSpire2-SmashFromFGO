@@ -3,7 +3,9 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
+using UOlgaMarieBeast.UOlgaMarieBeastCode.Meta;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Powers;
 using HealBlockApi = FGOCore.FGOCoreCode.HealBlock.HealBlock;
 using HealBlockPower = FGOCore.FGOCoreCode.HealBlock.HealBlockPower;
@@ -22,7 +24,7 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards.Uncommon;
 /// punto del contador de *Expuesta, con tope !NpCharge! (P3: lectura por contador, no por presencia).
 /// El tope va como <c>Amount</c> del Poder (parche 35) y el por-proc se hornea después de aplicarlo.
 /// </summary>
-public sealed class UtterDisdain() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class UtterDisdain() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -30,7 +32,10 @@ public sealed class UtterDisdain() : OlgaCard(1, CardType.Power, CardRarity.Unco
         new DynamicVar("PerExposure", UtterDisdainPower.NpPerExposure)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>()];
+    [
+        NpHoverTip, HoverTipFactory.FromPower<ExposedPower>(),
+        HoverTipFactory.FromKeyword(OlgaKeywords.Mal), HoverTipFactory.FromKeyword(OlgaKeywords.Protectora)
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -48,7 +53,7 @@ public sealed class UtterDisdain() : OlgaCard(1, CardType.Power, CardRarity.Unco
 }
 
 /// <summary>¡Nuevo Récord! (#2) — Poder *Mal: al inicio de tu turno, con 50+ estrellas en el banco, +NP.</summary>
-public sealed class NewRecord() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class NewRecord() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -56,7 +61,10 @@ public sealed class NewRecord() : OlgaCard(1, CardType.Power, CardRarity.Uncommo
         new DynamicVar("Threshold", NewRecordPower.StarThreshold)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>()];
+    [
+        NpHoverTip, StarsHoverTip,
+        HoverTipFactory.FromKeyword(OlgaKeywords.Mal), HoverTipFactory.FromKeyword(OlgaKeywords.Protectora)
+    ];
 
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
         PowerCmd.Apply<NewRecordPower>(
@@ -66,7 +74,7 @@ public sealed class NewRecord() : OlgaCard(1, CardType.Power, CardRarity.Uncommo
 }
 
 /// <summary>Manipulación Estelar (#3) — Poder: +10 NP por turno; mejorada, además +10★.</summary>
-public sealed class StellarManipulation() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class StellarManipulation() : OlgaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     private const int UpgradeStars = 10;
 
@@ -76,7 +84,7 @@ public sealed class StellarManipulation() : OlgaCard(1, CardType.Power, CardRari
         new DynamicVar("Stars", UpgradeStars)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>()];
+        [NpHoverTip, StarsHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -112,7 +120,7 @@ public sealed class ExclusionZone() : OlgaCard(1, CardType.Power, CardRarity.Unc
         new PowerVar<ExclusionZonePower>("Stars", 10m),
         new DynamicVar("Max", ExclusionZonePower.MaxProcsPerTurn)
     ];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [StarsHoverTip];
 
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
         PowerCmd.Apply<ExclusionZonePower>(
@@ -121,13 +129,22 @@ public sealed class ExclusionZone() : OlgaCard(1, CardType.Power, CardRarity.Unc
     protected override void OnUpgrade() => DynamicVars["Stars"].UpgradeValueBy(10m);
 }
 
-/// <summary>Cañón Presidencial (#6) — Buster de área: daño a todos y Carga NP.</summary>
+/// <summary>Cañón Presidencial (#6) — Buster de área que se conserva para la siguiente oleada.</summary>
 public sealed class PresidentCannon() : OlgaCommandCard(
     2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies, CommandType.Buster)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(9m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+        [new DamageVar(12m, ValueProp.Move), new DynamicVar("NpCharge", 0)];
+
+    // Base cero: sólo conserva apuestas de NP de Card Upgrader en partidas previas.
+    protected override void AddExtraArgsToDescription(MegaCrit.Sts2.Core.Localization.LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+        var legacy = new MegaCrit.Sts2.Core.Localization.LocString("cards", Id.Entry + ".legacyNp");
+        legacy.Add("Np", DynamicVars["NpCharge"].IntValue);
+        description.Add("LegacyNp", DynamicVars["NpCharge"].IntValue > 0 ? legacy.GetFormattedText() : "");
+    }
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -136,19 +153,16 @@ public sealed class PresidentCannon() : OlgaCommandCard(
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCardFgoCompatibility(this, cardPlay).TargetingAllOpponents(state)
             .WithHitFx("vfx/vfx_attack_blunt").SpawningHitVfxOnEachCreature().Execute(context);
-        await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+        if (DynamicVars["NpCharge"].IntValue > 0)
+            await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
     }
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars.Damage.UpgradeValueBy(3m);
-        DynamicVars["NpCharge"].UpgradeValueBy(10m);
-    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4m);
 }
 
 /// <summary>Doble Sanción (#7) — Arts de dos impactos (anti-Buffer) con Carga NP.</summary>
 public sealed class DoubleSanction() : OlgaCommandCard(
-    1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Arts)
+    1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Arts), INpDependentCard
 {
     private const int HitCount = 2;
 
@@ -159,7 +173,7 @@ public sealed class DoubleSanction() : OlgaCommandCard(
         new DynamicVar("Hits", HitCount),
         new DynamicVar("NpCharge", 20)
     ];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -205,7 +219,7 @@ public sealed class FlareBurst() : OlgaCommandCard(
 
 /// <summary>Marine Judgment (#9) — Arts que premia BANCAR el medidor: con 100+ de Carga, estrellas (no la gasta).</summary>
 public sealed class MarineJudgment() : OlgaCommandCard(
-    1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Arts)
+    1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Arts), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -214,7 +228,7 @@ public sealed class MarineJudgment() : OlgaCommandCard(
         new DynamicVar("Threshold", NpChargePower.ManifestThreshold)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>()];
+        [NpHoverTip, StarsHoverTip];
     protected override bool ShouldGlowGoldInternal =>
         IsMutable && Owner?.Creature != null &&
         NpCharge.Current(Owner.Creature) >= NpChargePower.ManifestThreshold;
@@ -239,7 +253,7 @@ public sealed class MarineJudgment() : OlgaCommandCard(
 
 /// <summary>Nacionalización (#10) — Buster barato: contra *Amenaza cobra Carga NP y estrellas.</summary>
 public sealed class Nationalization() : OlgaCommandCard(
-    1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Buster)
+    1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Buster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -250,7 +264,7 @@ public sealed class Nationalization() : OlgaCommandCard(
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<ThreatToHumanityPower>(),
-        HoverTipFactory.FromPower<NpChargePower>()
+        NpHoverTip
     ];
     protected override bool ShouldGlowGoldInternal => ThreatPresent;
 
@@ -270,7 +284,7 @@ public sealed class Nationalization() : OlgaCommandCard(
 }
 
 /// <summary>Redistribución Total (#11) — Carga NP a secas; si estás *Expuesta, mucha más.</summary>
-public sealed class TotalRedistribution() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class TotalRedistribution() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     // P3: el bono ya no es un salto binario («Expuesta → 50 en su lugar») sino +10 por cada punto
     // del contador. A 3 golpes rinde 60 (antes 50) y a 1 golpe 40; el gradiente premia dejar pasar
@@ -278,7 +292,7 @@ public sealed class TotalRedistribution() : OlgaCard(1, CardType.Skill, CardRari
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 30), new DynamicVar("PerExposure", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ExposedPower>()];
+        [NpHoverTip, HoverTipFactory.FromPower<ExposedPower>()];
     protected override bool ShouldGlowGoldInternal => Exposed;
 
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
@@ -288,30 +302,32 @@ public sealed class TotalRedistribution() : OlgaCard(1, CardType.Skill, CardRari
     protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(20m);
 }
 
-/// <summary>Segunda Línea (#12) — Bloqueo con rider de Forma 3.</summary>
+/// <summary>Segunda Línea (#12) — bloqueo ahora y al próximo turno, como Dodge and Roll.</summary>
 public sealed class SecondLine() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(8m, ValueProp.Move), new DynamicVar("GuardianBlock", 12)];
+        // Nombre persistente de la apuesta anterior; ahora es el bloqueo del próximo turno.
+        [new BlockVar(5m, ValueProp.Move), new BlockVar("GuardianBlock", 5m, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<GuardianFormPower>()];
-    protected override bool ShouldGlowGoldInternal => IsGuardian;
+        [HoverTipFactory.FromPower<BlockNextTurnPower>()];
 
-    protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
-        IsGuardian
-            ? CreatureCmd.GainBlock(
-                Owner.Creature, DynamicVars["GuardianBlock"].BaseValue, DynamicVars.Block.Props, cardPlay)
-            : CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        var block = Cards.Special.OlgaChoicePreview.Block(this, cardPlay, DynamicVars["GuardianBlock"].BaseValue);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        // El power nativo entrega tras limpiar Bloqueo y no vuelve a aplicar Destreza/Frágil.
+        await PowerCmd.Apply<BlockNextTurnPower>(context, Owner.Creature, block, Owner.Creature, this);
+    }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3m);
-        DynamicVars["GuardianBlock"].UpgradeValueBy(4m);
+        DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars["GuardianBlock"].UpgradeValueBy(2m);
     }
 }
 
-/// <summary>Evacuación de Personal (#13) — defensa pura.</summary>
+/// <summary>Evacuación de Personal (#13) — defensa pura; la mejora libera su coste de Energía.</summary>
 public sealed class PersonnelEvacuation() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
@@ -320,14 +336,14 @@ public sealed class PersonnelEvacuation() : OlgaCard(1, CardType.Skill, CardRari
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
         CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4m);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
 /// <summary>Directiva a Chaldea (#14) — co-op: un jugador roba, la Directora cobra su Carga NP.</summary>
-public sealed class ChaldeaDirective() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer)
+public sealed class ChaldeaDirective() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new DynamicVar("NpCharge", 10)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -340,13 +356,13 @@ public sealed class ChaldeaDirective() : OlgaCard(1, CardType.Skill, CardRarity.
 }
 
 /// <summary>Orden de Confiscación (#15) — 0⚡: el medidor se gasta como consistencia.</summary>
-public sealed class ConfiscationOrder() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ConfiscationOrder() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public const int ChargeCost = 30;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardsVar(2), new DynamicVar("ChargeCost", ChargeCost)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsMutable && IsPlayable;
 
@@ -360,18 +376,35 @@ public sealed class ConfiscationOrder() : OlgaCard(0, CardType.Skill, CardRarity
 }
 
 /// <summary>Parte de Batalla (#16) — 0⚡, payoff puro de *Expuesta.</summary>
-public sealed class BattleReport() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class BattleReport() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
+    // Por copia y turno del dueño: reciclar la carta no renueva el cobro. SavedProperty incluye
+    // el límite en la serialización de la carta y en el checksum de combate cooperativo.
+    [SavedProperty]
+    public int LastPlayedTurn { get; set; } = -1;
+
     // P3: la Carga se lee por contador (+10 por punto de Expuesta); las estrellas siguen siendo un
     // fijo condicionado a estar Expuesta. A 3 golpes son 30 NP + 10★ por 0⚡ (antes 20 + 10).
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("PerExposure", 10), new DynamicVar("Stars", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<ExposedPower>(), HoverTipFactory.FromPower<NpChargePower>()];
-    protected override bool ShouldGlowGoldInternal => Exposed;
+        [HoverTipFactory.FromPower<ExposedPower>(), NpHoverTip];
+    protected override bool IsPlayable =>
+        !IsMutable || Owner.PlayerCombatState is not { } state || LastPlayedTurn != state.TurnNumber;
+    protected override bool ShouldGlowGoldInternal => Exposed && IsPlayable;
+
+    protected override void AfterCloned()
+    {
+        base.AfterCloned();
+        // Una copia nueva tiene su propio uso. FromSerializable restaura las propiedades después.
+        LastPlayedTurn = -1;
+    }
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
+        if (Owner.PlayerCombatState is not { } state || LastPlayedTurn == state.TurnNumber) return;
+        // Antes de cualquier await: también limita repeticiones/autoplay que omitan IsPlayable.
+        LastPlayedTurn = state.TurnNumber;
         var exposures = Exposures;
         if (exposures <= 0) return;
         await NpCharge.Gain(context, Owner.Creature, DynamicVars["PerExposure"].IntValue * exposures, this);
@@ -389,16 +422,25 @@ public sealed class BattleReport() : OlgaCard(0, CardType.Skill, CardRarity.Unco
 public sealed class RegenerationBan() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(6m, ValueProp.Move), new PowerVar<HealBlockPower>("Turns", 2m)];
+        [new DamageVar(6m, ValueProp.Unpowered | ValueProp.Move),
+            new PowerVar<HealBlockPower>("Turns", 2m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<HealBlockPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         var target = cardPlay.Target;
-        VfxCmd.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
+        VfxCmdCompatibility.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
+        // Habilidad plana como el Decreto (§20.3 / §14.4 candado 4): `Unpowered` apaga Fuerza,
+        // Vulnerable y todo multiplicador del motor gateado por IsPoweredAttack(); el append
+        // 対Pretender適性 se computa ADENTRO (§17).
+        var antiThreat = target.HasPower<ThreatToHumanityPower>()
+            ? OlgaAppends.AntiThreatMultiplier(
+                OlgaAppends.Level(AppendPower.MaskOf(Owner.Creature), AppendKind.AntiThreat))
+            : 1m;
         await CreatureCmdCompatibility.Damage(
-            context, target, DynamicVars.Damage.BaseValue, ValueProp.Move, Owner.Creature, this, cardPlay);
+            context, target, Math.Floor(DynamicVars.Damage.BaseValue * antiThreat),
+            ValueProp.Unpowered | ValueProp.Move, Owner.Creature, this, cardPlay);
         if (target.IsDead) return;
         await HealBlockApi.Apply(
             context, target, DynamicVars["Turns"].IntValue, Owner.Creature, this);
@@ -411,13 +453,14 @@ public sealed class RegenerationBan() : OlgaCard(1, CardType.Skill, CardRarity.U
     }
 }
 
-/// <summary>Oficina de la Directora (#18) — Bloqueo chico con estrellas.</summary>
+/// <summary>Oficina de la Directora (#18) — defensa y estrellas que se pueden reservar.</summary>
 public sealed class DirectorsOffice() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(6m, ValueProp.Move), new DynamicVar("Stars", 10)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [StarsHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -434,11 +477,11 @@ public sealed class DirectorsOffice() : OlgaCard(1, CardType.Skill, CardRarity.U
 
 /// <summary>Una Billonésima Parte (#19) — finisher: si el golpe mata, el medidor salta 50.</summary>
 public sealed class OneTrillionth() : OlgaCommandCard(
-    3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Buster)
+    3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, CommandType.Buster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(24m, ValueProp.Move), new DynamicVar("NpCharge", 50)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
 
     /// <summary>Glow cuando ALGÚN enemigo vivo entra en el rango de muerte del golpe base.</summary>
     protected override bool ShouldGlowGoldInternal =>
@@ -459,17 +502,21 @@ public sealed class OneTrillionth() : OlgaCommandCard(
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(6m);
 }
 
-/// <summary>Requisitoria (#20) — frontload de Carga NP; mejorada, gratis.</summary>
-public sealed class Requisition() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Requisitoria (#20) — Energía inmediata y Carga NP; Agotar limita su reutilización.</summary>
+public sealed class Requisition() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 50)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new EnergyVar(1), new DynamicVar("NpCharge", 20)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip, NpHoverTip];
 
-    protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
-        NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
+        await NpCharge.Gain(context, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+    }
 
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgrade() => DynamicVars.Energy.UpgradeValueBy(1m);
 }
 
 /// <summary>Salen Más Estrellas (#21) — frontload de estrellas; mejorada, gratis.</summary>
@@ -477,7 +524,7 @@ public sealed class EvenMoreStars() : OlgaCard(1, CardType.Skill, CardRarity.Unc
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Stars", 50)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [StarsHoverTip];
 
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
         CritStars.Gain(context, Owner.Creature, DynamicVars["Stars"].IntValue, this);
@@ -486,12 +533,12 @@ public sealed class EvenMoreStars() : OlgaCard(1, CardType.Skill, CardRarity.Unc
 }
 
 /// <summary>Guardaespaldas Involuntaria (#22) — co-op: Bloqueo repartido y Carga NP para ella.</summary>
-public sealed class ReluctantBodyguard() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer)
+public sealed class ReluctantBodyguard() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer), INpDependentCard
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(5m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -548,13 +595,13 @@ public sealed class SurpriseInspection() : OlgaCommandCard(
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);
 }
 
-/// <summary>Cierre de Ejercicio (#25) — los dos recursos de una, cara.</summary>
-public sealed class FiscalClose() : OlgaCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Cierre de Ejercicio (#25) — carga NP y estrellas en una sola carta.</summary>
+public sealed class FiscalClose() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 30), new DynamicVar("Stars", 30)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>()];
+        [NpHoverTip, StarsHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -572,24 +619,32 @@ public sealed class FiscalClose() : OlgaCard(2, CardType.Skill, CardRarity.Uncom
 public sealed class DecreeAnnex() : OlgaCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PendingAnnexPower>("Bonus", 10m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new PowerVar<PendingAnnexPower>("Bonus", 10m), new DynamicVar("Stars", 0)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<PendingAnnexPower>(), HoverTipFactory.FromPower<AuthorityPower>()];
+    [
+        HoverTipFactory.FromPower<PendingAnnexPower>(), HoverTipFactory.FromPower<AuthorityPower>(),
+        HoverTipFactory.FromKeyword(OlgaKeywords.Decreto), StarsHoverTip
+    ];
 
-    protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) =>
-        PowerCmd.Apply<PendingAnnexPower>(
+    protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        await PowerCmd.Apply<PendingAnnexPower>(
             context, Owner.Creature, DynamicVars["Bonus"].BaseValue, Owner.Creature, this);
+        if (DynamicVars["Stars"].IntValue > 0)
+            await CritStars.Gain(context, Owner.Creature, DynamicVars["Stars"].IntValue, this);
+    }
 
-    protected override void OnUpgrade() => DynamicVars["Bonus"].UpgradeValueBy(10m);
+    protected override void OnUpgrade() => DynamicVars["Stars"].UpgradeValueBy(10m);
 }
 
-/// <summary>Conocé Tu Lugar (#27) — el ÚNICO debuff del pool (regla anti-strip), con Carga NP.</summary>
-public sealed class KnowYourPlace() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+/// <summary>Conocé Tu Lugar (#27) — Vulnerable con Carga NP, sin retirar mejoras del enemigo.</summary>
+public sealed class KnowYourPlace() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<VulnerablePower>("Vulnerable", 2m), new DynamicVar("NpCharge", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<VulnerablePower>(), HoverTipFactory.FromPower<NpChargePower>()];
+        [HoverTipFactory.FromPower<VulnerablePower>(), NpHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -603,14 +658,14 @@ public sealed class KnowYourPlace() : OlgaCard(1, CardType.Skill, CardRarity.Unc
     protected override void OnUpgrade() => DynamicVars["Vulnerable"].UpgradeValueBy(1m);
 }
 
-/// <summary>Apuntar y Derribar (#28) — Agotar: un Crítico Listo servido y estrellas para el siguiente.</summary>
+/// <summary>Apuntar y Derribar (#28) — prepara un Crítico y estrellas; mejorada deja de agotarse.</summary>
 public sealed class AimAndTakeDown() : OlgaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("CritReady", 1), new DynamicVar("Stars", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<CritReadyPower>(), HoverTipFactory.FromPower<CritStarsPower>()];
+        [HoverTipFactory.FromPower<CritReadyPower>(), StarsHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -618,5 +673,5 @@ public sealed class AimAndTakeDown() : OlgaCard(1, CardType.Skill, CardRarity.Un
         await CritStars.Gain(context, Owner.Creature, DynamicVars["Stars"].IntValue, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Stars"].UpgradeValueBy(10m);
+    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }

@@ -14,6 +14,8 @@ import csv
 import shutil
 from pathlib import Path
 
+from PIL import Image
+
 from . import common
 from .common import ATLAS, log
 
@@ -92,8 +94,15 @@ def read_mapping(path: Path) -> tuple[dict[str, str], dict[str, str]]:
 
 def install_icon(cached: Path, folder: Path, name: str) -> None:
     (folder / "big").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(cached, folder / f"{name}.png")
-    shutil.copyfile(cached, folder / "big" / f"{name}.png")
+    target = folder / f"{name}.png"
+    # Some CDNs serve WebP bytes even at a .png URL. Godot selects its decoder
+    # by extension, so preserve genuine PNGs and encode other formats as PNG.
+    with Image.open(cached) as image:
+        if image.format == "PNG":
+            shutil.copyfile(cached, target)
+        else:
+            common.save_png(image.convert("RGBA"), target)
+    shutil.copyfile(target, folder / "big" / f"{name}.png")
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -8,7 +8,7 @@ namespace TiamatBeast.TiamatCode.Cards.Rare;
 
 /// <summary>Cuerno Roto — devorás TODA la cria de un golpe: daño AoE por cada Laḫmu devorado,
 /// escalado por la Crianza, y cargás NP por cabeza. El boton de cosecha. 0 maná, Exhaust.</summary>
-public sealed class BrokenHorn() : TiamatCard(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+public sealed class BrokenHorn() : TiamatCard(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

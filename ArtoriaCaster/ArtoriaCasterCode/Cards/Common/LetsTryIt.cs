@@ -7,7 +7,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>¡Intentémoslo! — Habilidad 0⚡, Exhaust: ganás 1★; Carga NP +5.</summary>
-public sealed class LetsTryIt() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class LetsTryIt() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

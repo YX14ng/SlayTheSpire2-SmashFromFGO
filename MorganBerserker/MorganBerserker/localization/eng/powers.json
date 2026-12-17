@@ -1,16 +1,16 @@
 {
   "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.title": "Fairy Queen Form",
-  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.description": "#Berserker /(the detonator/). *Detonate: your Attacks deal additional damage equal to the target's *Curse and consume it. Generates little Curse itself. The first time you damage an enemy's HP each turn: gain 10 *NP *Charge.",
-  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.smartDescription": "#Berserker /(the detonator/). *Detonate: your Attacks deal additional damage equal to the target's *Curse and consume it. Generates little Curse itself. The first time you damage an enemy's HP each turn: gain 10 *NP *Charge.",
+  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.description": "#Your single-target Attacks *Detonate, unless stated otherwise on the card. The first time an Attack damages an enemy's HP each turn, gain 10 *NP *Charge.",
+  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.smartDescription": "#Your single-target Attacks *Detonate, unless stated otherwise on the card. The first time an Attack damages an enemy's HP each turn, gain 10 *NP *Charge.",
   "MORGANBERSERKER-RAIN_WITCH_FORM_POWER.title": "Rain Witch Form",
   "MORGANBERSERKER-RAIN_WITCH_FORM_POWER.description": "#Caster /(the sower/). Your cards apply 1 more *Curse; your *Curse does not decay at the END of the turn; at the start of your turn apply 2 *Curse to ALL enemies. Your Attacks deal /-2 damage.",
   "MORGANBERSERKER-RAIN_WITCH_FORM_POWER.smartDescription": "#Caster /(the sower/). Your cards apply 1 more *Curse; your *Curse does not decay at the END of the turn; at the start of your turn apply 2 *Curse to ALL enemies. Your Attacks deal /-2 damage.",
   "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.title": "Winter Queen Form",
-  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.description": "#Permanent climax: both reigns at once, without the /-2 damage penalty. Your *Curse does NOT decay at the end of the turn. *Detonate: your Attacks consume only HALF of it /(rounded up/), dealing additional damage equal to the target's full *Curse. Your *Curse cards apply 1 more; at the start of your turn apply 2 *Curse to ALL enemies. The first time you damage HP each turn: gain 10 NP Charge.",
-  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.smartDescription": "#Permanent climax: both reigns at once, without the /-2 damage penalty. Your *Curse does NOT decay at the end of the turn. *Detonate: your Attacks consume only HALF of it /(rounded up/), dealing additional damage equal to the target's full *Curse. Your *Curse cards apply 1 more; at the start of your turn apply 2 *Curse to ALL enemies. The first time you damage HP each turn: gain 10 NP Charge.",
-  "MORGANBERSERKER-NP_MANIFESTED_POWER.title": "Queen's Sentence Spent",
-  "MORGANBERSERKER-NP_MANIFESTED_POWER.description": "#Your gauge reached 100 this cycle and the Queen's Sentence triggered (a mass detonation of all cursed enemies). Spend NP Charge below 100 to re-arm it.",
-  "MORGANBERSERKER-NP_MANIFESTED_POWER.smartDescription": "#Your gauge reached 100 this cycle and the Queen's Sentence triggered (a mass detonation of all cursed enemies). Spend NP Charge below 100 to re-arm it.",
+  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.description": "#Permanent form. Your single-target Attacks *Detonate, unless stated otherwise; consume half the target's *Curse /(rounded up), but gain the full damage bonus. Your cards apply 1 extra *Curse, which does not decay at the end of the turn. At the start of your turn, apply 2 *Curse to ALL enemies. The first time an Attack damages an enemy's HP each turn, gain 10 *NP *Charge.",
+  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.smartDescription": "#Permanent form. Your single-target Attacks *Detonate, unless stated otherwise; consume half the target's *Curse /(rounded up), but gain the full damage bonus. Your cards apply 1 extra *Curse, which does not decay at the end of the turn. At the start of your turn, apply 2 *Curse to ALL enemies. The first time an Attack damages an enemy's HP each turn, gain 10 *NP *Charge.",
+  "MORGANBERSERKER-NP_MANIFESTED_POWER.title": "Queen's Sentence Manifested",
+  "MORGANBERSERKER-NP_MANIFESTED_POWER.description": "#At 100 NP Charge, Queen's Sentence: Unleashed appears in your hand. The first time each turn also grants 1 Energy and, if your draw pile is not empty, draws 1 card. Spend below 100, then reach 100 again to manifest another.",
+  "MORGANBERSERKER-NP_MANIFESTED_POWER.smartDescription": "#At 100 NP Charge, Queen's Sentence: Unleashed appears in your hand. The first time each turn also grants 1 Energy and, if your draw pile is not empty, draws 1 card. Spend below 100, then reach 100 again to manifest another.",
   "MORGANBERSERKER-WORLDS_END_GUTS_POWER.title": "From the World's End",
   "MORGANBERSERKER-WORLDS_END_GUTS_POWER.description": "#The first time you would die this combat: survive at this much HP, gain 3 Strength and 50 NP Charge.",
   "MORGANBERSERKER-WORLDS_END_GUTS_POWER.smartDescription": "#The first time you would die this combat: survive at this much HP, gain 3 Strength and 50 NP Charge.",
@@ -59,5 +59,8 @@
   "MORGANBERSERKER-SENTENCE_FLOAT.text": "Sentence!",
   "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.title": "Woodwose's Loyalty",
   "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.description": "#Block up to this Power's amount is kept at the start of your next turn; then the loyalty ends.",
-  "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.smartDescription": "#Block up to this Power's amount is kept at the start of your next turn; then the loyalty ends."
+  "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.smartDescription": "#Block up to this Power's amount is kept at the start of your next turn; then the loyalty ends.",
+  "MORGANBERSERKER-SOVEREIGN_USES_POWER.title": "Sovereign Activations",
+  "MORGANBERSERKER-SOVEREIGN_USES_POWER.description": "#Times Sovereign of Two Faces triggered this turn. Resets at the start of your next turn.",
+  "MORGANBERSERKER-SOVEREIGN_USES_POWER.smartDescription": "#Times Sovereign of Two Faces triggered this turn. Resets at the start of your next turn."
 }

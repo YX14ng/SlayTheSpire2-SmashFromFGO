@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// permitido, semi-neutral). 0⚡ Habilidad: 2 de Bloqueo. «El rango más bajo del juego: rey sólo de
 /// nombre.» El up sube el Bloqueo a 4 y agrega +5 Carga NP (el chiste se vuelve útil al mejorarlo).
 /// </summary>
-public sealed class TerritoryCreationEMinus() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class TerritoryCreationEMinus() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(2m, ValueProp.Move), new DynamicVar("Np", 0)];

@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using KagetoraLancer.KagetoraLancerCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -9,15 +10,16 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace KagetoraLancer.KagetoraLancerCode.Cards.Special;
 
-public interface IKagetoraNpCard : ICommandTyped { }
+public interface IKagetoraNpCard : ICommandTyped, INpDependentCard { }
 
 public abstract class KagetoraNpCard() : KagetoraCard(
-    0, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy), IKagetoraNpCard
+    0, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy), IKagetoraNpCard, INpChargeCard
 {
     public const int ChargeCost = 100;
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     // Canal 5: los NP no tienen precepto, así que el término de la base es constantemente falso y
@@ -34,7 +36,7 @@ public abstract class KagetoraNpCard() : KagetoraCard(
     protected async Task<int> ConsumeEffectiveTier(PlayerChoiceContext context)
     {
         var tier = await NpCharge.ConsumeAllForNpCard(context, Owner.Creature, ChargeCost, this);
-        return Math.Clamp(tier, ChargeCost, 500);
+        return Math.Min(tier, 500);
     }
 
     protected static Task RemoveOffensiveBuffs(
@@ -58,19 +60,22 @@ public sealed class BitenHassouKurumaGakariNoJin() : KagetoraNpCard
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         var target = cardPlay.Target;
-        var tier = await ConsumeEffectiveTier(context);
+        if (await NpCharge.TryConsumeForPlay(context, cardPlay, this) is not int paid) return;
+        var tier = Math.Min(paid, 500);
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/biten_hassou_kuruma_gakari_no_jin.ogv");
         var level = Math.Clamp(NpLevels.Get(Owner), 1, NpLevels.MaxLevel(Owner));
         var perHit = 3m + level;
 
         for (var hit = 0; hit < Hits && !target.IsDead; hit++)
         {
-            VfxCmd.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
+            VfxCmdCompatibility.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
             await CreatureCmdCompatibility.Damage(
                 context, target, perHit, ValueProp.Move, Owner.Creature, this, cardPlay);
         }
 
         // El primer NP limpia después de infligir daño y transforma aunque el objetivo haya muerto.
-        await RemoveOffensiveBuffs(target);
+        await Cleanse.RemoveOffensiveBuffs(context, target, this);
         if (!target.IsDead)
         {
             var oc = Math.Clamp(tier / 100, 1, 5);
@@ -114,19 +119,22 @@ public sealed class BitenHassouShiranui() : KagetoraNpCard
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         var target = cardPlay.Target;
-        var tier = await ConsumeEffectiveTier(context);
+        if (await NpCharge.TryConsumeForPlay(context, cardPlay, this) is not int paid) return;
+        var tier = Math.Min(paid, 500);
+        await NpCinematics.BeforeImpact(
+            cardPlay.Player, MainFile.ResPath + "/cinematics/biten_hassou_shiranui.ogv");
         var level = Math.Clamp(NpLevels.Get(Owner), 1, NpLevels.MaxLevel(Owner));
         var overcharge = Math.Clamp(tier / 100, 1, 5);
         var perHit = 3m + level + (overcharge >= 3 ? 1m : 0m);
         if (FgoAttributes.Is(target, FgoAttribute.Man)) perHit += DynamicVars["AntiMan"].BaseValue;
 
-        await RemoveOffensiveBuffs(target);
+        await Cleanse.RemoveOffensiveBuffs(context, target, this);
         if (target.Block > 0)
             await CreatureCmdCompatibility.LoseBlock(context, target, target.Block, Owner.Creature);
 
         for (var hit = 0; hit < Hits && !target.IsDead; hit++)
         {
-            VfxCmd.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
+            VfxCmdCompatibility.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
             await CreatureCmdCompatibility.Damage(
                 context, target, perHit, ValueProp.Move, Owner.Creature, this, cardPlay);
         }

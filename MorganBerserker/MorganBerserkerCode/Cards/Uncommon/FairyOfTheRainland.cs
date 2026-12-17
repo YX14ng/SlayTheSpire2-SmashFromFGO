@@ -13,7 +13,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// Co-op: al inicio de cada turno cada aliado también gana !AllyCharge! de Carga NP
 /// (el reparto vive en <see cref="FairyOfTheRainlandPower"/>; aquí solo se documenta para la loc).
 /// </summary>
-public sealed class FairyOfTheRainland() : MorganCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class FairyOfTheRainland() : MorganCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

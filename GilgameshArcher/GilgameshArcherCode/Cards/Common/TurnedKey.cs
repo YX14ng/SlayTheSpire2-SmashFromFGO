@@ -9,7 +9,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 /// <summary>Llave Girada (转动之钥) — DESIGN-GILGAMESH §5.2. 1⚡ Hab: +20 Carga NP + robá 1 (up +30 NP).
 /// NP + ciclo (slot 高速咏唱). El up sube SOLO el NP; el robo queda fijo. Patrón RideTheStolen
 /// (NpCharge.Gain + CardPileCmd.Draw).</summary>
-public sealed class TurnedKey() : GilgameshCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class TurnedKey() : GilgameshCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Np", 20), new CardsVar(1)];

@@ -17,7 +17,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// (<see cref="BaseNp"/>) garantizado en cualquier forma, y Enmascarado lo sube al total <c>NpCharge</c>.
 /// El up sube el Bloqueo y el +NP de Enmascarado (el piso queda fijo). Patrón SparksOfTheHelm a 2⚡.
 /// </summary>
-public sealed class KnightsSteadfastness() : MordredCard(2, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class KnightsSteadfastness() : MordredCard(2, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     private const int BaseNp = 10; // piso de NP en cualquier forma
 

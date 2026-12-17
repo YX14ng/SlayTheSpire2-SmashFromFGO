@@ -1,4 +1,5 @@
 using FGOCore.FGOCoreCode.CardTypes;
+using FGOCore.FGOCoreCode.Visuals;
 using MashShielder.MashShielderCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,7 +17,7 @@ namespace MashShielder.MashShielderCode.Cards.Special;
 /// (into hand, cost 0) the first time the NP gauge reaches 100 in a combat. Playing
 /// it consumes the full gauge.
 /// </summary>
-public sealed class LordCamelotUnleashed() : MashShielderCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), IMashNpCard, ICommandTyped, Cards.IBulwarkCard
+public sealed class LordCamelotUnleashed() : MashShielderCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), IMashNpCard, ICommandTyped, Cards.IBulwarkCard, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -43,13 +44,15 @@ public sealed class LordCamelotUnleashed() : MashShielderCard(0, CardType.Skill,
 
     // Pasar la carta: el waiver de Pioneer NO cubre Event (parche P3) — sin él,
     // CanPay daría glow/playable falsos con el medidor vacío y un waiver activo.
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/lord_camelot.ogv");
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         // NP level (dupes): +15% per level over the full amount, added as flat extra.
         var total = DynamicVars.Block.BaseValue + bonus;

@@ -12,7 +12,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// premio de fin de run. Usa FormSwitch.Enter vía la fachada Forms (FormSwitch ya bloquea reemplazos
 /// de la forma permanente). El GaugeFilled de MainFile lee esta forma para manifestar el «Interludio».
 /// </summary>
-public sealed class CrimsonLightningClimaxPower() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class CrimsonLightningClimaxPower() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

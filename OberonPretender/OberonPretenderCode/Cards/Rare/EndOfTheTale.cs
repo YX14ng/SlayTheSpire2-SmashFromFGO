@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// El Final del Cuento (故事的结局 / End of the Tale) — DESIGN-OBERON §6.4. 2⚡ Ataque: 16 de daño; si
 /// mata, +50 Carga NP y +50 Estrellas (up 22). El finisher que recompensa el remate.
 /// </summary>
-public sealed class EndOfTheTale() : OberonCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class EndOfTheTale() : OberonCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(16m, ValueProp.Move), new DynamicVar("Charge", 50), new DynamicVar("Stars", 50)];

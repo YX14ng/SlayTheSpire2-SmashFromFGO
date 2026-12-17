@@ -30,7 +30,7 @@ public sealed class Buster() : ShutenCard(
 }
 
 public sealed class Arts() : ShutenCard(
-    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;

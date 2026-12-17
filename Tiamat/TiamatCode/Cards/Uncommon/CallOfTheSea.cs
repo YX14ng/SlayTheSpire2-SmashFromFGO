@@ -11,7 +11,7 @@ namespace TiamatBeast.TiamatCode.Cards.Uncommon;
 /// !NpCharge! de Carga NP y robás !Draw! carta. El Mar responde al llamado: empuja el medidor
 /// hacia la ventana Génesis y repone la mano para seguir sembrando.
 /// </summary>
-public sealed class CallOfTheSea() : TiamatCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class CallOfTheSea() : TiamatCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

@@ -9,7 +9,7 @@ namespace FGOCore.FGOCoreCode.Memes;
 
 /// <summary>
 /// FGO community meme cards (mainly from the Chinese community: Mooncell's 黑话·梗 canon).
-/// Colorless pool: they can show up in anyone's run, not just FGO characters'.
+/// Shared colorless pool. NP-dependent cards are offered only to recipients who use NP.
 /// </summary>
 [Pool(typeof(ColorlessCardPool))]
 public abstract class MemeCard(int cost, CardType type, CardRarity rarity, TargetType target) :

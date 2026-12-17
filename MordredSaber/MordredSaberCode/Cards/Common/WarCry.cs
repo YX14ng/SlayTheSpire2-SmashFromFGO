@@ -10,7 +10,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// Doble-feeder neutro de las dos economías (el grito de rebelión carga medidor y banco a la vez).
 /// Patrón War Cry / Brave Resolve con doble recurso.
 /// </summary>
-public sealed class WarCry() : MordredCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class WarCry() : MordredCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 20), new DynamicVar("Stars", 10)];

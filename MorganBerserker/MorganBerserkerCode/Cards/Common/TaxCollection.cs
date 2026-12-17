@@ -8,7 +8,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
 /// <summary>#14 Recaudación (征税) — retocada v2 (denominación skill): Carga NP 20;
 /// si algún enemigo tiene Maldición: +20 adicional. Glow dorado. (up: base 20→30)</summary>
-public sealed class TaxCollection() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class TaxCollection() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

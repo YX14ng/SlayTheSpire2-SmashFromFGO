@@ -19,11 +19,32 @@ Los argumentos son los del `.ps1` en kebab-case; `--root` apunta al repo (defaul
 | `make_astolfo_charui.ps1` | `make_charui.py` | `[--svt-id 400400] [--chara 400400b@2] [--mod-dir AstolfoRider/AstolfoRider] [--select-bg-name select_bg_astolfo.png] [--cache-dir]` → `images/charui/char_select_char_name{,_locked}.png`, `character_icon_char_name.png` y `map_marker_char_name.png` (128), `character/<select-bg-name>`, `mod_image.png` (256). |
 | `make_command_cards.ps1` | `make_command_cards.py` | `--svt-id <id> --out-dir <card_portraits> --suffix <s> [--icon-scale 1.1] [--txt-scale 0.78] [--cache-dir] [--temp-dir]` → `<tipo>_<suffix>.png` 500×380 + `big/` 1000×760 (buster/arts/quick). |
 | `audit_asset_coverage.ps1` | `audit_asset_coverage.py` | `[--root]` → exit 1 si falta algo o hay tamaños incorrectos. |
-| `audit_card_identity.ps1` | `audit_card_identity.py` | `[--root]` → resumen + listas; exit 1 si hay problemas. Lista COMPLETA de mods (12 personajes + `UOlgaMarieBeast`). |
+| `audit_card_identity.ps1` | `audit_card_identity.py` | `[--root]` → resumen + listas; exit 1 si hay problemas. Exige una fila por carta localizada de los proyectos descubiertos (958 cartas, 13 personajes en el checkpoint actual), fuentes y referencias normal/grande en todas las categorías. El `.ps1` delega al mismo auditor Python. |
 
 Las descargas van a la misma caché que los `.ps1` (`assets/reference/ce/art` y
 `assets/reference/ce/icons`), con rate-limit de 800 ms entre pedidos y sin volver a bajar lo que ya
 existe. `--cache-dir` la redirige (útil para probar sin ensuciar `assets/`).
+
+### Escenas y capturas de U-Olga
+
+`mapping_uolga_pool.csv`, `mapping_uolga_spine.csv` y `mapping_uolga_choices.csv` son las
+recetas vigentes de sus 81 cartas no Command. Se ejecutan con `make_card_art.py`; el lanzador
+PowerShell detecta estas recetas y delega al mismo código (requiere Python/Pillow en Windows).
+Las tres Command Cards se conservan en su pipeline existente.
+
+- `SCENE:<id>` identifica un asset de historia; `CAPTURE:<video>:<segundos>` un fotograma.
+  Ambos exigen una entrada en `assets/reference/card_scene_sources.json` con archivo original,
+  URL y SHA-256. Las capturas registran autor de la grabación, tiempo y si el canal es oficial.
+- `cropRect` contiene `x y ancho alto` en píxeles de la fuente, dentro de sus límites y con
+  proporción 500:380. No aplica el desplazamiento GDI de las recetas CE históricas.
+- `backgroundAssetId` compone un insert transparente sobre otro fondo oficial catalogado.
+  Es una composición de assets originales, no una captura literal de esa pantalla.
+- Ambas resoluciones se generan directamente desde la fuente. El auditor conserva la
+  comparación normal/grande con la referencia limpia y valida además la procedencia catalogada.
+
+Ejemplo: `python tools/py/make_card_art.py --mapping-csv assets/reference/ce/mapping_uolga_pool.csv
+--out-dir <salida> --root .` (en una sola línea). Repetir para `spine` y `choices`; `card.png`
+debe seguir a `aim_and_take_down.png` en ambas resoluciones. Ver `docs/ART-AUDIT.md`.
 
 ## Decisiones de fidelidad
 
@@ -62,7 +83,8 @@ existe. `--cache-dir` la redirige (útil para probar sin ensuciar `assets/`).
 2. **PNG no idéntico byte a byte**: el encoder de Pillow no es el de GdiPlus, así que los SHA256
    cambian aunque los píxeles coincidan. `audit_card_identity` compara hashes contra
    `assets/reference/card_backgrounds/`: si se regenera arte con estos scripts hay que regenerar
-   también la referencia (o aceptar los «mismatches»).
+   también la referencia tras revisar la selección, procedencia y recorte. No copiar arte sobre
+   la referencia sólo para silenciar un fallo; ver `docs/ART-AUDIT.md`.
 3. `make_card_art.py` devuelve exit 1 si alguna fila falló (el .ps1 sólo imprimía `FALLOS:`). Las
    filas `PD:<pintura>` de `mapping_morgan.csv` fallan igual que en el .ps1: ese script nunca las
    manejó (las pinturas de dominio público se procesaron por otro camino).
@@ -76,12 +98,16 @@ existe. `--cache-dir` la redirige (útil para probar sin ensuciar `assets/`).
    no es AstolfoRider; pasarlo explícito si el `.tscn` espera otro nombre. Igual que el .ps1, estira
    el retrato de command card entero a cuadrado (no recorta la cara).
 6. `make_icons.py --mapping-csv` es una generalización (el .ps1 tiene las tablas de Mash
-   hardcodeadas); sin el flag se comporta como el original.
-7. `audit_card_identity.py` omite con aviso en stderr los proyectos sin `images/card_portraits`
-   (el .ps1 abortaría con `Get-ChildItem` sobre una carpeta inexistente); además reporta como
-   «no se pudo abrir» un PNG corrupto en vez de abortar (`audit_asset_coverage.py`). Un `Project` de
-   `ART-CARD-IDENTITY.csv` que no esté en `RESOURCES` corta con `error: proyecto desconocido …` en
-   stderr y exit 2 (el .ps1 armaría en silencio una ruta inexistente).
+   hardcodeadas). Conserva los PNG originales byte a byte, pero convierte a PNG una fuente de otro
+   formato: el CDN de `Shieldergold.png` sirve WebP y copiarlo sin conversión hace fallar el import
+   de Godot. La conversión conserva dimensiones y píxeles RGBA decodificados; la caché no se modifica.
+7. `audit_card_identity.py` contrasta el CSV con las cartas localizadas: omisiones, duplicados y
+   filas retiradas fallan aunque todas las filas restantes tengan imágenes válidas. Los proyectos
+   sin `images/card_portraits` se omiten sólo al comprobar fallbacks; sus cartas siguen sujetas al
+   inventario y a los pares requeridos. Un `Project` del CSV no reconocido en `RESOURCES` corta con
+   `error: proyecto desconocido …` en stderr y exit 2. Las categorías deben coincidir con `AssetId`;
+   CharaGraph exige una tupla exacta en `card_art_exceptions.csv` y pinturas un archivo exacto en su
+   catálogo. Todas las categorías comparan ambas referencias, incluidas las Command Cards.
 8. Los `-replace`/`-like`/`-in` de PowerShell son case-insensitive; los ports replican eso
    (`re.IGNORECASE`, comparación en minúsculas).
 9. `make_card_art.py` lee TODAS las filas del CSV como `Import-Csv` (el conteo `OK: n de N` es el
@@ -89,6 +115,21 @@ existe. `--cache-dir` la redirige (útil para probar sin ensuciar `assets/`).
    como haría el .ps1.
 
 ## Cómo validar
+
+Validación Linux del 2026-09-09: cinco productores, ocho invocaciones, 272 PNGs; 722 comprobaciones
+de formatos, dimensiones, alfa y comparaciones contra los oráculos documentados. Import, normalización,
+export PCK y carga de sus 272 texturas aprobados en MegaDot 4.5.1-m.13. Esto valida el pipeline;
+los auditores del inventario existente todavía reportan faltantes y diferencias (ver `docs/STATUS.md`).
+
+La regresión del formato de descarga se ejecuta desde la raíz con:
+
+```bash
+PYTHONPATH=tools/py python3 -m unittest discover -s tools/py/tests -v
+```
+
+Si un intento anterior dejó un `.png.import` con `valid=false`, forzar la reimportación de ese
+recurso corregido (o regenerar sólo ese archivo de import antes de normalizarlo). Un `--import`
+con exit 0 puede conservar el fallo previo; comprobar la carga real de la textura.
 
 ```bash
 S=/ruta/de/prueba   # nunca la carpeta de un mod

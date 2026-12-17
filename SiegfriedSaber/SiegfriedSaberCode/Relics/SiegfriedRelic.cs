@@ -19,7 +19,6 @@ public abstract class SiegfriedRelic : CustomRelicModel, IFgoDamageHooks, ILegac
     protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
     protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
 
-#if STS2_BETA
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay) =>
         ModifyDamageAdditiveFgo(target, amount, props, dealer, cardSource, cardPlay);
@@ -41,17 +40,6 @@ public abstract class SiegfriedRelic : CustomRelicModel, IFgoDamageHooks, ILegac
 
     public virtual decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer,
         CardModel? cardSource) => ModifyDamageCapFgo(target, props, dealer, cardSource, null);
-#else
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource) => ModifyDamageAdditiveFgo(target, amount, props, dealer, cardSource, null);
-
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource) =>
-        ModifyDamageMultiplicativeFgo(target, amount, props, dealer, cardSource, null);
-
-    public override decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer,
-        CardModel? cardSource) => ModifyDamageCapFgo(target, props, dealer, cardSource, null);
-#endif
 
     public virtual decimal ModifyDamageAdditiveFgo(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) => 0m;

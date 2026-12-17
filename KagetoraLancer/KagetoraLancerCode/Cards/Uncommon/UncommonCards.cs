@@ -22,7 +22,7 @@ namespace KagetoraLancer.KagetoraLancerCode.Cards.Uncommon;
 /// E5: es 0⚡ y repetible, así que GASTA más de lo que su propio avance devuelve (30 de Carga NP
 /// contra los 10 que paga el avance de Cielo) ⇒ no necesita Agotar.
 /// </summary>
-public sealed class WheelStrategy() : KagetoraCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven)
+public sealed class WheelStrategy() : KagetoraCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new DynamicVar("NpCharge", 30)];
 
@@ -39,7 +39,7 @@ public sealed class WheelStrategy() : KagetoraCard(0, CardType.Skill, CardRarity
     protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
 }
 
-public sealed class FourHeavenlyStrikes() : KagetoraCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped
+public sealed class FourHeavenlyStrikes() : KagetoraCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -53,7 +53,7 @@ public sealed class FourHeavenlyStrikes() : KagetoraCard(1, CardType.Attack, Car
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1m);
 }
 
-public sealed class PrepareTheCavalry() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven)
+public sealed class PrepareTheCavalry() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 20)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
@@ -66,7 +66,7 @@ public sealed class PrepareTheCavalry() : KagetoraCard(1, CardType.Skill, CardRa
     protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(10m);
 }
 
-public sealed class MagicalCharge() : KagetoraCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven)
+public sealed class MagicalCharge() : KagetoraCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 30)];
@@ -94,7 +94,7 @@ public sealed class FormationRelay() : KagetoraCard(1, CardType.Skill, CardRarit
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-public sealed class CommandersGaze() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy, Precept.Heaven)
+public sealed class CommandersGaze() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>("Weak", 2m), new DynamicVar("NpCharge", 10)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
@@ -106,7 +106,7 @@ public sealed class CommandersGaze() : KagetoraCard(1, CardType.Skill, CardRarit
     protected override void OnUpgrade() => DynamicVars["Weak"].UpgradeValueBy(1m);
 }
 
-public sealed class VanguardMandate() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer, Precept.Heaven)
+public sealed class VanguardMandate() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyPlayer, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new DynamicVar("NpCharge", 10)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
@@ -118,7 +118,7 @@ public sealed class VanguardMandate() : KagetoraCard(1, CardType.Skill, CardRari
     protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
 }
 
-public sealed class HeavensFocus() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven)
+public sealed class HeavensFocus() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("CritReady", 1), new DynamicVar("NpCharge", 10)];
@@ -130,7 +130,7 @@ public sealed class HeavensFocus() : KagetoraCard(1, CardType.Skill, CardRarity.
     protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(10m);
 }
 
-public sealed class ArmourInTheChestA() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Chest)
+public sealed class ArmourInTheChestA() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Chest), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IntangiblePower>("Intangible", 1m), new DynamicVar("NpCharge", 20)];
@@ -182,7 +182,7 @@ public sealed class FearlessChest() : KagetoraCard(1, CardType.Power, CardRarity
     protected override void OnUpgrade() => DynamicVars["Block"].UpgradeValueBy(1m);
 }
 
-public sealed class TreasureInTheHeartB() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Chest)
+public sealed class TreasureInTheHeartB() : KagetoraCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self, Precept.Chest), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArtifactPower>("Artifact", 2m), new DynamicVar("NpCharge", 10)];
@@ -362,14 +362,14 @@ public sealed class RelentlessPursuit() : KagetoraCard(1, CardType.Attack, CardR
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         ArgumentNullException.ThrowIfNull(p.Target);
-        var hasBuff = p.Target.GetPowerInstances<PowerModel>().Any(power => power.Type == PowerType.Buff);
+        var hasBuff = p.Target.Powers.Any(power => power.TypeForCurrentAmount == PowerType.Buff);
         var damage = DynamicVars.Damage.BaseValue + (hasBuff ? 0m : DynamicVars["Bonus"].BaseValue);
         await DamageCmd.Attack(damage).FromCardFgoCompatibility(this, p).Targeting(p.Target).WithHitFx("vfx/vfx_dramatic_stab").Execute(c);
     }
     protected override void OnUpgrade() { DynamicVars.Damage.UpgradeValueBy(3m); DynamicVars["Bonus"].UpgradeValueBy(2m); }
 }
 
-public sealed class AlternatingAssault() : KagetoraCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, Precept.Feet), ICommandTyped
+public sealed class AlternatingAssault() : KagetoraCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy, Precept.Feet), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Quick;
     public bool IsNoblePhantasm => false;

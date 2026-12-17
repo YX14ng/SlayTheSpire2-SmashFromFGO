@@ -12,7 +12,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// Feeder de NP multi-hit (cada golpe se beneficia del ±2 de forma). El NP NO sube con el up del
 /// daño (P10: el up sube daño base por golpe y deja el NP en su denominación). Patrón TwinHaftStrike.
 /// </summary>
-public sealed class RebelsDoubleEdge() : MordredCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class RebelsDoubleEdge() : MordredCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     private const int Hits = 2;
 

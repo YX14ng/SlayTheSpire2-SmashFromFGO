@@ -22,7 +22,7 @@ namespace KagetoraLancer.KagetoraLancerCode.Cards.Rare;
 /// único de los dos números que la mejora mueve. El +10 de Carga NP del primer avance de Cielo es
 /// fijo y vive como constante en <see cref="WhiteFlamePower.HeavenAdvanceNp"/>.
 /// </summary>
-public sealed class WhiteFlameA() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Heaven)
+public sealed class WhiteFlameA() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<WhiteFlamePower>("Stars", 10m), new DynamicVar("NpCharge", WhiteFlamePower.HeavenAdvanceNp)];
@@ -31,7 +31,7 @@ public sealed class WhiteFlameA() : KagetoraCard(1, CardType.Power, CardRarity.R
     protected override void OnUpgrade() => DynamicVars["Stars"].UpgradeValueBy(10m);
 }
 
-public sealed class JeweledPagodaC() : KagetoraCard(1, CardType.Skill, CardRarity.Rare, TargetType.AnyPlayer, Precept.Heaven)
+public sealed class JeweledPagodaC() : KagetoraCard(1, CardType.Skill, CardRarity.Rare, TargetType.AnyPlayer, Precept.Heaven), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>("Strength", 1m), new DynamicVar("NpCharge", 20), new DynamicVar("Overcharge", 2)];
@@ -57,7 +57,7 @@ public sealed class EightFormationsOfBishamonten() : KagetoraCard(1, CardType.Po
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-public sealed class WisdomOfEightyFourThousandTeachings() : KagetoraCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self, Precept.Heaven)
+public sealed class WisdomOfEightyFourThousandTeachings() : KagetoraCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(4), new DynamicVar("NpCharge", 20)];
@@ -69,7 +69,7 @@ public sealed class WisdomOfEightyFourThousandTeachings() : KagetoraCard(2, Card
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-public sealed class VowOfBishamonten() : KagetoraCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self, Precept.Heaven)
+public sealed class VowOfBishamonten() : KagetoraCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 50), new PowerVar<ArtifactPower>("Artifact", 1m)];
@@ -81,7 +81,7 @@ public sealed class VowOfBishamonten() : KagetoraCard(1, CardType.Skill, CardRar
     protected override void OnUpgrade() => DynamicVars["Artifact"].UpgradeValueBy(1m);
 }
 
-public sealed class WhiteFlameColdAndBurning() : KagetoraCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped
+public sealed class WhiteFlameColdAndBurning() : KagetoraCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -105,7 +105,7 @@ public sealed class TwoRulerEvasions() : KagetoraCard(2, CardType.Skill, CardRar
 }
 
 // §7.3 — 2⚡→1⚡. La mejora sigue siendo la Carga NP (10→20), no el coste.
-public sealed class TreasureIsInTheHeart() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Chest)
+public sealed class TreasureIsInTheHeart() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Chest), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TreasureInHeartPower>("NpCharge", 10m)];
     protected override Task OnPlay(PlayerChoiceContext c, CardPlay p) => PowerCmd.Apply<TreasureInHeartPower>(c, Owner.Creature, DynamicVars["NpCharge"].BaseValue, Owner.Creature, this);
@@ -134,7 +134,7 @@ public sealed class WallsOfKasugayama() : KagetoraCard(2, CardType.Skill, CardRa
 }
 
 // §7.3 — 2⚡→1⚡. La mejora sigue siendo 8→12 Bloqueo y 10→20 Carga NP.
-public sealed class FieldJudge() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Chest)
+public sealed class FieldJudge() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Chest), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FieldJudgePower>("Block", 8m), new DynamicVar("NpCharge", 10)];
     protected override Task OnPlay(PlayerChoiceContext c, CardPlay p) => PowerCmd.Apply<FieldJudgePower>(c, Owner.Creature, DynamicVars["Block"].BaseValue, Owner.Creature, this);
@@ -203,7 +203,7 @@ public sealed class FullHoushoutsukigeGallop() : KagetoraCard(2, CardType.Attack
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         for (var hit = 0; hit < 3; hit++)
-        foreach (var target in Owner.Creature.CombatState!.HittableEnemies.ToList())
+        foreach (var target in Owner.Creature.CombatState!.HittableEnemies)
             if (!target.IsDead) await CreatureCmdCompatibility.Damage(c, target, DynamicVars.Damage.BaseValue, ValueProp.Move, Owner.Creature, this, p);
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1m);
@@ -252,7 +252,7 @@ public sealed class EightWeaponsUnleashed() : KagetoraCard(1, CardType.Attack, C
 }
 
 // §7.3 — 2⚡→1⚡. La mejora sigue siendo el nivel del power (Amount 2 = además +10 Carga NP).
-public sealed class VictoryIsInTheFeet() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Feet)
+public sealed class VictoryIsInTheFeet() : KagetoraCard(1, CardType.Power, CardRarity.Rare, TargetType.Self, Precept.Feet), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VictoryIsInTheFeetPower>("Victory", 1m), new DynamicVar("Stars", 20), new DynamicVar("NpCharge", 10)];
     protected override Task OnPlay(PlayerChoiceContext c, CardPlay p) => PowerCmd.Apply<VictoryIsInTheFeetPower>(c, Owner.Creature, IsUpgraded ? 2m : 1m, Owner.Creature, this);

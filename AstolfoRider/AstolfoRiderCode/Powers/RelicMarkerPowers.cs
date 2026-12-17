@@ -13,7 +13,7 @@ public abstract class AstolfoRelicMarkerPower : AstolfoPower
 public sealed class HippogriffFeatherUsedPower : AstolfoRelicMarkerPower;
 public sealed class TrifasRibbonUsedPower : AstolfoRelicMarkerPower;
 public sealed class GoldenArgaliaPointUsedPower : AstolfoRelicMarkerPower;
-public sealed class DoodledManualUsedPower : AstolfoRelicMarkerPower;
+public sealed class DoodledManualUsedPower : AstolfoRelicMarkerPower, IResourcePower;
 public sealed class ImpossibleScaleUsedPower : AstolfoRelicMarkerPower;
 public sealed class BorrowedAchillesShieldUsedPower : AstolfoRelicMarkerPower;
 public sealed class AdventureBagChosenPower : AstolfoRelicMarkerPower;

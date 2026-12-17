@@ -11,7 +11,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Rare;
 /// ES la identidad (repetible pero antieconómico, no Exhaust). Aplica PeerlessCrownPower: el primer golpe que
 /// atraviesa tu Sangre de Dragón cada turno no inflige daño y limpia 1 Debuff (up: +5 NP al activarse).
 /// </summary>
-public sealed class CrownOfThePeerless() : SiegfriedCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class CrownOfThePeerless() : SiegfriedCard(3, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<DragonScalesPower>()];
 

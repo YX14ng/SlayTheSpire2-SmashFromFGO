@@ -14,7 +14,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// Aplica <see cref="HappyEndingPlanPower"/> (el +1/turno) y <see cref="OverchargeBlessingPower"/> de
 /// entrada. El up sube el bono de entrada.
 /// </summary>
-public sealed class HappyEndingPlan() : OberonCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class HappyEndingPlan() : OberonCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Entry", 2)];
 

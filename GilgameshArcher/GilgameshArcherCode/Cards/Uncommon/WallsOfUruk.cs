@@ -9,7 +9,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Uncommon;
 
 /// <summary>Murallas de Uruk (乌鲁克城墙) — pan y manteca defensivo. 2⚡ Hab: 14 de Bloqueo + 10 Carga NP
 /// (up 18 / +15). El up sube ambos.</summary>
-public sealed class WallsOfUruk() : GilgameshCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class WallsOfUruk() : GilgameshCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(14m, ValueProp.Move), new DynamicVar("Np", 10)];

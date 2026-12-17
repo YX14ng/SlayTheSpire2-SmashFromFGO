@@ -16,7 +16,7 @@ namespace TiamatBeast.TiamatCode.Cards.Basic;
 /// NO expone esos powers (ni el juego tiene crit enemigo), así que la negación se entrega como
 /// Debilidad (−daño) 1 turno sobre el más maldito. Sustituir por un HealBlockPower/CritDownPower de
 /// FGOCore cuando existan (no tocar FGOCore desde acá).</summary>
-public sealed class EyeOfTheBlueStar() : TiamatCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public sealed class EyeOfTheBlueStar() : TiamatCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

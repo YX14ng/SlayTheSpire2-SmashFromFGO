@@ -60,7 +60,7 @@ public sealed class MountOoeBanquet() : ShutenCard(
 }
 
 public sealed class FruityAromaEx() : ShutenCard(
-    1, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Assassin)
+    1, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Assassin), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Sake", 20), new DynamicVar("NpCharge", 10)];
@@ -73,7 +73,7 @@ public sealed class FruityAromaEx() : ShutenCard(
 }
 
 public sealed class SeveredHead() : ShutenCard(
-    2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped
+    2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, ShutenStyle.Assassin), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -137,7 +137,7 @@ public sealed class VoiceThatMeltsReason() : ShutenCard(
 }
 
 public sealed class OrochiBlood() : ShutenCard(
-    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Assassin)
+    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Assassin), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 10), new DynamicVar("Stars", 10)];
@@ -216,7 +216,7 @@ public sealed class ExtremeSpeedBeating() : ShutenCard(
 }
 
 public sealed class HakuWhiteFamiliar() : ShutenCard(
-    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Caster)
+    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Caster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(6m, ValueProp.Unpowered), new DynamicVar("SakeCost", 10), new DynamicVar("Bonus", 4), new DynamicVar("NpCharge", 10)];
@@ -273,7 +273,7 @@ public sealed class NineHeadsOfTheDragon() : ShutenCard(
 }
 
 public sealed class DistillThePoison() : ShutenCard(
-    1, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy, ShutenStyle.Caster)
+    1, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy, ShutenStyle.Caster), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -351,7 +351,7 @@ public sealed class OniSalvation() : ShutenCard(
         foreach (var player in Owner.Creature.CombatState!.PlayerCreatures)
         {
             await CreatureCmd.GainBlock(player, DynamicVars.Block.BaseValue, ValueProp.Move, cardPlay);
-            await Cleanse.RemoveDebuffs(player, DynamicVars["Debuffs"].IntValue);
+            await Cleanse.RemoveDebuffs(context, player, this, DynamicVars["Debuffs"].IntValue);
         }
         if (await SakeBank.Spend(context, Owner.Creature, DynamicVars["SakeCost"].IntValue, this))
             await PowerCmd.Apply<BufferPower>(context, Owner.Creature,
@@ -362,7 +362,7 @@ public sealed class OniSalvation() : ShutenCard(
 }
 
 public sealed class OneSaintGraphTwoOutfits() : ShutenCard(
-    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Caster)
+    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Caster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardsVar(1), new DynamicVar("NpCharge", 10)];
@@ -375,7 +375,7 @@ public sealed class OneSaintGraphTwoOutfits() : ShutenCard(
 }
 
 public sealed class BanquetNeverEnds() : ShutenCard(
-    3, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Caster)
+    2, CardType.Power, CardRarity.Rare, TargetType.Self, ShutenStyle.Caster)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("SakeCost", 20), new EnergyVar(1)];

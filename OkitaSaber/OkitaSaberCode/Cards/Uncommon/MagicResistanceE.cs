@@ -11,7 +11,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// Resistencia Mágica E (魔力抵抗E, KIT) — DESIGN-OKITA §5.3. 1⚡ Hab: 1 Artifact; +10 Carga NP
 /// (up: 2 Artifact). El rango E como gag ("al menos lo intenta").
 /// </summary>
-public sealed class MagicResistanceE() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class MagicResistanceE() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<ArtifactPower>("Artifact", 1m), new DynamicVar("NpCharge", 10)];

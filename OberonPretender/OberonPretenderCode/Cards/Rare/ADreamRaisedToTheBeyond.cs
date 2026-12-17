@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// DESIGN-OBERON §6.4 (el nombre real del NP). 1⚡ Habilidad: +30 Carga NP; si hay un enemigo Dormido,
 /// +30 más y robá 1 (up base +10). El payoff del arquetipo Sueño del Mundo. Glow si hay Dormido.
 /// </summary>
-public sealed class ADreamRaisedToTheBeyond() : OberonCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class ADreamRaisedToTheBeyond() : OberonCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 30), new DynamicVar("SleepBonus", 30)];

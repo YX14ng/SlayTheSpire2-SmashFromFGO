@@ -21,7 +21,7 @@ public sealed class SprigganVigilPower : MorganPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null) return;
+        if (player != Owner.Player) return;
         if (Owner.CombatState is not { } combatState) return;
 
         var mostCursed = combatState.GetOpponentsOf(Owner)

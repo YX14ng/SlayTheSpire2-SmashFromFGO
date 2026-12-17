@@ -20,7 +20,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 /// <c>ConsumeAllForNpCard</c> (sube el tier consumido antes de calcular la sobrecarga). up: 30 base /
 /// +15 anti-divino. Glow cuando es pagable.
 /// </summary>
-public sealed class NpEnumaElish() : GilgameshCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), IGilgameshNpCard, ICommandTyped
+public sealed class NpEnumaElish() : GilgameshCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), IGilgameshNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -44,6 +44,7 @@ public sealed class NpEnumaElish() : GilgameshCard(2, CardType.Attack, CardRarit
         HoverTipFactory.FromPower<OverchargeBlessingPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -57,7 +58,7 @@ public sealed class NpEnumaElish() : GilgameshCard(2, CardType.Attack, CardRarit
         try
         {
             // 1) Consume TODA la carga; tier = lo realmente consumido (>= 70, + OverchargeBlessing).
-            var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+            if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
             var overcharge = (tier - ChargeCost) / 10 * PerTen; // sobrecarga a TODOS
 
             // 2) base + sobrecarga es plano para todos; solo Elites/Jefes reciben +Divine.

@@ -2,10 +2,11 @@ using MegaCrit.Sts2.Core.Commands;
 using FGOCore.FGOCoreCode.Compatibility;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace FGOCore.FGOCoreCode.Block;
@@ -22,44 +23,32 @@ public static class BlockRetention
     {
         decimal best = 0m;
 
-        foreach (var power in creature.GetPowerInstances<PowerModel>())
+        // The engine chooses a single block-clear preventer. Include vanilla sources
+        // so the retained amount is independent of which preventer ran.
+        var powers = creature.Powers;
+        for (var i = 0; i < powers.Count; i++)
         {
-            if (power is IBlockRetentionSource src)
+            var power = powers[i];
+            if (power is BarricadePower or BlurPower or BurrowedPower) return decimal.MaxValue;
+            if (power is IBlockRetentionSource source)
             {
-                var cap = src.RetentionCap(creature);
-                if (cap == decimal.MaxValue) return decimal.MaxValue;
-                if (cap > best) best = cap;
+                best = Math.Max(best, source.RetentionCap(creature));
+                if (best == decimal.MaxValue) return best;
             }
         }
 
-        if (creature.Player != null)
+        if (creature.Player?.Relics is { } relics)
         {
-            foreach (var relic in creature.Player.Relics)
+            for (var i = 0; i < relics.Count; i++)
             {
-                if (relic is IBlockRetentionSource src)
+                var relic = relics[i];
+                if (relic.IsMelted) continue;
+                if (relic is SturdyClamp) best = Math.Max(best, 10m);
+                if (relic is IBlockRetentionSource source)
                 {
-                    var cap = src.RetentionCap(creature);
-                    if (cap == decimal.MaxValue) return decimal.MaxValue;
-                    if (cap > best) best = cap;
+                    best = Math.Max(best, source.RetentionCap(creature));
+                    if (best == decimal.MaxValue) return best;
                 }
-            }
-        }
-
-        // Preventers VANILLA como fuentes (audit 2026-07-04): el juego elige UN solo preventer. Si el
-        // elegido es el nuestro (Bulwark/forma), Enforce recortaba bloqueo que Barricade/Blur/Burrowed
-        // (retienen todo) o la Sturdy Clamp (retiene 10) garantizaban — y viceversa. Incorporarlos acá
-        // hace el resultado idéntico gane quien gane la carrera de preventers (la promesa de esta clase).
-        if (creature.GetPower<MegaCrit.Sts2.Core.Models.Powers.BarricadePower>() != null
-            || creature.GetPower<MegaCrit.Sts2.Core.Models.Powers.BlurPower>() != null
-            || creature.GetPower<MegaCrit.Sts2.Core.Models.Powers.BurrowedPower>() != null)
-        {
-            return decimal.MaxValue;
-        }
-        if (creature.Player != null)
-        {
-            foreach (var relic in creature.Player.Relics)
-            {
-                if (relic is MegaCrit.Sts2.Core.Models.Relics.SturdyClamp && best < 10m) best = 10m;
             }
         }
 

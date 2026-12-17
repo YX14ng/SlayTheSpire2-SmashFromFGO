@@ -12,7 +12,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Common;
 /// de Dragón sea 3 o más, manteniendo el rider de 10 NP. El umbral SdD≥3 lo comparten los Buster
 /// Cazadragones (DragonbloodCut/DragonSlayerStrike) vía <see cref="SiegfriedCard.ScaleThresholdBonus"/>:
 /// premia el plan de motor sin auto-alimentarse (no genera SdD). El NP no sube con el up (P10).</summary>
-public sealed class BalmungSwing() : SiegfriedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class BalmungSwing() : SiegfriedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     private const int ScalesThreshold = 3;
 

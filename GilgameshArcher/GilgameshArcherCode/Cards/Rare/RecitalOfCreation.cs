@@ -11,7 +11,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 /// Poder: aplica <see cref="RecitalOfCreationPower"/> (cada vez que se manifiesta tu Enuma Elish —
 /// cruzás 100 de Carga NP — +1 Crítico Listo y robá 1). up: cuesta 1⚡ (EnergyCost.UpgradeBy(-1)).
 /// CanonicalVars vacío (patrón Siegfried GoldenRule).</summary>
-public sealed class RecitalOfCreation() : GilgameshCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class RecitalOfCreation() : GilgameshCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
 

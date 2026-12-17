@@ -1,0 +1,28 @@
+<Project>
+    <Target Name="CheckDependencyPaths">
+        <Error Condition="!Exists('$(Sts2DataDir)')"
+               Text="Slay the Spire 2 data not found at '$(Sts2DataDir)'."/>
+    </Target>
+
+    <Target Name="CopyToStaging" AfterTargets="PostBuildEvent"
+            Condition="'$(_IsPublishing)' != 'true' and '$(IsInnerGodotExport)' != 'true'">
+        <Copy SourceFiles="$(TargetPath);$(AssemblyName).json;$(TargetDir)$(TargetName).pdb"
+              DestinationFolder="$(DeployDir)$(MSBuildProjectName)/"/>
+    </Target>
+
+    <!-- Build scripts can also invoke this target by its original name. -->
+    <Target Name="CopyToModsFolderOnBuild" DependsOnTargets="CopyToStaging"/>
+
+    <Target Name="NeedGodotForPublish" BeforeTargets="Publish">
+        <Error Condition="!Exists('$(GodotPath)')"
+               Text="Godot not found at '$(GodotPath)'. Check Directory.Build.props."/>
+    </Target>
+
+    <Target Name="GodotPublish" AfterTargets="Publish"
+            Condition="Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
+        <Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(MSBuildThisFileDirectory)tools/export_mod.ps1&quot; -GodotPath &quot;$(GodotPath)&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)&quot; -AssemblyPath &quot;$(TargetPath)&quot; -Destination &quot;$(DeployDir)$(MSBuildProjectName)&quot;"
+              WorkingDirectory="$(MSBuildProjectDirectory)"
+              IgnoreStandardErrorWarningFormat="true"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"/>
+    </Target>
+</Project>

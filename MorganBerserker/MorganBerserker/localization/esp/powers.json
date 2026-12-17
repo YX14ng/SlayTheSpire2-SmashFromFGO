@@ -1,16 +1,16 @@
 {
   "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.title": "Forma Reina de las Hadas",
-  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.description": "#Berserker /(la detonadora/). *Detonar: tus Ataques infligen daño adicional igual a la *Maldición del objetivo y la consumen. Genera poca Maldición propia. La primera vez que dañas la Vida de un enemigo cada turno: obtén 10 de *Carga *NP.",
-  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.smartDescription": "#Berserker /(la detonadora/). *Detonar: tus Ataques infligen daño adicional igual a la *Maldición del objetivo y la consumen. Genera poca Maldición propia. La primera vez que dañas la Vida de un enemigo cada turno: obtén 10 de *Carga *NP.",
+  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.description": "#Tus Ataques dirigidos a un enemigo *Detonan, salvo que la carta indique lo contrario. La primera vez que un Ataque daña la Vida de un enemigo cada turno, ganá 10 de *Carga *NP.",
+  "MORGANBERSERKER-FAIRY_QUEEN_FORM_POWER.smartDescription": "#Tus Ataques dirigidos a un enemigo *Detonan, salvo que la carta indique lo contrario. La primera vez que un Ataque daña la Vida de un enemigo cada turno, ganá 10 de *Carga *NP.",
   "MORGANBERSERKER-RAIN_WITCH_FORM_POWER.title": "Forma Bruja de la Lluvia",
   "MORGANBERSERKER-RAIN_WITCH_FORM_POWER.description": "#Caster /(la sembradora/). Tus cartas aplican 1 de *Maldición más; tu *Maldición no decae al FINAL del turno; al inicio de tu turno aplicas 2 de *Maldición a TODOS. Tus Ataques infligen /-2 de daño.",
   "MORGANBERSERKER-RAIN_WITCH_FORM_POWER.smartDescription": "#Caster /(la sembradora/). Tus cartas aplican 1 de *Maldición más; tu *Maldición no decae al FINAL del turno; al inicio de tu turno aplicas 2 de *Maldición a TODOS. Tus Ataques infligen /-2 de daño.",
   "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.title": "Forma Reina del Invierno",
-  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.description": "#Clímax permanente: ambos reinados a la vez, sin la penalización de /-2 de daño. Tu *Maldición NO decae al final del turno. *Detonar: tus Ataques consumen solo la MITAD /(redondeando hacia arriba/), infligiendo daño adicional igual a la *Maldición completa del objetivo. Tus cartas de *Maldición aplican 1 más; al inicio de tu turno aplicas 2 de *Maldición a TODOS. La primera vez que dañas Vida cada turno: obtén 10 de Carga NP.",
-  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.smartDescription": "#Clímax permanente: ambos reinados a la vez, sin la penalización de /-2 de daño. Tu *Maldición NO decae al final del turno. *Detonar: tus Ataques consumen solo la MITAD /(redondeando hacia arriba/), infligiendo daño adicional igual a la *Maldición completa del objetivo. Tus cartas de *Maldición aplican 1 más; al inicio de tu turno aplicas 2 de *Maldición a TODOS. La primera vez que dañas Vida cada turno: obtén 10 de Carga NP.",
-  "MORGANBERSERKER-NP_MANIFESTED_POWER.title": "Sentencia de la Reina Usada",
-  "MORGANBERSERKER-NP_MANIFESTED_POWER.description": "#Tu medidor llegó a 100 este ciclo y la Sentencia de la Reina se disparó (una detonación masiva de todos los enemigos malditos). Gasta Carga NP por debajo de 100 para re-armarla.",
-  "MORGANBERSERKER-NP_MANIFESTED_POWER.smartDescription": "#Tu medidor llegó a 100 este ciclo y la Sentencia de la Reina se disparó (una detonación masiva de todos los enemigos malditos). Gasta Carga NP por debajo de 100 para re-armarla.",
+  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.description": "#Forma permanente. Tus Ataques dirigidos a un enemigo *Detonan, salvo indicación contraria; consumen la mitad de su *Maldición /(redondeada hacia arriba), con el bono de daño completo. Tus cartas aplican 1 de *Maldición más y ésta no decae al final del turno. Al inicio de tu turno, aplicá 2 de *Maldición a TODOS los enemigos. La primera vez que un Ataque daña la Vida de un enemigo cada turno, ganá 10 de *Carga *NP.",
+  "MORGANBERSERKER-WINTER_QUEEN_FORM_POWER.smartDescription": "#Forma permanente. Tus Ataques dirigidos a un enemigo *Detonan, salvo indicación contraria; consumen la mitad de su *Maldición /(redondeada hacia arriba), con el bono de daño completo. Tus cartas aplican 1 de *Maldición más y ésta no decae al final del turno. Al inicio de tu turno, aplicá 2 de *Maldición a TODOS los enemigos. La primera vez que un Ataque daña la Vida de un enemigo cada turno, ganá 10 de *Carga *NP.",
+  "MORGANBERSERKER-NP_MANIFESTED_POWER.title": "Sentencia de la Reina Manifestada",
+  "MORGANBERSERKER-NP_MANIFESTED_POWER.description": "#Al llegar a 100 de Carga NP, Sentencia de la Reina: Desatada aparece en tu mano. La primera vez cada turno también ganás 1 de Energía y, si hay cartas en el mazo, robás 1 carta. Gastá hasta quedar por debajo de 100 y volvé a alcanzarlo para manifestar otra.",
+  "MORGANBERSERKER-NP_MANIFESTED_POWER.smartDescription": "#Al llegar a 100 de Carga NP, Sentencia de la Reina: Desatada aparece en tu mano. La primera vez cada turno también ganás 1 de Energía y, si hay cartas en el mazo, robás 1 carta. Gastá hasta quedar por debajo de 100 y volvé a alcanzarlo para manifestar otra.",
   "MORGANBERSERKER-WORLDS_END_GUTS_POWER.title": "Desde el Confín del Mundo",
   "MORGANBERSERKER-WORLDS_END_GUTS_POWER.description": "#La primera vez que fueras a morir este combate: sobrevives con esta cantidad de Vida, obtienes 3 de Fuerza y 50 de Carga NP.",
   "MORGANBERSERKER-WORLDS_END_GUTS_POWER.smartDescription": "#La primera vez que fueras a morir este combate: sobrevives con esta cantidad de Vida, obtienes 3 de Fuerza y 50 de Carga NP.",
@@ -59,5 +59,8 @@
   "MORGANBERSERKER-SENTENCE_FLOAT.text": "¡Sentencia!",
   "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.title": "Lealtad de Woodwose",
   "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.description": "#Al inicio de tu próximo turno conservas Bloqueo hasta las acumulaciones; luego la lealtad termina.",
-  "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.smartDescription": "#Al inicio de tu próximo turno conservas Bloqueo hasta las acumulaciones; luego la lealtad termina."
+  "MORGANBERSERKER-WOODWOSE_LOYALTY_POWER.smartDescription": "#Al inicio de tu próximo turno conservas Bloqueo hasta las acumulaciones; luego la lealtad termina.",
+  "MORGANBERSERKER-SOVEREIGN_USES_POWER.title": "Activaciones de Soberana",
+  "MORGANBERSERKER-SOVEREIGN_USES_POWER.description": "#Veces que Soberana de Dos Caras se activó este turno. Se reinicia al comienzo de tu próximo turno.",
+  "MORGANBERSERKER-SOVEREIGN_USES_POWER.smartDescription": "#Veces que Soberana de Dos Caras se activó este turno. Se reinicia al comienzo de tu próximo turno."
 }

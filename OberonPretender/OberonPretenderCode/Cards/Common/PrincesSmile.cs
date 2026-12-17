@@ -10,7 +10,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// +20 Carga NP (up +30). La batería de un solo uso (Exhaust paga el burst a 0⚡): empuja el medidor
 /// sin Deuda. El up sube el NP.
 /// </summary>
-public sealed class PrincesSmile() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class PrincesSmile() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

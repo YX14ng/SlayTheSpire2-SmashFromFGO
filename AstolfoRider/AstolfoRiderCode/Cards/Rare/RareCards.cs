@@ -68,7 +68,7 @@ public sealed class OptimalPath() : AstolfoCard(
 }
 
 public sealed class MoonlessNight() : AstolfoCard(
-    1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+    1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -199,7 +199,7 @@ public sealed class IWasNotThere() : AstolfoCard(
 }
 
 public sealed class HippogriffUp() : AstolfoCard(
-    2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+    2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -276,11 +276,11 @@ public sealed class CasseurDeLogistille() : AstolfoCard(
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         var player = p.Target ?? Owner.Creature;
-        await Cleanse.RemoveDebuffs(player);
+        await Cleanse.RemoveDebuffs(c, player, this);
         await PowerCmd.Apply<ArtifactPower>(c, player, 2m, Owner.Creature, this);
         var enemy = Owner.Creature.CombatState?.HittableEnemies
             .OrderByDescending(target => target.Powers.Count(Cleanse.IsOffensiveBuff)).FirstOrDefault();
-        if (enemy != null) await Cleanse.RemoveOffensiveBuffs(enemy);
+        if (enemy != null) await Cleanse.RemoveOffensiveBuffs(c, enemy, this);
     }
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
@@ -293,7 +293,7 @@ public sealed class BlackLunaPanicCall() : AstolfoCommandCard(
         [new DamageVar(15m, ValueProp.Move), new PowerVar<WeakPower>("Weak", 2m)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
-        var targets = Owner.Creature.CombatState?.HittableEnemies.ToList() ?? [];
+        var targets = Owner.Creature.CombatState?.HittableEnemies ?? [];
         await DamageCmd.Attack(WithCapriceDamage(DynamicVars.Damage.BaseValue, Math.Max(1, targets.Count)))
             .FromCardFgoCompatibility(this, p).TargetingAllOpponents(Owner.Creature.CombatState!)
             .WithHitFx("vfx/vfx_heavy_blunt").SpawningHitVfxOnEachCreature().Execute(c);
@@ -334,7 +334,7 @@ public sealed class GoodDeedsWithoutThinking() : AstolfoCard(
 }
 
 public sealed class AdventureContinues() : AstolfoCard(
-    3, CardType.Power, CardRarity.Rare, TargetType.Self)
+    3, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<AdventureContinuesPower>("Adventure", 1m), new DynamicVar("NpCharge", 20), new DynamicVar("Stars", 20)];

@@ -11,7 +11,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// Golpe Doble de Asta — retoque v2: 1E Ataque, 5 daño ×2 + 10 de Carga NP
 /// (up +1/+10; antes 5 NP — denominación fija).
 /// </summary>
-public sealed class TwinHaftStrike() : MashShielderCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class TwinHaftStrike() : MashShielderCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     private const int Hits = 2;
 

@@ -12,7 +12,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// NP (up +15). Per-turn NP, slot Bendición de Avalon. Aplica <see cref="AmbitionForThronePower"/> y fija
 /// su NpPerTurn desde el DynamicVar (patrón WeightOfExpectations). Sube SOLO el valor por activación.
 /// </summary>
-public sealed class AmbitionForTheThrone() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class AmbitionForTheThrone() : MordredCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 10)];
 

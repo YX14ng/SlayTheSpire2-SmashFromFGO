@@ -32,7 +32,6 @@ public sealed class GoldenRulePower : FGOCorePower
 
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         // Guard COMPARTIDO entre amplificadores de NP (ver NpCharge.IsAmplifying): un guard per-instancia
         // no evitaría que FormalCraft amplifique ESTE extra (y viceversa) → compounding cruzado.
         if (NpCharge.IsAmplifying(Owner)) return;

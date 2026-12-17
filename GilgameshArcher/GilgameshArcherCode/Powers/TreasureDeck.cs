@@ -1,5 +1,7 @@
 using FGOCore.FGOCoreCode.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Models;
 using GilgameshArcher.GilgameshArcherCode.Cards.Special;
 
 namespace GilgameshArcher.GilgameshArcherCode.Powers;
@@ -17,19 +19,15 @@ namespace GilgameshArcher.GilgameshArcherCode.Powers;
 /// </summary>
 public static class TreasureDeck
 {
-    /// <summary>Las 8 Armas del Tesoro, cada una como un manifestador a la mano. El índice se elige con
-    /// el RNG determinista de combate (igual orden que el kit del diseño §5.5).</summary>
-    private static readonly Func<Creature, Task>[] Arms =
+    // Resolve canonical models after ModelDb initialization, in the original RNG order.
+    private static readonly Func<CardModel>[] Arms =
     [
-        c => ManifestCards.ManifestToHand<Merodach>(c),
-        c => ManifestCards.ManifestToHand<Caladbolg>(c),
-        c => ManifestCards.ManifestToHand<Harpe>(c),
-        c => ManifestCards.ManifestToHand<Vajra>(c),
-        c => ManifestCards.ManifestToHand<Durandal>(c),
-        c => ManifestCards.ManifestToHand<Houtengeki>(c),
-        c => ManifestCards.ManifestToHand<Dainsleif>(c),
-        c => ManifestCards.ManifestToHand<TreasureCuirass>(c),
+        ModelDb.Card<Merodach>, ModelDb.Card<Caladbolg>, ModelDb.Card<Harpe>, ModelDb.Card<Vajra>,
+        ModelDb.Card<Durandal>, ModelDb.Card<Houtengeki>, ModelDb.Card<Dainsleif>, ModelDb.Card<TreasureCuirass>,
     ];
+
+    private static IEnumerable<CardModel> EligibleArms(Player player) =>
+        NpCardEligibility.ForRecipient(player, Arms.Select(static get => get()));
 
     /// <summary>Cantidad total de Armas distintas en el arsenal.</summary>
     public static int Count => Arms.Length;
@@ -40,12 +38,13 @@ public static class TreasureDeck
     /// ManifestCards).</summary>
     public static async Task ManifestRandom(Creature creature, int count)
     {
-        var rng = creature.CombatState?.RunState.Rng.CombatCardGeneration;
-        if (rng == null) return;
+        if (creature.Player is not { } player || creature.CombatState is not { } state) return;
+        var rng = state.RunState.Rng.CombatCardGeneration;
+        var arms = EligibleArms(player).ToArray();
         for (var i = 0; i < count; i++)
         {
-            var index = rng.NextInt(Arms.Length);
-            await Arms[index](creature);
+            var card = state.CreateCard(arms[rng.NextInt(arms.Length)], player);
+            await ManifestCards.ManifestToHand(creature, card);
         }
     }
 
@@ -53,9 +52,10 @@ public static class TreasureDeck
     /// total), en el orden del kit. Espejo de <c>BeastDeck.ManifestAll</c>.</summary>
     public static async Task ManifestAll(Creature creature)
     {
-        foreach (var manifest in Arms)
+        if (creature.Player is not { } player || creature.CombatState is not { } state) return;
+        foreach (var model in EligibleArms(player))
         {
-            await manifest(creature);
+            await ManifestCards.ManifestToHand(creature, state.CreateCard(model, player));
         }
     }
 }

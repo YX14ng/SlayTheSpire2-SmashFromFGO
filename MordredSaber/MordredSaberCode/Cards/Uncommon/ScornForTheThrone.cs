@@ -12,7 +12,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// Leído con <see cref="MordredExtensions.VersusAuthority"/>. El +10 condicional NO sube con el up.
 /// Patrón ScornForTheThrone (NP-feed con rider anti-autoridad).
 /// </summary>
-public sealed class ScornForTheThrone() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ScornForTheThrone() : MordredCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 20), new DynamicVar("Authority", 10)];

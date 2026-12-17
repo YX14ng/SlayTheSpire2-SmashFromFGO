@@ -13,7 +13,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// (Learning with Manga! canon.) Oh, and it also blocks.
 /// Retoque v2: 6 Bloqueo (up +2), roba 1, +10 NP (up +10; antes 5/10 — denominación).
 /// </summary>
-public sealed class MultipurposeShield() : MashShielderCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class MultipurposeShield() : MashShielderCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

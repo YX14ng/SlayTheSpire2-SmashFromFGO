@@ -1,6 +1,5 @@
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
-using Godot;
 using ShutenDouji.ShutenDoujiCode.Character;
 using ShutenDouji.ShutenDoujiCode.Extensions;
 using ShutenDouji.ShutenDoujiCode.Styles;
@@ -18,16 +17,10 @@ public abstract class ShutenCard(
     public ShutenStyle Style { get; } = style;
     public virtual bool IsShutenNp => false;
 
-    private string SmallPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
-    private string BigPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
 
-    public override string CustomPortraitPath => ResourceLoader.Exists(BigPath)
-        ? BigPath
-        : "res://FGOCore/images/card_portraits/big/card.png";
+    public override string CustomPortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
 
-    public override string PortraitPath => ResourceLoader.Exists(SmallPath)
-        ? SmallPath
-        : "res://FGOCore/images/card_portraits/card.png";
+    public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
 
     protected bool HasCross => StyleState.HasCross(Owner.Creature, Style);
 }

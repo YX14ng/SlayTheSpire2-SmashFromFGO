@@ -1,13 +1,13 @@
 [h1]Gilgamesh — The Treasury Is a Weapon[/h1]
-Open the Gate of Babylon, spend the run's Gold during combat and punish every enemy deemed unworthy of facing the King of Heroes.
+Open the Gate of Babylon and unleash the King of Heroes' arsenal. Spend Treasure to power your attacks.
 
-[b]RELEASE BUILD — v0.1.21[/b]
+[b]RELEASE BUILD — v0.1.31[/b]
 
 [h2]Core gameplay[/h2]
 [list]
-[*][b]Gold in combat:[/b] Gilgamesh is built around spending the same Gold used at shops. Wealth becomes immediate power, but every extravagant turn changes the rest of the run.
-[*][b]Gate of Babylon:[/b] generate eight distinct 0-cost Treasure Arms with attacks, defense, control and setup instead of one repeated token.
-[*][b]Four build paths:[/b] Arsenal, Judgement, Extravagance and Avarice support different relationships with generated weapons, Gold and the King's Arrogance.
+[*][b]Treasure[/b] — Gilgamesh starts each combat with 6 Treasure and can store up to 30. His cards spend this reserve. Gold pays for purchases at shops.
+[*][b]Gate of Babylon[/b] — Add 2 random zero-cost Treasure Arms to your hand, or 3 when upgraded. Each Arm is drawn from the same eight, so you can get duplicates.
+[*][b]Four build paths:[/b] Arsenal, Judgement, Extravagance and Avarice support different relationships with generated weapons, Treasure and the King's Arrogance.
 [*][b]Enuma Elish:[/b] consume Treasure Arms from the hand and scale the anti-divine climax with stored Overcharge.
 [/list]
 
@@ -22,10 +22,10 @@ Open the Gate of Babylon, spend the run's Gold during combat and punish every en
 
 [h2]Requirements and compatibility[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.27+[/url]
-[*]Built for MAIN 0.107.1 and public BETA 0.111.0
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.6.23+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.41+[/url]
+[*]Compatibility verified on MAIN 0.111.1 and BETA 0.115.0.
 [/list]
 
 [h2]Validation status[/h2]
@@ -37,15 +37,15 @@ Unofficial fan-made mod. Fate/Grand Order characters and official visual assets 
 
 [hr][/hr]
 [h1]ESPAÑOL[/h1]
-Abrí la Puerta de Babilonia, gastá el Oro de la partida durante el combate y castigá a todo enemigo indigno de enfrentar al Rey de los Héroes.
+Abrí la Puerta de Babilonia y desatá el arsenal del Rey de los Héroes. Gastá Tesoro para potenciar tus ataques.
 
-[b]VERSIÓN PÚBLICA — v0.1.21[/b]
+[b]VERSIÓN PÚBLICA — v0.1.31[/b]
 
 [h2]Mecánicas principales[/h2]
 [list]
-[*][b]Oro en combate:[/b] Gilgamesh gasta el mismo Oro que se usa en las tiendas. La riqueza se vuelve poder inmediato, pero cada turno extravagante cambia el resto de la partida.
-[*][b]Gate of Babylon:[/b] genera ocho Armas del Tesoro distintas de coste 0, con ataque, defensa, control y preparación en lugar de una ficha repetida.
-[*][b]Cuatro caminos:[/b] Arsenal, Juicio, Extravagancia y Avaricia proponen relaciones diferentes con las armas generadas, el Oro y la Arrogancia del Rey.
+[*][b]Tesoro[/b] — Gilgamesh empieza cada combate con 6 de Tesoro y puede guardar hasta 30. Sus cartas gastan esta reserva. El oro se usa en las tiendas.
+[*][b]Puerta de Babilonia[/b] — Agregá a tu mano 2 Armas del Tesoro aleatorias de coste 0, o 3 con la mejora. Cada arma se elige entre las ocho del arsenal y puede repetirse.
+[*][b]Cuatro caminos:[/b] Arsenal, Juicio, Extravagancia y Avaricia proponen relaciones diferentes con las armas generadas, el Tesoro y la Arrogancia del Rey.
 [*][b]Enuma Elish:[/b] consume las Armas del Tesoro de la mano y escala su clímax antideidad con la Sobrecarga acumulada.
 [/list]
 
@@ -60,10 +60,10 @@ Abrí la Puerta de Babilonia, gastá el Oro de la partida durante el combate y c
 
 [h2]Requisitos y compatibilidad[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.27+[/url]
-[*]Compatible con MAIN 0.107.1 y BETA pública 0.111.0
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.6.23+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.41+[/url]
+[*]Compatibilidad verificada en MAIN 0.111.1 y BETA 0.115.0.
 [/list]
 
 [h2]Estado de validación[/h2]
@@ -75,15 +75,15 @@ Mod fan no oficial, sin afiliación con TYPE-MOON, Lasengle ni Mega Crit.
 
 [hr][/hr]
 [h1]简体中文[/h1]
-开启王之财宝，在战斗中消耗本局金币，并惩罚所有不配面对英雄王的敌人。
+开启巴比伦之门，释放英雄王的武具，消耗财宝强化攻击。
 
-[b]公开版本 — v0.1.21[/b]
+[b]公开版本 — v0.1.31[/b]
 
 [h2]核心机制[/h2]
 [list]
-[*][b]战斗中消费金币：[/b]吉尔伽美什会使用商店所需的同一份金币。财富能立刻转化为力量，但每个奢华回合都会改变整局游戏的资源规划。
-[*][b]Gate of Babylon：[/b]生成八种不同的零费王之财宝衍生卡，覆盖攻击、防御、控制与准备，而非重复同一种衍生物。
-[*][b]四条构筑路线：[/b]武库、审判、奢华与贪婪分别围绕衍生武器、金币及王的傲慢展开。
+[*][b]财宝[/b] — 吉尔伽美什在每场战斗开始时拥有 6 点财宝，最多可储存 30 点。卡牌效果消耗财宝，金币用于商店购物。
+[*][b]巴比伦之门[/b] — 随机将 2 件零费的王之财宝·武具加入手牌，升级后为 3 件。每件武具都从同样的 8 种中抽取，可以重复。
+[*][b]四条构筑路线：[/b]武库、审判、奢华与贪婪分别围绕衍生武器、财宝及王的傲慢展开。
 [*][b]Enuma Elish：[/b]消耗手中的王之财宝，并以积累的过充能强化对神性高潮。
 [/list]
 
@@ -98,10 +98,10 @@ Mod fan no oficial, sin afiliación con TYPE-MOON, Lasengle ni Mega Crit.
 
 [h2]依赖与兼容性[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.5+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.5.10+[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.27+[/url]
-[*]兼容正式版 0.107.1 与公开测试版 0.111.0
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib 3.4.10+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295]RitsuLib 0.6.23+[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747876334]FGO Core 0.1.41+[/url]
+[*]已验证兼容 MAIN 0.111.1 和 BETA 0.115.0。
 [/list]
 
 [h2]验证状态[/h2]

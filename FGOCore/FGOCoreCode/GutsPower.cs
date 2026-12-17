@@ -15,7 +15,7 @@ namespace FGOCore.FGOCoreCode;
 /// FouMiraclePower pattern (the ModifyHpLost* hooks are ABSOLUTE: return the input
 /// amount for "no change").
 /// </summary>
-public class GutsPower : FGOCorePower
+public class GutsPower : FGOCorePower, IAfterOstyLate
 {
     public override PowerType Type => PowerType.Buff;
 
@@ -34,7 +34,7 @@ public class GutsPower : FGOCorePower
             {
                 foreach (var relic in relics)
                 {
-                    if (relic is IGutsFloorBooster booster) floor = Math.Max(floor, booster.ImproveFloor(floor));
+                    if (!relic.IsMelted && relic is IGutsFloorBooster booster) floor = Math.Max(floor, booster.ImproveFloor(floor));
                 }
             }
             return floor;
@@ -62,7 +62,11 @@ public class GutsPower : FGOCorePower
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
         if (!_triggered || target != Owner) return;
-        if (result.UnblockedDamage <= 0)
+        // UnblockedDamage 0 con la Vida YA en el piso (o por debajo) no es un falso disparo: el hook
+        // devolvió `hp - min(Floor, hp)` = 0 y el golpe letal quedó anulado. Si se resetea ahí, el
+        // Alzarse nunca se consume y el dueño queda inmortal mientras 1 <= Vida <= Floor. Sólo se
+        // resetea el caso real de «otro efecto (Buffer, etc.) se comió el golpe» con Vida sana.
+        if (result.UnblockedDamage <= 0 && Owner.CurrentHp > Floor)
         {
             _triggered = false;
             return;

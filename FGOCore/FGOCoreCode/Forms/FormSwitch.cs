@@ -1,6 +1,5 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
@@ -38,19 +37,6 @@ public static class FormSwitch
 
         await PowerCmd.Apply<FormShiftedPower>(choiceContext ?? new BlockingPlayerChoiceContext(), creature, 1m, creature, source, silent: true);
 
-        foreach (var listener in creature.GetPowerInstances<PowerModel>().OfType<IFormChangeListener>().ToList())
-        {
-            await listener.OnFormChanged(choiceContext);
-        }
-        if (creature.Player != null)
-        {
-            foreach (var relic in creature.Player.Relics)
-            {
-                if (relic is IFormChangeListener listener)
-                {
-                    await listener.OnFormChanged(choiceContext);
-                }
-            }
-        }
+        await Listeners.ForEachListener<IFormChangeListener>(creature, listener => listener.OnFormChanged(choiceContext));
     }
 }

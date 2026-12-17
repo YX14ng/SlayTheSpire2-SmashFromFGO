@@ -31,7 +31,7 @@ public sealed class AntiPurgePower : ArtoriaPower
     public override bool ShouldScaleInMultiplayer => false;
 
     /// <summary>AP annulments this turn that vanilla did NOT count as fully blocked.</summary>
-    public int AnnulledThisTurn { get; private set; }
+    public int AnnulledThisTurn => Owner.GetPowerAmount<AntiPurgeAnnulmentsPower>();
 
     private bool _isClamping;
 
@@ -61,19 +61,7 @@ public sealed class AntiPurgePower : ArtoriaPower
     /// <summary>Enemy hits fully stopped this turn: Block-stopped (FormPower) + AP-only annulments.</summary>
     public static int FullyStoppedHits(Creature creature) =>
         FormPower.GetBlockedHits(creature) +
-        ((creature.GetPowerInstances<AntiPurgePower>().FirstOrDefault())?.AnnulledThisTurn ?? 0);
-
-    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
-    {
-        // Reset al arrancar el turno ENEMIGO (audit 2026-07-04, espejo de FormPower.BlockedHitsThisTurn):
-        // las anulaciones ocurren en la volea enemiga y las cartas (CounterBlade) las leen en el turno
-        // del jugador SIGUIENTE. Con el reset en el turno del jugador, leían siempre 0.
-        if (side == CombatSide.Enemy)
-        {
-            AnnulledThisTurn = 0;
-        }
-        return Task.CompletedTask;
-    }
+        creature.GetPowerAmount<AntiPurgeAnnulmentsPower>();
 
     public override decimal ModifyDamageCapFgo(Creature? target, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
@@ -97,7 +85,10 @@ public sealed class AntiPurgePower : ArtoriaPower
         // This hit landed while a stack was up: it was annulled by us.
         if (!result.WasFullyBlocked)
         {
-            AnnulledThisTurn++;
+            // Keep the receipt after this power's last charge disappears. Amount on the
+            // hidden resource also survives combat snapshots and later Anti-Purge grants.
+            await PowerCmd.Apply<AntiPurgeAnnulmentsPower>(
+                choiceContext, Owner, 1m, Owner, cardSource, silent: true);
             await NotifyAnnulled(choiceContext, dealer);
         }
         await PowerCmd.Decrement(this);

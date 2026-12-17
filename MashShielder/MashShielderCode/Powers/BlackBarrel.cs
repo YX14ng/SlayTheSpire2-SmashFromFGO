@@ -1,3 +1,5 @@
+using FGOCore.FGOCoreCode.Cleanse;
+using FGOCore.FGOCoreCode.Forms;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -15,12 +17,15 @@ namespace MashShielder.MashShielderCode.Powers;
 /// </summary>
 public static class BlackBarrel
 {
-    public static async Task Hit(PlayerChoiceContext choiceContext, CardPlay? cardPlay, Creature target, decimal amount, Creature dealer, CardModel source)
+    public static Task Hit(PlayerChoiceContext choiceContext, CardPlay? cardPlay, Creature target, decimal amount, Creature dealer, CardModel source)
+        => HitAndStrip(choiceContext, cardPlay, target, amount, dealer, source);
+
+    internal static async Task<int> HitAndStrip(PlayerChoiceContext choiceContext, CardPlay? cardPlay, Creature target, decimal amount, Creature dealer, CardModel source)
     {
-        VfxCmd.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
+        VfxCmdCompatibility.PlayOnCreatureCenter(target, "vfx/vfx_dramatic_stab");
         await CreatureCmdCompatibility.Damage(choiceContext, target, amount,
             ValueProp.Move | ValueProp.Unblockable, dealer, source, cardPlay);
-        await RemoveBuffs(target, 1, dealer, source);
+        return await RemoveBuffs(choiceContext, target, 1, dealer, source);
     }
 
     /// <summary>
@@ -28,46 +33,48 @@ public static class BlackBarrel
     /// el <paramref name="stripper"/> (el jugador atacante) y ése tiene <see cref="ConceptualAmmoPower"/>,
     /// otorga sus Estrellas de Crítico por cada buff efectivamente removido (payoff del eje de strip).
     /// </summary>
-    public static async Task<int> RemoveBuffs(Creature target, int count, Creature? stripper = null, CardModel? source = null)
+    public static Task<int> RemoveBuffs(Creature target, int count, Creature? stripper = null, CardModel? source = null)
+        => RemoveBuffs(null, target, count, stripper, source);
+
+    internal static async Task<int> RemoveBuffs(PlayerChoiceContext? context, Creature target, int count, Creature? stripper, CardModel? source)
     {
+        if (target.IsSecondaryEnemy || target.IsDead) return 0;
+
         var removed = 0;
         for (var i = 0; i < count; i++)
         {
-            var buff = target.GetPowerInstances<PowerModel>().FirstOrDefault(IsStrippableBuff);
+            var buff = target.Powers.FirstOrDefault(IsStrippableBuff);
             if (buff == null) break;
-            await PowerCmd.Remove(buff);
+            if (context != null && source != null)
+                await Cleanse.RemovePower(context, buff, source);
+            else
+                await PowerCmd.Remove(buff);
             removed++;
         }
 
         if (removed > 0 && stripper != null)
         {
-            var ammo = stripper.GetPowerInstances<ConceptualAmmoPower>().FirstOrDefault();
+            var ammo = stripper.GetPower<ConceptualAmmoPower>();
             if (ammo != null) await ammo.OnBuffsStripped(removed, source);
         }
 
         return removed;
     }
 
-    public static async Task<int> RemoveAllBuffs(Creature target, Creature? stripper = null, CardModel? source = null)
-    {
-        return await RemoveBuffs(target, int.MaxValue, stripper, source);
-    }
+    public static Task<int> RemoveAllBuffs(Creature target, Creature? stripper = null, CardModel? source = null)
+        => RemoveBuffs(target, int.MaxValue, stripper, source);
 
-    /// <summary>
-    /// Black Barrel strips a real COMBAT buff (Fuerza, Plating, Buffer, regen, etc.), NOT the
-    /// structural/identity powers that drive enemy behaviour. Removing those mid-combat breaks the
-    /// game — reportado: quitar el *Personal Hive* del Entomancer cuelga su Pheromone Spit; quitar
-    /// *Illusion* de un invocado lo vuelve inmortal y cuelga; *Minion* (invocados). Por eso los
-    /// excluimos, además de cualquier buff sobre un enemigo secundario (invocado). Fail-safe: ante
-    /// la duda, no se quita. Si aparecen otros powers estructurales que rompan, se suman acá.
-    /// </summary>
-    private static bool IsStrippableBuff(PowerModel p)
-        => p.Type == PowerType.Buff
-           && p is not MinionPower
-           && p is not IllusionPower
-           && p is not PersonalHivePower
-           // p.Owner.IsSecondaryEnemy (la CRIATURA dueña), no p.OwnerIsSecondaryEnemy (audit
-           // 2026-07-04): esa otra es un hook de clasificación per-POWER (virtual, false por
-           // defecto) — un StrengthPower sobre un invocado devolvía false y no filtraba nada.
-           && !p.Owner.IsSecondaryEnemy;
+    internal static bool HasStrippableBuff(Creature target) =>
+        !target.IsDead && !target.IsSecondaryEnemy && target.Powers.Any(IsStrippableBuff);
+
+    // The game also displays encounter state as buffs. Its removal callbacks can execute a
+    // countdown, advance a phase, or discard property the enemy owes the player.
+    private static bool IsStrippableBuff(PowerModel power) =>
+        power.TypeForCurrentAmount == PowerType.Buff && power is not (
+            IResourcePower or FormPower or
+            SandpitPower or SkittishPower or PersonalHivePower or MinionPower or IllusionPower or
+            ReattachPower or AdaptablePower or SteamEruptionPower or InfestedPower or StockPower or SurprisePower or
+            AsleepPower or SlumberPower or BurrowedPower or HatchPower or EscapeArtistPower or BattlewornDummyTimeLimitPower or
+            BackAttackLeftPower or BackAttackRightPower or
+            HeistPower or SwipePower or ThieveryPower or PossessStrengthPower or PossessSpeedPower);
 }

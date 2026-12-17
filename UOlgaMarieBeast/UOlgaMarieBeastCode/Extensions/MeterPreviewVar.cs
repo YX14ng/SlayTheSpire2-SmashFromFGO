@@ -17,7 +17,7 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
 /// <c>AssertMutable()</c>, así que fuera de combate se muestra el último valor horneado
 /// (<see cref="Bake"/> al manifestar) en vez de tocar <c>Owner</c>.
 /// </summary>
-public sealed class MeterPreviewVar(string name, Func<Creature, int> read) : DynamicVar(name, 0m)
+public sealed class MeterPreviewVar(string name, Func<Creature, int> read, int fallback = 0) : DynamicVar(name, fallback)
 {
     public override void UpdateCardPreview(
         CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)

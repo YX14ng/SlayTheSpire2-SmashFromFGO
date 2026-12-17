@@ -11,7 +11,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// +10 Carga NP (up +20 NP). El motor de velocidad de mazo + batería: alimenta el banco a la vez que
 /// cava más profundo. El up sube SOLO el NP (el robo 2 queda fijo, P10).
 /// </summary>
-public sealed class BedtimeStory() : OberonCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class BedtimeStory() : OberonCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Draw", 2), new DynamicVar("Np", 10)];

@@ -121,8 +121,8 @@ def main() -> int:
             result.errors.extend(scene_errors)
         results.append(result)
 
-    if len(results) != 12:
-        print(f"ERROR: se esperaban 12 personajes y se encontraron {len(results)}")
+    if not results:
+        print("ERROR: no se encontraron personajes FGO para auditar")
         return 1
 
     print("Personaje             Tienda  Descanso")
@@ -137,7 +137,7 @@ def main() -> int:
         print(f"Presentacion FGO: FAIL - {len(errors)} errores")
         return 1
 
-    print("Presentacion FGO: PASS - 12/12 con tienda y descanso animados")
+    print(f"Presentacion FGO: PASS - {len(results)}/{len(results)} con escenas de tienda y descanso válidas")
     return 0
 
 

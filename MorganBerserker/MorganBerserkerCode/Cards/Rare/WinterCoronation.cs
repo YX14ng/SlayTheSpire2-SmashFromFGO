@@ -21,7 +21,7 @@ public sealed class WinterCoronation() : MorganCard(3, CardType.Skill, CardRarit
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await FormSwitch.Enter<WinterQueenFormPower>(choiceContext, Owner.Creature, this);
-        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature).ToArray())
         {
             if (!enemy.IsDead)
             {

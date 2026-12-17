@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// GutsPower de FGOCore). El +100 NP solo paga si Alzarse llega a gatillar (§9: condición que puede no
 /// llegar). El up habilita el +★ (fija Upgraded en el power).
 /// </summary>
-public sealed class Camlann() : MordredCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class Camlann() : MordredCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

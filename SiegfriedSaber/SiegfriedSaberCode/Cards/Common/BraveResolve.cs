@@ -9,7 +9,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Common;
 
 /// <summary>Resolución Valiente — doble-feeder defensa+motor (NO da SdD, evita el doble-dip de
 /// mitigación). SKILL §2: bloqueo 1⚡ con rider = 4-7; 6 + rider 10 NP. El up sube SOLO el NP (+10).</summary>
-public sealed class BraveResolve() : SiegfriedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class BraveResolve() : SiegfriedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6m, ValueProp.Move), new DynamicVar("Np", 10)];
 

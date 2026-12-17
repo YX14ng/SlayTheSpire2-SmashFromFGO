@@ -13,7 +13,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Rare;
 /// 16 de daño; ganás 2★. SOBRECARGA: +3 de daño por cada 10 sobre el mínimo.
 /// Mejora: 22.
 /// </summary>
-public sealed class CaliburnStar() : ArtoriaCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IArtoriaNpCard, ICommandTyped
+public sealed class CaliburnStar() : ArtoriaCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IArtoriaNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => true;
@@ -31,6 +31,7 @@ public sealed class CaliburnStar() : ArtoriaCard(1, CardType.Attack, CardRarity.
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CriticalStarsPower>(), HoverTipFactory.FromPower<OverchargeBlessingPower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -39,7 +40,7 @@ public sealed class CaliburnStar() : ArtoriaCard(1, CardType.Attack, CardRarity.
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var overcharge = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + overcharge);
 

@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -18,7 +19,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Special;
 ///   - después: +20 NP.
 /// Sin la regla del yelmo (ya está desenmascarada permanentemente). Escala con dupes (NpLevels.Scale).
 /// </summary>
-public sealed class ClarentBloodArthurInterlude() : MordredCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IMordredNpCard, ICommandTyped
+public sealed class ClarentBloodArthurInterlude() : MordredCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IMordredNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -45,13 +46,15 @@ public sealed class ClarentBloodArthurInterlude() : MordredCard(0, CardType.Atta
         HoverTipFactory.FromPower<OverchargeBlessingPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/clarent_blood_arthur.ogv");
         var overcharge = (tier - ChargeCost) / OverchargePer;
         var authority = Owner.Creature.VersusAuthority() ? DynamicVars["Authority"].BaseValue : 0;
 

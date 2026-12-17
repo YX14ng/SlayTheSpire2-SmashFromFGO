@@ -2,16 +2,24 @@
   <Import Project="..\..\Sts2Compatibility.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Capture the repository's pins in the probe, including when it runs outside the repo. -->
+    <AssemblyMetadata Include="FgoBaseLibVersion" Value="$(BaseLibPackageVersion)" />
+    <AssemblyMetadata Include="FgoRitsuLibVersion" Value="$(RitsuLibPackageVersion)" />
+    <AssemblyMetadata Include="FgoRitsuMainPackage" Value="$(RitsuLibMainPackageId)" />
+    <AssemblyMetadata Include="FgoRitsuBetaPackage" Value="$(RitsuLibBetaPackageId)" />
+    <AssemblyMetadata Include="FgoMainVersion" Value="$(MainSts2Version)" />
+    <AssemblyMetadata Include="FgoBetaVersion" Value="$(BetaSts2Version)" />
     <PackageReference Include="$(RitsuLibPackageId)"
                       Version="$(RitsuLibPackageVersion)"
                       PrivateAssets="All"
-                      ExcludeAssets="contentFiles;build;buildTransitive;analyzers" />
+                      ExcludeAssets="all" />
   </ItemGroup>
 
   <Target Name="RemoveTransitiveGodotGenerators" BeforeTargets="CoreCompile">

@@ -1,9 +1,17 @@
 param(
-    [string]$Root = 'F:\Programs\SlayTheSpire2-SmashFromFGO',
+    [string]$Root = (Split-Path $PSScriptRoot -Parent),
     [string[]]$Projects = @(),
     [string]$PreviewDir = '',
     [int]$MaxCards = 0
 )
+
+# This legacy cropper predates Morgan's curated art in c356fe5e. Reject the whole
+# selection before any writes: PD sources and the approved CharaGraph need their
+# original crops preserved, including when another project precedes Morgan.
+if (($Projects.Count -eq 0 -or $Projects -contains 'MorganBerserker') -and
+    (Test-Path (Join-Path $Root 'assets/reference/paintings_morgan.csv'))) {
+    throw 'Morgan contiene arte curado que este generador no soporta. Ver docs/ART-AUDIT.md; seleccionar otros proyectos explícitamente.'
+}
 
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'

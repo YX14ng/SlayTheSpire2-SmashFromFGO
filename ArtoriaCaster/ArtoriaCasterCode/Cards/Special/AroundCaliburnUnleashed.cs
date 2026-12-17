@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -5,6 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using ArtoriaCaster.ArtoriaCasterCode.Cards;
 using ArtoriaCaster.ArtoriaCasterCode.Powers;
+using ArtoriaCaster.ArtoriaCasterCode.Powers.Forms;
 using FGOCore.FGOCoreCode.CardTypes;
 
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Special;
@@ -17,7 +19,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Special;
 /// CUALQUIER forma (cobrás las Estrellas que venías acumulando como Caster), ganás !AntiPurge!
 /// Anti-Purga y !Stars! *Estrellas de Crítico. SOBRECARGA: +1★ por cada 10 de Carga sobre el mínimo.
 /// </summary>
-public sealed class AroundCaliburnUnleashed() : ArtoriaCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), IArtoriaNpCard, ICommandTyped
+public sealed class AroundCaliburnUnleashed() : ArtoriaCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), IArtoriaNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -38,13 +40,17 @@ public sealed class AroundCaliburnUnleashed() : ArtoriaCard(0, CardType.Skill, C
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<AntiPurgePower>(), HoverTipFactory.FromPower<AroundCaliburnWindowPower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        var cinematic = Owner.Creature.HasPower<AvalonFormPower>()
+            ? "/cinematics/round_of_avalon.ogv" : "/cinematics/around_caliburn.ogv";
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + cinematic);
         var extraStars = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
 
         // Ventana «Around Caliburn»: este turno podés CRITICAR en cualquier forma (Stars.CanCrit

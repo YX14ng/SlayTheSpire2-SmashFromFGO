@@ -1,4 +1,5 @@
 using FGOCore.FGOCoreCode.CardTypes;
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -21,7 +22,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Special;
 /// refund EX): misma identidad y mismo escalado de SdD, pero esta aparece sola al pico y NO se
 /// mejora (sin rider de refund). Es la ulti del sistema (ICommandTyped + IsNoblePhantasm).
 /// </summary>
-public sealed class BalmungUnleashed() : SiegfriedCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), ISiegfriedNpCard, ICommandTyped
+public sealed class BalmungUnleashed() : SiegfriedCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), ISiegfriedNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -49,13 +50,15 @@ public sealed class BalmungUnleashed() : SiegfriedCard(0, CardType.Attack, CardR
         HoverTipFactory.FromPower<DragonScalesPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     // Resplandor dorado cuando es jugable Y la armadura afila el filo (SdD >= 3).
     protected override bool ShouldGlowGoldInternal => IsPlayable && GlowAtScales(ScaledThreshold);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/balmung.ogv");
         var scaled = Scales >= ScaledThreshold;
         var perTen = scaled ? OverchargePerTenScaled : OverchargePerTen;
         var overcharge = (tier - ChargeCost) / 10 * perTen;

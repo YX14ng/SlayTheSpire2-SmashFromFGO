@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 
 /// <summary>Andanada de Réplicas (复制枪连射) — 5 de daño ×3; Carga NP +5 por golpe que dañe HP.</summary>
-public sealed class ReplicaBarrage() : MorganCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class ReplicaBarrage() : MorganCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     private const int Hits = 3;
 

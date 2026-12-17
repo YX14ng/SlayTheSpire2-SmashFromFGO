@@ -5,21 +5,15 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Localization;
 using FGOCore.FGOCoreCode.Cleanse;
 
 namespace FGOCore.FGOCoreCode;
 
-/// <summary>
-/// Hidden bit field for character effects limited per player turn. Amount is state+1 so an empty
-/// marker survives serialization; the marker resets itself only when its owner participates.
-/// Character mods may reuse bit offsets because each creature belongs to a single character.
-/// </summary>
-public sealed class FgoTurnStatePower : FGOCorePower, IResourcePower
+/// <summary>Persistent bit field for effects that reset when the owner takes a turn.</summary>
+public abstract class FgoTurnStateMarker : FgoCombatStateMarker
 {
-    public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
-    public override bool ShouldScaleInMultiplayer => false;
-    protected override bool IsVisibleInternal => false;
+    protected override string StateLocEntry => ModelDb.GetId<FgoTurnStatePower>().Entry;
 
     public override async Task BeforeSideTurnStart(
         PlayerChoiceContext context, CombatSide side,
@@ -31,13 +25,43 @@ public sealed class FgoTurnStatePower : FGOCorePower, IResourcePower
     }
 }
 
-/// <summary>Hidden bit field for once-per-combat character effects.</summary>
-public sealed class FgoCombatStatePower : FGOCorePower, IResourcePower
+/// <summary>Power-backed state included in combat snapshots and multiplayer checksums.</summary>
+public abstract class FgoCombatStateMarker : FGOCorePower, IResourcePower
+{
+    protected virtual string StateLocEntry => ModelDb.GetId<FgoCombatStatePower>().Entry;
+    public override LocString Title => new("powers", StateLocEntry + ".title");
+    public override LocString Description => new("powers", StateLocEntry + ".description");
+    protected override string SmartDescriptionLocKey => StateLocEntry + ".smartDescription";
+
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Single;
+    public override bool ShouldScaleInMultiplayer => false;
+    protected override bool IsVisibleInternal => false;
+}
+
+// Keep the original model IDs and amounts for the character's own effects in existing saves.
+public sealed class FgoTurnStatePower : FgoTurnStateMarker;
+public sealed class FgoCombatStatePower : FgoCombatStateMarker;
+
+/// <summary>
+/// Stores a card's upgraded bonus in its own native power amount. The visible power's amount
+/// remains available for stacks, and distinct bonuses can coexist on the same creature.
+/// </summary>
+public abstract class FgoPowerMagnitude : FGOCorePower, IResourcePower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
     public override bool ShouldScaleInMultiplayer => false;
     protected override bool IsVisibleInternal => false;
+
+    public static Task Set<T>(PlayerChoiceContext context, Creature owner, int amount, CardModel source)
+        where T : FgoPowerMagnitude
+    {
+        var power = owner.GetPower<T>();
+        return power == null
+            ? PowerCmd.Apply<T>(context, owner, amount, owner, source, silent: true)
+            : PowerCmd.ModifyAmount(context, power, amount - power.Amount, owner, source, silent: true);
+    }
 }
 
 /// <summary>
@@ -64,25 +88,26 @@ public static class FgoCombatState
         CardModel? source = null, int width = 1) =>
         Set<FgoCombatStatePower>(context, owner, offset, width, value, source);
 
-    public static async Task<int> IncrementTurn(
+    public static Task<int> IncrementTurn(
         PlayerChoiceContext context, Creature owner, int offset, int maximum,
         CardModel? source = null, int width = 1)
+        => Increment<FgoTurnStatePower>(context, owner, offset, maximum, source, width);
+
+    public static Task<int> IncrementCombat(
+        PlayerChoiceContext context, Creature owner, int offset, int maximum,
+        CardModel? source = null, int width = 1)
+        => Increment<FgoCombatStatePower>(context, owner, offset, maximum, source, width);
+
+    internal static async Task<int> Increment<TPower>(
+        PlayerChoiceContext context, Creature owner, int offset, int maximum, CardModel? source, int width)
+        where TPower : PowerModel
     {
-        var next = Math.Min(maximum, GetTurn(owner, offset, width) + 1);
-        await SetTurn(context, owner, offset, next, source, width);
+        var next = Math.Min(maximum, Get<TPower>(owner, offset, width) + 1);
+        await Set<TPower>(context, owner, offset, width, next, source);
         return next;
     }
 
-    public static async Task<int> IncrementCombat(
-        PlayerChoiceContext context, Creature owner, int offset, int maximum,
-        CardModel? source = null, int width = 1)
-    {
-        var next = Math.Min(maximum, GetCombat(owner, offset, width) + 1);
-        await SetCombat(context, owner, offset, next, source, width);
-        return next;
-    }
-
-    private static int Get<TPower>(Creature owner, int offset, int width)
+    internal static int Get<TPower>(Creature owner, int offset, int width)
         where TPower : PowerModel
     {
         ValidateField(offset, width);
@@ -92,7 +117,7 @@ public static class FgoCombatState
         return (int)((state >> offset) & mask);
     }
 
-    private static async Task Set<TPower>(
+    internal static async Task Set<TPower>(
         PlayerChoiceContext context, Creature owner, int offset, int width, int value,
         CardModel? source)
         where TPower : PowerModel
@@ -135,4 +160,48 @@ public static class FgoCombatState
         if (offset < 0 || width < 1 || width > TotalBits || offset > TotalBits - width)
             throw new ArgumentOutOfRangeException(nameof(offset));
     }
+}
+
+/// <summary>
+/// A servant uses the original fields on its own character. On a different character its
+/// effects share that servant's dedicated marker, so card pools can mix without overlapping.
+/// </summary>
+public static class ServantCombatState<TCharacter, TTurn, TCombat>
+    where TCharacter : CharacterModel
+    where TTurn : FgoTurnStateMarker
+    where TCombat : FgoCombatStateMarker
+{
+    public static int GetTurn(Creature owner, int offset, int width = 1) =>
+        owner.Player?.Character is TCharacter
+            ? FgoCombatState.GetTurn(owner, offset, width)
+            : FgoCombatState.Get<TTurn>(owner, offset, width);
+
+    public static int GetCombat(Creature owner, int offset, int width = 1) =>
+        owner.Player?.Character is TCharacter
+            ? FgoCombatState.GetCombat(owner, offset, width)
+            : FgoCombatState.Get<TCombat>(owner, offset, width);
+
+    public static Task SetTurn(PlayerChoiceContext context, Creature owner, int offset, int value,
+        CardModel? source = null, int width = 1) =>
+        owner.Player?.Character is TCharacter
+            ? FgoCombatState.SetTurn(context, owner, offset, value, source, width)
+            : FgoCombatState.Set<TTurn>(context, owner, offset, width, value, source);
+
+    public static Task SetCombat(PlayerChoiceContext context, Creature owner, int offset, int value,
+        CardModel? source = null, int width = 1) =>
+        owner.Player?.Character is TCharacter
+            ? FgoCombatState.SetCombat(context, owner, offset, value, source, width)
+            : FgoCombatState.Set<TCombat>(context, owner, offset, width, value, source);
+
+    public static Task<int> IncrementTurn(PlayerChoiceContext context, Creature owner, int offset, int maximum,
+        CardModel? source = null, int width = 1) =>
+        owner.Player?.Character is TCharacter
+            ? FgoCombatState.IncrementTurn(context, owner, offset, maximum, source, width)
+            : FgoCombatState.Increment<TTurn>(context, owner, offset, maximum, source, width);
+
+    public static Task<int> IncrementCombat(PlayerChoiceContext context, Creature owner, int offset, int maximum,
+        CardModel? source = null, int width = 1) =>
+        owner.Player?.Character is TCharacter
+            ? FgoCombatState.IncrementCombat(context, owner, offset, maximum, source, width)
+            : FgoCombatState.Increment<TCombat>(context, owner, offset, maximum, source, width);
 }

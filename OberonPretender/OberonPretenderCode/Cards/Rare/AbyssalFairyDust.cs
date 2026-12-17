@@ -10,7 +10,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// Polvo de Hadas del Abismo (深渊妖精尘 / Abyssal Fairy Dust) — DESIGN-OBERON §6.4. 1⚡ Habilidad ·
 /// Exhaust: +50 Carga NP y +50 Estrellas (up +60/+60). El doble burst de un solo uso.
 /// </summary>
-public sealed class AbyssalFairyDust() : OberonCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class AbyssalFairyDust() : OberonCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

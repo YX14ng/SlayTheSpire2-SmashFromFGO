@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// su deseo del Grial: la espada que quiso del padre). Threshold y lectura vía
 /// <see cref="NpCharge.Current"/>. El umbral 50 NO sube con el up.
 /// </summary>
-public sealed class FathersSword() : MordredCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class FathersSword() : MordredCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     private const int NpThreshold = 50;
 

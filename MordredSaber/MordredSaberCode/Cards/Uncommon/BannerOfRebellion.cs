@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// <see cref="BannerOfRebellionPower"/> (IFormChangeListener); los valores y el robo son campos
 /// settables que la carta fija desde sus DynamicVars. Patrón GoldenRule (poder con extra gateado por up).
 /// </summary>
-public sealed class BannerOfRebellion() : MordredCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class BannerOfRebellion() : MordredCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Stars", 10), new DynamicVar("NpCharge", 5), new CardsVar(1)];

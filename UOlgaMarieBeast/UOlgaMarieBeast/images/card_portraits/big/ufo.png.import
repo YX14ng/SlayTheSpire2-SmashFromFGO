@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/ufo.png-6fd0243d7ba590bfc6cff4148a90d05e.ctex
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

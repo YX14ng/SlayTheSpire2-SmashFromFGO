@@ -8,6 +8,6 @@ public class OlgaRelicPool : CustomRelicPoolModel
 {
     public override Color LabOutlineColor => Olga.Color;
 
-    public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();
-    public override string TextEnergyIconPath => "charui/text_energy.png".ImagePath();
+    public override string BigEnergyIconPath => "charui/energy/female_command_seal_card.tres".ImagePath();
+    public override string TextEnergyIconPath => "charui/energy/female_command_seal_text.tres".ImagePath();
 }

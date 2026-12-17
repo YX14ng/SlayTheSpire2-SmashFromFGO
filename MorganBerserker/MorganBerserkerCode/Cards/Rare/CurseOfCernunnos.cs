@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 /// (mejora: 20). Re-efecto 2026-08-16: su «media detonación» se mudó a la Reina del Invierno
 /// (ver <see cref="Powers.CurseOfCernunnosPower"/>).
 /// </summary>
-public sealed class CurseOfCernunnos() : MorganCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class CurseOfCernunnos() : MorganCard(1, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<CurseOfCernunnosPower>("Stacks", 10m)];

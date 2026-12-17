@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/utter_disdain.png-4e0c7d93aeefda91db3555e52d9
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

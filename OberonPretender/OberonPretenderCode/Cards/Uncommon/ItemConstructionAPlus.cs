@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// <see cref="ItemConstructionPower"/>; el up enciende <see cref="ItemConstructionPower.RefundsCharge"/>
 /// (+5 NP por cada Débil/Vulnerable aplicado, lo gestiona la carta que aplica el debuff).
 /// </summary>
-public sealed class ItemConstructionAPlus() : OberonCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class ItemConstructionAPlus() : OberonCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<VulnerablePower>()];

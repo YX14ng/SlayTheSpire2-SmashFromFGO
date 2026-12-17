@@ -1,7 +1,6 @@
 using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using Godot;
-using HarmonyLib;
 using FGOCore.FGOCoreCode.Forms;
 using GilgameshArcher.GilgameshArcherCode.Cards.Special;
 using GilgameshArcher.GilgameshArcherCode.Powers;
@@ -31,8 +30,6 @@ public partial class MainFile : Node
             Relics.EaSwordOfRupture,
             Cards.Basic.GateOfBabylon,
             Cards.Rare.KingsArsenal>(ModId, "bab_ilu");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
         // El render oficial de Gilgamesh mide 867 px: Alta conserva su resolución nativa y usa una
         // compensación específica en vez del factor estándar 768/1024.

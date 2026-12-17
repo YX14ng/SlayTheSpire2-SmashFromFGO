@@ -35,7 +35,7 @@ public sealed class KnightsArm() : MorganCard(0, CardType.Attack, CardRarity.Eve
             // RE-POOL V2 (Regalo de Vivian mejorada): Arms mejoradas — patrón GalahadsLegacy.
             if (creature.CombatState == null || creature.Player == null) return;
             var card = creature.CombatState.CreateCard<KnightsArm>(creature.Player);
-            card.UpgradeInternal();
+            CardCmd.Upgrade(card);
             await ManifestCards.ManifestToHand(creature, card, ManifestPreviewTime);
         }
     }

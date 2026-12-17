@@ -7,8 +7,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
-/// <summary>#16 Escarcha Protectora (护身之霜) — retocada v2: 6 de Bloqueo + Carga NP 10. (up +3/+5)</summary>
-public sealed class ProtectiveFrost() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+/// <summary>Escarcha Protectora — 6/9 Bloqueo y 10 NP. Mejorada se Retiene para reservar defensa.</summary>
+public sealed class ProtectiveFrost() : MorganCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -27,5 +27,6 @@ public sealed class ProtectiveFrost() : MorganCard(1, CardType.Skill, CardRarity
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(3m);
-            }
+        AddKeyword(CardKeyword.Retain);
+    }
 }

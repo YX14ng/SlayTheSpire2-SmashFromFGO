@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// Intangible (ni la Clarividencia de Merlin lo percibe); up: además +20 Carga NP (precedente 幻术 de
 /// Jeanne).
 /// </summary>
-public sealed class AbsoluteDisguise() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class AbsoluteDisguise() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

@@ -1,10 +1,10 @@
-file,assetId,cropX,cropY
-planet_olga_marie_unleashed,CHARA:4000100b@2,0.50,0.35
-flawlessness_ex,CHARA:4000100a@1,0.50,0.18
-ultimate_u_ex,CHARA:4000100b@1,0.50,0.18
-decree,CHARA:4000100a@2,0.50,0.30
-area_decree,CHARA:4000100b@1,0.50,0.30
-grand_order,CHARA:4000100a@1,0.50,0.45
-the_calculation_checks_out,CHARA:4000100a@2,0.50,0.45
-earth_shattering_command,CHARA:4000100b@2,0.50,0.45
-delegated_authority,CHARA:4000100b@1,0.50,0.50
+file,assetId,cropX,cropY,cropRect,backgroundAssetId,collectionNo,ceName,reason,previousAssetId
+planet_olga_marie_unleashed,CHARA:4000100b@2,0.5,0.03,,,,FGO CharaGraph 4000100b@2,La ascensión final muestra a U-Olga con la esfera planetaria.,CHARA:4000100b@2
+flawlessness_ex,CAPTURE:vt33RAQp9kE:51.50,,,510 195 800 608,,,FGO U-Olga battle animation at 51.50s,La primera forma durante la activación de su habilidad.,CHARA:4000100a@1
+ultimate_u_ex,CAPTURE:vt33RAQp9kE:571.50,,,260 55 1300 988,,,FGO U-Olga battle animation at 571.50s,El mecanismo planetario dorado representa la autoridad de la Protectora.,CHARA:4000100b@1
+decree,SCENE:back180500_1344_626,,,170 9 800 608,,,FGO JP story asset back180500_1344_626,U-Olga extiende la mano al ejercer su autoridad.,CHARA:4000100a@2
+area_decree,CAPTURE:vt33RAQp9kE:652.50,,,400 195 800 608,,,FGO U-Olga battle animation at 652.50s,La gran rueda planetaria anuncia un efecto sobre toda el área.,CHARA:4000100b@1
+grand_order,CHARA:4000100a@1,0.5,0.04,,,,FGO CharaGraph 4000100a@1,Primera apariencia oficial; recorte alto para conservar rostro y satélites.,CHARA:4000100a@1
+the_calculation_checks_out,CHARA:4000100a@2,0.5,0.04,,,,FGO CharaGraph 4000100a@2,"Retrato oficial de autoridad, ahora con el rostro completo.",CHARA:4000100a@2
+earth_shattering_command,CAPTURE:vt33RAQp9kE:57.50,,,510 190 800 608,,,FGO U-Olga battle animation at 57.50s,Su habilidad real hace estallar el suelo en energía azul.,CHARA:4000100b@2
+delegated_authority,CHARA:4000100b@1,0.5,0.08,,,,FGO CharaGraph 4000100b@1,Retrato oficial de la Protectora; se priorizan cara y gesto.,CHARA:4000100b@1

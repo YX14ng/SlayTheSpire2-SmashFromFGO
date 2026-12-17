@@ -20,7 +20,7 @@ public sealed class HappyEndingPlanPower : OberonPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         await PowerCmd.Apply<OverchargeBlessingPower>(choiceContext, Owner, PerTurn, Owner, null);
     }

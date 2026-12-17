@@ -13,7 +13,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// Rediseño v2: +10 NP por golpe totalmente bloqueado (up +5 → 15; antes 6/9 —
 /// denominación). Con la reliquia, cada golpe detenido paga NP y Estrellas a la vez.
 /// </summary>
-public sealed class SenpaiPromise() : MashShielderCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class SenpaiPromise() : MashShielderCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SenpaiPromisePower>("SenpaiPromise", 10m)];
 

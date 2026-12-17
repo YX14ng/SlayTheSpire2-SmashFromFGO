@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// aleatorios; +5 Carga NP por cada golpe que dañe Vida (up 4×3). Multi-hit disperso con feed de NP
 /// (lee attack.Results, patrón Andanada de Réplicas).
 /// </summary>
-public sealed class BlackButterflies() : OberonCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.RandomEnemy)
+public sealed class BlackButterflies() : OberonCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.RandomEnemy), INpDependentCard
 {
     private const int Hits = 3;
 

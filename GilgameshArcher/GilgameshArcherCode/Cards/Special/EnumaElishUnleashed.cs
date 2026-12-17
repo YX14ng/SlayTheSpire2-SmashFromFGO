@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using GilgameshArcher.GilgameshArcherCode.Cards;
 using GilgameshArcher.GilgameshArcherCode.Extensions;
 using MegaCrit.Sts2.Core.Commands;
@@ -27,7 +28,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Special;
 /// - La <c>OverchargeBlessingPower</c> (El Que Vio el Abismo / Decreto del Rey) ya está horneada en
 ///   <c>ConsumeAllForNpCard</c>: sube el tier consumido antes de calcular el bonus anti-jefe.
 /// </summary>
-public sealed class EnumaElishUnleashed() : GilgameshCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IGilgameshNpCard, ICommandTyped
+public sealed class EnumaElishUnleashed() : GilgameshCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IGilgameshNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -55,6 +56,7 @@ public sealed class EnumaElishUnleashed() : GilgameshCard(0, CardType.Attack, Ca
 
     // El waiver NO cubre Event (parche P3): sin pasar `this`, CanPay daría glow/playable falsos con el
     // medidor vacío y un waiver activo en mano.
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -77,7 +79,7 @@ public sealed class EnumaElishUnleashed() : GilgameshCard(0, CardType.Attack, Ca
         try
         {
             // 1) Consume TODA la carga; tier = lo realmente consumido (>= 100, + OverchargeBlessing).
-            var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+            if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
             var overcharge = (tier - ChargeCost) / 20 * PerTwenty; // SOLO escala el bonus anti-divino
 
             // 1.bis) FIX HOMOGENEIZACION (P2): las Armas del Tesoro que queden en la mano se EXHAUSTAN como
@@ -107,7 +109,7 @@ public sealed class EnumaElishUnleashed() : GilgameshCard(0, CardType.Attack, Ca
             var combatState = Owner.Creature.CombatState;
             if (combatState != null)
             {
-                var animPlayed = false;
+                var animPlayed = await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/enuma_elish.ogv");
                 foreach (var enemy in combatState.GetOpponentsOf(Owner.Creature).ToList())
                 {
                     if (enemy.IsDead) continue;

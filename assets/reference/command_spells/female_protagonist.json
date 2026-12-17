@@ -1,0 +1,53 @@
+{
+  "source": "https://static.atlasacademy.io/JP/CommandSpell/cs_0002.png",
+  "sha256": "2559aff062858f8887f1bf90f672c8f16a86e7ea29f7494e98206db1e505e020",
+  "identity": "FGO female protagonist",
+  "identity_reference": "https://bandaihobby.hatenablog.com/entry/2020/01/17/113000",
+  "identity_comparison": "Inspected downloaded original and Godot-rendered top-left complete emblem of cs_0002.png: upper diamond, paired swept wings and symmetric outer cup match the female-protagonist seal on the licensed Bandai base. Selection is based on that visual corroboration, not merely the numeric asset ID.",
+  "atlas": "cs_0002.png",
+  "region": [
+    0,
+    0,
+    128,
+    128
+  ],
+  "raster_edits": false,
+  "integration": {
+    "original_png_edits": false,
+    "ai_generation": false,
+    "crop": "Godot AtlasTexture top-left quadrant only; source raster byte-for-byte preserved.",
+    "hud": {
+      "atlas_import_size": 256,
+      "region": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "control_size": [
+        128,
+        128
+      ],
+      "rotation_children": 0
+    },
+    "card": {
+      "atlas_import_size": 148,
+      "region": [
+        0,
+        0,
+        74,
+        74
+      ]
+    },
+    "text": {
+      "atlas_import_size": 48,
+      "region": [
+        0,
+        0,
+        24,
+        24
+      ]
+    },
+    "colors": "Original white core/red halo retained; no runtime red recoloring. Energy label uses cream/red native states with an opaque dark outline."
+  }
+}

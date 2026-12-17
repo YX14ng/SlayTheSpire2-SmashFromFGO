@@ -12,7 +12,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Rare;
 /// Mejora: +30. (v0.1.21: 8/12 quedaba fuera de las denominaciones 10/20/30/50 y, tras subir el
 /// resto de las fuentes de NP, era la PEOR carta de NP del pool siendo rara de 2⚡.)
 /// </summary>
-public sealed class AvalonBenediction() : ArtoriaCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class AvalonBenediction() : ArtoriaCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<AvalonBenedictionPower>("NpCharge", 20m)];

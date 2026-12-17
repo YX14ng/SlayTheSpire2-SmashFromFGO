@@ -11,7 +11,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Rare;
 /// Sobrecarga (tu próxima carta-NP suma +10 al nivel de Overcharge por acumulación) + algo de NP. Exhaust
 /// como cooldown. Reusa OverchargeBlessingPower + NpCharge de FGOCore.
 /// </summary>
-public sealed class DeadDragonsEdge() : SiegfriedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class DeadDragonsEdge() : SiegfriedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

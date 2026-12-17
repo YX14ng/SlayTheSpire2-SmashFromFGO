@@ -23,6 +23,6 @@ public abstract class AntiquityChoiceCard(AntiquityChoice choice) :
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) => Task.CompletedTask;
 }
 
-public sealed class ChooseAntiquityNp() : AntiquityChoiceCard(AntiquityChoice.Np);
+public sealed class ChooseAntiquityNp() : AntiquityChoiceCard(AntiquityChoice.Np), INpDependentCard;
 public sealed class ChooseAntiquitySake() : AntiquityChoiceCard(AntiquityChoice.Sake);
 public sealed class ChooseAntiquityStars() : AntiquityChoiceCard(AntiquityChoice.Stars);

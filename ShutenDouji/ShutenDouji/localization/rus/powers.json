@@ -1,6 +1,6 @@
 {
   "SHUTENDOUJI-SAKE_POWER.title": "Сакэ",
-  "SHUTENDOUJI-SAKE_POWER.description": "#Личный боевой ресурс, максимум 100. Assassin сохраняет или получает его; Caster тратит его для усиления эффектов.",
+  "SHUTENDOUJI-SAKE_POWER.description": "#Личный боевой ресурс, максимум 100. Некоторые эффекты автоматически тратят Сакэ для усиления, если его достаточно.",
   "SHUTENDOUJI-SAKE_POWER.smartDescription": "#У вас {Amount} Сакэ, максимум 100.",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.title": "История стилей",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.description": "#Отслеживает сыгранные в этом ходу карты Assassin и Caster, включая Скрещение.",

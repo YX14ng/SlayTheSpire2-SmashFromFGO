@@ -25,8 +25,9 @@ public sealed class BulletCurtainPower : KagetoraPower
         await PowerCmd.Remove(this);
     }
 
-    public override async Task AfterSideTurnEnd(
-        PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeSideTurnStart(
+        PlayerChoiceContext context, CombatSide side,
+        IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (participants.Contains(Owner)) await PowerCmd.Remove(this);
     }
@@ -47,8 +48,9 @@ public sealed class SereneCounterPower : KagetoraPower
         await PowerCmd.Remove(this);
     }
 
-    public override async Task AfterSideTurnEnd(
-        PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeSideTurnStart(
+        PlayerChoiceContext context, CombatSide side,
+        IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (participants.Contains(Owner)) await PowerCmd.Remove(this);
     }

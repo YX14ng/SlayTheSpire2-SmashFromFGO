@@ -11,7 +11,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 /// Canto del Bastón — robás 2; en forma Caster (o Avalon): Carga NP +10.
 /// Mejorada: robás 3.
 /// </summary>
-public sealed class StaffsVoice() : ArtoriaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class StaffsVoice() : ArtoriaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

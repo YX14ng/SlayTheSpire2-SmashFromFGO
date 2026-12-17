@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/storm_border_defense.png-abd96c93179c96ff4a86
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

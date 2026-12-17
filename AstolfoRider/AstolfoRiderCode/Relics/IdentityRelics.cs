@@ -1,13 +1,11 @@
 using AstolfoRider.AstolfoRiderCode.Caprice;
 using AstolfoRider.AstolfoRiderCode.Extensions;
 using BaseLib.Extensions;
-using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -58,15 +56,9 @@ public sealed class CompletelyEvaporatedReason : AstolfoRelic, ICapriceFulfilled
 public sealed class OathOfTheJoyfulPaladin : BondRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
-    private string Packed => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
-    private string Outline => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
-    private string Big => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
-    public override string PackedIconPath => ResourceLoader.Exists(Packed)
-        ? Packed : ImageHelper.GetImagePath("atlases/relic_atlas.sprites/burning_blood.tres");
-    protected override string PackedIconOutlinePath => ResourceLoader.Exists(Outline)
-        ? Outline : ImageHelper.GetImagePath("atlases/relic_outline_atlas.sprites/burning_blood.tres");
-    protected override string BigIconPath => ResourceLoader.Exists(Big)
-        ? Big : ImageHelper.GetImagePath("relics/burning_blood.png");
+    public override string PackedIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
+    protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
+    protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>(), HoverTipFactory.FromPower<EvasionPower>()];
     protected override int StartingNp(int level) => level >= 4 ? 20 : 0;
@@ -126,7 +118,7 @@ public sealed class BookOfTheForgottenName : AstolfoRelic, INpLevelStore
 
 public sealed class ChaliceOfTheTwelvePaladins : AstolfoRelic, ILimitBreaker
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Event;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new MaxHpVar(15m)];
     public int ExtraBondLevels => 2;
     public int ExtraNpLevels => 1;

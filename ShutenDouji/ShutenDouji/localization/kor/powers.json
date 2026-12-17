@@ -1,6 +1,6 @@
 {
   "SHUTENDOUJI-SAKE_POWER.title": "술기운",
-  "SHUTENDOUJI-SAKE_POWER.description": "#개인 전투 자원이며 최대 100입니다. Assassin은 보존하거나 얻고, Caster는 더 강한 효과를 위해 소모합니다.",
+  "SHUTENDOUJI-SAKE_POWER.description": "#개인 전투 자원이며 최대 100입니다. 일부 효과는 술기운이 충분하면 자동으로 소모하여 추가 효과를 얻습니다.",
   "SHUTENDOUJI-SAKE_POWER.smartDescription": "#술기운이 {Amount} 있습니다. 최대 100.",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.title": "스타일 기록",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.description": "#이번 턴에 사용한 Assassin과 Caster 카드를 기록해 교차를 활성화합니다.",

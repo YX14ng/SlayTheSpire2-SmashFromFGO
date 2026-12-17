@@ -15,7 +15,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// carga sobre el mínimo (up: base 22). Glow al poder pagarse. Mini-NP barato que cierra el ciclo de
 /// ultis. Implementa IMordredNpCard + ConsumeAllForNpCard + NpLevels.Scale como las tokens.
 /// </summary>
-public sealed class ManaBurstRedLightning() : MordredCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IMordredNpCard, ICommandTyped
+public sealed class ManaBurstRedLightning() : MordredCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IMordredNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -36,6 +36,7 @@ public sealed class ManaBurstRedLightning() : MordredCard(1, CardType.Attack, Ca
         HoverTipFactory.FromPower<OverchargeBlessingPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -43,7 +44,7 @@ public sealed class ManaBurstRedLightning() : MordredCard(1, CardType.Attack, Ca
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var overcharge = (tier - ChargeCost) / OverchargePer * DynamicVars["OverchargeDamage"].IntValue;
 
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + overcharge);

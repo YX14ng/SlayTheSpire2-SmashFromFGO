@@ -13,7 +13,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// Puño del Caballero — damage; in Ortinax/Paladin form also charges NP.
 /// Rediseño v2: glow dorado cuando el rider de forma está activo (barrido global).
 /// </summary>
-public sealed class KnightsFist() : MashShielderCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class KnightsFist() : MashShielderCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override bool ShouldGlowGoldInternal => Forms.InOffensiveForm(Owner.Creature);
 

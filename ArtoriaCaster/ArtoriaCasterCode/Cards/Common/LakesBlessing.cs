@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>Bendición del Lago — Habilidad 0⚡: Carga NP +20.</summary>
-public sealed class LakesBlessing() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class LakesBlessing() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 20)];
 

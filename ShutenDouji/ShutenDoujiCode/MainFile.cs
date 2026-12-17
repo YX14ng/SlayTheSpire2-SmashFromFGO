@@ -6,6 +6,7 @@ using FGOCore.FGOCoreCode.Forms;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -24,6 +25,8 @@ public partial class MainFile : Node
     public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } =
         RitsuLibFramework.CreateLogger(ModId);
 
+    private static readonly PileType[] NpPiles = [PileType.Hand, PileType.Draw, PileType.Discard];
+
     public static void Initialize()
     {
         FgoRitsuIntegration.RegisterCharacterMod<
@@ -32,9 +35,9 @@ public partial class MainFile : Node
             Relics.InexhaustibleGourd,
             Cards.Basic.FruityWineAroma,
             Cards.Rare.FruityAromaEx>(ModId, "scarlet_gourd");
-        new Harmony(ModId).PatchAll();
         FormVisuals.RegisterFramesWithSpriteTransform(
             ($"{ResPath}/character/shuten_frames.tres", 15.8f, -261.3f, 1f));
+        new Harmony(ModId).CreateClassProcessor(typeof(PoisonDamagePatch)).Patch();
         NpCharge.GaugeFilledWithContext += EnsureNpsInCombat;
         NpCharge.GaugeDroppedWithContext += DisarmManifest;
         FgoAttributes.RegisterOverride(ModelDb.GetId<Shuten>(), FgoAttribute.Earth);
@@ -42,7 +45,7 @@ public partial class MainFile : Node
 
     public static async Task EnsureNpsInCombat(PlayerChoiceContext context, Creature creature)
     {
-        if (creature.Player?.Character is not Shuten || creature.CombatState == null) return;
+        if (creature.Player is not { Character: Shuten } player || creature.CombatState == null) return;
         if (!NpCharge.IsOvercharged(creature)) return;
 
         if (!creature.HasPower<DualNpManifestedPower>())
@@ -51,9 +54,9 @@ public partial class MainFile : Node
                 context, creature, 1m, creature, null, silent: true);
         }
 
-        if (!HasLiveNp<SenjiBankoShinpenKidoku>(creature))
+        if (!HasLiveNp<SenjiBankoShinpenKidoku>(player))
             await ManifestCards.ManifestToHand<SenjiBankoShinpenKidoku>(creature);
-        if (!HasLiveNp<GohoShojoKuzuryuOsatsu>(creature))
+        if (!HasLiveNp<GohoShojoKuzuryuOsatsu>(player))
             await ManifestCards.ManifestToHand<GohoShojoKuzuryuOsatsu>(creature);
     }
 
@@ -66,7 +69,7 @@ public partial class MainFile : Node
         var player = creature.Player;
         if (player == null) return;
 
-        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        foreach (var pile in NpPiles)
         {
             foreach (var sibling in pile.GetPile(player).Cards
                          .Where(card => card != played && card is IShutenNpCard).ToList())
@@ -76,11 +79,9 @@ public partial class MainFile : Node
         }
     }
 
-    private static bool HasLiveNp<T>(Creature creature) where T : CardModel
+    private static bool HasLiveNp<T>(Player player) where T : CardModel
     {
-        var player = creature.Player;
-        if (player == null) return false;
-        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        foreach (var pile in NpPiles)
         {
             if (pile.GetPile(player).Cards.Any(card => card is T)) return true;
         }

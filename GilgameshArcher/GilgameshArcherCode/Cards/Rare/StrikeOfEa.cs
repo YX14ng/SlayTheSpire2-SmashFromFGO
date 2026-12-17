@@ -11,7 +11,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 /// <summary>Golpe de Ea (乖离剑之击) — DESIGN-GILGAMESH §5.4, el preludio de Enuma (Ea sin recitar). 2⚡ At:
 /// 18 de daño; contra Élites/Jefes (<see cref="RoyalTrait.IsDivine"/>) +8; +10 Carga NP (up 24 / +10).
 /// Glow vs Élite/Jefe. El up sube SOLO la base.</summary>
-public sealed class StrikeOfEa() : GilgameshCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class StrikeOfEa() : GilgameshCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(18m, ValueProp.Move), new DynamicVar("Divine", 8), new DynamicVar("Np", 10)];

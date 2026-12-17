@@ -11,7 +11,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// Protección del Lago (湖之加护) — Morgan S2: Carga NP +20; en forma Bruja/Invierno:
 /// roba 1. Rediseño v2: glow dorado en la forma correcta. (up +8)
 /// </summary>
-public sealed class ProtectionOfTheLake() : MorganCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ProtectionOfTheLake() : MorganCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 20)];
 

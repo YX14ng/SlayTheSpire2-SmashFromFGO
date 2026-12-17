@@ -8,19 +8,13 @@ using MordredSaber.MordredSaberCode.Powers.Forms;
 namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 
 /// <summary>
-/// Rugido de Rebelión (叛逆咆哮) — DESIGN-MORDRED §5.2. 0⚡ Hab: cambiá a tu forma OPUESTA + robá 1
-/// (up: además +10 Estrellas). El pan-y-manteca de FORMAS: si estás Enmascarada te arrancás el yelmo
-/// (Rebelión); si estás en Rebelión te lo ponés (Enmascarado). En Relámpago Carmesí (permanente) el
-/// switch es no-op (FormSwitch lo bloquea), pero igual robás. Patrón SwitchOrtinax + robo.
-///
-/// REDESIGN-MORDRED-V2 D5/Candado 2: la mejora ANTES robaba una segunda carta. Un 0⚡ que cambia de
-/// forma y roba 2 se reemplaza a sí mismo CON ganancia, y encima cada switch cobra en el Estandarte
-/// de la Rebelión y en el Secreto Revelado — o sea que el conector del arquetipo se pagaba solo.
-/// Ahora la mejora da Estrellas: alimenta el motor de críticos sin alimentarse a sí misma.
+/// Rugido de Rebelión: cambia de forma y roba 2; mejorada gana 10 estrellas. Agotar limita el motor de cambios.
 /// </summary>
 public sealed class RoarOfRebellion() : MordredCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1), new DynamicVar("Stars", 0)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new DynamicVar("Stars", 0)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<MaskedKnightFormPower>(), HoverTipFactory.FromPower<RebellionFormPower>(),

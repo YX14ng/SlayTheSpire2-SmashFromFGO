@@ -8,13 +8,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MordredSaber.MordredSaberCode.Cards.Common;
 
 /// <summary>
-/// Guardia Insolente (无礼防御) — DESIGN-MORDRED §5.1. 1⚡ Hab: 5 de Bloqueo + 10 de Carga NP (up +3/+10).
-/// Doble-feeder defensa+motor (el bloqueo entra bajo el Baluarte si estás Enmascarada). Patrón BraveResolve.
+/// Guardia Insolente: 1E, 5/8 Bloqueo, 10/20 NP y roba 1. Defensa pequeña que sostiene la mano.
 /// </summary>
-public sealed class InsolentGuard() : MordredCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class InsolentGuard() : MordredCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(5m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
+        [new BlockVar(5m, ValueProp.Move), new DynamicVar("NpCharge", 10), new CardsVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
@@ -22,6 +21,7 @@ public sealed class InsolentGuard() : MordredCard(1, CardType.Skill, CardRarity.
     {
         await CreatureCmd.GainBlock(Owner.Creature, (BlockVar)DynamicVars.Block, cardPlay);
         await NpCharge.Gain(choiceContext, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
     }
 
     protected override void OnUpgrade()

@@ -3,6 +3,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using Microsoft.Win32;
 using System.Runtime.Versioning;
+using System.Text.Json;
 
 namespace FGOCore.FGOCoreCode.Visuals;
 
@@ -20,6 +21,13 @@ internal enum AnimationSmoothingMode
     Enhanced,
 }
 
+internal enum NpCinematicMode
+{
+    All,
+    OwnOnly,
+    Disabled,
+}
+
 internal enum FrameQualityTier
 {
     Balanced,
@@ -32,6 +40,43 @@ internal sealed class FgoVisualConfig : SimpleModConfig
     public static VisualQualityMode VisualQuality { get; set; } = VisualQualityMode.Auto;
 
     public static AnimationSmoothingMode AnimationSmoothing { get; set; } = AnimationSmoothingMode.Standard;
+
+    public static NpCinematicMode NpCinematics { get; set; } = NpCinematicMode.All;
+
+    internal static FgoVisualConfig LoadPreferences()
+    {
+        // BaseLib fills missing keys on construction. Check the previous local preference first.
+        bool importDisabled = ShouldImportDisabledCinematics();
+        var config = new FgoVisualConfig();
+        if (importDisabled)
+        {
+            NpCinematics = NpCinematicMode.Disabled;
+            config.Save();
+        }
+        return config;
+    }
+
+    private static bool ShouldImportDisabledCinematics()
+    {
+        string directory = Path.Combine(OS.GetUserDataDir(), "mod_configs");
+        Dictionary<string, string>? ReadConfig(string file)
+        {
+            string path = Path.Combine(directory, file);
+            return File.Exists(path) ? JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path)) : null;
+        }
+        try
+        {
+            var legacy = ReadConfig("GilgameshArcher.cfg");
+            return legacy != null && legacy.TryGetValue("EnumaCinematic", out var value) &&
+                   bool.TryParse(value, out var enabled) && !enabled &&
+                   ReadConfig("FGOCore.cfg")?.ContainsKey(nameof(NpCinematics)) != true;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
+        {
+            MainFile.Logger.Warn($"Could not read the previous NP cinematic preference: {error.Message}");
+            return false;
+        }
+    }
 }
 
 internal readonly record struct FrameResourceSelection(

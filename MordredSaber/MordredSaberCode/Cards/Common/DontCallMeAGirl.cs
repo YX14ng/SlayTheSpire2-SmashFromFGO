@@ -11,7 +11,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// 0⚡ con Exhaust como cooldown (el berrinche se grita una vez). Patrón GraniStalk (★) + ManaIgnition
 /// (NP) con CardKeyword.Exhaust de GatherProwess. El up sube SOLO el ★ (el +NP queda en su denominación).
 /// </summary>
-public sealed class DontCallMeAGirl() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class DontCallMeAGirl() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

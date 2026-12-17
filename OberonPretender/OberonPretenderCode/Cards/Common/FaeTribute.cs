@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// de la Niebla del Ensueño: cuando la banca de estrellas está llena, la fundís en medidor para cruzar
 /// los 100. El up ABARATA la conversión (consume 40★ en vez de 50; el NP queda en 50). Glow si pagable.
 /// </summary>
-public sealed class FaeTribute() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class FaeTribute() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     private const int Cost = 50;
     private const int Charge = 50;

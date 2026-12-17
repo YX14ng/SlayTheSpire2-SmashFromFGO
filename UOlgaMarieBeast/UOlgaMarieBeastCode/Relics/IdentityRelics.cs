@@ -1,5 +1,4 @@
 using BaseLib.Extensions;
-using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
@@ -7,11 +6,12 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Rewards;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
@@ -74,10 +74,61 @@ public class ManaReactorCore : OlgaRelic, IGutsFloorBooster
         set { AssertMutable(); _appendMask = value; }
     }
 
+    private int _appendFreePoints = -1;
+    private int _appendUnlockPoints = -1;
+
+    [SavedProperty]
+    public int AppendFreePoints
+    {
+        get => _appendFreePoints;
+        set { AssertMutable(); _appendFreePoints = value; }
+    }
+
+    [SavedProperty]
+    public int AppendUnlockPoints
+    {
+        get => _appendUnlockPoints;
+        set { AssertMutable(); _appendUnlockPoints = value; }
+    }
+
+    public OlgaAppendSnapshot AppendSnapshot => new(AppendMask, AppendFreePoints, AppendUnlockPoints);
+
+    public void ApplyAppendSnapshot(OlgaAppendSnapshot snapshot, bool preserveMask = false)
+    {
+        if (!snapshot.IsAvailable) return;
+        if (!preserveMask || AppendMask == OlgaAppends.Unset) AppendMask = snapshot.Mask;
+        AppendFreePoints = snapshot.FreePoints;
+        AppendUnlockPoints = snapshot.UnlockPoints;
+    }
+
     public override async Task AfterObtained()
     {
         await base.AfterObtained();
-        if (AppendMask == OlgaAppends.Unset) AppendMask = OlgaProgress.CurrentMask();
+        if (!AppendSnapshot.IsAvailable && CanReadProfile())
+            ApplyAppendSnapshot(OlgaAppendSnapshot.ReadProfile(), preserveMask: true);
+    }
+
+    /// <summary>
+    /// El perfil de appends es LOCAL y de disco. <c>RunManager.FinalizeStartingRelics</c> corre en
+    /// TODOS los clientes sobre las reliquias de TODOS los jugadores. Sólo una run con un jugador
+    /// puede leer el perfil sin sincronización adicional. No usar LocalContext.IsMe ni esperar
+    /// mensajes aquí: Launch asigna NetId y desactiva el buffer DESPUÉS de FinalizeStartingRelics.
+    /// Co-op inicializa la foto en BeforeRoomEntered, antes de simular el combate.
+    /// </summary>
+    private bool CanReadProfile() => Owner.RunState.Players.Count == 1 &&
+        RunManager.Instance.NetService?.Type != NetGameType.Replay;
+
+    public override Task BeforeRoomEntered(AbstractRoom room) =>
+        room is CombatRoom ? Task.CompletedTask : EnsureAppendSnapshot();
+
+    public override Task AfterActEntered() => EnsureAppendSnapshot();
+
+    private async Task EnsureAppendSnapshot()
+    {
+        if (AppendSnapshot.IsAvailable) return;
+        var snapshot = await OlgaAppendSync.Exchange(Owner, OlgaAppendSnapshot.ReadProfile);
+        // Saves anteriores tienen máscara pero no los campos de puntos: preservar sus appends.
+        ApplyAppendSnapshot(snapshot, preserveMask: true);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -116,7 +167,9 @@ public class ManaReactorCore : OlgaRelic, IGutsFloorBooster
     /// <summary>追加技能: power visible con los appends activos + 魔力装填 (NP de arranque).</summary>
     private async Task InstallAppends(PlayerChoiceContext context, Creature creature)
     {
-        if (AppendMask == OlgaAppends.Unset) AppendMask = OlgaProgress.CurrentMask();
+        // Sólo lee la foto. El replay se captura ANTES de BeforeRoomEntered y aún no registra
+        // elecciones: un save viejo/debug con Unset espera a la próxima sala no combativa para
+        // materializarse. No esperar red acá mientras el executor del replay sigue pausado.
         var active = OlgaAppends.ActiveCount(AppendMask);
         if (active <= 0) return;
         if (!creature.HasPower<AppendPower>())
@@ -129,6 +182,24 @@ public class ManaReactorCore : OlgaRelic, IGutsFloorBooster
     {
         ThreatMarking.Clear();
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Re-marca cada inicio de fase: un add invocado a mitad de combate (o un Estrella de otro mod
+    /// que entra por invocación) no pasa por <c>BeforeCombatStartLate</c> y sin esto nunca recibía
+    /// Amenaza — el Alzarse gatea por el dealer, así que ese add mataba de verdad. Las dos llamadas
+    /// son idempotentes (<c>HasPower</c>), y el Alzarse no se re-arma una vez transformada.
+    /// </summary>
+    public override async Task BeforeSideTurnStart(
+        PlayerChoiceContext context, CombatSide side,
+        IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        var creature = Owner.Creature;
+        if (creature.IsDead || creature.CombatState == null) return;
+        await ThreatMarking.MarkAsync(context, creature);
+        if (Transformed || !ThreatMarking.HasThreat(creature)) return;
+        if (creature.HasPower<GuardianGutsPower>()) return;
+        await PowerCmd.Apply<GuardianGutsPower>(context, creature, 1m, creature, null);
     }
 
     public override async Task AfterDamageReceived(
@@ -189,15 +260,9 @@ public sealed class ProofOfAStargazerNowPast : BondRelic
     public const int CapstoneHeal = 10;
 
     public override RelicRarity Rarity => RelicRarity.Starter;
-    private string Packed => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
-    private string Outline => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
-    private string Big => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
-    public override string PackedIconPath => ResourceLoader.Exists(Packed)
-        ? Packed : ImageHelper.GetImagePath("atlases/relic_atlas.sprites/burning_blood.tres");
-    protected override string PackedIconOutlinePath => ResourceLoader.Exists(Outline)
-        ? Outline : ImageHelper.GetImagePath("atlases/relic_outline_atlas.sprites/burning_blood.tres");
-    protected override string BigIconPath => ResourceLoader.Exists(Big)
-        ? Big : ImageHelper.GetImagePath("relics/burning_blood.png");
+    public override string PackedIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
+    protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
+    protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>()];
 
@@ -244,7 +309,7 @@ public sealed class TrismegistusLog : OlgaRelic, INpLevelStore
 /// <summary>Grial Bajo Custodia (「厳重に保管しておきます」) — repara 単独顕現: el ILimitBreaker del roster.</summary>
 public sealed class GrailUnderCustody : OlgaRelic, ILimitBreaker
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Event;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new MaxHpVar(15m)];
     public int ExtraBondLevels => 2;
     public int ExtraNpLevels => 1;
@@ -264,27 +329,29 @@ public sealed class GrailUnderCustody : OlgaRelic, ILimitBreaker
 internal static class ManaReactorCoreReplacementStatePatch
 {
     [HarmonyPrefix]
-    private static void CaptureTransformed(RelicModel original, RelicModel replace, out (bool Transformed, int AppendMask)? __state)
+    private static void CaptureTransformed(RelicModel original, RelicModel replace, out (bool Transformed, OlgaAppendSnapshot Appends)? __state)
     {
         __state = original is ManaReactorCore source && replace is ManaReactorCore
-            ? (source.Transformed, source.AppendMask) : null;
+            ? (source.Transformed, source.AppendSnapshot) : null;
     }
 
     [HarmonyPostfix]
-    private static void RestoreTransformed(ref Task<RelicModel> __result, (bool Transformed, int AppendMask)? __state)
+    private static void RestoreTransformed(ref Task<RelicModel> __result, (bool Transformed, OlgaAppendSnapshot Appends)? __state)
     {
         if (__state is not { } state) return;
         __result = AwaitAndRestore(__result, state);
     }
 
     private static async Task<RelicModel> AwaitAndRestore(
-        Task<RelicModel> replacementTask, (bool Transformed, int AppendMask) state)
+        Task<RelicModel> replacementTask, (bool Transformed, OlgaAppendSnapshot Appends) state)
     {
         var replacement = await replacementTask;
         if (replacement is ManaReactorCore target)
         {
             target.Transformed = state.Transformed;
-            target.AppendMask = state.AppendMask;
+            target.AppendMask = state.Appends.Mask;
+            target.AppendFreePoints = state.Appends.FreePoints;
+            target.AppendUnlockPoints = state.Appends.UnlockPoints;
         }
         return replacement;
     }

@@ -1,6 +1,5 @@
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
-using Godot;
 using KagetoraLancer.KagetoraLancerCode.Character;
 using KagetoraLancer.KagetoraLancerCode.Doctrine;
 using KagetoraLancer.KagetoraLancerCode.Extensions;
@@ -61,14 +60,8 @@ public abstract class KagetoraCard(
     /// <summary>Tooltips propios de la carta, además del de la Doctrina.</summary>
     protected virtual IEnumerable<IHoverTip> PreceptHoverTips => [];
 
-    private string CardPortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
-    private string BigCardPortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
 
-    public override string CustomPortraitPath => ResourceLoader.Exists(BigCardPortraitPath)
-        ? BigCardPortraitPath
-        : "res://FGOCore/images/card_portraits/big/card.png";
+    public override string CustomPortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
 
-    public override string PortraitPath => ResourceLoader.Exists(CardPortraitPath)
-        ? CardPortraitPath
-        : "res://FGOCore/images/card_portraits/card.png";
+    public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
 }

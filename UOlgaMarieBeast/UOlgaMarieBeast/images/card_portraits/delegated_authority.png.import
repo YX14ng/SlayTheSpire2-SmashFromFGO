@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/delegated_authority.png-b115147447d5d9c21ee6a
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

@@ -29,7 +29,6 @@ public sealed class FormalCraftPower : FGOCorePower
 
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         // Guard COMPARTIDO: si OTRO amplificador (GoldenRule) ya está amplificando sobre esta criatura,
         // no amplificar su bonus (evita el compounding cruzado 礼装 ↔ Regla de Oro).
         if (NpCharge.IsAmplifying(Owner)) return;

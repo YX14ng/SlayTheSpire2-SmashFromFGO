@@ -10,7 +10,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 /// <summary>Lluvia de Hojas (刃之雨) — DESIGN-GILGAMESH §5.2. 1⚡ At: 3 de daño ×3 a enemigos aleatorios
 /// + 10 Carga NP (up: 4×3). Multi-hit disperso (suma = single §2). El up sube SOLO el daño por golpe;
 /// el NP queda fijo. Patrón LightningSplinters (TargetType.RandomEnemy + TargetingRandomOpponents).</summary>
-public sealed class RainOfBlades() : GilgameshCard(1, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy)
+public sealed class RainOfBlades() : GilgameshCard(1, CardType.Attack, CardRarity.Common, TargetType.RandomEnemy), INpDependentCard
 {
     private const int Hits = 3;
 

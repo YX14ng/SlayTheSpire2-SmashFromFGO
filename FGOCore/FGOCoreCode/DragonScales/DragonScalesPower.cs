@@ -22,7 +22,7 @@ namespace FGOCore.FGOCoreCode.DragonScales;
 ///
 /// The ModifyHpLost* hooks return the ABSOLUTE resulting amount (not a delta).
 /// </summary>
-public sealed class DragonScalesPower : FGOCorePower
+public sealed class DragonScalesPower : FGOCorePower, IBeforeOsty
 {
     private const int ScalesBypassedByPierce = 1;
 

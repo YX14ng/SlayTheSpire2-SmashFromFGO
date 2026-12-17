@@ -22,7 +22,12 @@ foreach ($f in $files) {
     $t = $t -replace 'mipmaps/generate=false', 'mipmaps/generate=true'
     # [\\/] para que el match funcione también en Linux; quality_high/frames NO matchea a
     # propósito (esa variante usa el límite general de 1024).
-    $effectiveSizeLimit = if ($f.FullName -match '[\\/]character[\\/]frames') { $FrameSizeLimit } else { $SizeLimit }
+    # Estos atlas de energía usan regiones fijas 74x74 y 24x24. Sus límites son parte del
+    # layout: agrandarlos recortaría sólo una esquina del sello, no aumentaría su calidad.
+    $effectiveSizeLimit = if ($f.FullName -match '[\\/]charui[\\/]energy[\\/]card[\\/]') { 148 }
+        elseif ($f.FullName -match '[\\/]charui[\\/]energy[\\/]text[\\/]') { 48 }
+        elseif ($f.FullName -match '[\\/]character[\\/]frames') { $FrameSizeLimit }
+        else { $SizeLimit }
     $t = $t -replace 'process/size_limit=\d+', "process/size_limit=$effectiveSizeLimit"
     if ($t -ne $orig) {
         [IO.File]::WriteAllText($f.FullName, $t, $utf8)

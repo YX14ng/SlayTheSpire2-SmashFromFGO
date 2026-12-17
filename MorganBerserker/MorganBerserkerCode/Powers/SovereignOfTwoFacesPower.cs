@@ -11,7 +11,8 @@ namespace MorganBerserker.MorganBerserkerCode.Powers;
 /// you change form: draw 2 and NP +10 (premia la danza Caster↔Berserker, el corazón del motor).
 /// RE-POOL V2 (J1-9/J2-9/J3-7, el cap más estricto del panel): máximo Amount veces por turno
 /// (2 base, 3 mejorada) — sin el cap, el toggle común nuevo la volvía un motor de robo sin freno.
-/// Contador en bits 7-8 del estado de turno. Notified by FGOCore's FormSwitch via IFormChangeListener.
+/// Usos en SovereignUsesPower; migra los antiguos bits 7-8 sin limitar el cap apilado a 3.
+/// Notified by FGOCore's FormSwitch via IFormChangeListener.
 /// </summary>
 public sealed class SovereignOfTwoFacesPower : MorganPower, IFormChangeListener
 {
@@ -24,26 +25,44 @@ public sealed class SovereignOfTwoFacesPower : MorganPower, IFormChangeListener
 
     public async Task OnFormChanged(PlayerChoiceContext? choiceContext)
     {
-        var used = FgoCombatState.GetTurn(Owner, 7, 2);
-        if (used >= (int)Amount) return;
-        await FgoCombatState.SetTurn(
-            choiceContext ?? new BlockingPlayerChoiceContext(), Owner, 7, used + 1, null, 2);
+        var context = choiceContext ?? new BlockingPlayerChoiceContext();
+        var counter = Owner.GetPower<SovereignUsesPower>();
+        var legacyUsed = FgoCombatState.GetTurn(Owner, 7, 2);
+        if (legacyUsed > 0)
+        {
+            // Old combat snapshots only have bits 7-8. Once the dedicated counter exists it
+            // is authoritative: never add the old value a second time after restoring a save.
+            if (counter == null)
+            {
+                counter = await PowerCmd.Apply<SovereignUsesPower>(
+                    context, Owner, legacyUsed, Owner, null, silent: true);
+            }
+            await FgoCombatState.SetTurn(context, Owner, 7, 0, null, 2);
+        }
+
+        if ((counter?.Amount ?? 0) >= Amount) return;
+        if (counter == null)
+        {
+            await PowerCmd.Apply<SovereignUsesPower>(
+                context, Owner, 1m, Owner, null, silent: true);
+        }
+        else
+        {
+            await PowerCmd.ModifyAmount(context, counter, 1m, Owner, null, silent: true);
+        }
         Flash();
         var player = Owner.Player;
         if (choiceContext != null && player?.PlayerCombatState is { } playerCombatState)
         {
-            // BUGFIX (soft-lock): el cambio de forma lo dispara una carta a MITAD de su resolución.
-            // Si este robo RESHUFFLEA (mazo vacío), reshufflea el descarte -que en v0.107.1 contiene
-            // la carta en curso- y corrompe su estado ("must be added to a CombatState"), colgando el
-            // combate. Por eso robamos SOLO lo que hay en el mazo (sin gatillar reshuffle).
-            var inDeck = playerCombatState.AllPiles
-                .FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
+            // Preserve the existing form-trigger draw rule: only cards already in the draw
+            // pile are eligible. A nested form change must not initiate a reshuffle.
+            var inDeck = playerCombatState.DrawPile.Cards.Count;
             var toDraw = System.Math.Min(Draws, inDeck);
             if (toDraw > 0)
             {
                 await CardPileCmd.Draw(choiceContext, toDraw, player);
             }
         }
-        await NpCharge.Gain(choiceContext ?? new BlockingPlayerChoiceContext(), Owner, NpGain, null);
+        await NpCharge.Gain(context, Owner, NpGain, null);
     }
 }

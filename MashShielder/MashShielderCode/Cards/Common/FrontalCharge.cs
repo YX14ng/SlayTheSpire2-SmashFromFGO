@@ -15,7 +15,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// explícito de Baluarte en común, calibrado a la retención de 10 de la starter:
 /// casi siempre encendido si jugás el plan, nunca gratis.
 /// </summary>
-public sealed class FrontalCharge() : MashShielderCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class FrontalCharge() : MashShielderCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

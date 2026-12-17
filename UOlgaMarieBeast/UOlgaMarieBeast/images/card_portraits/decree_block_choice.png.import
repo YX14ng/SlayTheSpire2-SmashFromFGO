@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhvtef9wkpgeh"
+uid="uid://bhvtegawkpgeh"
 path="res://.godot/imported/decree_block_choice.png-893b764d5943c175e9a43232d802fea0.ctex"
 metadata={
 "vram_texture": false
@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/decree_block_choice.png-893b764d5943c175e9a43
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

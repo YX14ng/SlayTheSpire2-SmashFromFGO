@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/radio_tower.png-ba68d1c9810c296dfd3b6b19f95c6
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

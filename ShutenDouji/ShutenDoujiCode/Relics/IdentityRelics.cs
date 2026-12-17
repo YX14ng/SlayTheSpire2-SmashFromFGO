@@ -1,11 +1,9 @@
 using BaseLib.Extensions;
-using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -69,16 +67,10 @@ public sealed class InexhaustibleGourd : ShutenRelic, IStylePlayedListener
 public sealed class BanquetOath : BondRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
-    private string SmallPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
-    private string OutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
-    private string BigPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
 
-    public override string PackedIconPath => ResourceLoader.Exists(SmallPath)
-        ? SmallPath : ImageHelper.GetImagePath("atlases/relic_atlas.sprites/burning_blood.tres");
-    protected override string PackedIconOutlinePath => ResourceLoader.Exists(OutlinePath)
-        ? OutlinePath : ImageHelper.GetImagePath("atlases/relic_outline_atlas.sprites/burning_blood.tres");
-    protected override string BigIconPath => ResourceLoader.Exists(BigPath)
-        ? BigPath : ImageHelper.GetImagePath("relics/burning_blood.png");
+    public override string PackedIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
+    protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
+    protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
@@ -147,7 +139,7 @@ public sealed class SeveredHeadMemory : ShutenRelic, INpLevelStore
 
 public sealed class KuzuryuChalice : ShutenRelic, ILimitBreaker
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Event;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new MaxHpVar(15m)];
     public int ExtraBondLevels => 2;
     public int ExtraNpLevels => 1;

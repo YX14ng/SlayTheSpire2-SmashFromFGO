@@ -9,9 +9,9 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 
 /// <summary>
 /// Pacto de Sangre Feérica (妖精血之契约) — Poder: al inicio de cada turno,
-/// pierdes 2 HP y ganas Carga NP +12.
+/// pierdes 2 HP y ganas 10/20 NP. Cuesta 1E; mantiene las exclusiones de sus procs de sangre.
 /// </summary>
-public sealed class FaeBloodPact() : MorganCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class FaeBloodPact() : MorganCard(1, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<FaeBloodPactPower>("Stacks", 10m)];

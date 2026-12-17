@@ -11,7 +11,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Uncommon;
 /// <summary>Carisma A+ (卡里斯玛 A+) — la skill real S1, con Exhaust como cooldown (regla Artoria).
 /// 2⚡ Hab Exhaust: 2 de Fuerza + 20 Carga NP (up 3 / +30). El bono de aliados en co-op queda diferido
 /// (fiel en un jugador).</summary>
-public sealed class KitCharisma() : GilgameshCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class KitCharisma() : GilgameshCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

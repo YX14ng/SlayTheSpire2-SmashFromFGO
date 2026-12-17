@@ -13,7 +13,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Rare;
 /// 50. Escala +15%/nivel (NpLevels). El piso spameable de la economía. Daño directo Unblockable
 /// (patrón <see cref="Special.MumyouUnleashed"/>). up: 18. Glow cuando es pagable.
 /// </summary>
-public sealed class MumyouFirstThrust() : OkitaCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), ICommandTyped
+public sealed class MumyouFirstThrust() : OkitaCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Quick;
     public bool IsNoblePhantasm => true;
@@ -30,6 +30,7 @@ public sealed class MumyouFirstThrust() : OkitaCard(1, CardType.Attack, CardRari
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritReadyPower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -38,11 +39,11 @@ public sealed class MumyouFirstThrust() : OkitaCard(1, CardType.Attack, CardRari
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var overcharge = (tier - ChargeCost) / 10 * OverchargePerTen;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + overcharge);
 
-        VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
+        VfxCmdCompatibility.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_dramatic_stab");
         await CreatureCmdCompatibility.Damage(choiceContext, cardPlay.Target, damage,
             ValueProp.Move | ValueProp.Unblockable, Owner.Creature, this, cardPlay);
     }

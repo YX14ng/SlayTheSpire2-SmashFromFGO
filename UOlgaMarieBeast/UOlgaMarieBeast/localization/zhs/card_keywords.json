@@ -1,0 +1,12 @@
+{
+  "UOLGAMARIEBEAST-MAL.title": "恶",
+  "UOLGAMARIEBEAST-MAL.description": "#兽之能力。当你作为*守护者*站起时，场上的*恶*能力会被移除，此后它们以减弱模式生效。",
+  "UOLGAMARIEBEAST-PROTECTORA.title": "守护者",
+  "UOLGAMARIEBEAST-PROTECTORA.description": "#你站起后的形态，人理的守护者。「作为*守护者*」的效果开启，*恶*能力以减弱模式生效，你的*决裁*打击所有敌人。",
+  "UOLGAMARIEBEAST-DECRETO.title": "决裁",
+  "UOLGAMARIEBEAST-DECRETO.description": "#0费技能牌，可选择造成伤害、获得格挡，或获得2点力量和2点敏捷，持续至战斗结束。伤害与格挡受力量及决裁加成影响，合计上限为/+15；强化效果不受这些加成影响。不会暴击、不消耗暴击就绪、不产生NP，也不触发攻击牌或指令类型效果。易伤不影响其伤害。",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.title": "人属性",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.description": "#人：普通房间的敌人。",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.title": "星属性",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.description": "#星：来自其他模组的敌人。"
+}

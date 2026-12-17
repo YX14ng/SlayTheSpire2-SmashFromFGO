@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/exclusion_zone.png-27f38ed6e99477d7e320ca0ce1
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

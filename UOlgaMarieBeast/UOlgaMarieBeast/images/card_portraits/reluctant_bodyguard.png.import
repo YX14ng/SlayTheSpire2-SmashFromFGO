@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/reluctant_bodyguard.png-9e234c695fd251a925a8f
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

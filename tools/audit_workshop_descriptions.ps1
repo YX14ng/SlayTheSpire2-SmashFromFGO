@@ -8,10 +8,11 @@ $compatibilityPropsPath = Join-Path $repoRoot 'Sts2Compatibility.props'
 $compatibilityProps = [xml](Get-Content -LiteralPath $compatibilityPropsPath -Raw -Encoding UTF8)
 $mainVersion = [string]$compatibilityProps.Project.PropertyGroup.MainSts2Version
 $betaVersion = [string]$compatibilityProps.Project.PropertyGroup.BetaSts2Version
+$baseLibVersion = [string]$compatibilityProps.Project.PropertyGroup.BaseLibPackageVersion
 $ritsuVersion = [string]$compatibilityProps.Project.PropertyGroup.RitsuLibPackageVersion
 if ([string]::IsNullOrWhiteSpace($mainVersion) -or [string]::IsNullOrWhiteSpace($betaVersion) -or
-    [string]::IsNullOrWhiteSpace($ritsuVersion)) {
-    throw "No se pudieron obtener las versiones MAIN/BETA/RitsuLib desde $compatibilityPropsPath"
+    [string]::IsNullOrWhiteSpace($baseLibVersion) -or [string]::IsNullOrWhiteSpace($ritsuVersion)) {
+    throw "Faltan versiones de ramas o dependencias en $compatibilityPropsPath"
 }
 $mainVersionPattern = [regex]::Escape($mainVersion)
 $betaVersionPattern = [regex]::Escape($betaVersion)
@@ -32,6 +33,20 @@ $expectedMods = @(
     "UOlgaMarieBeast"
 )
 
+# U-Olga tiene originales independientes para los campos English y Simplified Chinese.
+# El resto conserva una ficha combinada EN/ES/ZHS en la descripcion default.
+$descriptions = @($expectedMods | ForEach-Object {
+    [pscustomobject]@{
+        Mod = $_
+        RelativePath = "$_.txt"
+        CombinedLanguages = $_ -ne 'UOlgaMarieBeast'
+    }
+}) + @([pscustomobject]@{
+    Mod = 'UOlgaMarieBeast'
+    RelativePath = 'localized/schinese/UOlgaMarieBeast.txt'
+    CombinedLanguages = $false
+})
+
 $failures = [System.Collections.Generic.List[string]]::new()
 $totalCharacters = 0
 $totalUtf8Bytes = 0
@@ -42,17 +57,19 @@ function Add-Failure([string]$message) {
     $failures.Add($message)
 }
 
-foreach ($mod in $expectedMods) {
-    $descriptionPath = Join-Path $descriptionRoot "$mod.txt"
+foreach ($description in $descriptions) {
+    $mod = $description.Mod
+    $label = $description.RelativePath
+    $descriptionPath = Join-Path $descriptionRoot $label
     $projectDirectory = if ($mod -eq 'TiamatBeast') { 'Tiamat' } else { $mod }
     $manifestPath = Join-Path (Join-Path $repoRoot $projectDirectory) "$mod.json"
 
     if (-not (Test-Path -LiteralPath $descriptionPath -PathType Leaf)) {
-        Add-Failure "${mod}: falta la descripcion."
+        Add-Failure "${label}: falta la descripcion."
         continue
     }
     if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) {
-        Add-Failure "${mod}: falta el manifest usado para comprobar la version."
+        Add-Failure "${label}: falta el manifest usado para comprobar la version."
         continue
     }
 
@@ -63,54 +80,58 @@ foreach ($mod in $expectedMods) {
     $totalUtf8Bytes += $utf8Bytes
 
     if ($utf8Bytes -gt 8000) {
-        Add-Failure "${mod}: la ficha supera el limite de Steam de 8000 bytes UTF-8 ($utf8Bytes)."
+        Add-Failure "${label}: la ficha supera el limite de Steam de 8000 bytes UTF-8 ($utf8Bytes)."
     }
     if ($text -notmatch '^\[h1\]') {
-        Add-Failure "${mod}: la ficha no abre con un h1 en ingles."
+        Add-Failure "${label}: la ficha no abre con un h1."
     }
-    if ($text -notmatch [regex]::Escape($spanishHeading)) {
-        Add-Failure "${mod}: falta la seccion ESPANOL."
-    }
-    if ($text -notmatch [regex]::Escape($simplifiedChineseHeading)) {
-        Add-Failure "${mod}: falta la seccion en chino simplificado."
+    if ($description.CombinedLanguages) {
+        if ($text -notmatch [regex]::Escape($spanishHeading)) {
+            Add-Failure "${label}: falta la seccion ESPANOL."
+        }
+        if ($text -notmatch [regex]::Escape($simplifiedChineseHeading)) {
+            Add-Failure "${label}: falta la seccion en chino simplificado."
+        }
+    } elseif (([regex]::Matches($text, '\[h1\]')).Count -ne 1) {
+        Add-Failure "${label}: debe contener una sola ficha en su idioma."
     }
     if ($text -match '(?m)^#{1,6}\s' -or $text -match '(?m)^={3,}') {
-        Add-Failure "${mod}: contiene encabezados o separadores Markdown en vez de BBCode."
+        Add-Failure "${label}: contiene encabezados o separadores Markdown en vez de BBCode."
     }
     if ($text -notmatch [regex]::Escape([string]$manifest.version)) {
-        Add-Failure "${mod}: no declara la version actual $($manifest.version)."
+        Add-Failure "${label}: no declara la version actual $($manifest.version)."
     }
-    if ($text -notmatch 'BaseLib 3\.4\.5\+') {
-        Add-Failure "${mod}: no declara BaseLib 3.4.5+."
+    if ($text -notmatch [regex]::Escape("BaseLib $baseLibVersion+")) {
+        Add-Failure "${label}: no declara BaseLib $baseLibVersion+."
     }
     $ritsuDependency = @($manifest.dependencies | Where-Object { $_.id -eq 'STS2-RitsuLib' } | Select-Object -First 1)
     if ($ritsuDependency.Count -eq 0) {
-        Add-Failure "${mod}: el manifest no declara la dependencia STS2-RitsuLib."
+        Add-Failure "${label}: el manifest no declara la dependencia STS2-RitsuLib."
     } elseif ([string]$ritsuDependency[0].min_version -ne "v$ritsuVersion") {
-        Add-Failure "${mod}: el manifest no exige RitsuLib v$ritsuVersion."
+        Add-Failure "${label}: el manifest no exige RitsuLib v$ritsuVersion."
     }
     if ($text -notmatch [regex]::Escape("RitsuLib $ritsuVersion+")) {
-        Add-Failure "${mod}: la ficha no declara RitsuLib $ritsuVersion+."
+        Add-Failure "${label}: la ficha no declara RitsuLib $ritsuVersion+."
     }
     if ($text -notmatch "MAIN $mainVersionPattern" -or $text -notmatch "BETA (public |p.blica )?$betaVersionPattern") {
-        Add-Failure "${mod}: no declara las ramas MAIN/BETA compatibles."
+        Add-Failure "${label}: no declara las ramas MAIN/BETA compatibles."
     }
     if ($text -notmatch 'github\.com/YX14ng/SlayTheSpire2-SmashFromFGO') {
-        Add-Failure "${mod}: falta el enlace al codigo y reportes."
+        Add-Failure "${label}: falta el enlace al codigo y reportes."
     }
     if ($text -notmatch 'TYPE-MOON' -or $text -notmatch 'Lasengle' -or $text -notmatch 'Mega Crit') {
-        Add-Failure "${mod}: falta el aviso de derechos/no afiliacion."
+        Add-Failure "${label}: falta el aviso de derechos/no afiliacion."
     }
 
     if ($mod -ne "FGOCore") {
         $coreDependency = @($manifest.dependencies | Where-Object { $_.id -eq 'FGOCore' } | Select-Object -First 1)
         if ($coreDependency.Count -eq 0) {
-            Add-Failure "${mod}: el manifest no declara la dependencia FGOCore."
+            Add-Failure "${label}: el manifest no declara la dependencia FGOCore."
         } else {
             $coreVersion = ([string]$coreDependency[0].min_version) -replace '^v', ''
             $corePattern = 'FGO Core ' + [regex]::Escape($coreVersion) + '\+'
             if ($text -notmatch $corePattern) {
-                Add-Failure "${mod}: la ficha no declara FGO Core ${coreVersion}+, como exige el manifest."
+                Add-Failure "${label}: la ficha no declara FGO Core ${coreVersion}+, como exige el manifest."
             }
         }
     }
@@ -126,13 +147,15 @@ foreach ($mod in $expectedMods) {
         $opening = ([regex]::Matches($text, $tagPatterns[$tag][0])).Count
         $closing = ([regex]::Matches($text, $tagPatterns[$tag][1])).Count
         if ($opening -ne $closing) {
-            Add-Failure "${mod}: etiquetas $tag desbalanceadas ($opening/$closing)."
+            Add-Failure "${label}: etiquetas $tag desbalanceadas ($opening/$closing)."
         }
     }
 }
 
-$actualFiles = @(Get-ChildItem -LiteralPath $descriptionRoot -Filter '*.txt' -File | ForEach-Object BaseName)
-foreach ($unexpected in $actualFiles | Where-Object { $_ -notin $expectedMods }) {
+$actualFiles = @(Get-ChildItem -LiteralPath $descriptionRoot -Filter '*.txt' -File -Recurse |
+    ForEach-Object { $_.FullName.Substring($descriptionRoot.Length + 1).Replace('\', '/') })
+$expectedPaths = @($descriptions | ForEach-Object RelativePath)
+foreach ($unexpected in $actualFiles | Where-Object { $_ -notin $expectedPaths }) {
     Add-Failure "${unexpected}: existe una descripcion sin mod esperado."
 }
 
@@ -142,4 +165,4 @@ if ($failures.Count -gt 0) {
     exit 1
 }
 
-Write-Host "Auditoria de descripciones: OK - $($expectedMods.Count) fichas, $totalCharacters caracteres, $totalUtf8Bytes bytes UTF-8, BBCode y versiones coherentes."
+Write-Host "Auditoria de descripciones: OK - $($descriptions.Count) textos para $($expectedMods.Count) mods, $totalCharacters caracteres, $totalUtf8Bytes bytes UTF-8, BBCode y versiones coherentes."

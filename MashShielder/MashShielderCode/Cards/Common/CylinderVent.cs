@@ -12,7 +12,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// (ganancia neta +10 por ciclo, no +20). Par exacto de <see cref="CylinderSeal"/>:
 /// con ambos en común a 0E, ningún contador sobra nunca.
 /// </summary>
-public sealed class CylinderVent() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class CylinderVent() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

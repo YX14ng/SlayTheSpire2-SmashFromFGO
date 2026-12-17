@@ -1,6 +1,8 @@
 {
-  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-0r.char": "Они приносит пир в мой Шпиль. Каждый гость однажды станет частью фундамента.",
-  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-0r.next": "Выбирай чашу осторожно. Оба финала принадлежат мне.",
-  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-1r.ancient": "Твоя фляга не переживёт камень.",
-  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-attack": "Тогда пей, Сютэн. Посмотрим, чей яд первым достигнет сердца."
+  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-0.ancient": "Они приносит пир в мой Шпиль. Каждый гость однажды станет частью фундамента.",
+  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-0.next": "Продолжить",
+  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.0-1.ancient": "Выбирай чашу осторожно. Оба финала принадлежат мне.",
+  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.1-0r.ancient": "Твоя фляга не переживёт камень.",
+  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.1-0r.next": "Продолжить",
+  "THE_ARCHITECT.talk.SHUTENDOUJI-SHUTEN.1-1r.ancient": "Тогда пей, Сютэн. Посмотрим, чей яд первым достигнет сердца."
 }

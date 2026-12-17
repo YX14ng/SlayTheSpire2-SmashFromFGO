@@ -24,6 +24,7 @@ public sealed class TheEmptySeatOfTheRoundTable : MordredRelic
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
+        if (NpCharge.WasPlayCancelled(cardPlay)) return;
         if (cardPlay.Card.Owner != Owner || cardPlay.Card is not IMordredNpCard) return;
         Flash();
         await CritStars.Gain(context, Owner.Creature, StarsPerNp, null);

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/decree_damage_choice.png-a436f1a9aa49af89823c
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

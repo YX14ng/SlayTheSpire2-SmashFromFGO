@@ -1,5 +1,3 @@
-using Godot;
-
 namespace KagetoraLancer.KagetoraLancerCode.Extensions;
 
 public static class StringExtensions

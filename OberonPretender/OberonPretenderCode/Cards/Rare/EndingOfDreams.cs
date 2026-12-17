@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// Aplica <see cref="EndingOfDreamsPower"/> (que gobierna el ×, el strip de Buff y el no-robo). NO carga
 /// NP — demérito irrenunciable. Glow si ≥70 NP. El up baja el coste a 1⚡.
 /// </summary>
-public sealed class EndingOfDreams() : OberonCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class EndingOfDreams() : OberonCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     private const int ChargeGate = 70;
 

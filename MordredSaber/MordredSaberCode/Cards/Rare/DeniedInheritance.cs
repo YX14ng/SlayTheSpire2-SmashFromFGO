@@ -10,7 +10,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// (up +40/+40). Burst doble de las dos economías de un saque (slot Maldición E): la herencia que le
 /// negaron, cobrada en recursos. Exhaust paga el 0⚡ (§9). Sube AMBOS con el up.
 /// </summary>
-public sealed class DeniedInheritance() : MordredCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class DeniedInheritance() : MordredCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

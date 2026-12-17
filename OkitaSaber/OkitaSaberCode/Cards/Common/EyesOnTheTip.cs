@@ -11,7 +11,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Common;
 /// Ojos en la Punta (剑尖之眼) — DESIGN-OKITA §5.2. 1⚡ At: 8 daño; si tenés ≥10★: +10 Carga NP
 /// (up: 11 / +10). Rider calibrado al +10 garantizado del Haori. Glow cuando ≥10★.
 /// </summary>
-public sealed class EyesOnTheTip() : OkitaCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class EyesOnTheTip() : OkitaCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     private const int StarThreshold = 10;
 

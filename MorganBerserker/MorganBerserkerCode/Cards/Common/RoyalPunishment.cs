@@ -16,7 +16,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 /// </summary>
 // IUsesTargetCurse: exime de la Sentencia (que consumía la Maldición del objetivo antes del OnPlay),
 // para que el +NP condicional a "objetivo maldito" dispare en forma Reina/Invierno.
-public sealed class RoyalPunishment() : MorganCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), IUsesTargetCurse
+public sealed class RoyalPunishment() : MorganCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), IUsesTargetCurse, INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

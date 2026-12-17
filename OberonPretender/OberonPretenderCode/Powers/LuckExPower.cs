@@ -18,7 +18,7 @@ public sealed class LuckExPower : OberonPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         await CritStars.Gain(choiceContext, Owner, Stars, null);
     }

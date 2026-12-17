@@ -1,6 +1,6 @@
 {
   "SHUTENDOUJI-SAKE_POWER.title": "Sake",
-  "SHUTENDOUJI-SAKE_POWER.description": "#Recurso personal de combate, máximo 100. Assassin lo conserva o genera; Caster lo gasta para reforzar sus efectos.",
+  "SHUTENDOUJI-SAKE_POWER.description": "#Recurso personal de combate, máximo 100. Algunos efectos gastan Sake automáticamente para activar su bonificación si tienes suficiente.",
   "SHUTENDOUJI-SAKE_POWER.smartDescription": "#Tienes {Amount} de Sake, máximo 100.",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.title": "Historial de Estilos",
   "SHUTENDOUJI-STYLE_HISTORY_POWER.description": "#Registra las cartas Assassin y Caster jugadas este turno para habilitar Cruce.",

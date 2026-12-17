@@ -15,7 +15,7 @@ namespace MashShielder.MashShielderCode.Cards.Rare;
 /// FGO Overcharge: +Block per 10 extra charge. Strength and Intercept always included.
 /// Rediseño v2 (AUDITORÍA + fidelidad FGO: NP al 100%): mínimo 70 → 100.
 /// </summary>
-public sealed class LordCamelot() : MashShielderCard(3, CardType.Skill, CardRarity.Rare, TargetType.Self), IMashNpCard, ICommandTyped, IBulwarkCard
+public sealed class LordCamelot() : MashShielderCard(3, CardType.Skill, CardRarity.Rare, TargetType.Self), IMashNpCard, ICommandTyped, IBulwarkCard, INpChargeCard
 {
     // Tipo de comando FGO de la ulti (audit 2026-07-05): el bono reforzado de CommandBonusPower
     // solo existia en LordCamelotUnleashed; el resto de las 7 cartas NP no lo recibia.
@@ -39,13 +39,14 @@ public sealed class LordCamelot() : MashShielderCard(3, CardType.Skill, CardRari
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<BulwarkPower>(), HoverTipFactory.FromPower<ProvokePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         // NP level (dupes): +15% per level over the full amount, added as flat extra.
         var total = DynamicVars.Block.BaseValue + bonus;

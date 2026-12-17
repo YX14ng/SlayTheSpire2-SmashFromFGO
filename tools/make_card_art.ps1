@@ -4,13 +4,22 @@
 #         MashShielder/MashShielder/images/card_portraits/big/<file>.png (1000x760)
 param(
     [Parameter(Mandatory)][string]$MappingCsv,
-    [string]$OutDir = "f:\Programs\SlayTheSpire2-SmashFromFGO\MashShielder\MashShielder\images\card_portraits"
+    [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'MashShielder/MashShielder/images/card_portraits')
 )
+$root = Split-Path $PSScriptRoot -Parent
+$rows = @(Import-Csv $MappingCsv)
+# Catalogued scenes require the shared provenance/crop implementation on both OSes.
+if ($rows | Where-Object { $_.assetId -match '^(SCENE|CAPTURE):' -or $_.cropRect -or $_.backgroundAssetId }) {
+    $python = Get-Command python3, python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $python) { throw 'Scene artwork requires Python 3 and Pillow. See tools/py/README.md.' }
+    & $python.Source (Join-Path $PSScriptRoot 'py/make_card_art.py') --root $root --mapping-csv $MappingCsv --out-dir $OutDir
+    exit $LASTEXITCODE
+}
 Add-Type -AssemblyName System.Drawing
 
 $imgDir = $OutDir
 New-Item -ItemType Directory -Force "$imgDir\big" | Out-Null
-$cache = "f:\Programs\SlayTheSpire2-SmashFromFGO\assets\reference\ce\art"
+$cache = Join-Path $root 'assets/reference/ce/art'
 New-Item -ItemType Directory -Force $cache | Out-Null
 
 function Crop-Card(
@@ -47,7 +56,6 @@ function Crop-Card(
     } finally { $src.Dispose() }
 }
 
-$rows = Import-Csv $MappingCsv
 $ok = 0; $fail = @()
 foreach ($r in $rows) {
     if ($r.assetId -like "CHARA:*") {

@@ -11,7 +11,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Common;
 /// Tercera Posición (第三构) — DESIGN-OKITA §5.2. 1⚡ Hab: 5 Bloqueo; +10 Carga NP (up: 8 / +10).
 /// Defensa → NP.
 /// </summary>
-public sealed class ThirdStance() : OkitaCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class ThirdStance() : OkitaCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(5m, ValueProp.Move), new DynamicVar("NpCharge", 10)];

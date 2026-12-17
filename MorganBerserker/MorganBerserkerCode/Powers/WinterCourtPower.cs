@@ -24,7 +24,7 @@ public sealed class WinterCourtPower : MorganPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         await KnightsArm.AddToHand(Owner, Amount);
     }

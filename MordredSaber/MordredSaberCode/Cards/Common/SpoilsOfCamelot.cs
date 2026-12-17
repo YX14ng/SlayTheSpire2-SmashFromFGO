@@ -10,7 +10,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// perdé 50 y ganá 50 Estrellas (up: consume solo 30). Convierte el banco de NP en munición de ★.
 /// Par exacto de <see cref="TributeToTheThrone"/> (fungibilidad de los dos medidores). Patrón CylinderVent.
 /// </summary>
-public sealed class SpoilsOfCamelot() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class SpoilsOfCamelot() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCost", 50), new DynamicVar("Stars", 50)];

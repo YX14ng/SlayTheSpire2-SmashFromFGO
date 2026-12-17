@@ -8,7 +8,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 
 /// <summary>Recuento del Tesoro (宝物清点) — DESIGN-GILGAMESH §5.2. 1⚡ Hab: +20 Estrellas de Crítico +
 /// 10 Carga NP (up +30 / +15). Doble feeder. El up sube ambos.</summary>
-public sealed class TreasureCount() : GilgameshCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class TreasureCount() : GilgameshCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Stars", 20), new DynamicVar("Np", 10)];

@@ -14,7 +14,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 /// Parche del juez P1 (rediseño v2): el Intangible se mueve al overcharge (tier
 /// >= 100) — sin gate, ciclaba cada ~1.5 turnos como WraithForm gratis.
 /// </summary>
-public sealed class MemoryOfLondinium() : MorganCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), ICommandTyped
+public sealed class MemoryOfLondinium() : MorganCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -34,13 +34,14 @@ public sealed class MemoryOfLondinium() : MorganCard(2, CardType.Attack, CardRar
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + bonus);
 

@@ -9,7 +9,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// Aroma a Sakura (樱花之香) — DESIGN-OKITA §5.3. 1⚡ Hab: +20★ y +10 Carga NP (up: +30★ / +20).
 /// Paquete doble.
 /// </summary>
-public sealed class ScentOfSakura() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ScentOfSakura() : OkitaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Stars", 20), new DynamicVar("NpCharge", 10)];

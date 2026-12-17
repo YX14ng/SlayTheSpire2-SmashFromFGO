@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AssetStudio">
+      <HintPath>$(AssetStudioDir)/AssetStudio.dll</HintPath>
+    </Reference>
+    <Compile Include="../AssetStudioAnimatorExport/StreamedAnimationBaker.cs" />
+    <Compile Include="StreamedAnimationBakerTests.cs" />
+  </ItemGroup>
+</Project>

@@ -1,3 +1,4 @@
+using HarmonyLib;
 using FGOCore.FGOCoreCode.Cleanse;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,13 +15,39 @@ using SakeBank = ShutenDouji.ShutenDoujiCode.Sake.Sake;
 
 namespace ShutenDouji.ShutenDoujiCode.Powers;
 
-public static class PoisonDamageRules
+internal interface IPoisonDamageListener
 {
-    public static bool IsPoisonTick(
-        Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource) =>
-        dealer == null && cardSource == null && result.UnblockedDamage > 0 &&
-        props.HasFlag(ValueProp.Unblockable) && props.HasFlag(ValueProp.Unpowered) &&
-        target.HasPower<PoisonPower>();
+    Task AfterEnemyPoisonDamage(PlayerChoiceContext context);
+}
+
+// Poison and Demise use identical damage flags. Only the damage call made by Poison is a tick.
+[HarmonyPatch(typeof(PoisonPower), nameof(PoisonPower.Trigger), MethodType.Async)]
+internal static class PoisonDamagePatch
+{
+    private delegate Task<IEnumerable<DamageResult>> DealDamage(PlayerChoiceContext context, Creature target,
+        decimal amount, ValueProp props, CardModel? source, CardPlay? play);
+
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
+        Transpilers.MethodReplacer(instructions, ((DealDamage)CreatureCmd.Damage).Method,
+            ((DealDamage)DealPoisonDamage).Method);
+
+    private static async Task<IEnumerable<DamageResult>> DealPoisonDamage(PlayerChoiceContext context,
+        Creature target, decimal amount, ValueProp props, CardModel? source, CardPlay? play)
+    {
+        var combat = target.CombatState!;
+        var results = await CreatureCmd.Damage(context, target, amount, props, source, play);
+        foreach (var result in results)
+        {
+            if (result.UnblockedDamage <= 0) continue;
+            foreach (var player in combat.Players)
+            {
+                if (player.IsActiveForHooks && player.Creature.Side != result.Receiver.Side)
+                    await Listeners.ForEachListener<IPoisonDamageListener>(player.Creature,
+                        listener => listener.AfterEnemyPoisonDamage(context));
+            }
+        }
+        return results;
+    }
 }
 
 public abstract class HiddenTurnMarkerPower : ShutenPower, IResourcePower
@@ -91,7 +118,9 @@ public sealed class FruityAromaExPower : ShutenPower
     public override async Task AfterPowerAmountChanged(
         PlayerChoiceContext context, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (Owner.HasPower<FruityAromaExUsedPower>() || amount <= 0m || applier != Owner ||
+        // Una pérdida de Fuerza agrava el perjuicio cuando su contador queda negativo.
+        if (Owner.HasPower<FruityAromaExUsedPower>() || amount == 0m || Math.Sign(amount) != Math.Sign(power.Amount) ||
+            applier != Owner ||
             cardSource?.Owner?.Creature != Owner || power.Owner.Side == Owner.Side ||
             power.TypeForCurrentAmount != PowerType.Debuff || !power.IsVisible || power is IResourcePower) return;
 
@@ -109,7 +138,7 @@ public sealed class FruityAromaExPower : ShutenPower
     }
 }
 
-public sealed class OrochiBloodPower : ShutenPower
+public sealed class OrochiBloodPower : ShutenPower, IPoisonDamageListener
 {
     private int NpGain => Amount >= 2 ? 20 : 10;
     public override PowerType Type => PowerType.Buff;
@@ -117,14 +146,9 @@ public sealed class OrochiBloodPower : ShutenPower
     public override bool ShouldScaleInMultiplayer => false;
     public override int DisplayAmount => NpGain;
 
-    public override async Task AfterDamageGiven(
-        PlayerChoiceContext context, Creature? dealer, DamageResult result, ValueProp props,
-        Creature target, CardModel? cardSource)
+    public async Task AfterEnemyPoisonDamage(PlayerChoiceContext context)
     {
-        if (Owner.HasPower<OrochiBloodUsedPower>() ||
-            !PoisonDamageRules.IsPoisonTick(dealer, result, props, target, cardSource) ||
-            target.Side == Owner.Side) return;
-
+        if (Owner.HasPower<OrochiBloodUsedPower>()) return;
         await PowerCmd.Apply<OrochiBloodUsedPower>(context, Owner, 1m, Owner, null, silent: true);
         Flash();
         await NpCharge.Gain(context, Owner, NpGain, null);

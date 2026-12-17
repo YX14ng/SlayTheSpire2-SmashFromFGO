@@ -28,12 +28,17 @@ public static class Guardian
     /// </summary>
     public const int EmergencyDecreeTier = 100;
 
+    internal static int MaxHpAfterRise(Creature owner) => Math.Max(1, owner.MaxHp - MaxHpCost);
+
     public static async Task Rise(PlayerChoiceContext context, Creature owner, CardModel? source)
     {
         await FormSwitch.Enter<GuardianFormPower>(context, owner, null);
-        await CreatureCmd.LoseMaxHp(context, owner, MaxHpCost, isFromCard: false);
+        // LoseMaxHp inflige primero la pérdida de Vida actual y limita la máxima después. Acotar
+        // el costo antes de llamarlo evita una muerte intermedia cuando quedan <=10 de máxima.
+        var maxHpCost = Math.Max(0, owner.MaxHp - MaxHpAfterRise(owner));
+        await FGOCore.FGOCoreCode.Compatibility.CreatureCmdCompatibility.LoseMaxHp(context, owner, maxHpCost);
 
-        foreach (var mal in owner.GetPowerInstances<PowerModel>().OfType<IMalPower>().OfType<PowerModel>().ToList())
+        foreach (var mal in owner.GetPowerInstances<PowerModel>().Where(power => power is IMalPower).ToList())
         {
             await PowerCmd.Remove(mal);
         }
@@ -62,14 +67,11 @@ public static class Guardian
     private static async Task DeliverEmergencyDecree(Creature owner)
     {
         if (owner.Player is not { } player || owner.CombatState is not { } state) return;
-        if (!state.HittableEnemies.Any(enemy => !enemy.IsDead)) return;
+        if (state.HittableEnemies.Count == 0) return;
 
-        var card = state.CreateCard(ModelDb.Card<AreaDecree>(), player);
-        if (card is DecreeCard decree)
-        {
-            decree.Bake(EmergencyDecreeTier);
-            decree.FromEmergency = true;
-        }
-        await ManifestCards.ManifestToHand(owner, card);
+        var decree = state.CreateCard<AreaDecree>(player);
+        decree.Bake(EmergencyDecreeTier);
+        decree.FromEmergency = true;
+        await ManifestCards.ManifestToHand(owner, decree);
     }
 }

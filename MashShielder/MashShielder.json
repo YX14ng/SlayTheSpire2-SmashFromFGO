@@ -2,22 +2,22 @@
     "id":  "MashShielder",
     "name":  "Mash Kyrielight - The Shielder",
     "author":  "Chaldea",
-    "description":  "Adds Mash Kyrielight from Fate/Grand Order as a playable character: hoard unbreakable Block, charge her Noble Phantasm, and switch between Shielder, Ortinax and Paladin forms.",
-    "version":  "v0.1.22",
+    "description":  "Adds Mash Kyrielight from Fate/Grand Order as a playable character: build a defensive wall, spend it to fuel attacks and Energy, and switch between Shielder, Ortinax and Paladin forms.",
+    "version":  "v0.1.33",
     "has_pck":  true,
     "has_dll":  true,
     "dependencies":  [
                          {
                              "id":  "BaseLib",
-                             "min_version":  "v3.4.5"
+                             "min_version":  "v3.4.10"
                          },
                          {
                              "id":  "STS2-RitsuLib",
-                             "min_version":  "v0.5.10"
+                             "min_version":  "v0.6.23"
                          },
                          {
                              "id":  "FGOCore",
-                             "min_version":  "v0.1.25"
+                             "min_version":  "v0.1.41"
                          }
                      ],
     "affects_gameplay":  true

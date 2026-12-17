@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/grudging_guard.png-4b90e3c53d7b03c479e708eaba
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

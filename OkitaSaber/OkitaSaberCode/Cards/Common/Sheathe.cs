@@ -10,7 +10,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Common;
 /// (up: consume 30). La luz vuelve a la vaina. Glow cuando es pagable. Par espejo de
 /// <see cref="Unsheathe"/>.
 /// </summary>
-public sealed class Sheathe() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Sheathe() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     private const int NpGain = 50;
 

@@ -9,12 +9,7 @@ using OkitaSaber.OkitaSaberCode.Cards;
 
 namespace OkitaSaber.OkitaSaberCode.Powers;
 
-/// <summary>
-/// Paso Constante (稳步) — la PRIMERA *Ráfaga de cada turno reembolsa 1 *Aliento (up: y +5★)
-/// (DESIGN-OKITA §5.3). Descuento de Aliento capeado a 1/turno. <see cref="Rafaga.Pay"/> consulta
-/// <see cref="IFirstRafagaRefund"/> al pagar una Ráfaga; <see cref="TryConsumeRefund"/> devuelve
-/// true una sola vez por turno. Single.
-/// </summary>
+/// <summary>La primera Ráfaga del turno reembolsa un Aliento y las estrellas configuradas por la carta.</summary>
 public sealed class SteadyStepPower : OkitaPower, IFirstRafagaRefund
 {
     public override PowerType Type => PowerType.Buff;
@@ -23,8 +18,8 @@ public sealed class SteadyStepPower : OkitaPower, IFirstRafagaRefund
 
     public override bool ShouldScaleInMultiplayer => false;
 
-    /// <summary>★ extra del reembolso (0 base; 5 con la mejora — la carta lo setea).</summary>
-    public int RefundStarsValue => FgoCombatState.GetCombat(Owner, 5, 3);
+    public int RefundStarsValue => Owner.GetPower<SteadyStepStarsPower>()?.Amount ??
+        FgoCombatState.GetCombat(Owner, 5, 3);
 
     public int RefundAmount => 1;
 
@@ -32,9 +27,12 @@ public sealed class SteadyStepPower : OkitaPower, IFirstRafagaRefund
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<AlientoPower>()];
 
-    public Task Configure(PlayerChoiceContext context, int refundStars, CardModel source) =>
-        FgoCombatState.SetCombat(
-            context, Owner, 5, Math.Max(RefundStarsValue, refundStars), source, width: 3);
+    public Task Configure(PlayerChoiceContext context, int refundStars, CardModel source)
+    {
+        return refundStars > RefundStarsValue
+            ? FgoPowerMagnitude.Set<SteadyStepStarsPower>(context, Owner, refundStars, source)
+            : Task.CompletedTask;
+    }
 
     public async Task<bool> TryConsumeRefund(PlayerChoiceContext context, CardModel? source)
     {
@@ -44,3 +42,5 @@ public sealed class SteadyStepPower : OkitaPower, IFirstRafagaRefund
         return true;
     }
 }
+
+public sealed class SteadyStepStarsPower : FgoPowerMagnitude;

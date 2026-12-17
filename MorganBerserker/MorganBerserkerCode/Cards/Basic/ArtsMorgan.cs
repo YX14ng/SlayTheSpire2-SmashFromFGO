@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Basic;
 /// el turno 1 (denominación de básica = 30, números Jeanne adoptados tal cual).
 /// Rediseño v2, mazo inicial P6: 2× Arts.
 /// </summary>
-public sealed class ArtsMorgan() : MorganCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped
+public sealed class ArtsMorgan() : MorganCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/minor_mandate.png-b5ba1b8d17e1627406d6971b54a
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MashShielder.MashShielderCode.Powers;
 using FGOCore.FGOCoreCode.CardTypes;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,7 +14,7 @@ namespace MashShielder.MashShielderCode.Cards.Special;
 /// stance) — BLACK BARREL (黑桶), the conceptual cannon of the Atlas Institute that
 /// kills the immortal: a massive unblockable shot that strips ALL the target's buffs.
 /// </summary>
-public sealed class BlackBarrelUnleashed() : MashShielderCard(0, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy), IMashNpCard, ICommandTyped
+public sealed class BlackBarrelUnleashed() : MashShielderCard(0, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy), IMashNpCard, ICommandTyped, INpChargeCard
 {
     // Tipo de comando FGO de la ulti (audit 2026-07-05): el bono reforzado de CommandBonusPower
     // solo existia en LordCamelotUnleashed; el resto de las 7 cartas NP no lo recibia.
@@ -35,6 +36,7 @@ public sealed class BlackBarrelUnleashed() : MashShielderCard(0, CardType.Attack
 
     // Pasar la carta: el waiver de Pioneer NO cubre Event (parche P3) — sin él,
     // CanPay daría glow/playable falsos con el medidor vacío y un waiver activo.
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -43,14 +45,15 @@ public sealed class BlackBarrelUnleashed() : MashShielderCard(0, CardType.Attack
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/black_barrel.ogv");
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + bonus);
 
         await BlackBarrel.Hit(choiceContext, cardPlay, cardPlay.Target, damage, Owner.Creature, this);
         if (!cardPlay.Target.IsDead)
         {
-            await BlackBarrel.RemoveAllBuffs(cardPlay.Target, Owner.Creature, this);
+            await BlackBarrel.RemoveBuffs(choiceContext, cardPlay.Target, int.MaxValue, Owner.Creature, this);
         }
     }
 }

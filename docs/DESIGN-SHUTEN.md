@@ -1,9 +1,13 @@
 # Diseño integral — Shuten Dōji Assassin/Caster
 
-> **Estado:** diseño cerrado; listo para implementación, producción de assets y playtest
+> **Estado:** implementado; v0.1.12 revisada y publicada el 2026-10-08. Falta playtest del rediseño.
 > **ID reservado:** `ShutenDouji` — un solo personaje y un solo mod; no cambiar después del scaffold
 > **Personaje:** Shuten Dōji, integrando sus Saint Graph Assassin y Caster sin separar el pool
-> **Pool previsto:** 20 comunes, 28 poco comunes, 20 raras, 5 cartas iniciales distintas y 2 NP Event
+> **Pool:** 20 comunes, 28 poco comunes, 20 raras, 5 cartas iniciales distintas, 2 NP y 5 opciones Event
+
+La revisión de octubre ajusta siete cartas para facilitar preparación, filtrado y recuperación
+de Energía. Conserva Sake, Estilos, Cruce, ambos NP e IDs. Las recompensas gratuitas pasan de
+5 a 8 sobre 68; motivos, límites y verificación en [REDESIGN-ROSTER-2026-10.md](REDESIGN-ROSTER-2026-10.md).
 
 ## 1. Fantasía, identidad y límites
 
@@ -139,6 +143,7 @@ Arquetipos soportados:
 - Las ganancias usan 10/20/30/50; solo cuenta la cantidad realmente añadida antes del tope.
 - «Gasta X Sake: …» paga después del efecto base y solo resuelve el rider si había X completos.
   La carta sigue siendo jugable sin el pago salvo que diga expresamente lo contrario.
+- Ambos Estilos pueden gastar Sake: Último Servicio y Última Gota son consumidores Assassin.
 - «Gasta hasta X» consume automáticamente el mayor múltiplo de 10 disponible hasta X. La decisión
   es cuándo jugar la carta; la previsualización muestra el gasto y el resultado exactos.
 - Los eventos de gasto se emiten una vez por pago agregado, no una vez por cada 10, para impedir
@@ -284,7 +289,7 @@ riesgo principal a vigilar.
 |---:|---|---|---|---|
 | 1 | Aguja Envenenada | A, 1, Ataque Quick | 6 daño +3 Veneno → 8/+4 | Poisoned Stab más pequeño; Quick alimenta estrellas; vigilar co-op con Silent |
 | 2 | Uña de Oni | A, 1, Ataque Buster | 9 daño; si tiene Veneno, +3 daño y +10 NP → 12/+4 | frontload condicionado; no queda muerta sin debuff |
-| 3 | Aliento Embriagador | A, 1, Habilidad | 4 Veneno, +10 Sake → 6/+10 | Deadly Poison sacrifica 1 Veneno por banco; no es mejora plana |
+| 3 | Aliento Embriagador | A, 0, Habilidad, Exhaust | 6 Veneno, +10 Sake → 8/+10 | preparación individual gratuita, finita por copia; Vino Derramado conserva el área |
 | 4 | Mirada de Banquete | A, 1, Habilidad | 1 Débil, +20 Sake → 2 Débil | defensa preventiva; Artifact puede absorberla |
 | 5 | Niebla del Pabellón | A, 1, Habilidad, enemigo | 6 Bloqueo y 1 Débil → 9/1 | defensa inmediata; objetivo obligatorio mientras haya enemigos |
 | 6 | Vino Derramado | A, 0, Habilidad, Exhaust | 3 Veneno a todos, +10 Sake → 4/+20 | cobertura de área única; Exhaust impide spam 0 |
@@ -298,8 +303,8 @@ riesgo principal a vigilar.
 | 14 | Guardia de Haku | C, 1, Habilidad | 7 Bloqueo; gasta 10: +4 → 10/+5 | defensa estable; pago pequeño intencional |
 | 15 | Amuleto Blanco | C, 1, Habilidad | 5 Bloqueo, +20 Sake → 8/+20 | fuente Caster pura a cambio de tempo |
 | 16 | Barrido del Gohō | C, 1, Ataque Buster, área | 6 a todos; gasta 20: +3 → 8/+4 | área inmediata; techo acotado por un solo pago |
-| 17 | Agarre de Vísceras | C, 1, Habilidad | 1 Débil; si ya tenía debuff, +20 Sake → 2 Débil | Caster puede autoabastecerse, pero requiere preparación |
-| 18 | Trago de Guardia | C, 2, Habilidad | 14 Bloqueo; gasta 20: +6 → 18/+8 | ancla defensiva; costo 2 evita trivializar turnos |
+| 17 | Agarre de Vísceras | C, 0, Habilidad | 1 Débil; si ya tenía debuff, +20 Sake → 2 Débil | entrada Caster sin Energía; no roba y comprueba el debuff antes de su propio Débil |
+| 18 | Trago Protector | C, 2, Habilidad | 14 Bloqueo; gasta 20: +6 → cuesta 1 | mejora de tempo; no aumenta además a 18/+8 |
 | 19 | Receta de Monte Ōe | C, 1, Habilidad | elige: +30 Sake, o gasta 20 para aplicar 8 Veneno → +40/11 | válvula pura y puente; segunda opción exige pago completo |
 | 20 | Brindis Compartido | C, 1, Habilidad, todos los jugadores | 4 Bloqueo; Cruce: +4 → 6/+5 | apoyo con piso en solitario; escala por destinatario, no por daño |
 
@@ -310,16 +315,16 @@ riesgo principal a vigilar.
 | 1 | Aroma del Vino Frutal A+ | A, 2, Habilidad, área | 4 Veneno y 1 Débil a todos, +20 Sake → 6/1/+20 | versión colectiva canónica; costo 2 contiene el swing |
 | 2 | Veneno de Siete Colores | A, 2, Habilidad, aleatorio | 3 veces: 4 Veneno a enemigo aleatorio, +20 Sake → 4 veces | análogo Bouncing Flask; concentración ST aleatoria muy fuerte |
 | 3 | Ocultación de Presencia C | A, 1, Poder, máx. 1 | primera Quick normal/turno: +10 estrellas y +10 Sake → +20 estrellas | motor Quick acotado; excluye NP y una sola vez por turno |
-| 4 | Magia de la Especie Oni A | A, 2, Habilidad, Exhaust | todos +1 Fuerza; prepara +1 OC para tu próximo NP; +30 Sake → tú +2 Fuerza | apoyo canónico; pico único, no Power acumulable |
+| 4 | Magia de la Especie Oni A | A, 2, Habilidad, Exhaust | todos +1 Fuerza; prepara +1 OC para tu próximo NP; +30 Sake → cuesta 1 | apoyo puntual; la mejora conserva Fuerza 1 propia y aliada |
 | 5 | Oni sin Cabeza | A, 2, Ataque Buster, Exhaust | 18 daño; si estás a mitad de Vida o menos, gana 1 Alzarse → 24 | fail-safe condicionado; no cura ni da energía |
 | 6 | Invitación a la Perdición | A, 1, Habilidad | -2 Fuerza este turno al enemigo, +20 Sake → -3 | mitigación inmediata que no persiste indefinidamente |
 | 7 | Mesa Envenenada | A, 1, Poder, máx. 1 | fin de turno: si ganaste ≥30 Sake, 2 Veneno a todos → 3 | Noxious Fumes condicionado; cuenta ganancia real |
-| 8 | Colección de Antigüedades | A, 1, Habilidad | roba 2; pon 1 carta de la mano arriba del mazo; +10 Sake → roba 3 | selección neta moderada; sin energía positiva |
+| 8 | Colección de Antigüedades | A, 0, Habilidad, Exhaust | roba 2; pon 1 carta de la mano arriba del mazo; +10 Sake → roba 3 | filtrado puntual sin competir por Energía; Agotar evita reciclaje gratuito |
 | 9 | Coleccionista de Huesos | A, 1, Ataque Quick | 4×3; +1 por impacto si el objetivo tiene debuff → 5×3/+2 | multiimpacto/estrellas; rider depende de estado visible |
 | 10 | Dulzura Falsa | A, 1, Habilidad | si tiene Artifact, quita 1 y +20 Sake; si no, aplica 6 Veneno → 8 | respuesta temprana a resistencia; nunca hace ambos efectos |
 | 11 | Bruma de Monte Ōe | A, 2, Habilidad | 12 Bloqueo, 1 Débil a todos, +20 Sake → 16 Bloqueo | estabiliza campo; Artifact puede reducir la mitad ofensiva |
 | 12 | Susurro Demoníaco | A, 1, Habilidad | 2 Débil; Cruce: roba 1 → 3 Débil | control/mano; robo condicionado y con costo |
-| 13 | Última Gota | A, 0, Habilidad, Exhaust | próximo Veneno aplicado este turno +5; +10 Sake → +8/+20 | amplificador de una vez; no recurre ni roba |
+| 13 | Última Gota | A, 0, Habilidad, Exhaust | próximo Veneno este turno +5; si puede, gasta 20 Sake para ganar 1 Energía → gana 2 | amplificador fijo no acumulable; Energía sólo tras pago, sin robo ni devolución de Sake |
 | 14 | Hija del Dios Dragón | A, 2, Poder, máx. 1 | primer impacto sin bloquear de cada Ataque Assassin aplica 1 Veneno, máx. 3/turno → 2 | Envenom acotado por Estilo y cap; vigilar multi-hit |
 | 15 | Gohō no Oni: Agarre Mortal A+ | C, 1, Habilidad | 2 Débil; gasta 20: además 2 Vulnerable → 3/2 | control Caster canónico; pago prepara su propio remate |
 | 16 | Garrote de Matanza B | C, 2, Ataque Buster | 7×3; gasta 30: +2 por impacto → 9×3/+2 | ráfaga media; 30 Sake evita repetición gratuita |
@@ -359,20 +364,20 @@ riesgo principal a vigilar.
 | 17 | Garrote del Gohō Liberado | C, 2, Ataque Buster | 25; +10 contra objetivo con debuff; si mata, +50 Sake → 32/+12 | ejecución/frontload; matar agrega banco, no energía/robo |
 | 18 | Salvación del Oni | C, 2, Habilidad, todos los jugadores | 12 Bloqueo y quita 1 debuff; gasta 30: tú +1 Buffer → 16 Bloqueo | rescate co-op; Buffer solo para Shuten y exige pago |
 | 19 | Un Saint Graph, Dos Vestidos | C, 2, Poder, máx. 1 | primera vez/turno que se activa Cruce: roba 1 y +10 NP → +20 NP | motor híbrido capado; requiere dos cartas y no da energía |
-| 20 | El Banquete No Termina | C, 3, Poder, máx. 1 | fin de turno: si hubo Cruce, gasta 20; si paga, +1 Energía el próximo turno → cuesta 2 | energía positiva con costo, secuencia y cap de una vez/turno |
+| 20 | El Banquete Nunca Termina | C, 2, Poder, máx. 1 | fin de turno: si hubo Cruce, gasta 20; si paga, +1 Energía el próximo turno → cuesta 1 | motor accesible que conserva pago, secuencia y límite de una vez/turno |
 
 ## 12. Matriz funcional del pool
 
 | Necesidad | Piso común | Escalado/premium |
 |---|---|---|
 | Frontload | Uña de Oni, Garrote del Gohō | Golpe Matademonios, Garrote Liberado, NP Caster |
-| Defensa inmediata | Niebla, Guardia de Haku, Amuleto, Trago de Guardia | Bruma, Guardia del Familiar, Salvación del Oni |
+| Defensa inmediata | Niebla, Guardia de Haku, Amuleto, Trago Protector | Bruma, Guardia del Familiar, Salvación del Oni |
 | Robo/filtrado | Paso sin Presencia, Lección Mágica | Antigüedades, Lección del Gohō, Dos Vestidos |
-| Energía | ninguna en comunes | El Banquete No Termina y reliquias Boss; nunca repetible sin pago |
+| Energía | ninguna en comunes | Última Gota (puntual), El Banquete Nunca Termina (sostenida) y reliquias Boss; requieren pago |
 | Escalado | Veneno y Sake | Accelerant, Sangre de Orochi, Haku, ambos poderes de Estilo |
 | Área | Vino Derramado, Barrido del Gohō | Bruma, Caldero, Nueve Cabezas, NP Assassin |
 | Jefe/cleanse | daño Caster base, Receta | Dulzura Falsa, Reprimenda, Matademonios, Gohō no Oni, ambos NP |
-| Fail-safe | Débil común y Trago de Guardia | Oni sin Cabeza, Reanudación, Cabeza Cercenada, Salvación |
+| Fail-safe | Débil común y Trago Protector | Oni sin Cabeza, Reanudación, Cabeza Cercenada, Salvación |
 | Cooperativo | Vulnerable/Débil/Veneno compartidos | buffs de equipo, limpieza aliada y Bloqueo grupal |
 
 ## 13. Reliquias — 12
@@ -489,7 +494,7 @@ de los NP.
 ### 15.4 Defensa y fallos
 
 - Las comunes ofrecen Bloqueo inmediato de 5–20 según pago, más Débil accesible.
-- Caster sin Sake conserva 7 Bloqueo por 1 y 14 por 2; no queda injugable, solo pierde sobretasa.
+- Caster sin Sake conserva 7 Bloqueo por 1 y 14 por 2 (1 al mejorar Trago Protector); pierde el bono por pago.
 - Assassin contra cleanse conserva Sake y puede pasar a Uña/Buster o al NP Caster.
 - Alzarse aparece en dos cartas Exhaust y una reliquia rara, nunca como regeneración libre.
 - No hay curación común. Reanudación cura 6/9 solo después de pagar y agotarse.
@@ -525,8 +530,8 @@ validación dentro del juego.
 
 ### 16.1 Banderas rojas revisadas
 
-- No hay combo repetible de robo + Energía. El único motor de Energía cuesta 2–3, requiere Cruce,
-  paga 20 Sake y dispara una vez por turno.
+- La revisión no identificó un ciclo propio de robo y Energía positivos. Última Gota paga 20 Sake
+  y Agota; el motor sostenido cuesta 2/1, requiere Cruce, paga 20 Sake y dispara una vez por turno.
 - No hay generación recursiva de cartas ni recuperación del exhaust.
 - Todas las cartas de coste 0 que mejoran economía se agotan o filtran neto cero.
 - La reliquia inicial tiene límite explícito de 2, no roba, no da Energía y no multiplica daño.
@@ -592,6 +597,11 @@ produce el set de batalla incluido y el segundo se conserva solo como fuente de 
   Kuzuryū, cabeza cercenada, antigüedades, Kintoki y Raikō.
 - Registros de procedencia `assets/reference/shuten_animation_sources.csv`,
   `assets/reference/ce/mapping_shuten.csv` y `assets/reference/icons/mapping_shutendouji.csv`.
+- Fondo de selección v0.1.12: archivo `酒吞童子.jpeg` elegido expresamente por el usuario el
+  2026-10-08, copiado sin modificar a `character/select_bg_shuten.jpeg`. Tiene 524×381 píxeles;
+  la ampliación es visible y no se presenta como fuente HD u oficial. Autor/publicación no
+  proporcionados; procedencia en `assets/reference/shuten_selection_background.csv`. Conserva
+  encuadre, tintes y capas de la escena existente. Carga y render del PCK verificados a 1920×1080.
 
 ### 19.3 Reglas visuales
 

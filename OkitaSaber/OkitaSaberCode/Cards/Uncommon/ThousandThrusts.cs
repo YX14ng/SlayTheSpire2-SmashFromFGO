@@ -12,7 +12,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// <see cref="ThousandThrustsPower"/> (el 3er Ataque que jugás cada turno: +10★ y +10 Carga NP)
 /// (up: +20★). Arquetipo Shukuchi N. Fija StarsGain/NpGainValue del power desde los DynamicVars.
 /// </summary>
-public sealed class ThousandThrusts() : OkitaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class ThousandThrusts() : OkitaCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Stars", 10), new DynamicVar("NpCharge", 10)];

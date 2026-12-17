@@ -67,7 +67,7 @@ public abstract class MashFormPower : FormPower
     /// </summary>
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null) return;
+        if (player != Owner.Player) return;
         if (Owner.CombatState is not { } combatState) return;
         var hasAlly = combatState.PlayerCreatures.Any(c => c != Owner && !c.IsDead);
         if (!hasAlly) return;
@@ -120,11 +120,6 @@ public abstract class MashFormPower : FormPower
     /// Consume hasta 5 de Bloqueo UNA vez por carta (antes de resolver los golpes) y cachea el bono.
     /// Así un Ataque multi-hit no consume 5 por golpe ni suma +5 a cada golpe (era double-dip).
     /// </summary>
-    // True mientras un Ataque REAL del dueño se está resolviendo (BeforeCardPlayed→AfterCardPlayed,
-    // ambos caminos reales, nunca preview). Permite que ModifyDamageAdditive distinga preview de play
-    // sin mutar: en preview predice min(5, Block); resolviendo devuelve el bono ya cacheado.
-    private bool _resolvingAttack;
-
     public override async Task BeforeCardPlayed(CardPlay cardPlay)
     {
         if (!OrtinaxPassive) return;
@@ -134,7 +129,6 @@ public abstract class MashFormPower : FormPower
         // vaciarlo, dejándola con 5 de Bloqueo justo cuando el diseño dice "quedás desnuda".
         if (cardPlay.Card is Cards.IDischargeCard) return;
 
-        _resolvingAttack = true;
         var consume = (int)Math.Min(BunkerBoltMax, Owner.Block);
         if (consume <= 0) return;
 
@@ -144,24 +138,12 @@ public abstract class MashFormPower : FormPower
             new BlockingPlayerChoiceContext(), Owner, consume, Owner);
     }
 
-    // PURO (NO muta): el hook corre también en PREVIEW y NO recibe el previewMode. En preview
-    // (_resolvingAttack=false) devuelve la PREDICCIÓN min(5, Block) — antes devolvía 0 y el número
-    // mostrado en la carta subestimaba todos los Ataques hasta en 5 (audit 2026-07-04). Resolviendo
-    // de verdad, devuelve el bono cacheado (que AfterDamageGiven limpia tras el primer golpe).
     public override decimal ModifyDamageAdditiveFgo(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (!OrtinaxPassive || Owner != dealer || !props.IsPoweredAttack()) return 0m;
-        // Las cartas que Descargan no pagan el peaje de Ortinax (ver BeforeCardPlayed). Sin este
-        // guard, en MAIN — donde el fallback es _resolvingAttack, que estas cartas nunca prenden —
-        // la rama de "preview" les sumaría min(5, Bloqueo) de daño REAL.
         if (cardSource is Cards.IDischargeCard) return 0m;
-
-        // v0.109 forwards CardPlay for real damage and null for previews. MAIN has no such hook
-        // parameter, so its universal artifact retains the explicit play-lifetime fallback.
-        var isResolvingRealPlay = CreatureCmdCompatibility.SupportsCardPlayDamageContext
-            ? cardPlay is not null
-            : _resolvingAttack;
-        if (!isResolvingRealPlay) return Math.Min(BunkerBoltMax, Owner.Block);
+        // A preview has no CardPlay. A real play uses the Block paid before its first hit.
+        if (cardPlay is null) return Math.Min(BunkerBoltMax, Owner.Block);
         return _pendingBunkerBonus > 0 ? _pendingBunkerBonus : 0m;
     }
 
@@ -170,7 +152,6 @@ public abstract class MashFormPower : FormPower
         if (OrtinaxPassive && cardPlay.Card.Type == CardType.Attack && cardPlay.Card.Owner?.Creature == Owner
             && cardPlay.Card is not Cards.IDischargeCard)
         {
-            _resolvingAttack = false;
             // Si NADIE cobró el bono (fizzle, o un Ataque Unpowered como el Embate de Lord Camelot,
             // cuyo daño no pasa por ModifyDamageAdditive), REEMBOLSAR el Bloqueo consumido en
             // BeforeCardPlayed — antes se perdía sin dar nada a cambio (audit 2026-07-04).

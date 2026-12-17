@@ -17,14 +17,14 @@ internal static class CommonRules
 }
 
 public sealed class UnexpectedGallop() : AstolfoCommandCard(
-    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, CommandType.Quick)
+    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, CommandType.Quick), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         ArgumentNullException.ThrowIfNull(p.Target);
-        var fulfills = MatchesCaprice;
+        var fulfills = CanFulfillCaprice;
         await DamageCmd.Attack(WithCapriceDamage(DynamicVars.Damage.BaseValue)).FromCardFgoCompatibility(this, p)
             .Targeting(p.Target).WithHitFx("vfx/vfx_starry_impact").Execute(c);
         if (fulfills) await NpCharge.Gain(c, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
@@ -78,7 +78,7 @@ public sealed class UnbridledCharge() : AstolfoCommandCard(
 }
 
 public sealed class ArgaliaPoint() : AstolfoCommandCard(
-    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, CommandType.Arts)
+    1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, CommandType.Arts), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7m, ValueProp.Move), new DynamicVar("NpCharge", 20), new DynamicVar("Stars", 10)];
@@ -134,7 +134,7 @@ public sealed class HippogriffDive() : AstolfoCommandCard(
 }
 
 public sealed class GoodSpiritsLance() : AstolfoCommandCard(
-    2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, CommandType.Buster)
+    2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, CommandType.Buster), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(16m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
@@ -177,7 +177,7 @@ public sealed class ChangeDirection() : AstolfoCard(
 }
 
 public sealed class ForgotThePlan() : AstolfoCard(
-    0, CardType.Skill, CardRarity.Common, TargetType.Self)
+    0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -192,7 +192,7 @@ public sealed class ForgotThePlan() : AstolfoCard(
 }
 
 public sealed class ImprovisedDefense() : AstolfoCard(
-    1, CardType.Skill, CardRarity.Common, TargetType.Self)
+    1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(7m, ValueProp.Move), new DynamicVar("Bonus", 10), new DynamicVar("BusterBlock", 3)];
@@ -237,7 +237,7 @@ public sealed class WingsAsShield() : AstolfoCard(
 }
 
 public sealed class SoftLanding() : AstolfoCard(
-    1, CardType.Skill, CardRarity.Common, TargetType.Self)
+    1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(7m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
@@ -269,7 +269,7 @@ public sealed class SharedSurprise() : AstolfoCard(
 }
 
 public sealed class StarsOnTheRoad() : AstolfoCard(
-    0, CardType.Skill, CardRarity.Common, TargetType.Self)
+    0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -284,7 +284,7 @@ public sealed class StarsOnTheRoad() : AstolfoCard(
 }
 
 public sealed class ShortcutToTheSky() : AstolfoCard(
-    0, CardType.Skill, CardRarity.Common, TargetType.Self)
+    0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -306,13 +306,13 @@ public sealed class NothingHappened() : AstolfoCard(
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, p);
-        if (CommonRules.Fulfilled(Owner.Creature)) await Cleanse.RemoveDebuffs(Owner.Creature, 1);
+        if (CommonRules.Fulfilled(Owner.Creature)) await Cleanse.RemoveDebuffs(c, Owner.Creature, this, 1);
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }
 
 public sealed class TrifasStep() : AstolfoCard(
-    0, CardType.Skill, CardRarity.Common, TargetType.Self)
+    0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardsVar(1), new DynamicVar("Discard", 1), new DynamicVar("Stars", 10), new DynamicVar("NpCharge", 0)];
@@ -340,7 +340,7 @@ public sealed class HornCall() : AstolfoCard(
         [new PowerVar<WeakPower>("Weak", 1m), new BlockVar(5m, ValueProp.Move)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
     {
-        foreach (var enemy in Owner.Creature.CombatState?.HittableEnemies.ToList() ?? [])
+        foreach (var enemy in Owner.Creature.CombatState?.HittableEnemies ?? [])
             await PowerCmd.Apply<WeakPower>(c, enemy, 1m, Owner.Creature, this);
         if (CommonRules.Fulfilled(Owner.Creature))
             await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, p);

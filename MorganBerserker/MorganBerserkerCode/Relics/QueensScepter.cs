@@ -87,13 +87,12 @@ public sealed class QueensScepter : MorganRelic, IFormChangeListener
         await NpCharge.Gain(context, Owner.Creature, NpOnFirstSwitch, null);
         if (choiceContext != null)
         {
-            if (Owner.Creature.Player?.PlayerCombatState is not { } playerCombatState) return;
+            if (Owner.PlayerCombatState is not { } playerCombatState) return;
             // BUGFIX (soft-lock): el cambio de forma lo dispara una carta a MITAD de su resolución.
             // Si este robo RESHUFFLEA (mazo vacío), reshufflea el descarte -que en v0.107.1 contiene
             // la carta en curso- y corrompe su estado ("must be added to a CombatState"), colgando el
             // combate. Por eso robamos SOLO lo que hay en el mazo (sin gatillar reshuffle).
-            var inDeck = playerCombatState.AllPiles
-                .FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
+            var inDeck = playerCombatState.DrawPile.Cards.Count;
             if (inDeck > 0)
             {
                 await CardPileCmd.Draw(choiceContext, 1, Owner);

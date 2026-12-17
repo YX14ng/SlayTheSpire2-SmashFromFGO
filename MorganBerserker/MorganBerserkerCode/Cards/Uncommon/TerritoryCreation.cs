@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// + 5 de Carga NP. Rediseño v2: el territorio canaliza maná (era isla de Bloqueo
 /// puro, ahora hilo Bloqueo→NP). (up +2 Bloqueo)
 /// </summary>
-public sealed class TerritoryCreation() : MorganCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class TerritoryCreation() : MorganCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

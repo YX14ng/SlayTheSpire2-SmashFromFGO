@@ -29,7 +29,7 @@ public sealed class RainWitchFormPower : MorganFormPower, ICursePreserver, ICurs
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null) return;
+        if (player != Owner.Player) return;
         if (Owner.CombatState is not { } combatState) return;
         Flash();
         // Spread propio de la pasiva: applier=null para NO auto-amplificarse (este power es

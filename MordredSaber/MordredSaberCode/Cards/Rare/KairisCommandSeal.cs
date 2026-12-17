@@ -10,7 +10,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// (up +100). Slot Última Orden: su Master ordena, el medidor salta de golpe. Burst de NP de un saque,
 /// Exhaust como cooldown (un uso/combate). Patrón LastWill. El up sube el NP (no toca el coste).
 /// </summary>
-public sealed class KairisCommandSeal() : MordredCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class KairisCommandSeal() : MordredCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

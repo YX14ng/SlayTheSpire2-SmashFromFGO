@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// +10 Carga NP (up +3 Bloqueo / +5 NP). El defensivo que también empuja el medidor: el plan B que no
 /// frena el motor. El up sube ambos.
 /// </summary>
-public sealed class DuskSong() : OberonCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class DuskSong() : OberonCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(6m, ValueProp.Move), new DynamicVar("Np", 10)];

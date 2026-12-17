@@ -21,6 +21,18 @@ public abstract class FGOCorePower : CustomPowerModel, IFgoDamageHooks, ILegacyD
     public abstract override PowerStackType StackType { get; }
 
 #if STS2_BETA
+    // Preserve the same five-argument virtual slots for the native beta build as the
+    // universal MAIN package. HpLossCompatibility dispatches to the participating models.
+    public virtual decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource) => amount;
+
+    public virtual decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource) => amount;
+
+    public virtual decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource) => amount;
+#endif
+
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay) =>
         ModifyDamageAdditiveFgo(target, amount, props, dealer, cardSource, cardPlay);
@@ -42,17 +54,6 @@ public abstract class FGOCorePower : CustomPowerModel, IFgoDamageHooks, ILegacyD
 
     public virtual decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer,
         CardModel? cardSource) => ModifyDamageCapFgo(target, props, dealer, cardSource, null);
-#else
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource) => ModifyDamageAdditiveFgo(target, amount, props, dealer, cardSource, null);
-
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource) =>
-        ModifyDamageMultiplicativeFgo(target, amount, props, dealer, cardSource, null);
-
-    public override decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer,
-        CardModel? cardSource) => ModifyDamageCapFgo(target, props, dealer, cardSource, null);
-#endif
 
     public virtual decimal ModifyDamageAdditiveFgo(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) => 0m;

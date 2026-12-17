@@ -24,7 +24,7 @@ public sealed class StrategicWithdrawal() : SiegfriedCard(1, CardType.Skill, Car
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await BlockRetention.GainBulwarkBlock(this, Owner.Creature, DynamicVars.Block.BaseValue);
-        await Cleanse.RemoveDebuffs(Owner.Creature);
+        await Cleanse.RemoveDebuffs(choiceContext, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(6m);

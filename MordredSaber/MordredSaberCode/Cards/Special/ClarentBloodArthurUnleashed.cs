@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -21,7 +22,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Special;
 /// Escala +15%/nivel de NP (NpLevels.Scale, por golpe). El +2 de forma se aplica solo (la forma
 /// modifica todo Ataque potenciado). Patrón MemoryOfLondiniumUnleashed.
 /// </summary>
-public sealed class ClarentBloodArthurUnleashed() : MordredCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IMordredNpCard, ICommandTyped
+public sealed class ClarentBloodArthurUnleashed() : MordredCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IMordredNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -48,16 +49,18 @@ public sealed class ClarentBloodArthurUnleashed() : MordredCard(0, CardType.Atta
         HoverTipFactory.FromPower<OverchargeBlessingPower>()
     ];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         // Regla de oro lore: enmascarada no puede gritar su rebelión → el yelmo cae PRIMERO.
         await Forms.UnmaskForUlt(choiceContext, Owner.Creature, this);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/clarent_blood_arthur.ogv");
         var overcharge = (tier - ChargeCost) / OverchargePer;
         var authority = Owner.Creature.VersusAuthority() ? DynamicVars["Authority"].BaseValue : 0;
 

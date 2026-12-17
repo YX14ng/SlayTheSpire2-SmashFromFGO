@@ -32,7 +32,7 @@
   "TIAMATBEAST-OVERTIDE.title": "Overtide",
   "TIAMATBEAST-OVERTIDE.description": "#Consume up to !Curse! Curse from the most-cursed enemy to gain !NpCharge! NP Charge and !Nurture! Nurture.",
   "TIAMATBEAST-ELEVEN_BEL_LAHMU.title": "Eleven Bel Laḫmu",
-  "TIAMATBEAST-ELEVEN_BEL_LAHMU.description": "#Spawn up to !Lahmu! Laḫmu. Gain !NurturePerSpawn! Nurture for each slot you filled.",
+  "TIAMATBEAST-ELEVEN_BEL_LAHMU.description": "#Spawn up to !Lahmu! Laḫmu. Gain !NurturePerSpawn! Nurture for each slot you filled.+ If you filled at least one slot, gain !BonusNurture! more Nurture.+",
   "TIAMATBEAST-BROKEN_HORN.title": "Broken Horn",
   "TIAMATBEAST-BROKEN_HORN.description": "#Devour ALL your Laḫmu. For each one devoured, deal !PerHorn! damage to ALL enemies, increased by !PerNurture! per Nurture. Gain !NpPerLahmu! NP Charge per Laḫmu.",
   "TIAMATBEAST-LARVAL_SURGE.title": "Larval Surge",

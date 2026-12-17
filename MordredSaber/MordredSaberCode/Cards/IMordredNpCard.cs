@@ -7,4 +7,4 @@ namespace MordredSaber.MordredSaberCode.Cards;
 /// IMashNpCard / IArtoriaNpCard. Lo leen reliquias como «El Asiento Vacío de la Mesa
 /// Redonda» (+20★ por carta NP jugada).
 /// </summary>
-public interface IMordredNpCard;
+public interface IMordredNpCard : INpDependentCard;

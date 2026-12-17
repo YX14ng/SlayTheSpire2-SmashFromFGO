@@ -12,7 +12,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// Estrellas (up: y +10 NP). Defensa→★ con sabor meme. Aplica <see cref="SaberfacePower"/> y fija
 /// StarsPerHit/NpPerHit + Upgraded desde la carta. El up habilita el +NP (no toca las ★).
 /// </summary>
-public sealed class Saberface() : MordredCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class Saberface() : MordredCard(1, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Stars", 10), new DynamicVar("NpCharge", 10)];

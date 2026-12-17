@@ -12,20 +12,18 @@ Guidance for Codex (and other agents) working in this repository.
 ## Project
 
 A **multi-mod monorepo** of Fate/Grand Order character mods for **Slay the Spire 2** (Early Access,
-Godot 4 / C#): one shared mechanics library **`FGOCore/`** + **12 character mods** (Mash, Morgan,
-Artoria Caster, Mordred, Gilgamesh, Okita, Oberon, Siegfried, Tiamat, Kagetora/Kenshin, Shuten and
-Astolfo).
+Godot 4 / C#): one shared mechanics library **`FGOCore/`** + **13 character mods** (Mash, Morgan,
+Artoria Caster, Mordred, Gilgamesh, Okita, Oberon, Siegfried, Tiamat, Kagetora/Kenshin, Shuten,
+Astolfo and U-Olga).
 ("Smash" in the repo name is a pun on Mash, the first character — no FGO Servant is named Smash.)
 Each top-level folder with a `*.csproj` is an independent mod. All gameplay mods depend on BaseLib
 + RitsuLib; characters additionally depend on FGOCore.
 
-- Targets **MAIN v0.107.1 and BETA v0.111.0** with one artifact set, compiled against **BaseLib
-  3.4.5** (latest NuGet), requiring runtime 3.4.5+ — 3.4.5 fixed the MAIN Embark mismatch upstream,
-  so FGOCore's old guard is gone; `CardCmdCompatibility` now bridges `CardCmd.Exhaust`,
-  plus **RitsuLib 0.5.10**. All 13 projects compile green; Kagetora, Shuten and Astolfo
-  remain in validation/playtest state (see `docs/STATUS.md` for Workshop state).
-- `decompiled/` is the decompiled game (ground truth for hooks/VFX/base classes);
-  `decompiled/_baselib_full/` is the BaseLib decompile.
+- Targets **MAIN v0.111.1 and BETA v0.115.0**, requiring **BaseLib 3.4.10+** and
+  **RitsuLib 0.6.23+**. `Sts2Compatibility.props` pins the versions and reference paths for
+  each branch. `docs/STATUS.md` records verification and Workshop releases.
+- `decompiled/` contains game source for checking hooks/VFX/base classes; verify its version and
+  symlink target first. Use the branch-specific decompilation under `.compat/` for comparisons.
 - The user communicates in Spanish — **respond in Spanish**. Card/mechanic names are authored in
   Spanish with English, Simplified-Chinese, Korean and Russian localization.
 
@@ -37,6 +35,10 @@ Project-specific agent workflows live in
 [`skills/sts2-fgo-mod-development/`](skills/sts2-fgo-mod-development/) and
 [`skills/sts2-deckbuilder-design/`](skills/sts2-deckbuilder-design/). Use the first for code,
 assets, debugging and validation; use the second before creating or rebalancing a character pool.
+The repo copies are canonical; `python tools/sync_fgo_skills.py` checks installed copies and
+`--apply` synchronizes them. Use `docs/WORKFLOW-FGO.md` §8 for coordination and recovery. Preserve
+user decisions; reviews provide evidence, not authority to redesign. Include new files and staged/
+unstaged changes when reviewing uncommitted work. Keep session/evaluation artifacts outside the repo.
 
 ## Key facts
 
@@ -44,8 +46,8 @@ assets, debugging and validation; use the second before creating or rebalancing 
   `<Id>.dll` + `<Id>.pck`; a DLL-only companion can declare `has_pck: false`. Framework = **BaseLib** (`CustomCharacterModel`/`CustomCardModel`/
   `CustomRelicModel`, custom keywords, localization, automatic ID prefixing —
   https://alchyr.github.io/BaseLib-Wiki/).
-- Game install: `C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2`. Steam moved the
-  active install back from G: on 2026-07-31; BaseLib + ModConfig are installed through Workshop.
+- Discover the current game install and resolved references from project imports/properties;
+  historical Windows paths may not apply on this machine. BaseLib + ModConfig use Workshop.
 - A manifest **`id` never changes** once chosen — it determines loaded filenames and the model-id
   prefix. Model/power IDs must never be renamed while saves are active.
 
@@ -63,4 +65,4 @@ assets, debugging and validation; use the second before creating or rebalancing 
   (`tools/install-mod.ps1`); never have the same id installed locally AND subscribed (duplicate id →
   crash). All FGO items target **public visibility**, but visibility is not permission to upload:
   never invoke Steam/SteamCMD unless the user explicitly requests it. Diagnose a non-loading mod
-  from `%APPDATA%/SlayTheSpire2/logs/godot.log` first.
+  from the current game log; see the skill's environment reference for Windows/Linux discovery.

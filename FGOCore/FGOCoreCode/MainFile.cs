@@ -25,7 +25,7 @@ public partial class MainFile : Node
             $"Runtime: {System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription} | " +
             $"{System.Runtime.InteropServices.RuntimeInformation.OSDescription}");
         FgoRitsuIntegration.Initialize();
-        ModConfigRegistry.Register(ModId, new FgoVisualConfig());
+        ModConfigRegistry.Register(ModId, FgoVisualConfig.LoadPreferences());
         Harmony harmony = new(ModId);
         harmony.PatchAll();
     }

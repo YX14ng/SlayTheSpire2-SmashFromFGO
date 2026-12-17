@@ -16,7 +16,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Powers;
 /// (espejo del predicado de DragonScalesPower, sin mutar); (b) <see cref="OnScalesPierced"/> (camino real del
 /// daño, ≤1/turno) consume el cupo, limpia y da NP. P8: el cleanse es 1 Debuff, nunca Artifact.
 /// </summary>
-public sealed class PeerlessCrownPower : SiegfriedPower, IDragonScalePierceListener
+public sealed class PeerlessCrownPower : SiegfriedPower, IDragonScalePierceListener, IBeforeOsty
 {
     private const int NpOnTrigger = 5;
 

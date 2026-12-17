@@ -12,6 +12,6 @@ public abstract class AdventureBagChoiceCard(AdventureBagChoice choice) :
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay) => Task.CompletedTask;
 }
 
-public sealed class ChooseAdventureNp() : AdventureBagChoiceCard(AdventureBagChoice.Np);
+public sealed class ChooseAdventureNp() : AdventureBagChoiceCard(AdventureBagChoice.Np), INpDependentCard;
 public sealed class ChooseAdventureStars() : AdventureBagChoiceCard(AdventureBagChoice.Stars);
 public sealed class ChooseAdventureCaprice() : AdventureBagChoiceCard(AdventureBagChoice.Caprice);

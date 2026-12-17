@@ -30,7 +30,7 @@ internal static class CritGlow
         card.IsMutable && card.Owner?.Creature is { } owner && Criticals.WillCrit(owner, card);
 }
 
-public sealed class CelestialThrust() : KagetoraCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped
+public sealed class CelestialThrust() : KagetoraCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -70,7 +70,7 @@ public sealed class FieldReading() : KagetoraCard(1, CardType.Skill, CardRarity.
     protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
 }
 
-public sealed class PrayerToBishamonten() : KagetoraCard(0, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven)
+public sealed class PrayerToBishamonten() : KagetoraCard(0, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     // E5: un 0⚡ REPETIBLE tiene que ser una conversión que gasta más de lo que su propio avance
     // devuelve (20★ salen, 10★ vuelven por la Pagoda). Por eso pierde Agotar: la fricción ya la pone
@@ -87,7 +87,7 @@ public sealed class PrayerToBishamonten() : KagetoraCard(0, CardType.Skill, Card
     protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(10m);
 }
 
-public sealed class TurnTheReins() : KagetoraCard(0, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven)
+public sealed class TurnTheReins() : KagetoraCard(0, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     // E5 / 4.6.2: mitad del par espejo a 0⚡ SIN Agotar (la otra es Dar Vuelta a la Formación, que
     // hace el viaje inverso 50 NP → 50★). El gate de 50★ es el precio.
@@ -103,7 +103,7 @@ public sealed class TurnTheReins() : KagetoraCard(0, CardType.Skill, CardRarity.
     protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(20m);
 }
 
-public sealed class BattleOrder() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven)
+public sealed class BattleOrder() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     // J-02: la mejora YA NO baja el coste a 0⚡ — un tutor a 0⚡ sin gasto viola E5. Paga en Carga NP.
     // El var arranca en 0 y la loc esconde la cláusula sin mejorar (mismo patrón que el `CardsVar(0)`
@@ -123,7 +123,7 @@ public sealed class BattleOrder() : KagetoraCard(1, CardType.Skill, CardRarity.C
     protected override void OnUpgrade() => DynamicVars["NpCharge"].UpgradeValueBy(10m);
 }
 
-public sealed class GeneralsCounsel() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven)
+public sealed class GeneralsCounsel() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Heaven), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
     protected override async Task OnPlay(PlayerChoiceContext c, CardPlay p)
@@ -134,7 +134,7 @@ public sealed class GeneralsCounsel() : KagetoraCard(1, CardType.Skill, CardRari
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }
 
-public sealed class CommandersStaff() : KagetoraCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped
+public sealed class CommandersStaff() : KagetoraCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, Precept.Heaven), ICommandTyped, INpDependentCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Arts;
     public bool IsNoblePhantasm => false;
@@ -187,7 +187,7 @@ public sealed class DrinkAmongBullets() : KagetoraCard(1, CardType.Skill, CardRa
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }
 
-public sealed class KasugayamaGuard() : KagetoraCard(2, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Chest)
+public sealed class KasugayamaGuard() : KagetoraCard(2, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Chest), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(15m, ValueProp.Move), new DynamicVar("NpCharge", 10)];
     protected override IEnumerable<IHoverTip> PreceptHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
@@ -226,7 +226,7 @@ public sealed class SixPlateCuirass() : KagetoraCard(1, CardType.Skill, CardRari
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }
 
-public sealed class InterposeTheSpear() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Chest)
+public sealed class InterposeTheSpear() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Chest), INpDependentCard
 {
     // §12.3-4: queda a 1⚡ (resolución al juez más restrictivo). El 0⚡ repetible de Pecho es
     // Formación Cerrada, que sí gasta estrellas. El robo se cambió por Carga NP (P-2: el cierre
@@ -242,7 +242,7 @@ public sealed class InterposeTheSpear() : KagetoraCard(1, CardType.Skill, CardRa
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
 }
 
-public sealed class SaltForTheRival() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyPlayer, Precept.Chest)
+public sealed class SaltForTheRival() : KagetoraCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyPlayer, Precept.Chest), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(8m, ValueProp.Move), new DynamicVar("RemoveWeak", 1), new DynamicVar("NpCharge", 10)];
@@ -256,7 +256,7 @@ public sealed class SaltForTheRival() : KagetoraCard(1, CardType.Skill, CardRari
         await NpCharge.Gain(c, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
         if (target.GetPower<WeakPower>() is not { } weak) return;
         var remove = IsUpgraded ? (int)weak.Amount : DynamicVars["RemoveWeak"].IntValue;
-        if (weak.Amount <= remove) await PowerCmd.Remove(weak);
+        if (weak.Amount <= remove) await Cleanse.RemovePower(c, weak, this);
         else await PowerCmd.ModifyAmount(c, weak, -remove, Owner.Creature, this);
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3m);
@@ -377,7 +377,7 @@ public sealed class StepOfVictory() : KagetoraCard(0, CardType.Skill, CardRarity
     protected override void OnUpgrade() => DynamicVars["Stars"].UpgradeValueBy(10m);
 }
 
-public sealed class TurnTheFormation() : KagetoraCard(0, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Feet)
+public sealed class TurnTheFormation() : KagetoraCard(0, CardType.Skill, CardRarity.Common, TargetType.Self, Precept.Feet), INpDependentCard
 {
     // 4.6.2: la otra mitad del par espejo a 0⚡ sin Agotar (ida: Volver las Riendas, 50★ → 50 NP).
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("NpCharge", 50), new DynamicVar("Stars", 50)];

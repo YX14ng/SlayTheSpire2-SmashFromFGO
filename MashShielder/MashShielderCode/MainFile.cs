@@ -2,7 +2,6 @@ using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using FGOCore.FGOCoreCode.Combat;
 using Godot;
-using HarmonyLib;
 using MashShielder.MashShielderCode.Cards.Special;
 using MashShielder.MashShielderCode.Powers;
 using MashShielder.MashShielderCode.Powers.Forms;
@@ -30,10 +29,7 @@ public partial class MainFile : Node
             Relics.LordCamelotRestored,
             Cards.Basic.ShieldBash,
             Cards.Rare.PaladinAssault>(ModId, "round_table_fragment");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
-        // FGOCore preloads sibling forms in single-player; co-op loads them on demand to cap VRAM.
         FormVisuals.RegisterFramesWithSpriteTransform(
             ($"{ResPath}/character/mash_frames_base.tres", -5.9f, -247.2f, 0.945f),
             ($"{ResPath}/character/mash_frames_ortinax.tres", 48.1f, -248.9f, 0.943f),

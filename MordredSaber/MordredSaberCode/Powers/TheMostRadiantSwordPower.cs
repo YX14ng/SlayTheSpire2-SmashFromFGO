@@ -9,11 +9,11 @@ namespace MordredSaber.MordredSaberCode.Powers;
 
 /// <summary>
 /// La Espada Más Resplandeciente (最耀眼之剑, §5.3) — Clarent que cose ★→NP: el premio del motor.
-///   - tus CRÍTICOS hacen +<see cref="CritBonus"/> ADICIONAL (el +N entra al golpe que va a
-///     consumir el *Crítico Listo, ANTES del ×2 — se dobla con él, igual que KnightOfRedLightningPower);
+///   - el PRIMER impacto de cada CRÍTICO hace +<see cref="CritBonus"/> ADICIONAL, antes del
+///     multiplicador global ×1,5. El crítico puede pagarse con estrellas o Crítico Listo;
 ///   - cada vez que CONSUMÍS un Crítico, ganás +<see cref="NpOnConsume"/> NP EXTRA
-///     (vía <see cref="ICritConsumedListener"/>, lo dispara RedLightningChannelPower — encima del
-///     +10 NP de la starter).
+///     (vía <see cref="ICritConsumedListener"/>, notificado por el resolutor crítico global,
+///     además del pago de la starter).
 /// El <see cref="CritBonus"/> y el <see cref="NpOnConsume"/> son campos settables que fija la carta
 /// desde sus DynamicVars (para que el up se refleje sin chocar con el conteo de stacks). Counter:
 /// copias suman el daño-crit; el +NP/consumo no apila (un solo broadcast por consumo). Personal.
@@ -35,7 +35,7 @@ public sealed class TheMostRadiantSwordPower : MordredPower, ICritConsumedListen
     public override decimal ModifyDamageAdditiveFgo(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer != Owner || !props.IsPoweredAttack() || cardSource == null) return 0m;
-        // +Crítico extra solo cuando hay un Crítico Listo en cola (el golpe que se va a doblar).
+        // WillCrit reconoce tanto el pago activo como el próximo crítico del preview.
         return Criticals.WillCrit(Owner, cardSource) && IsFirstCritHit(cardSource, cardPlay)
             ? CritBonus * (int)Amount
             : 0m;
@@ -52,8 +52,7 @@ public sealed class TheMostRadiantSwordPower : MordredPower, ICritConsumedListen
     // Antes salía de `ModifyDamageAdditiveFgo`, que corre una vez POR IMPACTO: con una multi-hit
     // mejorada eso multiplicaba el bonus por la cantidad de golpes y encima el x1,5 del crítico
     // (contrato de Criticos v2: el multiplicador aplica a TODOS los impactos de la carta) lo volvia
-    // a escalar. La auditoria de pico rehecha da ~302 de daño en un turno de 3⚡, ~40% POR ENCIMA de
-    // la banda 180-220 de DECISIONS.md. Con este gate: ~212.
+    // a escalar. El gate de primer impacto conserva el límite aprobado en Mordred V2.
     //
     // El proyecto ya fallo este mismo caso en Kagetora (`DivinityPower`, UncommonPowers.cs): la
     // ligadura va al `CardPlay`, el marcado va en `AfterDamageGiven` -que solo corre sobre dano
@@ -67,6 +66,16 @@ public sealed class TheMostRadiantSwordPower : MordredPower, ICritConsumedListen
         if (cardPlay.Card.Owner?.Creature == Owner)
         {
             _critPlay = cardPlay;
+            _critHitUsed = false;
+        }
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        if (_critPlay == cardPlay)
+        {
+            _critPlay = null;
             _critHitUsed = false;
         }
         return Task.CompletedTask;

@@ -1,8 +1,9 @@
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
-using Godot;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Character;
 using UOlgaMarieBeast.UOlgaMarieBeastCode.Extensions;
@@ -14,13 +15,8 @@ namespace UOlgaMarieBeast.UOlgaMarieBeastCode.Cards;
 public abstract class OlgaCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     CustomCardModel(cost, type, rarity, target)
 {
-    private string PortraitAsset => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
-    private string BigPortraitAsset => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
-
-    public override string CustomPortraitPath => ResourceLoader.Exists(BigPortraitAsset)
-        ? BigPortraitAsset : "res://FGOCore/images/card_portraits/big/card.png";
-    public override string PortraitPath => ResourceLoader.Exists(PortraitAsset)
-        ? PortraitAsset : "res://FGOCore/images/card_portraits/card.png";
+    public override string CustomPortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
+    public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
 
     // ---- Lecturas PURAS compartidas (preview-safe) --------------------------------------------
     // `IsMutable &&` en todas: los getters de glow se consultan fuera de combate sobre el modelo
@@ -45,6 +41,34 @@ public abstract class OlgaCard(int cost, CardType type, CardRarity rarity, Targe
 
     /// <summary>Estás jugando como Protectora del Orden Humano (Forma 3).</summary>
     protected bool IsGuardian => IsMutable && Owner?.Creature != null && Owner.Creature.HasPower<GuardianFormPower>();
+
+    /// <summary>Saldo/cap reales; no presenta 300 como banco disponible desde NP1.</summary>
+    protected IHoverTip NpHoverTip
+    {
+        get
+        {
+            var creature = IsMutable ? Owner?.Creature : null;
+            var text = new LocString("cards", "UOLGAMARIEBEAST-UI.NP.description");
+            text.Add("Current", creature == null ? 0 : NpCharge.Current(creature));
+            text.Add("Max", creature == null ? NpChargePower.ManifestThreshold : NpCharge.Max(creature));
+            return new HoverTip(new LocString("cards", "UOLGAMARIEBEAST-UI.NP.title"), text);
+        }
+    }
+
+    /// <summary>Explica la prioridad del próximo crítico sin gastar ni cambiar la reserva.</summary>
+    protected IHoverTip StarsHoverTip
+    {
+        get
+        {
+            var creature = IsMutable ? Owner?.Creature : null;
+            var ready = creature?.GetPowerAmount<CritReadyPower>() > 0;
+            var text = new LocString("cards", "UOLGAMARIEBEAST-UI.STARS.description");
+            text.Add("Current", creature == null ? 0 : CritStars.Of(creature));
+            var next = new LocString("cards", "UOLGAMARIEBEAST-UI.STARS." + (ready ? "ready" : "normal"));
+            text.Add("Next", next.GetFormattedText());
+            return new HoverTip(new LocString("cards", "UOLGAMARIEBEAST-UI.STARS.title"), text);
+        }
+    }
 }
 
 /// <summary>Carta con color de comando (Buster/Arts/Quick): activa <c>CommandBonusPower</c>.</summary>

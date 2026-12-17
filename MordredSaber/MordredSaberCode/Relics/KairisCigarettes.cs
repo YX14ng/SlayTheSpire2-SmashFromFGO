@@ -1,21 +1,12 @@
-using System.Linq;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models;
 
 namespace MordredSaber.MordredSaberCode.Relics;
 
 /// <summary>
-/// Cigarrillos de Kairi (凯利的香烟) — reliquia POCO COMÚN (DESIGN-MORDRED §6): la 1ª vez por combate
-/// que obtenés un *Crítico Listo, robás <see cref="DrawOnFirstCrit"/> (guiño a Kairi Sisigou, su Master).
-/// Detección SIN API nueva (esta fase NO toca FGOCore): el auto-payoff de Estrellas a 100 (o cualquier
-/// fuente) aplica <c>CritReadyPower</c>; lo leemos en <see cref="AfterPowerAmountChanged"/> con amount > 0
-/// (un Crítico Listo GANADO), patrón MakotoPower/HaoriAsagi. Tope 1/combate (flag de código).
+/// La primera vez que Mordred consume un crítico por combate, roba hasta dos cartas de su mazo de robo.
 /// </summary>
 public sealed class KairisCigarettes : MordredRelic, ICriticalConsumedListener
 {
@@ -26,20 +17,14 @@ public sealed class KairisCigarettes : MordredRelic, ICriticalConsumedListener
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<CritReadyPower>(), HoverTipFactory.FromPower<CritStarsPower>()];
 
-    // amount > 0 sobre CritReadyPower = un Crítico Listo GANADO → robá 2 (1ª vez por combate).
     public async Task AfterCriticalConsumed(PlayerChoiceContext choiceContext, CriticalHit critical)
     {
         if (FgoCombatState.GetCombat(Owner.Creature, 10) != 0 || critical.Owner != Owner.Creature) return;
-        var player = Owner.Creature.Player;
-        if (player?.PlayerCombatState is not { } playerCombatState) return;
+        if (Owner.PlayerCombatState is not { } playerCombatState) return;
         await FgoCombatState.SetCombat(choiceContext, Owner.Creature, 10, 1, critical.Card);
         Flash();
-        // BUGFIX (soft-lock): este robo proca a MITAD de la resolución de la carta que disparó el
-        // Crítico Listo. Si RESHUFFLEA (mazo vacío), reshufflea el descarte -que en v0.107.1 contiene
-        // la carta en curso- y corrompe su estado ("must be added to a CombatState"), colgando el
-        // combate. Por eso robamos SOLO lo que hay en el mazo (sin gatillar reshuffle).
-        var inDeck = playerCombatState.AllPiles
-            .FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
+        // Un crítico puede consumirse mientras su carta se resuelve. No mezclar el descarte en ese momento.
+        var inDeck = playerCombatState.DrawPile.Cards.Count;
         var toDraw = System.Math.Min(DrawOnFirstCrit, inDeck);
         if (toDraw > 0)
         {

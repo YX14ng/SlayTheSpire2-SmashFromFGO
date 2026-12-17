@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// 2⚡ + Exhaust + Deuda 4. <see cref="ILoanCard"/> → endulzante del Rey + «Interés a Mi Favor»;
 /// crédito cortado a Deuda ≥ 5.
 /// </summary>
-public sealed class MortgageTomorrow() : OberonCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ILoanCard
+public sealed class MortgageTomorrow() : OberonCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ILoanCard, INpDependentCard
 {
     public const int Debt = 4;
 

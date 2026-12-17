@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/area_decree.png-65b11f99f80844f5d93f9f566d403
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

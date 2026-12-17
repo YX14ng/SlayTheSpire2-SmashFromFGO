@@ -8,25 +8,16 @@ using FGOCore.FGOCoreCode.Ritsu;
 
 namespace FGOCore.FGOCoreCode.Stars;
 
-/// <summary>
-/// Estrellas de Crítico (Critical Stars / 暴击星) — recurso compartido FGO, patrón
-/// JeanneAlter: al llegar a <see cref="Threshold"/> (100) se descuentan 100 y otorgan 1 de
-/// <see cref="CritReadyPower"/> (próximo Ataque ×2) — auto-payoff. El gasto MANUAL
-/// (keyword "Crítico", 50★) coexiste con el auto-proc: las cartas gastan vía
-/// <see cref="CritStars.Gain"/> con monto negativo. (El "banco" IBanksCritStars que
-/// desactivaba el auto-proc se eliminó en el audit 2026-07-04: Morgan lo abandonó con el
-/// swap Estrellas→Maldición y no quedaba ningún implementador.)
-/// NO confundir con el contador chico con candado de forma de ArtoriaCaster (mod-local).
-/// </summary>
+/// <summary>Estrellas que puede gastar el dueño para que un ataque elegible haga un crítico.
+/// <see cref="CritReadyPower"/> tiene prioridad sobre el gasto de estrellas.</summary>
 public sealed class CritStarsPower : FGOCorePower, IResourcePower
 {
-    /// <summary>Umbral del auto-proc (★ → próximo Ataque ×2) para quien NO banca.</summary>
-    public const int Threshold = 100;
-
-    /// <summary>Máximo del banco global. Threshold se conserva como alias compatible.</summary>
     public const int Max = 100;
 
-    /// <summary>Costo estándar de la keyword "Crítico" (gasto manual) en una carta.</summary>
+    /// <summary>Alias histórico del máximo del banco.</summary>
+    public const int Threshold = Max;
+
+    /// <summary>Coste en estrellas de un crítico.</summary>
     public const int CritCost = 50;
 
     public override PowerType Type => PowerType.Buff;
@@ -35,18 +26,12 @@ public sealed class CritStarsPower : FGOCorePower, IResourcePower
 
     public override bool ShouldScaleInMultiplayer => false;
 
-    // El medidor visible lo aporta RitsuLib; si su registro falló, el power vuelve a dibujarse
-    // como antes de v0.1.20 para no dejar al jugador sin indicador. Conserva ID y estado de saves.
-    protected override bool IsVisibleInternal => Ritsu.FgoSecondaryResources.LegacyPowersVisible;
-
     private bool _isClamping;
 
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         if (power != this || _isClamping) return;
 
-        // Auto-proc por defecto (Mash): una sola carta puede cruzar 200+ (ej. +100 de golpe).
         if (Amount > Max)
         {
             // try/finally: ModifyAmount awaitea AfterPowerAmountChanged sobre TODOS los modelos del
@@ -103,9 +88,8 @@ public static class CritStars
     {
         if (cost < 0) return false;
         if (cost == 0) return true;
-        if (!CanPay(creature, cost)) return false;
         var power = creature.GetPower<CritStarsPower>();
-        if (power == null) return false;
+        if (power == null || power.Amount < cost) return false;
         await PowerCmd.ModifyAmount(choiceContext, power, -cost, creature, source);
         await FgoSecondaryResources.SynchronizeStarsFromLegacy(creature, source);
         return true;

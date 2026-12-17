@@ -17,6 +17,12 @@ public interface IMeterConsumedListener
 /// </summary>
 public static class OlgaMeter
 {
+    /// <summary>Presupuesto efectivo del próximo consumo Event, sin gastar preparaciones de OC.</summary>
+    public static int PreviewTier(Creature owner) =>
+        Math.Max(NpCharge.Current(owner), NpChargePower.ManifestThreshold)
+        + owner.GetPowerAmount<OverchargeBlessingPower>() * OverchargeBlessingPower.TierPerStack
+        + Listeners.PowersOf<INpOverchargePreparation>(owner).Sum(preparation => preparation.ExtraTier);
+
     public static bool ConsumedThisCombat(Creature owner) =>
         FgoCombatState.GetCombat(owner, OlgaCombatBits.MeterConsumed) == 1;
 

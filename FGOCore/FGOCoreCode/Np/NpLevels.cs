@@ -1,11 +1,7 @@
-using FGOCore.FGOCoreCode.Memes;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Enchantments;
-using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Entities.Players;
 
 namespace FGOCore.FGOCoreCode.Np;
@@ -27,14 +23,10 @@ public static class NpLevels
     private const int BaseChancePercent = 50;
     private const int PityChancePercent = 25;
 
-    // --- Consolation prizes (estilo el mod Miyabi): el dupe fallido NO se siente
-    // tirado a la basura. La recompensa escala con la piedad ACUMULADA tras este
-    // fallo (a más fallos seguidos, mejor el premio de consuelo). Tuneable. ---
-
-    /// <summary>Oro de consuelo en piedad baja (0-1).</summary>
+    /// <summary>Gold awarded after the first consecutive miss.</summary>
     private const int ConsolationGold = 30;
 
-    /// <summary>Cantidad de Afilado (Sharp) al encantar en piedad media (2-3).</summary>
+    /// <summary>Sharp awarded after the second miss if no card can be upgraded.</summary>
     private const int ConsolationSharpAmount = 1;
 
     public static INpLevelStore? Store(Player player)
@@ -62,10 +54,12 @@ public static class NpLevels
         return max;
     }
 
-    public static bool CanLevelUp(Player player)
+    public static bool CanLevelUp(Player player) => UpgradableStore(player) is not null;
+
+    private static INpLevelStore? UpgradableStore(Player player)
     {
         var store = Store(player);
-        return store != null && store.NpLevel < MaxLevel(player);
+        return store != null && store.NpLevel < MaxLevel(player) ? store : null;
     }
 
     public static decimal Factor(Player? player) => 1m + BonusPerLevel * (Get(player) - 1);
@@ -76,9 +70,12 @@ public static class NpLevels
     /// <summary>Roll the gacha. True = dupe obtained (level up, pity reset).</summary>
     public static bool TryRollDupe(Player player)
     {
-        var store = Store(player);
-        if (store == null || !CanLevelUp(player)) return false;
+        var store = UpgradableStore(player);
+        return store != null && RollDupe(player, store);
+    }
 
+    private static bool RollDupe(Player player, INpLevelStore store)
+    {
         var chance = BaseChancePercent + PityChancePercent * store.DupePity;
         // MP: rodá con el RNG per-player de recompensas, NO con RunState.Rng.CombatCardGeneration.
         // Este roll corre en TODOS los clientes, no solo en el del dueño: RewardsSet.Offer genera las
@@ -110,69 +107,37 @@ public static class NpLevels
     /// </summary>
     public static async Task<bool> TryRollDupeWithConsolation(Player player)
     {
-        // Reimplementado SOBRE TryRollDupe (audit 2026-07-04): antes duplicaba el roll línea por
-        // línea y cualquier tuneo (chance/pity) podía driftear entre las dos copias. TryRollDupe ya
-        // incrementa la piedad en el fallo, así que el consuelo lee la piedad post-fallo, igual que antes.
-        var store = Store(player);
-        if (store == null || !CanLevelUp(player)) return false;
-
-        if (TryRollDupe(player)) return true;
+        var store = UpgradableStore(player);
+        if (store == null) return false;
+        if (RollDupe(player, store)) return true;
         await GrantConsolation(player, store.DupePity);
         return false;
     }
 
-    /// <summary>
-    /// Premio de consuelo de un dupe fallido. Escala con <paramref name="pity"/> (la piedad YA
-    /// incrementada por este fallo): bajo = oro; medio = mejora/encanta una carta del mazo;
-    /// alto = elegís una carta colorless para sumar al mazo. Todo fuera de combate
-    /// (<see cref="BlockingPlayerChoiceContext"/>); estamos dentro de la pantalla de recompensa
-    /// de carta, así que NO se abre un set de recompensas anidado: la elección es inline.
-    /// </summary>
+    // Roll odds are 50%, 75%, then 100%. Only the first two rolls can miss.
     private static async Task GrantConsolation(Player player, int pity)
     {
         if (pity <= 1)
         {
-            // Piedad baja (0-1): un puñado de oro. Discreto, siempre útil.
             await PlayerCmd.GainGold(ConsolationGold, player);
             return;
         }
 
-        if (pity <= 3)
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.UpgradeSelectionPrompt, 1);
+        var selected = await CardSelectCmd.FromDeckForUpgrade(player, prefs);
+        var card = selected.FirstOrDefault();
+        if (card != null)
         {
-            // Piedad media (2-3): mejorá una carta del mazo. Si no hay nada mejorable
-            // (todo al tope), caé a encantar una con Afilado para que no quede sin premio.
-            var prefs = new CardSelectorPrefs(CardSelectorPrefs.UpgradeSelectionPrompt, 1);
-            var selected = await CardSelectCmd.FromDeckForUpgrade(player, prefs);
-            var card = selected.FirstOrDefault();
-            if (card != null)
-            {
-                CardCmd.Upgrade(card);
-                return;
-            }
-
-            // Fallback: encantar (Afilado) una carta de ataque del mazo. FromDeckForEnchantment
-            // ya filtra a las cartas encantables; si no hay ninguna, el bucle no itera (patrón GnarledHammer).
-            var sharp = ModelDb.Enchantment<Sharp>();
-            var enchantPrefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1);
-            foreach (var enchantCard in await CardSelectCmd.FromDeckForEnchantment(player, sharp, ConsolationSharpAmount, enchantPrefs))
-            {
-                CardCmd.Enchant(sharp.ToMutable(), enchantCard, ConsolationSharpAmount);
-                CardCmd.Preview(enchantCard);
-            }
+            CardCmd.Upgrade(card);
             return;
         }
 
-        // Piedad alta (4+): el consuelo más jugoso — elegí una carta colorless de cortesía
-        // y se suma al mazo. Inline con FromChooseACardScreen (no un RewardsSet anidado).
-        var options = new List<CardModel>
+        var sharp = ModelDb.Enchantment<Sharp>();
+        var enchantPrefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1);
+        foreach (var enchantCard in await CardSelectCmd.FromDeckForEnchantment(player, sharp, ConsolationSharpAmount, enchantPrefs))
         {
-            player.RunState.CreateCard<GoldenApple>(player),
-            player.RunState.CreateCard<TenPullSummon>(player),
-        };
-        var chosen = await CardSelectCmd.FromChooseACardScreen(new BlockingPlayerChoiceContext(), options, player, false);
-        if (chosen != null)
-        {
-            CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(chosen, PileType.Deck), 1.2f, CardPreviewStyle.EventLayout);
+            CardCmd.Enchant(sharp.ToMutable(), enchantCard, ConsolationSharpAmount);
+            CardCmd.Preview(enchantCard);
         }
     }
 }

@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MashShielder.MashShielderCode.Cards.Rare;
 
 /// <summary>Golpe del Alba — execution payoff: a kill refunds the gauge and mends. Exhaust.</summary>
-public sealed class DawnStrike() : MashShielderCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class DawnStrike() : MashShielderCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

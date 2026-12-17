@@ -18,7 +18,7 @@ public sealed class TearsBehindTheSmile() : ArtoriaCard(1, CardType.Skill, CardR
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue);
-        await RemoveOwnDebuffs();
+        await RemoveOwnDebuffs(choiceContext);
     }
 
     protected override void OnUpgrade()

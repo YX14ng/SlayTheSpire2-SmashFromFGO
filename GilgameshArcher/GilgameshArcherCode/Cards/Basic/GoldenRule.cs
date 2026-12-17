@@ -16,7 +16,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Basic;
 /// Token de comando del deck base (<c>CardRarity.Basic</c>, no drafteable). CanonicalVars vacío
 /// (el efecto lo describe el power, patrón Siegfried/RecitalOfCreation).
 /// </summary>
-public sealed class GoldenRule() : GilgameshCard(1, CardType.Power, CardRarity.Basic, TargetType.Self)
+public sealed class GoldenRule() : GilgameshCard(1, CardType.Power, CardRarity.Basic, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
 

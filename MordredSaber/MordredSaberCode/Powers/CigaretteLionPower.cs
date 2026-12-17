@@ -38,8 +38,7 @@ public sealed class CigaretteLionPower : MordredPower, ICriticalConsumedListener
         // Crítico Listo. Si RESHUFFLEA (mazo vacío), reshufflea el descarte -que en v0.107.1 contiene
         // la carta en curso- y corrompe su estado ("must be added to a CombatState"), colgando el
         // combate. Por eso robamos SOLO lo que hay en el mazo (sin gatillar reshuffle).
-        var inDeck = playerCombatState.AllPiles
-            .FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
+        var inDeck = playerCombatState.DrawPile.Cards.Count;
         var toDraw = System.Math.Min((int)Amount, inDeck);
         if (toDraw > 0)
         {

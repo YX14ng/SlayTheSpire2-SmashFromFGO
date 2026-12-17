@@ -21,6 +21,7 @@ var items = new[]
     new WorkshopItem("KagetoraLancer", 3773261707, [BaseLibId, RitsuLibId, FgoCoreId]),
     new WorkshopItem("ShutenDouji", 3774222164, [BaseLibId, RitsuLibId, FgoCoreId]),
     new WorkshopItem("AstolfoRider", 3774222236, [BaseLibId, RitsuLibId, FgoCoreId]),
+    new WorkshopItem("UOlgaMarieBeast", 3801388221, [BaseLibId, RitsuLibId, FgoCoreId]),
 };
 
 Environment.SetEnvironmentVariable("SteamAppId", AppId.ToString());

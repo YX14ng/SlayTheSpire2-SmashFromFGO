@@ -14,7 +14,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// Mejora: −1⚡ y además roba 1 al inicio del turno (parche P10: devuelve el robo
 /// sostenido que el rediseño le quitó al pool).
 /// </summary>
-public sealed class WinterCourt() : MorganCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class WinterCourt() : MorganCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

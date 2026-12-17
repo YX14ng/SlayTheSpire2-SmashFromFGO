@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
 /// <summary>#7 Réplica Doble (双重复制) — 4 de daño ×2 + Carga NP 10 (denominación rider de común). (up +2/+5)</summary>
-public sealed class TwinReplicas() : MorganCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class TwinReplicas() : MorganCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     private const int Hits = 2;
 

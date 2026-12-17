@@ -24,11 +24,11 @@ public sealed class Buster() : OlgaCommandCard(
 }
 
 public sealed class Arts() : OlgaCommandCard(
-    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts)
+    1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(6m, ValueProp.Move), new DynamicVar("NpCharge", 30)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
@@ -47,7 +47,7 @@ public sealed class Quick() : OlgaCommandCard(
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(6m, ValueProp.Move), new DynamicVar("Stars", 20)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [StarsHoverTip];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
@@ -79,18 +79,18 @@ public sealed class Defender() : OlgaCard(1, CardType.Skill, CardRarity.Basic, T
 /// </summary>
 public sealed class GrandOrder() : OlgaCommandCard(
     1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, CommandType.Arts),
-    BaseLib.Abstracts.ITranscendenceCard
+    BaseLib.Abstracts.ITranscendenceCard, INpDependentCard
 {
     public CardModel GetTranscendenceTransformedCard() => ModelDb.Card<Rare.DelegatedAuthority>();
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(6m, ValueProp.Move),
-        new DynamicVar("NpCharge", 10),
-        new DynamicVar("ThreatNpCharge", 20)
+        new DynamicVar("NpCharge", 20),
+        new DynamicVar("ThreatNpCharge", 40)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<ThreatToHumanityPower>()];
+        [NpHoverTip, HoverTipFactory.FromPower<ThreatToHumanityPower>()];
     protected override bool ShouldGlowGoldInternal => ThreatPresent;
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
@@ -123,7 +123,7 @@ public sealed class GrandOrder() : OlgaCommandCard(
 /// <c>CardSelectCmd.FromChooseACardScreen</c>).
 /// </summary>
 public sealed class TheCalculationChecksOut() : OlgaCard(
-    1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+    1, CardType.Skill, CardRarity.Basic, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -131,11 +131,11 @@ public sealed class TheCalculationChecksOut() : OlgaCard(
         new DynamicVar("SplitBlock", 2),
         new DynamicVar("NpCharge", 20)
     ];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [NpHoverTip];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        if (await ChooseChargeAsync(context))
+        if (await ChooseChargeAsync(context, cardPlay))
         {
             await CreatureCmd.GainBlock(
                 Owner.Creature, DynamicVars["SplitBlock"].BaseValue, ValueProp.Move, cardPlay);
@@ -146,15 +146,22 @@ public sealed class TheCalculationChecksOut() : OlgaCard(
     }
 
     /// <summary>Devuelve <c>true</c> si firmó la mitad mixta: Bloqueo reducido + Carga NP.</summary>
-    private async Task<bool> ChooseChargeAsync(PlayerChoiceContext context)
+    internal IReadOnlyList<CardModel> CreateChoices(CardPlay cardPlay)
     {
         var state = Owner.Creature.CombatState;
-        if (state == null) return false;
-        List<CardModel> options =
-        [
-            state.CreateCard(ModelDb.Card<Special.CalculationBlockChoice>(), Owner),
-            state.CreateCard(ModelDb.Card<Special.CalculationChargeChoice>(), Owner)
-        ];
+        if (state == null) return [];
+        var block = state.CreateCard<Special.CalculationBlockChoice>(Owner);
+        var charge = state.CreateCard<Special.CalculationChargeChoice>(Owner);
+        block.Bake(Special.OlgaChoicePreview.Block(this, cardPlay, DynamicVars.Block.BaseValue));
+        charge.Bake(Special.OlgaChoicePreview.Block(this, cardPlay, DynamicVars["SplitBlock"].BaseValue),
+            DynamicVars["NpCharge"].IntValue);
+        return [block, charge];
+    }
+
+    private async Task<bool> ChooseChargeAsync(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        var options = CreateChoices(cardPlay);
+        if (options.Count == 0) return false;
         return await CardSelectCmd.FromChooseACardScreen(context, options, Owner, false)
             is Special.CalculationChargeChoice;
     }

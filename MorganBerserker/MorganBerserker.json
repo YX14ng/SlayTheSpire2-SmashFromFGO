@@ -3,21 +3,21 @@
     "name":  "Morgan - Queen of Faerie Britain",
     "author":  "Chaldea",
     "description":  "Adds Morgan from Fate/Grand Order as a playable character: the Berserker Queen who curses her enemies, collects the existence tax, and switches into Aesc the Rain Witch (Caster) - two reigns in one body.",
-    "version":  "v0.1.21",
+    "version":  "v0.1.31",
     "has_pck":  true,
     "has_dll":  true,
     "dependencies":  [
                          {
                              "id":  "BaseLib",
-                             "min_version":  "v3.4.5"
+                             "min_version":  "v3.4.10"
                          },
                          {
                              "id":  "STS2-RitsuLib",
-                             "min_version":  "v0.5.10"
+                             "min_version":  "v0.6.23"
                          },
                          {
                              "id":  "FGOCore",
-                             "min_version":  "v0.1.23"
+                             "min_version":  "v0.1.41"
                          }
                      ],
     "affects_gameplay":  true

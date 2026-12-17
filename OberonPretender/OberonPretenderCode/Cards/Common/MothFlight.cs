@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
-using FGOCore.FGOCoreCode.Stars;
 
 namespace OberonPretender.OberonPretenderCode.Cards.Common;
 
@@ -13,12 +12,12 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// +10 Estrellas (up 7×2). Multi-hit + ★: con Crítico Listo, el ×2 dobla SOLO el primer golpe (lo
 /// maneja CritReadyPower). Patrón LightningSplinters. El up sube el daño por golpe; las ★ quedan fijas.
 /// </summary>
-public sealed class MothFlight() : OberonCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class MothFlight() : OberonCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), IQuickCard
 {
     private const int Hits = 2;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(5m, ValueProp.Move), new DynamicVar("Stars", 10)];
+        [new DamageVar(5m, ValueProp.Move), new DynamicVar("Stars", CommandBonusPower.QuickStars)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
 
@@ -28,6 +27,8 @@ public sealed class MothFlight() : OberonCard(1, CardType.Attack, CardRarity.Com
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(Hits).FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
+        // La propia carta paga el valor mostrado, incluidas modificaciones externas.
+        CommandBonusPower.CancelBonusForPlay(cardPlay);
         await CritStars.Gain(choiceContext, Owner.Creature, DynamicVars["Stars"].IntValue, this);
     }
 

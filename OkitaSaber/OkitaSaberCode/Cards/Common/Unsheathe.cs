@@ -10,7 +10,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Common;
 /// +50★ (up: consume 30). El maná estalla en chispas. Glow cuando es pagable. Par espejo de
 /// <see cref="Sheathe"/>.
 /// </summary>
-public sealed class Unsheathe() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Unsheathe() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     private const int StarGain = 50;
 

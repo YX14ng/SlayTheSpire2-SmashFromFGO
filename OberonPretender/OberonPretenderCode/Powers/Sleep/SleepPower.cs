@@ -24,7 +24,7 @@ namespace OberonPretender.OberonPretenderCode.Powers.Sleep;
 /// - Despierta al final del turno del dueno (<see cref="AfterTurnEnd"/>), decrementa y, al llegar a 0,
 ///   aplica Insomnio 2 (no re-dormible). Counter por si dos fuentes lo apilan.
 /// </summary>
-public sealed class SleepPower : OberonPower
+public sealed class SleepPower : OberonPower, IBeforeOsty
 {
     public override PowerType Type => PowerType.Debuff;
 

@@ -7,7 +7,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>Cántico Feérico — Habilidad 1⚡: Carga NP +10; ganás 1★.</summary>
-public sealed class FaerieChant() : ArtoriaCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class FaerieChant() : ArtoriaCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

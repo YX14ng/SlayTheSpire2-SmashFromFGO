@@ -32,5 +32,7 @@
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴SHUTENDOUJI-SHUTEN_CARD_POOL.title": "Shuten-Douji",
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴SHUTENDOUJI-SHUTEN_CARD_POOL.description": "Obtain {Cards} {Cards:plural:card|cards} from Shuten-Douji's card pool.",
   "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴ASTOLFORIDER-ASTOLFO_CARD_POOL.title": "Astolfo",
-  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴ASTOLFORIDER-ASTOLFO_CARD_POOL.description": "Obtain {Cards} {Cards:plural:card|cards} from Astolfo's card pool."
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴ASTOLFORIDER-ASTOLFO_CARD_POOL.description": "Obtain {Cards} {Cards:plural:card|cards} from Astolfo's card pool.",
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴UOLGAMARIEBEAST-OLGA_CARD_POOL.title": "U-Olga Marie",
+  "COLORFUL_PHILOSOPHERS.pages.INITIAL.options.CARD_POOL∴UOLGAMARIEBEAST-OLGA_CARD_POOL.description": "Obtain {Cards} {Cards:plural:card|cards} from U-Olga Marie's card pool."
 }

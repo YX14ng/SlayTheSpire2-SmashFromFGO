@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Np;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -36,8 +37,10 @@ public static class ManifestCards
         where T : CardModel
     {
         if (creature.CombatState == null || creature.Player == null) return;
-        var card = creature.CombatState.CreateCard<T>(creature.Player);
-        await Manifest(creature, card, pile, previewTime);
+        var model = ModelDb.Card<T>();
+        if (!NpCardEligibility.CanReceive(creature.Player, model)) return;
+        var card = creature.CombatState.CreateCard(model, creature.Player);
+        await AddToPile(creature, card, pile, previewTime);
     }
 
     /// <summary>
@@ -48,9 +51,15 @@ public static class ManifestCards
         => Manifest(creature, card, PileType.Hand, previewTime);
 
     /// <summary>Versión general hacia una pila cualquiera, para una carta ya creada.</summary>
-    public static async Task Manifest(Creature creature, CardModel card, PileType pile, float previewTime = DefaultPreviewTime)
+    public static Task Manifest(Creature creature, CardModel card, PileType pile, float previewTime = DefaultPreviewTime)
     {
-        if (creature.CombatState == null) return;
+        if (creature.CombatState == null || creature.Player == null || !NpCardEligibility.CanReceive(creature.Player, card))
+            return Task.CompletedTask;
+        return AddToPile(creature, card, pile, previewTime);
+    }
+
+    private static async Task AddToPile(Creature creature, CardModel card, PileType pile, float previewTime)
+    {
         CardCmd.PreviewCardPileAdd(
             await CardPileCmd.AddGeneratedCardToCombat(card, pile, creature.Player), previewTime);
     }

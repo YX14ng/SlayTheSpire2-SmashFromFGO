@@ -8,11 +8,13 @@ using OkitaSaber.OkitaSaberCode.Powers;
 namespace OkitaSaber.OkitaSaberCode.Cards.Common;
 
 /// <summary>
-/// Paso Shukuchi (缩地步) — DESIGN-OKITA §5.2. 0⚡ Hab, RÁFAGA 1: robá 1; +10★ (up: robá 2).
+/// Paso Shukuchi (缩地步) — las dos primeras jugadas del turno roban 1 (2 con la mejora).
 /// El cantrip ráfaga. Paga el segundo coste vía <see cref="Rafaga.Pay"/>.
 /// </summary>
 public sealed class ShukuchiStep() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), IRafagaCard
 {
+    private const int DrawUsesOffset = 16;
+
     public int RafagaCost => 1;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -27,8 +29,9 @@ public sealed class ShukuchiStep() : OkitaCard(0, CardType.Skill, CardRarity.Com
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        var canDraw = await TryUseTurnDraw(choiceContext, DrawUsesOffset);
         await Rafaga.Pay(choiceContext, Owner.Creature, RafagaCost, this);
-        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+        if (canDraw) await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
         await CritStars.Gain(choiceContext, Owner.Creature, DynamicVars["Stars"].IntValue, this);
     }
 

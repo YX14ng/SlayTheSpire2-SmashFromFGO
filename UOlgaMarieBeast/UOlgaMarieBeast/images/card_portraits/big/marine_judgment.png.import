@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/marine_judgment.png-785c77843b6096d75da73686e
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

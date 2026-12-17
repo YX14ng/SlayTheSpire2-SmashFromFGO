@@ -9,7 +9,7 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>Manto del Viaje — Habilidad 2⚡: 10 de Bloqueo; ganás 1★; Carga NP +5.</summary>
-public sealed class TravelersCloak() : ArtoriaCard(2, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class TravelersCloak() : ArtoriaCard(2, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

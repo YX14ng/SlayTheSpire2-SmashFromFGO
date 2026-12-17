@@ -45,7 +45,16 @@ public static class OlgaAppends
     // Valores por nivel (bajo, alto), acta §6.
     public static int MagicChargeNp(int level) => level switch { 1 => 10, 2 => 20, _ => 0 };
     public static int ExtraAttackBonus(int level) => level switch { 1 => 3, 2 => 6, _ => 0 };
-    public static decimal CriticalMultiplier(int level) => level switch { 1 => 1.10m, 2 => 1.20m, _ => 1m };
+    /// <summary>
+    /// 特攻技巧向上 (§17): bono al factor crítico, compuesto antes de multiplicar el daño.
+    /// El TOTAL pasa de ×1,5 a ×1,6 / ×1,7 sin dividir por ×1,5 y perder precisión.
+    /// </summary>
+    public static decimal CriticalBonus(int level) => level switch
+    {
+        1 => 0.1m,
+        2 => 0.2m,
+        _ => 0m
+    };
     public static int SkillReloadNp(int level) => level switch { 1 => 20, 2 => 50, _ => 0 };
     public static decimal AntiThreatMultiplier(int level) => level switch { 1 => 1.10m, 2 => 1.20m, _ => 1m };
 }

@@ -10,7 +10,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// Cosecha del Bosque de Otoño (秋之森的收获 / Autumn Wood Harvest) — DESIGN-OBERON §6.3. 1⚡ Habilidad:
 /// +20 Carga NP y +20 Estrellas (up +30/+30). El doble feed de recursos limpio.
 /// </summary>
-public sealed class AutumnWoodHarvest() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class AutumnWoodHarvest() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 20), new DynamicVar("Stars", 20)];

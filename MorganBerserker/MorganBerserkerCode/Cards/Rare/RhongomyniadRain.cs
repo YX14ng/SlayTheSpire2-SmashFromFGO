@@ -13,7 +13,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 /// denominación — evita el spam con carga trivial en la economía rápida nueva).
 /// Auditoría (P9, números corregidos): Rhongo+ a cap 300 = (300−50)/10×4 + 24 = 124.
 /// </summary>
-public sealed class RhongomyniadRain() : MorganCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), ICommandTyped
+public sealed class RhongomyniadRain() : MorganCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -29,6 +29,7 @@ public sealed class RhongomyniadRain() : MorganCard(1, CardType.Attack, CardRari
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
@@ -37,7 +38,7 @@ public sealed class RhongomyniadRain() : MorganCard(1, CardType.Attack, CardRari
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + bonus);
 

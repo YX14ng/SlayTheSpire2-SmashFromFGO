@@ -10,7 +10,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Rare;
 /// <summary>Armadura del Tirano (暴君之铠) — DESIGN-GILGAMESH §5.4, slot Impervious (−5 de bloqueo pagan el
 /// rider NP). 2⚡ Hab Exhaust: 25 de Bloqueo + 10 Carga NP (up 32). El up sube SOLO el Bloqueo. Patrón
 /// IronGuard.</summary>
-public sealed class TyrantsArmor() : GilgameshCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class TyrantsArmor() : GilgameshCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

@@ -8,7 +8,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Common;
 /// <summary>
 /// Kiai (气合) — DESIGN-OKITA §5.2. 0⚡ Hab, Exhaust: +20 Carga NP (up: +30). Batería con Exhaust.
 /// </summary>
-public sealed class Kiai() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Kiai() : OkitaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

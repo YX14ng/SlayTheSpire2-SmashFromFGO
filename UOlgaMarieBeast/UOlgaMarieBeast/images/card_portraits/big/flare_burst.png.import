@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/flare_burst.png-20990354701e73db8807745c771f7
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

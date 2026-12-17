@@ -13,7 +13,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// Carga NP +20. Rediseño v2: NP 10→20 (denominación "paquete de skill"). (up +1/+10)
 /// Co-op: además, +!AllyStrength! de Fuerza a cada aliado (patrón Carisma de Gilgamesh).
 /// </summary>
-public sealed class CharismaOfYearning() : MorganCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class CharismaOfYearning() : MorganCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -29,7 +29,7 @@ public sealed class CharismaOfYearning() : MorganCard(2, CardType.Skill, CardRar
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars["Strength"].BaseValue, Owner.Creature, this);
-        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+        foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature).ToArray())
         {
             if (!enemy.IsDead)
             {

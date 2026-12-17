@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/fund_reallocation.png-579ed86d474e75870c1c7ec
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

@@ -11,14 +11,27 @@ Convertir el lore y las habilidades de un Servant en decisiones de deckbuilder l
 del proyecto es que los personajes sean deliberadamente fuertes, pero que conserven costes,
 preparacion, riesgos y encuentros capaces de castigarlos.
 
+## Alcance y decisiones
+
+Usar este flujo para cambiar reglas, identidad, balance o experiencia de juego. Una corrección de
+implementación contra un diseño ya aceptado va por `sts2-fgo-mod-development` y no reabre el panel.
+Las instrucciones del usuario y sus decisiones aprobadas mandan sobre propuestas y jueces. Resolver
+los hechos técnicos contra la versión identificada del juego; no convertir una preferencia del
+revisor en una regla del proyecto.
+
+Mantener una fuente en `skills/` del monorepo y sincronizar las instalaciones con
+`python tools/sync_fgo_skills.py --apply`. Las rutas `docs/` se resuelven desde el repo.
+
 ## Fuentes antes de disenar
 
 1. Leer `docs/DECISIONS.md`, `docs/WORKFLOW-FGO.md` seccion 4.6 y el documento de diseno del
    personaje. Revisar tambien las cartas, powers, reliquias y localizacion ya implementados.
-2. Investigar el material canonico japones como base y corroborar terminologia en chino simplificado.
-   Separar hechos de lore, interpretacion de diseno y restricciones tecnicas.
+2. Para lore nuevo o incierto, investigar material japonés como base y corroborar terminología en
+   chino simplificado. Reutilizar fuentes ya verificadas que sigan siendo aplicables. Separar hechos
+   de lore, interpretación de diseño y restricciones técnicas.
 3. Buscar analogos funcionales en cartas/reliquias vanilla y en personajes estables del repositorio.
-   Comparar contratos y economia, no copiar numeros sin considerar el motor completo.
+   Comparar contratos y economía; identificar versión y escenario de los números. Las tablas de
+   `.claude/skills/sts2-mechanics-design` son antecedentes históricos de 0.103.x, no el baseline actual.
 
 ## Definir la identidad
 
@@ -38,7 +51,9 @@ Si una mecanica no refuerza esa identidad, eliminarla o integrarla en un hilo ex
 Aceptar que el personaje supere el promedio vanilla cuando arma su motor. Rechazar poder que quite
 decisiones o invalide sistematicamente los encuentros.
 
-- Respetar el techo de saturacion vigente de aproximadamente 180-220 de dano por turno.
+- Respetar la banda de potencia y las excepciones aprobadas en `docs/DECISIONS.md`: la referencia
+  habitual es 180–220 de daño por turno. En U-Olga, el personaje base se balancea sin appends y los
+  appends maxeados pueden superarla por decisión explícita; no recortarlos por aplicar el techo genérico.
 - No colocar un multiplicador global de dano en la reliquia inicial.
 - Exigir al menos una de estas fricciones para los payoffs mayores: preparacion, umbral, gasto de
   recurso, exhaust, vida, forma, condicion enemiga o coste de oportunidad real.
@@ -81,8 +96,9 @@ retencion, exhaust, generacion, fiabilidad y coste de oportunidad.
 
 - Cada forma debe cambiar prioridades o conversiones; un aumento numerico sin decision no justifica
   una forma nueva.
-- Los cambios de forma necesitan una via de entrada, una salida y reglas claras sobre powers,
-  bloqueo y recursos que sobreviven.
+- Los cambios de forma necesitan entrada y reglas de permanencia/salida, powers, bloqueo y recursos
+  que sobreviven. Una transformación irreversible aprobada puede ser un clímax; evaluar su coste
+  y oportunidad en la run en lugar de exigirle reversibilidad.
 - El NP debe ser un payoff del motor, no una carta ajena agregada al final. Revisar sobrecarga,
   duplicados, waivers y manifestacion al cruzar umbrales.
 - Escalar defensas personales de tanques para cooperativo segun el precedente del proyecto; no
@@ -95,9 +111,14 @@ retencion, exhaust, generacion, fiabilidad y coste de oportunidad.
 2. Trazar cada recurso desde sus fuentes hasta al menos dos usos significativos.
 3. Buscar cadenas de coste cero, robo neto positivo, energia neta positiva y generacion recursiva.
 4. Revisar si una sola rara arregla todas las debilidades o si una comun es pick obligatorio.
-5. Comprobar claridad de keywords, glows, contadores, localizacion `eng/esp/zhs` y upgrades.
+5. Comprobar claridad de keywords, glows, contadores, mejoras y cobertura de `eng/esp/zhs/kor/rus`.
+   Preservar traducciones; distinguir fallback documentado de traducción terminada.
 6. Aplicar la rubrica de [`references/review-rubric.md`](references/review-rubric.md) y documentar
-   riesgos que requieran playtest.
+   riesgos que requieran playtest. Las simulaciones en papel usan manos/estados explícitos y
+   permiten detectar problemas; no se presentan como runs ejecutadas ni mediciones de diversión.
+
+Para un personaje nuevo o rediseño grande, usar el [panel y escenarios](references/design-panel.md).
+Para un ajuste acotado, evaluar sólo sus interacciones; no generar varias propuestas completas por rutina.
 
 ## Entrega
 

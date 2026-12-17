@@ -3,6 +3,125 @@
 Conclusiones de alta densidad (no historial). **Verificado** = visto en código/log/decompilado;
 lo no verificado se marca *(probable)* / *(a confirmar)*. Decisiones cerradas → [DECISIONS.md](DECISIONS.md).
 
+## Shuten: sufijos de Estilo, debuffs y reporte de selección (verificado, 2026-10-08)
+
+Los sufijos literales `[Assassin]`, `[Caster]` y sus variantes de comando/NP abren tags en
+`MegaLabelHelper.ParseBbcode`. Al terminar el contenedor `[center]`, el parser espera el cierre
+del Estilo y falla. El log Windows MAIN 0.107.1 registra 595 excepciones de ese tipo. Las 375
+descripciones afectadas usan ahora `/(Estilo)`: SimpleLoc escapa el paréntesis y el resultado es
+texto literal `(Estilo)`, sin tocar etiquetas válidas. La prueba nativa del baseline falla en
+750 variantes base/mejorada; el candidato pasa las 80 cartas en cinco idiomas y ambas mejoras.
+
+Para consultar si el enemigo tiene un debuff, usar `TypeForCurrentAmount`, excluyendo
+`IResourcePower`: `StrengthPower.Type` es Buff incluso con Fuerza negativa. Agarre de Vísceras
+captura esa condición antes de aplicar su propio Débil; Copa de Medianoche comparte el predicado.
+El baseline y el candidato se contrastaron con Fuerza positiva/negativa, Weak y recursos.
+
+El reporte de botón ausente **no queda reproducido**: su log contiene dos partidas individuales
+iniciadas con Shuten y una sala multijugador con un solo participante que marca Listo dos veces,
+sin excepción de selección. Vanilla oculta ConfirmButton al confirmar; un lobby de un solo
+participante no puede empezar, pero esa condición sola no oculta el botón. La captura mide
+1646×1079 y el log indica 1920×1080: un recorte de la derecha es plausible, no confirmado.
+No se fuerza la visibilidad ni se modifica el arranque. BaseLib 3.4.7 y RitsuLib 0.6.7 del reporte
+fueron inspeccionados; no se encontró la causa en los targets de selección examinados.
+
+El mismo log contiene 20 ArgumentException del bridge Godot/MonoMod al añadir FgoSpriteMotion.
+El guard existente desactiva suavizado y el combate continúa; su aviso menciona Linux aunque
+la sesión es Windows. Esa incompatibilidad visual queda pendiente aparte, sin cambio de FGOCore.
+Evidencia con datos del jugador sólo fuera del repositorio:
+`/home/Fujimaru/Reports/sts2-shuten-start-design-2026-10-08/`.
+
+## Oberon: cabeza separada por curvas del export antiguo (verificado, 2026-10-06)
+
+El frame `attack/014.webp` publicado corresponde a `attack_b` 28 y desplaza la cabeza hacia
+el torso en 2800100/2800110. El defecto ya está en la imagen, antes de la escena o del
+suavizado de FGOCore. Prueba controlada con el mismo bundle/clip/fotograma: export sin muestreo
+con optimizador activo falla; desactivarlo sigue fallando; muestrear los coeficientes streamed
+originales a 30 fps y conservar la precisión del import devuelve cabeza y cuerpo a su unión.
+No hizo falta mover huesos, cambiar la escala ni sustituir el ataque.
+
+`2800110` aporta la malla/textura de Invierno sin clips. Su conductor es el FBX `2800100`,
+por lo que `render_fgo.py` valida el hash/comprobante de muestreo del **driver**, no de la malla
+sin animación. Los dos FBX temporales reciben ufbx y optimización/compresión desactivadas.
+La regresión del CLI rechaza comprobantes ausentes o de otro FBX para ambas formas.
+
+El crop publicado se reconstruyó comparando el alfa de idle 0 y ataque 0/28:
+`(411,183,1524,1666)` base y `(368,182,1567,1609)` Invierno. Queda fijado en `CROP_OVERRIDE`;
+recalcularlo al corregir el movimiento habría alterado la posición/tamaño importados. Las
+ventanas siguen siendo 77 idle, 29 ataque, 29 habilidad y 15 impacto; caída reutiliza impacto.
+Se reemplazaron esos 300 frames en normal/High. Los antiguos frames no referenciados no se borraron.
+
+Oberon v0.1.20 local conserva DLL, escenas, SpriteFrames, Vortigern y perfiles de importación.
+El PCK cambia sólo el manifiesto y 600 texturas comprimidas. Prueba gráfica del PCK: 3.826
+comprobaciones, ocho capturas, 600 texturas; revisión visual de las ocho secuencias fuente.
+No constituye prueba de combate completo o cooperativo. Evidencia y bundles/exports identificados:
+`/home/Fujimaru/Reports/sts2-oberon-head-2026-10-06/`.
+
+## Tooltips de powers: SimpleLoc y números vanilla (verificado, 2026-10-04)
+
+`!Variable!` se transforma en `{Variable:diff()}`. `HighlightDifferencesFormatter` sólo admite
+`DynamicVar`; pasar un int/decimal produce texto sin resolver. `PowerModel` aporta `Amount`
+como decimal, por lo que los powers de U-Olga usan `{Amount}`. `AuthorityPower` aporta Turns y
+Magnitude mediante `LocString.Add(DynamicVar)`; `GuardianGutsPower` hace lo mismo con Floor.
+Se comprobó `Model.HoverTips` (fila de poderes) y `GetDumbHoverTip` (tooltip de cartas) con los
+parches reales de BaseLib, los 26 powers y cinco idiomas, en MAIN 0.107.1 y BETA 0.111.0.
+El baseline falló; las mismas comprobaciones pasan en el candidato. Un NCard renderizado sin
+abrir su tooltip no cubre este contrato. Evidencia: `Reports/sts2-uolga-seals-buffs-2026-10-04/`.
+
+## Uniones del rig de U-Olga perdidas al exportar/importar (verificado, 2026-10-04)
+
+La mano de Protectora se separaba de la manga en `spell03`, incluso en el fotograma fuente
+anterior a StS2. Se confirmaron dos pérdidas independientes de precisión:
+
+- El optimizador de animación de MegaDot reducía posiciones pequeñas del rig antes de su
+  normalización visual. En `spell03`, la pista de posición de `joint_shoulder_R_all` quedó con
+  una clave y la de `joint_hand_R_all` con diez; desactivándolo se conservan 75 en ambas. La
+  diferencia se vio en una importación y render nativos, no sólo en una lectura del FBX.
+- `AssetStudio.ModelConverter` conserva tiempos/valores de las curvas streamed, pero descarta
+  sus coeficientes cúbicos. Las tangentes automáticas del FBX no reconstruyen el movimiento
+  relativo entre mano y brazo. Desactivar sólo el optimizador mejora el resultado pero deja
+  separación. Muestrear el polinomio Unity en los 30 fotogramas/s originales antes de convertir
+  elimina esa separación en el gesto revisado, sin recolocar huesos a mano.
+
+`export_fgo_animator.py --bake-streamed-curves` habilita el muestreo en memoria y escribe
+`chr.export.json` con hashes de bundle/FBX. El renderer exige ese comprobante para guardar
+U-Olga y fija importador ufbx y optimización/compresión de animación desactivadas. Los selectores
+0,001/1 mantienen la corrección existente sobre la copia temporal; las listas verificadas no
+cambiaron. La opción de muestreo rechaza clips legacy/dense no validados, intervalos incompletos
+y tiempos inválidos. No modifica los bundles ni los exports anteriores.
+
+Ambas formas se regeneraron con MSAA 4×, cobertura alfa y WebP fuente sin pérdida: 477 frames,
+2521×1500, sin contacto con los bordes. Los 954 imports normal/High conservan límites 768/1024,
+las duraciones y los pivotes anteriores. Pruebas: 70 de curvas con AssetStudio real, 12 del CLI
+y 341 del PCK en MegaDot gráfico. Se inspeccionaron secuencias de ataque/habilidad extraídas del
+PCK, además del caso de la mano. Estas pruebas no equivalen a una partida ni a igualdad píxel
+por píxel con FGO. Evidencia: `/home/Fujimaru/Reports/sts2-uolga-animation-polish-2026-10-04/`.
+
+## Parte de Batalla, relojes por copia y cifras de elección (verificado, 2026-09-13)
+
+- Parte de Batalla devolvía los 30 NP de Confiscación con Expuesta 3 y podía cobrarlos otra vez
+  al reciclarse en el mismo turno. El contrato aprobado conserva sus pagos y limita cada copia a
+  una jugada por turno personal. La marca `[SavedProperty]` se reclama antes del primer `await`
+  y se comprueba también en `OnPlay`, porque repetición/autoplay pueden evitar la validación de
+  entrada. Un clon nuevo reinicia la marca; `FromSerializable` restaura después las propiedades
+  guardadas. El turno extra de un compañero no debe renovar el uso del dueño.
+- Un contador acumulable fusionaba varias copias de Tres, Dos, Uno en un solo premio. El poder
+  usa ahora `PowerInstanceType.Instanced`, como `TheBombPower`, y vence en `BeforeHandDraw` del
+  tercer/segundo turno siguiente. `Creature.BeforeTurnStart` fija `AmountOnTurnStart` antes de
+  los hooks: excluir su valor cero evita contar un inicio en el que autoplay acaba de aplicarlo.
+  La instancia se retira antes de solicitar NP, para no reaparecer ante listeners reentrantes.
+- Las opciones de Cálculo y Decreto deben calcularse con la carta, `CardPlay` y objetivo
+  originales. Usar `BlockVar` otra vez sobre el resultado duplicaría Destreza/Frágil; se conserva
+  la cifra en una `DynamicVar` ordinaria. En área, Anti-Amenaza exige una cifra por enemigo.
+  BETA añade `CardPlay` a `Hook.ModifyDamage`; MAIN carece de ese parámetro. La selección exacta
+  de firma está inventariada y el `compatibility_probe` inicializa su delegate en las tres
+  combinaciones MAIN→MAIN, MAIN→BETA y BETA→BETA. La cifra es una previsión al abrir la elección,
+  no una reserva del estado de combate mientras otro jugador actúa.
+
+Estas conclusiones se apoyan en los motores 0.107.1/0.111.0 y sondas con las DLL reales y efectos
+controlados. No sustituyen una partida ni una reconexión cooperativa; tampoco certifican ausencia
+de infinitos en todo el pool. Evidencia: `/home/Fujimaru/Reports/sts2-uolga-card-changes-2026-09-13/`.
+
 ## Los hooks de animación por estado del juego son Spine-only: no corren para los FGO (verificado, 2026-09-02)
 
 - StS2 0.111.0 agregó «low HP idle animations for all playable characters» (changelog oficial) y con
@@ -26,7 +145,7 @@ lo no verificado se marca *(probable)* / *(a confirmar)*. Decisiones cerradas �
 - **No re-investigar**: cualquier hook de animación del juego tipado sobre `MegaSprite` está fuera de
   alcance mientras los personajes sean raster.
 
-## La lista de visibles de RitsuLib es GLOBAL: cada fila de medidores debe filtrar la suya (verificado, 2026-08-23)
+## La lista de visibles de RitsuLib es GLOBAL (2026-08-23; presentación cambiada 2026-09-25)
 
 - Reporte del usuario: jugando Tiamat aparecían **dos medidores de NP y dos de Estrellas**. No es
   del mod de Tiamat: son **dos filas** dibujando los mismos dos recursos. El log lo muestra literal:
@@ -39,10 +158,23 @@ lo no verificado se marca *(probable)* / *(a confirmar)*. Decisiones cerradas �
   el Blood Pool de Remilia no es visible y su fila termina mostrando exactamente NP + Estrellas;
   ambas se anclan al `EnergyCounterContainer` (nosotros con offset −72 px, Remilia se *reparenta*
   adentro) y quedan pegadas.
-- **Regla**: quien registra una fila propia debe recortar `context.VisibleDefinitions` a **sus**
-  IDs antes del `Refresh`/`Bind`. FGOCore ya lo hace (`OwnVisibleDefinitions`); antes cometía el
-  error espejo y dibujaba el Blood Pool jugando Remilia. El duplicado que se ve en pantalla sólo
-  desaparece del todo cuando el otro mod filtra también — filtrar de un solo lado no alcanza.
+- **Regla para filas propias**: recortar `context.VisibleDefinitions` a **sus** IDs antes del
+  `Refresh`/`Bind`. El filtro `OwnVisibleDefinitions` anterior evitaba dibujar Blood Pool jugando
+  Remilia, pero no impedía que la fila ajena dibujara nuestros recursos.
+- **Cambio del 09-25 pedido por el usuario:** FGOCore retira su fila y muestra los powers nativos
+  bajo la Vida. Retirar sólo la fila no basta: RitsuLib 0.5.10 y 0.6.2 hacen visible todo saldo
+  positivo aunque no haya `AlwaysShowInCombatUiForCharacter`. Un prefix acotado a nuestros dos
+  IDs en `SecondaryResourceVisibility.IsVisibleInCombatUi(definition, player, retain)` devuelve
+  false y deja intactos los recursos de otros mods. Se verificó el contrato real en ambas versiones
+  y el filtrado público/retenido en la sonda nativa; no requiere modificar Remilia.
+
+## Paridad de idiomas no detecta una clave ausente en todos ellos (verificado, 2026-09-25)
+
+- `CardRewardAlternative.Title` construye `card_reward_ui.OPTION_<OptionId>.name`. U-Olga registraba
+  `UOLGA_DUPE` sin aportar la clave en ninguna tabla: el botón mostraba el identificador en crudo.
+- Añadida la opción a las cinco tablas compartidas de FGOCore. `audit_vanilla_contracts.ps1` ahora
+  deriva los IDs `_DUPE` de las fuentes y exige una entrada no vacía en Core o el personaje;
+  también verifica que los términos Buster/Arts/Quick se conserven en los títulos localizados.
 
 ## Una forma final no debe manifestar una NP inferior a la forma que reemplaza (verificado, 2026-08-04)
 
@@ -195,6 +327,14 @@ lo no verificado se marca *(probable)* / *(a confirmar)*. Decisiones cerradas �
   NP, no cantidad de Escamas: cada nivel suma 100 al máximo de Carga NP y 15% al daño NP.
 
 ## Mejoras repetidas necesitan suelos explícitos (verificado, 2026-07-30)
+
+Actualización 2026-09-25: Card Upgrader 0.4.3 es una ruleta de deltas persistentes distinta de
+Infinite Upgrades. Su descuento se retira antes de `UpgradeInternal` y se repone después;
+FGOCore necesita `HarmonyAfter("cardupgrader")` en el prefix y `HarmonyBefore("cardupgrader")`
+en el postfix. Sin orden explícito, Cierre de Ejercicio podía terminar con coste 1 en vivo y
+0 tras reconstruir la carta. Reproducido en ambos órdenes con los parches reales y corregido.
+Los perfiles de U-Olga excluyen variables que sólo imprimen constantes; un `PowerVar` por sí
+solo no prueba que modificarlo cambie el efecto. Ver `CARD-UPGRADER-COMPATIBILITY.md`.
 
 - `Infinite Upgrades` v1.0.0 sólo parchea `CardModel.MaxUpgradeLevel` a `int.MaxValue`. Cada mejora
   vuelve a ejecutar `OnUpgrade`; al cargar una partida, `CardModel.FromSerializable` lo reproduce una
@@ -412,6 +552,19 @@ lo no verificado se marca *(probable)* / *(a confirmar)*. Decisiones cerradas �
 - ⚠️ Un **re-render** regenera los `.import` con el default (sin cap) → hay que **re-capear los frames a 768** (cf. Mash, que quedó sin cap).
 
 ## Multiplayer / determinismo (CRÍTICO — verificado vs decompiled, 2026-06-26)
+
+- **Perfil local y arranque (2026-09-11, MAIN 0.107.1/BETA 0.111.0)**: `FinalizeStartingRelics`
+  precede `Launch`, que asigna `LocalContext.NetId` y libera el buffer de mensajes. Aunque
+  `PlayerChoiceSynchronizer` ya exista, esperar allí `PlayerChoiceMessage` (`ShouldBuffer=true`)
+  bloquea el arranque. U-Olga sincroniza máscara/puntos en salas no combativas después de Launch;
+  las opciones de eventos leen esa foto de run y sólo el dueño toca su perfil. Transmitir también
+  fallos del callback local, o los demás peers quedan esperando.
+- **Inicialización y replay (2026-09-11)**: la foto inicial se captura antes de `BeforeRoomEntered`
+  al entrar a combate; el writer aún no registra elecciones, y el reproductor no las inyecta mientras
+  el executor siga pausado en `BeforeCombatStartLate`. No usar esos hooks para una primera lectura
+  de perfil sincronizada. Un save viejo sin datos espera la próxima sala no combativa; los replays
+  sólo leen la foto guardada. Ver `OlgaAppendSync` y DESIGN-UOLGA §17. Verificado con contratos y
+  transporte de prueba; pendiente una partida entre clientes reales.
 El combate de StS2 es **lockstep determinista**: cada cliente simula a TODOS los players (`CombatState.IterateHookListeners` enumera powers de criaturas locales **y remotas**). Las recompensas/fuera-de-combate son **per-player, sincronizadas por RESULTADO** (`RewardSynchronizer`): solo el dueño ejecuta la lógica y manda el resultado.
 - **RNG — regla**: `RunState.Rng.*` (incl. `CombatCardGeneration`) es un stream **COMPARTIDO a nivel-run**, consumido dentro del combate sincronizado; el host lo re-sincroniza antes de cada combate (`CombatStateSynchronizer`). **NUNCA consumirlo en un flujo local-only** (card-reward, dupe roll, eventos per-player) → desfasa su `Counter` solo en un cliente → **divergent states** (desync intermitente hasta el próximo combate). Para decisiones per-player usar **`player.PlayerRng.Rewards`** (semilla `seed ^ NetId`, no participa de la simulación). **CONFIRMADO**: `NpLevels.TryRollDupe`/`TryRollDupeWithConsolation` usaban `CombatCardGeneration` en el card-reward de los 8 relics-store → reportado como "multiplayer divergent states". Fix = `PlayerRng.Rewards`.
 - Las pantallas de elección (`CardSelectCmd.FromChooseACardScreen`/`FromDeckForUpgrade`/`FromDeckForEnchantment`) **SÍ son MP-safe** (usan `PlayerChoiceSynchronizer`: reserva choiceId + `ShouldSelectLocalCard`/`WaitForRemoteChoice`, igual que relics vanilla). No eran el desync.
@@ -469,7 +622,8 @@ El combate de StS2 es **lockstep determinista**: cada cliente simula a TODOS los
 - FGOCore registra `FGO_CORE_SECONDARY_RESOURCE_NP_CHARGE` y
   `FGO_CORE_SECONDARY_RESOURCE_CRIT_STARS`. RitsuLib aporta UI, hooks y API interoperable; los powers
   publicados conservan sus IDs como respaldo de saves y se sincronizan en ambos sentidos, incluso
-  al reanudar un combate. Los powers quedan ocultos para evitar medidores duplicados.
+  al reanudar un combate. Desde el 2026-09-25 los powers son la presentación visible bajo la Vida;
+  los dos recursos quedan excluidos de la UI compartida de RitsuLib para evitar duplicados.
 - Los doce inicializadores registran en RitsuLib sus pares de Touch of Orobas y Archaic Tooth. Se
   conserva un adaptador pequeño para reparar saves que ya habían guardado Circlet y otro para copiar
   `NpLevel`/`DupePity`; los fallbacks Sea Glass, historial SFX y BaseLib 3.4.3 siguen siendo necesarios.
@@ -479,15 +633,28 @@ El combate de StS2 es **lockstep determinista**: cada cliente simula a TODOS los
   están fijadas en `Sts2Compatibility.props`, los 13 manifiestos exigen `>=0.5.10` y la matriz obliga
   a que cada DLL enlace la variante correcta de RitsuLib en MAIN, MAIN→BETA y BETA.
 
-## Los paths de energía custom son opcionales, pero todo override debe existir (verificado, 2026-08-01)
+## Energía: paths opcionales no garantizan un prefijo válido (corregido, 2026-10-08)
 
 - `CustomCardPoolModel`, `CustomRelicPoolModel` y `CustomPotionPoolModel` devuelven `null` por defecto
   en `BigEnergyIconPath`/`TextEnergyIconPath`; `CustomEnergyIconPatches` deja entonces que el juego
-  use el icono estándar. Shuten y Astolfo ya seguían ese camino seguro.
+  resuelva el icono por `EnergyColorName`. La conclusión anterior de que esto bastaba para usar
+  energía vanilla era incorrecta: BaseLib conserva un prefijo sintético `CARD_POOL∴…`, sin texturas
+  asociadas. El log de Shuten confirmó dos cargas fallidas y un aviso de atlas.
+- Los tres pools de Shuten fijan `EnergyColorName => "ironclad"` y reutilizan las texturas vanilla.
+  Pruebas MAIN/BETA contra los helpers nativos y el índice del PCK instalado verifican los seis
+  paths. No cambia el ID del pool. Astolfo/Kagetora no se modifican ni se certifican con esta prueba.
 - Kagetora anulaba los seis valores hacia `charui/big_energy.png` y `charui/text_energy.png`, pero
   ninguno existía en fuentes ni PCK. La carga fallaba al construir hover tips de Neow. Se eliminaron
   los overrides y el auditor de assets ahora resuelve cualquier literal `"...".ImagePath()` usado
   por esas propiedades, para que un path explícito ausente corte la validación antes del publish.
+  Ese auditor estático no detecta por sí solo el prefijo sintético del caso Shuten.
+- En BETA 0.113.1, `PreloadManager.GetRunAssetPaths` incluye el icono de cada pool de cartas.
+  Si fallan la carga en segundo plano y su reintento síncrono, `AssetLoadingSession` marca la ruta.
+  Neow construye las ayudas de todas las ofertas antes del sorteo. La de `BoomingConch` pide el
+  icono del jugador local y `AssetCache` lanza `AssetLoadException` si la ruta está marcada.
+  Astolfo y Kagetora 0.1.18 resuelven el icono grande y el de texto de cartas, reliquias y
+  pociones con las texturas de Ironclad. Sus prefijos siguen identificando al personaje en
+  las opciones de Filósofos de Colores.
 
 ## Mods de OTROS autores rotos (desuscribir) — 2026-06-25
 - **Crash al iniciar run**: NRE en `HsrSimulatedUniverseCurios` (`CarnivalsTailPatch.OnRelicObtained`) disparado por `ReAstralPartyMod` (reliquia inicial). Workshop `3747553484` / `3747579249`.

@@ -32,7 +32,7 @@
   "TIAMATBEAST-OVERTIDE.title": "Сверхприлив",
   "TIAMATBEAST-OVERTIDE.description": "#Снимите до !Curse! Проклятия с самого проклятого врага, чтобы получить !NpCharge! заряда NP и !Nurture! Взращивания.",
   "TIAMATBEAST-ELEVEN_BEL_LAHMU.title": "Одиннадцать Бел Лахму",
-  "TIAMATBEAST-ELEVEN_BEL_LAHMU.description": "#Породите до !Lahmu! Лахму. Получите !NurturePerSpawn! Взращивания за каждое заполненное место.",
+  "TIAMATBEAST-ELEVEN_BEL_LAHMU.description": "#Породите до !Lahmu! Лахму. Получите !NurturePerSpawn! Взращивания за каждое заполненное место.+ Если вы заполнили хотя бы одно место, получите ещё !BonusNurture! Взращивания.+",
   "TIAMATBEAST-BROKEN_HORN.title": "Сломанный рог",
   "TIAMATBEAST-BROKEN_HORN.description": "#Поглотите ВСЕХ своих Лахму. За каждого поглощённого нанесите ВСЕМ врагам !PerHorn! урона, увеличенного на !PerNurture! за каждое Взращивание. Получите !NpPerLahmu! заряда NP за каждого Лахму.",
   "TIAMATBEAST-LARVAL_SURGE.title": "Всплеск личинок",

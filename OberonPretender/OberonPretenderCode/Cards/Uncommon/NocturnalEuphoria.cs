@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// turno, si no te queda Deuda impaga, +10 Carga NP y +10 Estrellas (premia la solvencia, lore S1).
 /// Aplica <see cref="NocturnalEuphoriaPower"/> y le fija los riders (el up sube ambos a 15).
 /// </summary>
-public sealed class NocturnalEuphoria() : OberonCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class NocturnalEuphoria() : OberonCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 10), new DynamicVar("Stars", 10)];

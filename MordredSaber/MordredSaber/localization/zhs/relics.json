@@ -15,7 +15,7 @@
   "MORDREDSABER-RED_BIKE_OF_TRIFAS.description": "#你的*Quick*牌额外授予10颗*暴击星*。",
   "MORDREDSABER-RED_BIKE_OF_TRIFAS.flavor": "骑乘B：她什么都能骑。特里法斯的道路从未见过更喧嚣的引擎，或更暴躁的脾气。",
   "MORDREDSABER-KAIRIS_CIGARETTES.title": "界离的香烟",
-  "MORDREDSABER-KAIRIS_CIGARETTES.description": "#每场战斗你第一次造成*暴击时：抽2张牌。",
+  "MORDREDSABER-KAIRIS_CIGARETTES.description": "#每场战斗首次发动*暴击*时，从抽牌堆抽至多2张牌，不触发洗牌。",
   "MORDREDSABER-KAIRIS_CIGARETTES.flavor": "她御主的牌子，在烟盒里被压扁了半截。真正的战斗开始前，他总会点上一支。",
   "MORDREDSABER-MAGIC_RESISTANCE_B_CHARM.title": "对魔力B护符",
   "MORDREDSABER-MAGIC_RESISTANCE_B_CHARM.description": "#每场战斗中敌人对你施加的第一个减益会被抵消。",

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/grand_order.png-cf9217db3f9c4ca6d323e28f30974
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

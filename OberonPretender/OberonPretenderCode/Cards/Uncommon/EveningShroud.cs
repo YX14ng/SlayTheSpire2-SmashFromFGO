@@ -14,7 +14,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// +30% de daño (up +10 NP / +10%). Aplica <see cref="EveningShroudPower"/> (Counter = turnos restantes)
 /// y le fija el porcentaje desde el DynamicVar.
 /// </summary>
-public sealed class EveningShroud() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class EveningShroud() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     private const int Duration = 3;
 

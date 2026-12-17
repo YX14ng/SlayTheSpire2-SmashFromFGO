@@ -1,7 +1,6 @@
 using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -32,8 +31,6 @@ public partial class MainFile : Node
             Relics.BookOfDreamsEnd,
             Cards.Basic.Nightfall,
             Cards.Rare.EndOfTheTale>(ModId, "dream_contract");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
         // Precalienta formas hermanas solo en single-player. Cada canvas necesita su
         // propio pivote; Vortigern usa un recorte oficial estatico y una escala menor.

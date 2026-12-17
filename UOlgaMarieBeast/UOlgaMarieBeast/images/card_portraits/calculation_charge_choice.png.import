@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/calculation_charge_choice.png-e06f91a0ab9e13b
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

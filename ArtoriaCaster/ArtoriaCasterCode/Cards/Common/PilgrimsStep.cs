@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
 /// <summary>Paso del Peregrinaje — Habilidad 0⚡: 3 de Bloqueo; Carga NP +4.</summary>
-public sealed class PilgrimsStep() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class PilgrimsStep() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

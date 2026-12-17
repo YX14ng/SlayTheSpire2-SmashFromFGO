@@ -3,21 +3,21 @@
     "name":  "Mordred - Knight of Treachery",
     "author":  "Chaldea",
     "description":  "Adds Mordred (Saber of Red) from Fate/Grand Order: the Knight of Rebellion who tanks behind the Helm of Infidelity, tears it off to cash crimson-lightning crits with Clarent, and crowns it with Clarent Blood Arthur. Saberface, but do NOT call her a girl.",
-    "version":  "v0.1.20",
+    "version":  "v0.1.29",
     "has_pck":  true,
     "has_dll":  true,
     "dependencies":  [
                          {
                              "id":  "BaseLib",
-                             "min_version":  "v3.4.5"
+                             "min_version":  "v3.4.10"
                          },
                          {
                              "id":  "STS2-RitsuLib",
-                             "min_version":  "v0.5.10"
+                             "min_version":  "v0.6.23"
                          },
                          {
                              "id":  "FGOCore",
-                             "min_version":  "v0.1.23"
+                             "min_version":  "v0.1.41"
                          }
                      ],
     "affects_gameplay":  true

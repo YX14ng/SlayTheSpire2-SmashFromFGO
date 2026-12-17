@@ -11,7 +11,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 /// colisión temática deliberada) — Carga NP +30; en forma Caster: +10 más. Exhaust.
 /// Co-op: cada aliado gana Carga NP +10.
 /// </summary>
-public sealed class LakesProtection() : ArtoriaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class LakesProtection() : ArtoriaCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

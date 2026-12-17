@@ -12,7 +12,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Rare;
 /// mano tras robar (up: robá 4). Convierte el peor robo en combustible. Cuenta las Tos de la mano
 /// DESPUÉS de robar (PlayerCombatState.Hand).
 /// </summary>
-public sealed class ClearMind() : OkitaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class ClearMind() : OkitaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     private const int NpPerTos = 20;
 

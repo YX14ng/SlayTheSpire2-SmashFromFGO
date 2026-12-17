@@ -14,7 +14,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Basic;
 /// si algún enemigo tiene Maldición: +3 de Bloqueo. (S1 siembra → S2 cobra.)
 /// Co-op: el mandato real carga al ejército — cada aliado gana !AllyCharge! de Carga NP.
 /// </summary>
-public sealed class QueensMandate() : MorganCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public sealed class QueensMandate() : MorganCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

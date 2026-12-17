@@ -10,7 +10,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// perdé 50 y ganá 50 de Carga NP (up: consume solo 30). Convierte el banco de ★ en medidor de ulti.
 /// Par exacto de <see cref="SpoilsOfCamelot"/>. Patrón CylinderSeal.
 /// </summary>
-public sealed class TributeToTheThrone() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class TributeToTheThrone() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("StarCost", 50), new DynamicVar("NpCharge", 50)];

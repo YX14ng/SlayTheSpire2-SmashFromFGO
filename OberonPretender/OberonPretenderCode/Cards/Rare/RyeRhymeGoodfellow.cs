@@ -15,7 +15,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// Fuerza positiva de todos; todos se DUERMEN. SOBRECARGA: +<see cref="PerTen"/> por cada 10 sobre el
 /// mínimo. +15%/nivel (NpLevels). Glow al gate. up +6 daño.
 /// </summary>
-public sealed class RyeRhymeGoodfellow() : OberonCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), IOberonNpCard, ICommandTyped
+public sealed class RyeRhymeGoodfellow() : OberonCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies), IOberonNpCard, ICommandTyped, INpChargeCard
 {
     CommandType ICommandTyped.CommandType => CommandType.Buster;
     public bool IsNoblePhantasm => true;
@@ -34,12 +34,13 @@ public sealed class RyeRhymeGoodfellow() : OberonCard(2, CardType.Attack, CardRa
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
         var overcharge = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         var damage = NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue + overcharge);
 
@@ -47,7 +48,7 @@ public sealed class RyeRhymeGoodfellow() : OberonCard(2, CardType.Attack, CardRa
             .WithHitFx("vfx/vfx_starry_impact")
             .Execute(choiceContext);
 
-        await OberonExtensions.StripPositiveStrengthFromAll(choiceContext, Owner.Creature.CombatState!, Owner.Creature);
+        await OberonExtensions.StripPositiveStrengthFromAll(choiceContext, Owner.Creature.CombatState!, Owner.Creature, this);
         await OberonExtensions.SleepAll(choiceContext, Owner.Creature.CombatState!, Owner.Creature, Powers.Sleep.Sleep.DefaultDuration, this);
     }
 

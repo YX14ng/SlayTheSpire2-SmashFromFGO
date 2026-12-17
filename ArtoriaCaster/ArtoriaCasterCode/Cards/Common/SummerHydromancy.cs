@@ -9,8 +9,8 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers.Forms;
 
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Common;
 
-/// <summary>Hidromancia de Verano — Habilidad 1⚡: 5 de Bloqueo; en forma Caster: ganás 1★.</summary>
-public sealed class SummerHydromancy() : ArtoriaCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+/// <summary>Hidromancia de Verano — 0E: 5/8 Bloqueo; en Caster/Avalon gana 10 estrellas.</summary>
+public sealed class SummerHydromancy() : ArtoriaCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

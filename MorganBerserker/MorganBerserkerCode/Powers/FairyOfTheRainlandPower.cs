@@ -19,7 +19,7 @@ public sealed class FairyOfTheRainlandPower : MorganPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, MegaCrit.Sts2.Core.Entities.Players.Player player)
     {
-        if (player != Owner.Player || Owner.Player == null) return;
+        if (player != Owner.Player) return;
         if (Owner.CombatState is not { } combatState) return;
         Flash();
         await NpCharge.Gain(choiceContext, Owner, Amount, null);

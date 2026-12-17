@@ -19,6 +19,7 @@ $powers = @{
     "fairy_eyes_power"              = "$skill/skill_00603.png"
     "fairy_of_the_rainland_power"   = "$skill/skill_00601.png"
     "territory_creation_power"      = "$skill/skill_00419.png"
+    "woodwose_loyalty_power"        = "$skill/skill_00419.png"
     "item_construction_power"       = "$skill/skill_00506.png"
     "winter_court_power"            = "$skill/skill_00605.png"
     "charisma_of_adversity_power"   = "$skill/skill_00303.png"

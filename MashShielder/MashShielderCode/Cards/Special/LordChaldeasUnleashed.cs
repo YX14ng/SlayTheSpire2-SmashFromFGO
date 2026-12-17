@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MashShielder.MashShielderCode.Powers;
 using FGOCore.FGOCoreCode.CardTypes;
 using MegaCrit.Sts2.Core.Commands;
@@ -16,7 +17,7 @@ namespace MashShielder.MashShielderCode.Cards.Special;
 /// protects everything. A direct upgrade over Lord Camelot: more Bulwark while preserving
 /// its Strength, Intercept and co-op protection.
 /// </summary>
-public sealed class LordChaldeasUnleashed() : MashShielderCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), IMashNpCard, ICommandTyped, Cards.IBulwarkCard
+public sealed class LordChaldeasUnleashed() : MashShielderCard(0, CardType.Skill, CardRarity.Event, TargetType.Self), IMashNpCard, ICommandTyped, Cards.IBulwarkCard, INpChargeCard
 {
     // Tipo de comando FGO de la ulti (audit 2026-07-05): el bono reforzado de CommandBonusPower
     // solo existia en LordCamelotUnleashed; el resto de las 7 cartas NP no lo recibia.
@@ -43,13 +44,15 @@ public sealed class LordChaldeasUnleashed() : MashShielderCard(0, CardType.Skill
 
     // Pasar la carta: el waiver de Pioneer NO cubre Event (parche P3) — sin él,
     // CanPay daría glow/playable falsos con el medidor vacío y un waiver activo.
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/lord_chaldeas.ogv");
         var bonus = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
         // NP level (dupes): +15% per level over the full amount, added as flat extra.
         var total = DynamicVars.Block.BaseValue + bonus;

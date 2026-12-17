@@ -21,11 +21,9 @@ public sealed class ClaimCaliburn() : MordredCard(2, CardType.Skill, CardRarity.
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var pool = Owner.Character?.CardPool;
         var runState = Owner.RunState;
-        if (pool == null || runState == null) return;
 
-        var rares = pool
+        var rares = Owner.Character.CardPool
             .GetUnlockedCards(Owner.UnlockState, runState.CardMultiplayerConstraint)
             .Where(c => c.Rarity == CardRarity.Rare && c.GetType() != GetType())
             .ToList();

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/ultra_manifest_ex.png-259957104e07490aa2873c8
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

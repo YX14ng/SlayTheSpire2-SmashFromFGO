@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
 /// <summary>#6 Golpe de Cetro (王笏之击) — 8 de daño + Carga NP 10 (denominación rider de común). (up +3/+5)</summary>
-public sealed class ScepterBlow() : MorganCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class ScepterBlow() : MorganCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

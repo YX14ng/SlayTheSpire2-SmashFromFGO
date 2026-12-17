@@ -7,14 +7,14 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace MordredSaber.MordredSaberCode.Cards.Common;
 
 /// <summary>
-/// Instinto de Batalla (战斗直觉) — DESIGN-MORDRED §5.1. 1⚡ Hab: si tenés ≥30 Estrellas, perdé 30 y
-/// robá 2 (up: consume solo 20), glow. El Instinct B en común: las ★ se gastan por cartas. Patrón
-/// CylinderSeal (gasto de ★) + RoyalEdict (robo). El robo NO sube con el up (solo baja el costo).
+/// Instinto de Batalla: 0E, consume 30 estrellas y roba 3/4. Agotar mantiene finita la conversión gratuita.
 /// </summary>
-public sealed class BattleInstinct() : MordredCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class BattleInstinct() : MordredCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DynamicVar("StarCost", 30), new CardsVar(2)];
+        [new DynamicVar("StarCost", 30), new CardsVar(3)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CritStarsPower>()];
 
@@ -29,5 +29,5 @@ public sealed class BattleInstinct() : MordredCard(1, CardType.Skill, CardRarity
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
     }
 
-    protected override void OnUpgrade() => DynamicVars["StarCost"].UpgradeValueBy(-10m);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1m);
 }

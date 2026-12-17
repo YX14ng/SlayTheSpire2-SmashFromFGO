@@ -213,12 +213,10 @@ public sealed class ArtsBusterReinforcementPower : ShutenPower
         return BusterDamage;
     }
 
-    public override Task AfterDamageGiven(
-        PlayerChoiceContext context, Creature? dealer, DamageResult result, ValueProp props,
-        Creature target, CardModel? cardSource)
+    public override Task AfterModifyingDamageAmount(CardModel? cardSource)
     {
-        if (_activeBuster != null && !_busterHit && dealer == Owner &&
-            cardSource == _activeBuster.Card && props.IsPoweredAttack()) _busterHit = true;
+        if (_activeBuster != null && cardSource == _activeBuster.Card)
+            _busterHit = true;
         return Task.CompletedTask;
     }
 
@@ -276,9 +274,8 @@ public sealed class DivineProtectionBreakerPower : ShutenPower
     {
         if (!Owner.HasPower<DivineProtectionBreakerUsedPower>() &&
             cardPlay.Card.Owner?.Creature == Owner &&
-            cardPlay.Target != null && cardPlay.Card.Type == CardType.Attack &&
-            cardPlay.Card is IShutenStyleCard { Style: ShutenStyle.Caster, IsShutenNp: false } &&
-            cardPlay.Target.Powers.Any(power => power.TypeForCurrentAmount == PowerType.Debuff && power is not IResourcePower))
+            cardPlay.Card.Type == CardType.Attack &&
+            cardPlay.Card is IShutenStyleCard { Style: ShutenStyle.Caster, IsShutenNp: false })
         {
             _activePlay = cardPlay;
             _usedHit = false;
@@ -291,16 +288,15 @@ public sealed class DivineProtectionBreakerPower : ShutenPower
         CardModel? cardSource, CardPlay? cardPlay)
     {
         if (_activePlay == null || _usedHit || dealer != Owner ||
-            cardSource != _activePlay.Card || !props.IsPoweredAttack()) return 0m;
+            cardSource != _activePlay.Card || !props.IsPoweredAttack() || target == null ||
+            !Cards.Uncommon.UncommonRules.HasDebuff(target)) return 0m;
         return DamageBonus;
     }
 
-    public override Task AfterDamageGiven(
-        PlayerChoiceContext context, Creature? dealer, DamageResult result, ValueProp props,
-        Creature target, CardModel? cardSource)
+    public override Task AfterModifyingDamageAmount(CardModel? cardSource)
     {
-        if (_activePlay != null && !_usedHit && dealer == Owner &&
-            cardSource == _activePlay.Card && props.IsPoweredAttack()) _usedHit = true;
+        if (_activePlay != null && cardSource == _activePlay.Card)
+            _usedHit = true;
         return Task.CompletedTask;
     }
 
@@ -308,6 +304,7 @@ public sealed class DivineProtectionBreakerPower : ShutenPower
     {
         if (_activePlay != cardPlay) return;
         _activePlay = null;
+        if (!_usedHit) return;
         _usedHit = false;
         await PowerCmd.Apply<DivineProtectionBreakerUsedPower>(
             context, Owner, 1m, Owner, cardPlay.Card, silent: true);

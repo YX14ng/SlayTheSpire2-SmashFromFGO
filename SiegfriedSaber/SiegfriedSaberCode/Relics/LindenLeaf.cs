@@ -120,8 +120,9 @@ public class LindenLeaf : SiegfriedRelic, IDragonScalePiercer, INpLevelStore
     // que alcanza cada turno atraviesa 1 escama; los siguientes chocan contra todas.
     public bool ShouldPierceScales(ValueProp props, Creature? dealer)
     {
-        if (IsPierceSuppressed()) return false; // Tarnkappe: la espalda ya no está expuesta
-        return FgoCombatState.GetTurn(Owner.Creature, 2) == 0;
+        // El cupo gastado descarta los previews posteriores sin recorrer de nuevo los poderes.
+        if (FgoCombatState.GetTurn(Owner.Creature, 2) != 0) return false;
+        return !IsPierceSuppressed(); // Tarnkappe: la espalda ya no está expuesta
     }
 
     public override async Task BeforeCombatStartLate()

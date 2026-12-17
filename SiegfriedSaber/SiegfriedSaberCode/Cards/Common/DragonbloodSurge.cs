@@ -15,7 +15,7 @@ namespace SiegfriedSaber.SiegfriedSaberCode.Cards.Common;
 /// fuera de los Basic. Números modestos a propósito (no pisa a HeavyBlow 2⚡/16 ni a los Buster grandes).
 /// Patrón HeavyBlow (daño + Apply SdD) con un rider de NP. El up sube el daño base.
 /// </summary>
-public sealed class DragonbloodSurge() : SiegfriedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class DragonbloodSurge() : SiegfriedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(6m, ValueProp.Move), new DynamicVar("Scales", 1), new DynamicVar("Np", 5)];

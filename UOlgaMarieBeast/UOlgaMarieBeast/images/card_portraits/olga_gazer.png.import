@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/olga_gazer.png-c59ae300d1731e87382b6a8908c29f
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.85
 compress/uastc_level=0

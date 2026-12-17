@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Rare;
 /// carta NP, +20 Estrellas y robá 1 (up +30). Los finishers realimentan la economía. Aplica
 /// <see cref="WingsOfReveriePower"/> y le fija el rider desde el DynamicVar.
 /// </summary>
-public sealed class WingsOfReverie() : OberonCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class WingsOfReverie() : OberonCard(2, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Stars", 20)];
 

@@ -8,5 +8,10 @@
   "FGOCORE-ANIMATION_SMOOTHING.Disabled": "Disabled",
   "FGOCORE-ANIMATION_SMOOTHING.Standard": "Standard",
   "FGOCORE-ANIMATION_SMOOTHING.Enhanced": "Enhanced",
-  "FGOCORE-ANIMATION_SMOOTHING.hover.desc": "Adjusts frame blending and subtle character motion. Enhanced looks softer but adds a small amount of drawing work. Changes apply to newly created character visuals."
+  "FGOCORE-ANIMATION_SMOOTHING.hover.desc": "Adjusts frame blending and subtle character motion. Enhanced looks softer but adds a small amount of drawing work. Changes apply to newly created character visuals.",
+  "FGOCORE-NP_CINEMATICS.title": "Noble Phantasm cinematics",
+  "FGOCORE-NP_CINEMATICS.All": "All",
+  "FGOCORE-NP_CINEMATICS.OwnOnly": "Only mine in multiplayer",
+  "FGOCORE-NP_CINEMATICS.Disabled": "Disabled",
+  "FGOCORE-NP_CINEMATICS.hover.desc": "Choose which cinematics play on your screen. In solo play, Only mine still shows your own Noble Phantasms. Skip with a click, Space, Esc, or the confirm or cancel button on a controller."
 }

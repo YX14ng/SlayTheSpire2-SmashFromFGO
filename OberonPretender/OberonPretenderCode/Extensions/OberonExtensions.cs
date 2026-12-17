@@ -34,15 +34,19 @@ public static class OberonExtensions
     public static Task StripPositiveStrengthFromAll(ICombatState combatState, Creature ofPlayer) =>
         StripPositiveStrengthFromAll(new BlockingPlayerChoiceContext(), combatState, ofPlayer);
 
+    public static Task StripPositiveStrengthFromAll(
+        PlayerChoiceContext choiceContext, ICombatState combatState, Creature ofPlayer) =>
+        StripPositiveStrengthFromAll(choiceContext, combatState, ofPlayer, null);
+
     public static async Task StripPositiveStrengthFromAll(
-        PlayerChoiceContext choiceContext, ICombatState combatState, Creature ofPlayer)
+        PlayerChoiceContext choiceContext, ICombatState combatState, Creature ofPlayer, CardModel? source)
     {
         foreach (var enemy in combatState.GetOpponentsOf(ofPlayer).ToList())
         {
             if (enemy.IsDead) continue;
             var strength = enemy.GetPower<StrengthPower>();
             if (strength == null || strength.Amount <= 0) continue;
-            await PowerCmd.ModifyAmount(choiceContext, strength, -strength.Amount, ofPlayer, null);
+            await PowerCmd.ModifyAmount(choiceContext, strength, -strength.Amount, ofPlayer, source);
         }
     }
 

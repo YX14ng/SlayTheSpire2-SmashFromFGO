@@ -9,7 +9,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// <summary>
 /// El Precio de la Corona (王冠的代价) — RE-POOL V2 [NUEVA] (§5.2, versión P3 OBLIGATORIA
 /// J1-6/J3-8; la versión poder de P1 quedó prohibida): Habilidad 0⚡: perdés 3 HP; ganás 1
-/// Energía. Agotar (mejora: perdés 2). El Seeing Red a sangre de la línea D — energía con un
+/// Energía (2 mejorada). Agotar; el coste de 3 HP se conserva al mejorar. Energía con un
 /// costo real que además siembra vía el cetro.
 /// </summary>
 public sealed class PriceOfTheCrown() : MorganCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
@@ -32,6 +32,6 @@ public sealed class PriceOfTheCrown() : MorganCard(0, CardType.Skill, CardRarity
 
     protected override void OnUpgrade()
     {
-        DynamicVars.HpLoss.UpgradeValueBy(-1m);
+        DynamicVars["Energy"].UpgradeValueBy(1m);
     }
 }

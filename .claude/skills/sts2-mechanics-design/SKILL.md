@@ -1,9 +1,13 @@
 ---
 name: sts2-mechanics-design
-description: Diseño de mecánicas y stats para personajes custom de Slay the Spire 2 (mods FGO). Baselines numéricos extraídos del juego real, filosofía de balance "rota pero honesta", método de traducción FGO→StS2, y reglas de diseño de formas/recursos. Usar SIEMPRE antes de diseñar un personaje, carta o reliquia nueva.
+description: Referencia histórica de baselines y decisiones de StS2 FGO 0.103.x. Consultar sólo como antecedente; para diseño actual usar sts2-deckbuilder-design y los contratos vigentes del proyecto.
 ---
 
 # Diseño de mecánicas y stats — StS2 (mods FGO)
+
+> Archivo histórico. Las reglas y cifras siguientes describen versiones antiguas. Usar
+> `skills/sts2-deckbuilder-design/SKILL.md`, `DECISIONS` y el diseño vigente para trabajo nuevo;
+> comprobar estos baselines contra la versión identificada antes de reutilizarlos.
 
 Esta skill existe porque el balance "de oído" falla: cada número de un diseño debe
 poder justificarse contra el baseline del juego real (sección 2) o contra un costo

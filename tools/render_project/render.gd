@@ -64,6 +64,12 @@ const SELECT := {
 	# Astolfo Rider: Quick conserva la lanza y el movimiento terrestre; las ventanas se
 	# recortan al gesto completo sin esperar los 155 frames vacíos del contenedor FBX.
 	"400400": { "idle": [0, 154, 2], "attack": [8, 62, 1], "cast": [0, 59, 2], "hurt": [0, 16, 1] },
+	# U-Olga, primera apariencia: gesto de mando Quick antes de la embestida que
+	# saca las armas del lienzo. Spell incluye la risa y recuperación; idle a 30fps.
+	"4000100": { "idle": [0, 154, 1], "attack": [0, 33, 1], "cast": [0, 60, 2], "hurt": [0, 16, 1] },
+	# Protectora: barrido terrestre Buster y gesto elevado de spell03, antes del
+	# cambio de torso/mano que pertenece a la segunda mitad de la secuencia original.
+	"4000120": { "idle": [0, 154, 1], "attack": [0, 33, 1], "cast": [0, 33, 1], "hurt": [0, 16, 1] },
 }
 const CLIP_FOR := { "idle": "wait", "attack": "attack_b", "cast": "spell", "hurt": "damage_01" }
 # Overrides de clip por modelo: el attack_q de la Berserker de verano es el
@@ -82,6 +88,8 @@ const CLIP_OVERRIDE := {
 	"901820": { "attack": "attack_a" },
 	"602100": { "attack": "attack_q" },
 	"400400": { "attack": "attack_q" },
+	"4000100": { "attack": "attack_q" },
+	"4000120": { "cast": "spell03" },
 }
 # Anims excluidas del union de crop: el attack_b de Aesc lanza fragmentos de corona
 # hasta el borde del canvas; en el save esos fragmentos se recortan y la figura queda.
@@ -115,6 +123,10 @@ const CROP_OVERRIDE := {
 	# permite re-renderizar una sola forma sin recalcular un canvas incompatible.
 	"303800": Rect2i(12, 0, 2036, 1712),
 	"901820": Rect2i(12, 0, 2036, 1712),
+	# Oberon: encuadres publicados, medidos contra idle0 y attack_b0/28.
+	# Conservarlos al reconstruir curvas evita cambiar pivotes normal/High.
+	"2800100": Rect2i(411, 183, 1524, 1666),
+	"2800110": Rect2i(368, 182, 1567, 1609),
 }
 # Huesos colapsados a escala 0 en cada pose (mismo truco que FACE_POSE): las 4
 # espadas teal del NP de Castoria viven DENTRO de la malla weapon (no se pueden
@@ -174,10 +186,13 @@ var _debug_from := 0
 var _debug_to := -1
 var _debug_step := 5
 var _force_retarget := false
+var _binary_selectors: Dictionary = {}
+
+@onready var _canvas: SubViewport = get_viewport() as SubViewport
 
 func _ready() -> void:
 	_parse_command_line()
-	get_viewport().transparent_bg = true
+	_canvas.transparent_bg = true
 
 	for f in DirAccess.get_files_at("res://"):
 		if f.ends_with(".png") and not f.begins_with("debug"):
@@ -187,6 +202,16 @@ func _ready() -> void:
 			_model_id = rx.sub(f.get_basename(), "")
 			break
 	print("MODEL: ", _model_id, "  PASS: ", _pass)
+	if _model_id in ["400400", "4000100", "4000120"]:
+		_canvas.size = Vector2i(3072, 2048)
+	if _model_id in ["4000100", "4000120"]:
+		_canvas.msaa_3d = Viewport.MSAA_4X
+		var selector_data = JSON.parse_string(FileAccess.get_file_as_string("res://uolga_selectors.json"))
+		if not selector_data is Dictionary or not selector_data.has(_model_id):
+			push_error("Faltan los selectores binarios verificados de " + _model_id)
+			get_tree().quit(2)
+			return
+		_binary_selectors = selector_data[_model_id]
 
 	var packed: PackedScene = load("res://chr.fbx")
 	_visual_model = packed.instantiate()
@@ -453,6 +478,15 @@ func _pose_frame(clip: String, frame_idx: int) -> void:
 	_player.seek(float(frame_idx) / FPS, true)
 	_sync_visual_pose()
 	_apply_face_pose()
+	# El CLI corrige la interpolación de estas curvas antes de importar el FBX.
+	# El valor fuente .001 significa oculto: colapsarlo a cero elimina píxeles
+	# residuales. Conservar posición evita estirar vértices con pesos compartidos.
+	for joint in _binary_selectors.get(clip, []):
+		var idx := _skeleton.find_bone(joint)
+		if idx >= 0:
+			var scale := _skeleton.get_bone_pose_scale(idx).abs()
+			if maxf(scale.x, maxf(scale.y, scale.z)) <= 0.0011:
+				_skeleton.set_bone_pose_scale(idx, Vector3.ZERO)
 
 func _sync_visual_pose() -> void:
 	if (_model_id in STATIC_VISUALS and not _force_retarget) or _carrier_skeleton == null or _skeleton == null:
@@ -466,7 +500,7 @@ func _sync_visual_pose() -> void:
 		_skeleton.set_bone_pose_scale(dst_idx, _carrier_skeleton.get_bone_pose_scale(src_idx))
 
 func _capture() -> Image:
-	return get_viewport().get_texture().get_image()
+	return _canvas.get_texture().get_image()
 
 func _measure() -> void:
 	var union := Rect2i()
@@ -509,7 +543,7 @@ func _merged_crop() -> Rect2i:
 			first = false
 	fa.close()
 	# Margen de seguridad, dentro del lienzo.
-	union = union.grow(16).intersection(Rect2i(0, 0, 2048, 2048))
+	union = union.grow(16).intersection(Rect2i(Vector2i.ZERO, _canvas.size))
 	return union
 
 func _save_cropped() -> void:
@@ -517,7 +551,7 @@ func _save_cropped() -> void:
 	var ground_row_full := (CAM_SIZE * 0.32 + CAM_SIZE * 0.5) / CAM_SIZE * 2048.0
 	print("CROP: ", crop.position.x, " ", crop.position.y, " ", crop.size.x, " ", crop.size.y)
 	print("GROUND_ROW_IN_CROP: ", ground_row_full - crop.position.y)
-	print("CAM_CENTER_COL_IN_CROP: ", 1024.0 - crop.position.x)
+	print("CAM_CENTER_COL_IN_CROP: ", _canvas.size.x * 0.5 - crop.position.x)
 	for anim in SELECT[_model_id].keys():
 		var clip := _find_animation(_clip_for(anim))
 		var dir: String = OUT_DIR + "/" + anim
@@ -529,7 +563,9 @@ func _save_cropped() -> void:
 		for i in _selected_frames(anim):
 			anchor_z = await _pose_anchored(clip, i, anchor_z)
 			var img := _capture().get_region(crop)
-			img.save_webp(ProjectSettings.globalize_path("%s/%03d.webp" % [dir, n]), true, 0.9)
+			# U-Olga retains source colors; the runtime import applies its own size cap.
+			var lossy := not _model_id in ["4000100", "4000120"]
+			img.save_webp(ProjectSettings.globalize_path("%s/%03d.webp" % [dir, n]), lossy, 0.9)
 			n += 1
 		print("  ", anim, ": ", n, " frames")
 
@@ -580,6 +616,8 @@ func _setup_meshes() -> void:
 			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 			mat.alpha_scissor_threshold = 0.4
+			if _model_id in ["4000100", "4000120"]:
+				mat.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
 			mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 			mi.set_surface_override_material(su, mat)
 
@@ -600,6 +638,7 @@ func _find_body_skeleton(root: Node3D) -> Skeleton3D:
 func _setup_camera() -> void:
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.size = CAM_SIZE
 	var head := _head_position()
 	var center := Vector3(0, CAM_SIZE * 0.32, head.z if head != Vector3.INF else 0.0)

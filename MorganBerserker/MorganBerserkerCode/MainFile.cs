@@ -3,7 +3,6 @@ using FGOCore.FGOCoreCode.Ritsu;
 using STS2RitsuLib;
 using FGOCore.FGOCoreCode.Combat;
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -31,10 +30,7 @@ public partial class MainFile : Node
             Relics.WorldsEndCoronation,
             Cards.Basic.LanceOfTheWorldsEnd,
             Cards.Rare.FromTheWorldsEnd>(ModId, "queens_scepter");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
-        // FGOCore preloads sibling forms in single-player; co-op loads them on demand to cap VRAM.
         FormVisuals.RegisterFramesWithSpriteTransform(
             ($"{ResPath}/character/morgan_frames_queen.tres", 59.2f, -216.4f, 0.981333f),
             ($"{ResPath}/character/morgan_frames_aesc.tres", 66.4f, -220.8f, 1.006667f),
@@ -60,17 +56,21 @@ public partial class MainFile : Node
 
         await ManifestCards.ManifestToHand<QueensSentenceUnleashed>(creature);
 
-        // Ventana §3.4: +1⚡ y robá 1. El robo copia el guard anti-soft-lock del cetro: GaugeFilled
-        // puede disparar a MITAD de la resolución de una carta, y un reshuffle tomaría del descarte
-        // la carta en curso ("must be added to a CombatState") — robar SOLO si el mazo tiene cartas.
+        // Sólo la primera ventana de cada turno devuelve Energía/robo. Gastar 30 NP en Memoria
+        // y recuperarlos mediante cambios gratuitos no debe repetir esta recompensa económica.
+        // El bit 12 pertenece a Morgan; se confirma antes del robo para evitar reentradas.
         if (creature.Player is { } player)
         {
-            await PlayerCmd.GainEnergy(1, player);
-            var inDeck = player.PlayerCombatState?.AllPiles
-                .FirstOrDefault(p => p.Type == PileType.Draw)?.Cards.Count ?? 0;
-            if (inDeck > 0)
+            if (FgoCombatState.GetTurn(creature, 12) == 0)
             {
-                await CardPileCmd.Draw(choiceContext, 1, player);
+                await FgoCombatState.SetTurn(choiceContext, creature, 12, 1);
+                await PlayerCmd.GainEnergy(1, player);
+                // Preserve the form/window draw rule: this nested event never reshuffles.
+                var inDeck = player.PlayerCombatState?.DrawPile.Cards.Count ?? 0;
+                if (inDeck > 0)
+                {
+                    await CardPileCmd.Draw(choiceContext, 1, player);
+                }
             }
 
             // M3: el cetro (o el Ancient que lo reemplaza) re-arma la Metamorfosis gratis al llegar

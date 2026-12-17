@@ -1,5 +1,9 @@
 # DESIGN-UOLGA — U-Olga Marie (UnBeast, FGO) para StS2
 
+**Arte vigente desde v0.1.16** · Las 82 ilustraciones aprobadas y las tres básicas originales de
+FGO están en el [inventario de arte](ART-AUDIT.md#u-olga-marie-v0116--16-de-diciembre-de-2026).
+Las referencias artísticas de los lotes de diseño anteriores documentan su evolución.
+
 **Estado: acta de identidad CERRADA (§0-§8), pool DEFINITIVO (§9-§21), implementación EN CURSO por lotes (§9, §20.1).**
 Las decisiones de §1-§8 salieron de un interrogatorio de diseño con Fable 5 (2026-08-23, 22
 preguntas de frontera; el usuario contestó todas) y son ley. El pool, las reliquias, el mazo inicial
@@ -240,6 +244,68 @@ el crítico sigue como el del resto del roster. **P12** (Amenaza = la criatura p
 aplica**: `ThreatMarking` sigue marcando a todas las criaturas que califican. Los números que P1-P5
 no tocan quedan como estaban.
 
+**Ajustes de cartas aprobados por el usuario el 2026-09-13.** Las tablas siguientes incorporan
+Mi Estrella (+20★ si estás Expuesta), Oficina (Retener), Marine Satellite (30/40★ propias al criticar),
+Anexo (+10 fijo; mejora +10★), Grand Order (20/40 NP; mejora 30/50) y Forcejeo (1 energía, mismo tope).
+Tres, Dos, Uno tiene relojes independientes y cobra al inicio del tercer/segundo turno siguiente.
+Parte de Batalla conserva P3 y queda limitada por copia y turno personal: reciclar/repetir esa copia
+no renueva el efecto. El límite se reclama antes de efectos y viaja en las propiedades guardadas de
+la carta; un clon nuevo tiene su propio uso. Con ello se cierra el ciclo de Parte + dos Confiscaciones
+con Expuesta 3 sin quitar el pago en turnos posteriores.
+
+Los selectores de Cálculo y Decreto muestran cifras calculadas con la carta y ejecución originales;
+el daño de Protectora se desglosa por enemigo. Los tooltips activos muestran los pagos de las
+versiones mejoradas y el uso de Fuerza pendiente de Forcejeo. `eng`/`esp`/`zhs` mantienen traducción;
+`kor`/`rus` conservan el fallback inglés existente en estos textos. El arte, P1–P5, la transformación
+irreversible y los appends conservan sus contratos. Cierre, Asimilación, Sin Precedentes y Licencia
+no cambian en este lote. **La mejora de diversión y el ritmo conjunto requieren playtest**; build,
+sondas de componentes y paquete se registran por separado en STATUS.
+
+**Ajustes aprobados el 2026-10-04, v0.1.5 local.** Aplicadas las siete candidatas de
+[`DESIGN-UOLGA-VANILLA-REVIEW.md`](DESIGN-UOLGA-VANILLA-REVIEW.md): Gazer Arts fiable,
+¡No Te Muevas! mitiga con Débil, Cañón retiene, Segunda Línea defiende dos turnos,
+Auditoría premia cualquier descarte, Cierre cuesta 1 y Sin Precedentes cuesta 0/Agotar
+con deuda fija de un robo. Las tablas de §12 incorporan esos valores; los números de escenarios
+históricos siguen siendo cálculos de su versión, no resultados de este lote.
+
+La conversión aclara que entrega cartas de coste 0, con elección daño/bloqueo, una por turno;
+indica si la primera llega ahora o al próximo turno y las cargas pendientes reemplazadas.
+El token muestra su vencimiento. NP muestra daño por impacto/rango, con cálculo y objetivo
+consultables; la forma Protectora añade su apoyo. Los tooltips de NP/estrellas leen el banco
+actual y la prioridad de Crítico Listo. NP1 sigue limitado a 100 de carga, por lo que compra
+normalmente dos Decretos de base 20; niveles posteriores y preparaciones de sobrecarga amplían
+el presupuesto. La corrección de P2 repone el piso de 10 al resolver Guts, incluso desde 1–9
+HP; respeta la Vida máxima posterior al coste y no se considera una curación. El pago no puede
+repetirse por daño anidado ni reducir la máxima debajo de 1. FGOCore/Guts compartido no cambian.
+
+**Refuerzo aprobado el 2026-10-04, v0.1.6 publicada.** La conversión ahora permite invertir cada
+Decreto en **2 de Fuerza y 2 de Destreza durante el combate**, como tercera opción junto a daño y
+Bloqueo. El valor es fijo: NP, mejoras, Fuerza, Autoridad Delegada, Anexo y appends no lo aumentan.
+A 100 NP sin sobrecarga, invertir las dos entregas compra +4/+4 en dos turnos y renuncia a 40 de
+daño/Bloqueo base; cinco entregas compran +10/+10 durante cinco turnos. Son cuentas de una ventana,
+no un límite del combate: se conservan tokens retenidos de ventanas anteriores. La entrega sigue
+limitada a una por turno. Eco y duplicaciones nativas repiten la firma, como los otros modos.
+Anexo se conserva al elegir Refuerzo; Autoridad Delegada+ sigue dando sus 10 estrellas.
+Hay 85 modelos, incluidas cinco opciones Event, y las mismas 68 recompensas. La nueva opción
+reutiliza, sin editar, el arte oficial ya aprobado de Manipulación Estelar. Véase §14.2–14.3.
+
+En chino, la forma usa **人理的守护者** y abreviatura **守护者**, siguiendo la habilidad de
+[Mooncell](https://fgo.wiki/w/U-%E5%A5%A5%E5%B0%94%E5%8A%A0%E7%8E%9B%E4%B8%BD).
+La energía usa el sello oficial de la protagonista femenina (`CommandSpell/cs_0002.png`), en
+contador, coste y texto; la barra se mantiene numérica y no limita la Energía a tres sellos.
+
+**Energía y mejoras aprobadas el 2026-10-06, v0.1.7 local.** Aplicada la ronda de cuatro cartas de
+[`DESIGN-UOLGA-ENERGY-REVIEW.md`](DESIGN-UOLGA-ENERGY-REVIEW.md). Requisitoria cuesta 0, entrega
+1/2 Energía y 20 NP y conserva Agotar. Evacuación mejora a coste 0 manteniendo 10 Bloqueo;
+Apuntar mantiene 10 estrellas y su mejora quita Agotar; Discurso mejora a coste 0, conserva
+robo 2 al equipo, 20 NP propios y Agotar. Hay 10 recompensas gratuitas base y 13 mejoradas,
+sin cambiar las 68 recompensas/85 modelos ni el mazo inicial. Se conservan apuestas guardadas
+y orden de atributos; la Energía de Requisitoria no se ofrece como nueva apuesta.
+
+Las tres cartas de segunda ronda y el prototipo «elegir modo del Decreto antes del objetivo»
+continúan como propuestas. No se afirma mejora de diversión sin partidas comparativas.
+Compatibilidad de apuestas y evidencia en `CARD-UPGRADER-COMPATIBILITY.md` y `STATUS.md`.
+
 ## 10. Identidad y recursos
 
 **Frase:** la Directora que decreta. Su medidor NP es presupuesto: cada vez que llega a 100 elige
@@ -258,10 +324,10 @@ termina con ella muerta o con vos levantándote).
 | Recurso | Fuentes | Sumideros | Cap / regla |
 |---|---|---|---|
 | **Carga NP** (FGOCore `NpCharge`) | Starter (+10 por Ataque enemigo que quita Vida, máx. 3/turno); Arts básicas (+30); ~30 cartas del pool; reliquias; Planta Atómica en F3 (+10/turno); 逆光 (+30) | Planet Olga Marie: Desatado (consume todo, mín. 100); Perfección Absoluta EX (consume todo, mín. 100 → Autoridad); Informe de Daños (50→50★); Orden de Confiscación (30→robo) | 0-300. A 100 se manifiesta la pareja NP/conversión (una sola vez por cruce). Las preparaciones de Overcharge suman Carga y por lo tanto suman Decretos (caveat aceptado) |
-| **Estrellas de Crítico** (FGOCore `CritStars`) | Quick básica (+20 propios +10 del bonus de comando = 30); ~14 cartas; Informe de Daños (50 NP→50★); Salida Original (3.er proc → +10★) | Crítico: **50★ por Ataque (auto-gasto)** o 1 carga de Crítico Listo (máx. 3, motor); Mandato Menor (50★→50 NP); Reasignación de Fondos (20★→robo); Balanza del Presupuesto (lee el gasto) | Crítico = **×1,5 a todos los impactos de la carta** (`Criticals.DamageMultiplier`, hecho §20.1). **El banco TOPA en 100★** (`CritStarsPower.Max = 100`, `CritStars.Gain` clampea): el excedente se pierde y NO existe auto-conversión 100★ → Crítico Listo; la única fuente de Crítico Listo del pool es Apuntar y Derribar (máx. 3, `CritReadyPower.MaxStacks`). Los NP no critican. El Decreto no critica (es Habilidad) |
+| **Estrellas de Crítico** (FGOCore `CritStars`) | Quick básica (+20 propios +10 del bonus de comando = 30); ~14 cartas; Informe de Daños (50 NP→50★); Salida Original (3.er proc → +10★) | Crítico: **50★ por Ataque (auto-gasto)** o 1 carga de Crítico Listo (máx. 3, motor); Mandato Menor (50★→50 NP); Reasignación de Fondos (20/10★→robo; +1⚡ una vez por turno entre copias); Balanza del Presupuesto (lee el gasto) | Crítico = **×1,5 a todos los impactos de la carta** (`Criticals.DamageMultiplier`, hecho §20.1). **El banco TOPA en 100★** (`CritStarsPower.Max = 100`, `CritStars.Gain` clampea): el excedente se pierde y NO existe auto-conversión 100★ → Crítico Listo; la única fuente de Crítico Listo del pool es Apuntar y Derribar (máx. 3, `CritReadyPower.MaxStacks`). Los NP no critican. El Decreto no critica (es Habilidad) |
 | **Autoridad** (power contador propio) | Sólo Perfección Absoluta EX: 1 carga por cada 50 de Carga NP consumida | 1 Decreto por turno a la mano durante 5 turnos; re-convertir reemplaza la ventana (las cargas pendientes se agotan) | **Cap 5.** La magnitud (daño del Decreto) se hornea en el token al convertir; no es estado visible aparte |
 | **Expuesta** (power propio visible, parche 34) | **Presencia**: toda pérdida real de Vida en tu contra (Ataque enemigo, veneno, quemadura…), salvo la Vida imparable pagada a Conmoción de Cielo y Tierra B. **Contador 0-3**: sólo los golpes que cobró el Reactor de Maná (Ataques enemigos powered, máx. 3/turno) | Reset **al terminar tu turno** (`AfterSideTurnEnd` con `participants.Contains(Owner)`, precedente `CommandBusterStrengthPower` de FGOCore; equivalente: `BeforeSideTurnStart` con `side == CombatSide.Enemy`), NO al empezarlo: los golpes caen en el turno enemigo y las lectoras leen en el tuyo (§15 #1, §20.14) | Su presencia = «perdiste Vida este turno» (9 lectoras: 7 leen el marcador, Protocolo y Custodia leen el evento). La Vida pagada a 驚天動地 NO la aplica. Cómo se representa «presente con contador 0» (pérdida no-Ataque sin proc del Reactor): *(a confirmar al implementar; si `PowerStackType.Counter` no admite 0, el contador pasa a contar todas las pérdidas con tope 3 —lo que hoy hace el scaffold— y el tooltip cambia, sin tocar ningún número)* |
-| **Amenaza para la Humanidad** (power enemigo visible) | Marcado en `BeforeCombatStartLate`: jefes siempre; Estrella (enemigos de otros mods) siempre; élites sólo si la run no tiene Estrella (§20.8) | Lo leen 8 cartas (Grand Order, Olga Gazer, Bunker Horn, Llamarada Solar, Nacionalización, Nuevo Accesorio, Presupuesto Total, Ultra Bestia), 2 reliquias (Datos del Enemigo, Insignia de Chaldea), el Guts y el append 対Pretender適性 (el special del NP lee *atributo Humano/Estrella, no Amenaza) | Metadata, no economía (acta §7) |
+| **Amenaza para la Humanidad** (power enemigo visible) | Marcado en `BeforeCombatStartLate`: jefes siempre; Estrella (enemigos de otros mods) siempre; élites sólo si la run no tiene Estrella (§20.8) | Lo leen 7 cartas (Grand Order, Bunker Horn, Llamarada Solar, Nacionalización, Nuevo Accesorio, Presupuesto Total, Ultra Bestia), 2 reliquias (Datos del Enemigo, Insignia de Chaldea), el Guts y el append 対Pretender適性 (el special del NP lee *atributo Humano/Estrella, no Amenaza) | Metadata, no economía (acta §7) |
 
 **La debilidad real:** 70 de Vida y un motor que exige recibir golpes. Contra salas que no atacan
 (debuffean, cargan, invocan) el starter y las 9 lectoras de Expuesta producen cero; la válvula son
@@ -284,7 +350,7 @@ Amenazas son el mapa; el Guts es el clímax; los appends (§17) son recompensa p
 | 2 | Arts | Arts | 蓝卡 | `Arts` (básica) | Ataque Arts | 1 | 6 daño, +30 Carga NP | 9, +30 |
 | 1 | Quick | Quick | 绿卡 | `Quick` (básica) | Ataque Quick | 1 | 6 daño, +20★ propios (+10 del bonus de comando = 30★ totales; patrón Kagetora `DynamicVar("Stars", 20)` + `CritStars.Gain`) | 9, +30 propios |
 | 3 | Defensa | Defend | 防御 | `Defender` (básica; lo acuñó el scaffold, precedente Kagetora/Shuten/Astolfo; Gil/Mordred/Oberon/Okita/Siegfried usan `Defend`) *(a confirmar: elección del usuario antes del primer publish)* | Habilidad | 1 | 5 Bloqueo | 8 |
-| 1 | **Grand Order** (firma, `ITranscendenceCard`) | Grand Order | 冠位指定 *(a confirmar)* | `GrandOrder` | Ataque Arts | 1 | 6 daño, +10 Carga NP; contra *Amenaza: +20 en su lugar (glow) | 9, +20 / +30 |
+| 1 | **Grand Order** (firma, `ITranscendenceCard`) | Grand Order | 冠位指定 *(a confirmar)* | `GrandOrder` | Ataque Arts | 1 | 6 daño, +20 Carga NP; contra *Amenaza: +40 en su lugar (glow) | 9, +30 / +50 |
 | 1 | **Cálculo Correcto** | The Calculation Checks Out | 计算无误 | `TheCalculationChecksOut` | Habilidad | 1 | **Elegí**: 5 Bloqueo, **o** 2 Bloqueo y +20 Carga NP (P5) | 8, o 4 y +30 |
 
 - La firma enseña a leer Amenazas desde el turno 1 y cumple el contrato Ancient de DECISIONS
@@ -381,8 +447,8 @@ Convenciones de las tablas:
 
 | # | ES | EN | 中文 | Clase C# | Tipo | ⚡ | Efecto | Mejora | Recurso | Glow |
 |---:|---|---|---|---|---|---:|---|---|---|---|
-| 1 | Olga Gazer | Olga Gazer | 奥尔加凝视 *(a confirmar)* | `OlgaGazer` | Ataque Arts | 1 | 7 daño, +10 NP; contra *Amenaza: +10 NP más | 10 daño, +20 NP base | ← NP; → Amz | sí |
-| 2 | Mi Estrella Se Usa Así | This Is How I Use My Star | 我的星就该这么用 *(a confirmar)* | `ThisIsHowIUseMyStar` | Ataque Quick | 1 | 6 daño, +10★; si estás *Expuesta: +10★ más | 9, +20★ base | ← ★; → Exp | sí |
+| 1 | Olga Gazer | Olga Gazer | 奥尔加凝视 *(a confirmar)* | `OlgaGazer` | Ataque Arts | 1 | 9 daño, +30 NP | 12 daño | ← NP | no |
+| 2 | Mi Estrella Se Usa Así | This Is How I Use My Star | 我的星就该这么用 *(a confirmar)* | `ThisIsHowIUseMyStar` | Ataque Quick | 1 | 6 daño, +10★; si estás *Expuesta: +20★ más | 9, +20★ base, +20★ si estás Expuesta | ← ★; → Exp | sí |
 | 3 | Mandato Menor | Minor Mandate | 小额批示 | `MinorMandate` | Habilidad | 0 | Gastá 50★: +50 NP | Gastá 40★ (salida fija 50) | ★ → NP (espejo) | sí |
 | 4 | Informe de Daños | Damage Report | 损害报告 | `DamageReport` | Habilidad | 0 | Gastá 50 NP: +50★ | Gastá 40 NP (salida fija 50) | NP → ★ (espejo) | sí |
 | 5 | Presupuesto Auxiliar | Auxiliary Budget | 追加预算 | `AuxiliaryBudget` | Habilidad | 1 | +20 NP, robá 1 | +30 NP | ← NP; robo | no |
@@ -391,14 +457,14 @@ Convenciones de las tablas:
 | 8 | Nada Mal, Nada Mal | Not Bad, Not Bad | 不错嘛，不错 *(a confirmar)* | `NotBadNotBad` | Ataque Buster | 1 | 12 daño; si estás *Expuesta: +10★ | 16 | ← ★; → Exp | sí |
 | 9 | Olga Cutter | Olga Cutter | 奥尔加切割 *(a confirmar)* | `OlgaCutter` | Ataque Quick | 1 | 4×2 daño, +10★ | 6×2 | ← ★; anti-Buffer | no |
 | 10 | Lluvia de Plasma | Plasma Shower | 等离子雨 *(a confirmar)* | `PlasmaShower` | Ataque Buster, área | 1 | 6 a TODOS, +10 NP | 9 | ← NP; AoE | no |
-| 11 | Auditoría Relámpago | Flash Audit | 突击审计 | `FlashAudit` | Habilidad | 1 | Robá 2, descartá 1; si descartaste un Ataque: +10★ | Robá 3 | ← ★; consistencia | sí (hay un Ataque en mano) |
+| 11 | Auditoría Relámpago | Flash Audit | 突击审计 | `FlashAudit` | Habilidad | 1 | Robá 2, descartá 1; si descartaste una carta: +10★ | Robá 3 | ← ★; consistencia | no |
 | 12 | Trámite Urgente | Urgent Paperwork | 紧急公文 | `UrgentPaperwork` | Habilidad, Agotar | 0 | +20 NP | +30 | ← NP (frontload) | no |
 | 13 | Salen Estrellas | Stars Are Coming Out | 有星星出来了 *(a confirmar)* | `StarsAreComingOut` | Habilidad, Agotar | 0 | +20★ | +30★ | ← ★ (frontload) | no |
 | 14 | La Medalla Es Mía | Got the Medal | 奖牌到手 *(a confirmar)* | `GotTheMedal` | Ataque Buster | 1 | 9 daño; si es Crítico: +20 NP | 12, +30 | Crítico → NP (**la única crit→NP del pool**, A43) | sí (va a criticar) |
-| 15 | Marine Satellite | Marine Satellite | 玛琳卫星 *(a confirmar)* | `MarineSatellite` | Ataque Quick | 1 | 5 daño; si es Crítico: +20★ | 8, +30★ | Crítico → ★ | sí (va a criticar) |
-| 16 | ¡No Te Muevas! | Don't Move! | 不许动！ *(a confirmar)* | `DontMove` | Ataque Arts | 1 | 8 daño, +10 NP; si el objetivo tiene intención de Ataque: +10 NP más | 11 | ← NP; → intención | sí |
+| 15 | Marine Satellite | Marine Satellite | 玛琳卫星 *(a confirmar)* | `MarineSatellite` | Ataque Quick | 1 | 5 daño; si es Crítico: +30★ | 8, +40★ | Crítico → ★ | sí (va a criticar) |
+| 16 | ¡No Te Muevas! | Don't Move! | 不许动！ *(a confirmar)* | `DontMove` | Ataque Arts | 1 | 8 daño, +10 NP; si el objetivo tiene intención de Ataque, aplica 1 Débil | 11 daño | ← NP; → intención | sí |
 | 17 | Línea de Contención | Containment Line | 封锁线 | `ContainmentLine` | Habilidad | 1 | 6 Bloqueo, +10★ | 9, +20★ | ← ★ | no |
-| 18 | Reasignación de Fondos | Fund Reallocation | 资金调配 | `FundReallocation` | Habilidad | 0 | Gastá 20★: robá 1 | Gastá 10★ | ★ → robo | sí |
+| 18 | Reasignación de Fondos | Fund Reallocation | 资金调配 | `FundReallocation` | Habilidad | 0 | Gastá 20★: robá 1. +1⚡ una vez por turno entre todas sus copias | Gastá 10★; mismo límite de Energía | ★ → robo/Energía | sí |
 | 19 | Bunker Horn | Bunker Horn | 掩体之角 *(a confirmar)* | `BunkerHorn` | Ataque Buster | 1 | 10 daño; contra *Amenaza: +4 | 14, +6 | → Amz | sí |
 | 20 | Torre de Radio | Radio Tower | 无线电塔 *(a confirmar)* | `RadioTower` | Ataque Arts, área | 1 | 4 a TODOS, +10★ | 6, +20★ | ← ★; AoE | no |
 
@@ -422,44 +488,44 @@ excedente de Informe+ se pierde: `CritStarsPower.Max = 100`).
 | 3 | Manipulación Estelar | Stellar Manipulation | 星辰操作 *(a confirmar)* | `StellarManipulation` | Poder | 1 | Al inicio de tu turno: +10 NP | Además +10★ | ← NP/★ pasivo | no (Poder) |
 | 4 | Protocolo de Emergencia | Emergency Protocol | 紧急预案 | `EmergencyProtocol` | Poder | 1 | La primera vez que perdés Vida cada turno: 3 Bloqueo | 5 | defensa; → Exp (respeta el candado de Vida imparable) | no (Poder) |
 | 5 | Zona de Exclusión | Exclusion Zone | 禁区 | `ExclusionZone` | Poder | 1 | Cuando un Ataque enemigo no te quita Vida (anulado del todo): +10★, máx. 2/turno | +20★ | ← ★; **válvula anti-lente** (salida cuando el motor no llega) | no (Poder) |
-| 6 | Cañón Presidencial | President Cannon | 总统炮 *(a confirmar)* | `PresidentCannon` | Ataque Buster, área | 2 | 9 a TODOS, +10 NP | 12, +20 | ← NP; AoE | no |
+| 6 | Cañón Presidencial | President Cannon | 总统炮 *(a confirmar)* | `PresidentCannon` | Ataque Buster, área | 2 | Retener. 12 a TODOS | 16 daño | AoE reservable | no |
 | 7 | Doble Sanción | Double Sanction | 双重制裁 | `DoubleSanction` | Ataque Arts | 1 | 5×2 daño, +20 NP | 7×2, +30 | ← NP; anti-Buffer | no |
 | 8 | Llamarada Solar | Flare Burst | 耀斑爆发 *(a confirmar)* | `FlareBurst` | Ataque Buster | 2 | 18 daño; contra *Amenaza: +6 | 24, +10 | → Amz | sí |
 | 9 | Marine Judgment | Marine Judgment | 玛琳审判 *(a confirmar)* | `MarineJudgment` | Ataque Arts | 1 | 8 daño; si tenés 100+ de Carga NP (no la gasta): +20★ | 11, +30★ | → banco NP; ← ★ (tensión bancar vs. firmar) | sí (100+ NP) |
 | 10 | Nacionalización | Nationalization | 收归国有 *(a confirmar)* | `Nationalization` | Ataque Buster | 1 | 8 daño; contra *Amenaza: +10 NP y +10★ | 11 | → Amz; ← NP/★ | sí |
 | 11 | Redistribución Total | Total Redistribution | 全额重分配 | `TotalRedistribution` | Habilidad | 1 | +30 NP, **+10 por cada punto de *Expuesta** (máx. +30) (P3) | +50, +10 por punto | ← NP; → contador de Exp | sí |
-| 12 | Segunda Línea | Second Line | 第二防线 | `SecondLine` | Habilidad | 1 | 8 Bloqueo; como *Protectora: 12 | 11 / 16 | defensa (rider F3) | sí (como Protectora) |
-| 13 | Evacuación de Personal | Personnel Evacuation | 人员疏散 | `PersonnelEvacuation` | Habilidad | 1 | 10 Bloqueo | 14 | defensa pura | no |
+| 12 | Segunda Línea | Second Line | 第二防线 | `SecondLine` | Habilidad | 1 | 5 Bloqueo ahora y 5 al inicio de tu próximo turno | 7 / 7 | defensa anticipada, ambas formas | no |
+| 13 | Evacuación de Personal | Personnel Evacuation | 人员疏散 | `PersonnelEvacuation` | Habilidad | 1 | 10 Bloqueo | 0⚡; mismo Bloqueo | defensa pura | no |
 | 14 | Directiva a Chaldea | Chaldea Directive | 迦勒底指令 | `ChaldeaDirective` | Habilidad, aliado | 1 | Un jugador roba 2; vos +10 NP | Roba 3 | co-op; ← NP | no |
 | 15 | Orden de Confiscación | Confiscation Order | 没收令 | `ConfiscationOrder` | Habilidad | 0 | Gastá 30 NP: robá 2 | Robá 3 | NP → robo | sí |
-| 16 | Parte de Batalla | Battle Report | 战斗报告 | `BattleReport` | Habilidad | 0 | Si estás *Expuesta: **+10 NP por cada punto** y +10★ (P3) | +10 por punto / +20★ | → contador de Exp; ← NP/★ (payoff puro) | sí |
+| 16 | Parte de Batalla | Battle Report | 战斗报告 | `BattleReport` | Habilidad | 0 | Si estás *Expuesta: **+10 NP por cada punto** y +10★ (P3); **cada copia sólo puede jugarse una vez por turno** | +10 por punto / +20★; mismo límite | → contador de Exp; ← NP/★ (payoff puro) | sí |
 | 17 | Veda de Regeneración | Regeneration Ban | 禁止回复 | `RegenerationBan` | Habilidad (pega, patrón `CaptureSpirit`) | 1 | 6 daño; *Bloqueo *de *Curación 2 turnos | 9; 3 turnos | anti-jefe (power FGOCore nuevo, §15) | no |
-| 18 | Oficina de la Directora | Director's Office | 所长室 | `DirectorsOffice` | Habilidad | 1 | 6 Bloqueo, +10★ | 9, +20★ | ← ★ | no |
+| 18 | Oficina de la Directora | Director's Office | 所长室 | `DirectorsOffice` | Habilidad, **Retener** | 1 | 6 Bloqueo, +10★ | 9, +20★; Retener | ← ★ | no |
 | 19 | Una Billonésima Parte | One Trillionth | 一兆分之一 *(a confirmar)* | `OneTrillionth` | Ataque Buster | 3 | 24 daño; si mata al objetivo: +50 NP | 30 | ← NP; finisher | sí (Vida del objetivo ≤ daño previsto) |
-| 20 | Requisitoria | Requisition | 请款书 | `Requisition` | Habilidad, Agotar | 1 | +50 NP | 0⚡ | ← NP (frontload) | no |
+| 20 | Requisitoria | Requisition | 请款书 | `Requisition` | Habilidad, Agotar | 0 | +1⚡ y +20 NP | +2⚡; mismo NP | ← Energía/NP | no |
 | 21 | Salen Más Estrellas | Even More Stars | 星星更多了 *(a confirmar)* | `EvenMoreStars` | Habilidad, Agotar | 1 | +50★ | 0⚡ | ← ★ (frontload) | no |
 | 22 | Guardaespaldas Involuntaria | Reluctant Bodyguard | 不情愿的护卫 *(a confirmar)* | `ReluctantBodyguard` | Habilidad, aliado | 1 | Vos y otro jugador: 5 Bloqueo; vos +10 NP | 8 / 8 | co-op; ← NP | no |
 | 23 | Puesto de la Protectora | Sentinel's Post | 防人哨所 | `SentinelsPost` | Poder | 1 | Al final de tu turno: +2 Bloqueo; como *Protectora: +5 | +4 / +8 | defensa escalada F3 | no (Poder) |
 | 24 | Inspección Sorpresa | Surprise Inspection | 突击视察 *(a confirmar)* | `SurpriseInspection` | Ataque Quick | 1 | 6 daño, robá 1 | 9 | robo | no |
-| 25 | Cierre de Ejercicio | Fiscal Close | 年度决算 | `FiscalClose` | Habilidad | 2 | +30 NP y +30★ | +50 NP y +30★ | ← NP/★ | no |
-| 26 | Anexo al Decreto | Decree Annex | 决裁附件 | `DecreeAnnex` | Habilidad, Agotar | 0 | Agotar. Tu próximo *Decreto pega +10 (texto de carta; el power **Anexo Pendiente** y el cap +15 viven en su tooltip, §15 #15) | +20 ² | escribe Autoridad | no |
+| 25 | Cierre de Ejercicio | Fiscal Close | 年度决算 | `FiscalClose` | Habilidad | 1 | +30 NP y +30★ | +50 NP y +30★ | ← NP/★ | no |
+| 26 | Anexo al Decreto | Decree Annex | 决裁附件 | `DecreeAnnex` | Habilidad, Agotar | 0 | Agotar. Tu próximo *Decreto suma hasta +10 de daño o Bloqueo, dentro del cap compartido +15 | +10 al Decreto y +10★ inmediatas ² | escribe Autoridad | no |
 | 27 | Conocé Tu Lugar | Know Your Place | 认清你的身份 *(a confirmar)* | `KnowYourPlace` | Habilidad | 1 | 2 Vulnerable, +10 NP | 3 | debuff (**el ÚNICO del pool**, regla anti-strip); ← NP | no |
-| 28 | Apuntar y Derribar | Aim and Take Down | 瞄准、击倒 *(a confirmar)* | `AimAndTakeDown` | Habilidad, Agotar | 1 | 1 Crítico Listo, +10★ | +20★ | ← Crítico/★ | no |
+| 28 | Apuntar y Derribar | Aim and Take Down | 瞄准、击倒 *(a confirmar)* | `AimAndTakeDown` | Habilidad, Agotar | 1 | 1 Crítico Listo, +10★ | Quita Agotar; mismas cifras | ← Crítico/★ | no |
 
-² Con el cap global +15 del parche 3 (Anexo + Autoridad Delegada + Fuerza, computado adentro del
-Decreto), Anexo+ rinde +15 efectivo en cualquier combinación y +15 aun solo. Se conserva el número
-de B (no lo cambia ningún parche) y va a la watch-list §19 como «mejora tope-a-tope».
+² Ajuste aprobado el 2026-09-13: Anexo mantiene +10 en ambas versiones y la mejora añade +10★.
+El cap conjunto de Anexo + Autoridad Delegada + Fuerza sigue en +15. Con Autoridad Delegada 10,
+Anexo sólo aporta 5 efectivos, pero las estrellas de la mejora se cobran completas hasta el cap del banco.
 
 ### 12.3 Raras (20)
 
 | # | ES | EN | 中文 | Clase C# | Tipo | ⚡ | Efecto | Mejora | Recurso | Glow |
 |---:|---|---|---|---|---|---:|---|---|---|---|
-| 1 | Sin Precedentes EX | Unparalleled EX | 空前绝后 EX | `UnparalleledEx` | Habilidad | 1 | Descartá tu mano; robá esa misma cantidad y +20★. Tu próximo turno robás 2 menos | +30★; robás 1 menos | H1 F1-2 空前絶後; ← ★; consistencia con demérito (acta §5; I10: `ModifyHandDraw` absoluto → `max(0, input−2)`) | no |
+| 1 | Sin Precedentes EX | Unparalleled EX | 空前绝后 EX | `UnparalleledEx` | Habilidad | 0 | Agotar. Descartá tu mano; robá esa misma cantidad y +20★. Tu próximo turno robás 1 menos | +30★; mismo demérito | H1 F1-2 空前絶後; ← ★; consistencia con demérito (acta §5; `max(0, input−1)`) | no |
 | 2 | Ultra Manifiesto EX | Ultra Manifest EX | 究极宣言 EX | `UltraManifestEx` | Habilidad, Agotar | 1 | *Sello *de *Habilidad 1 turno a TODOS los enemigos; +10 NP | +20 NP | anti-jefe (`SkillSeal` AoE de FGOCore); ← NP | no |
 | 3 | Regente del Planeta | Ruler of This Planet | 统治此星者 *(a confirmar)* | `RulerOfThisPlanet` | Poder **Mal** | 1 | Al inicio de tu turno: +10★. Tu primer Crítico de cada turno pega +!N! al daño base (antes del ×1,5). Mal: 6. Como *Protectora: sin el bono al Crítico | +20★ | ← ★/Crítico (el bono se suma ANTES del ×1,5, como lo cuenta §18.3; como Protectora el rider desaparece, así que imprime ambos modos en vez de un «+0», parche 35) | no (Poder) |
 | 4 | Autoridad Delegada | Delegated Authority | 权能委任 | `DelegatedAuthority` | Poder | 1 | Tus *Decretos pegan +10 | Y al jugar un Decreto: +10★ | engorda Autoridad (dentro del cap +15) | no (Poder) |
 | 5 | Maná Tan Bien Guardado | All That Saved-Up Mana | 好不容易攒下的魔力 *(a confirmar)* | `AllThatSavedUpMana` | Poder | 1 | Al consumir tu medidor entero (NP o *Autoridad): +20★ y robá 2 | +30★ | suaviza el turno post-vaciado | no (Poder) |
-| 6 | Forcejeo Inútil | Futile Struggle | 徒劳的挣扎 *(a confirmar)* | `FutileStruggle` | Poder **Mal** | 2 | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1). Como *Protectora: 3 Bloqueo en su lugar | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1) y +10 NP. Como *Protectora: 3 Bloqueo y +10 NP en su lugar | Fuerza; → Exp (parche 9: tope +2→+1) | no (Poder) |
+| 6 | Forcejeo Inútil | Futile Struggle | 徒劳的挣扎 *(a confirmar)* | `FutileStruggle` | Poder **Mal** | 1 | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1). Como *Protectora: 3 Bloqueo en su lugar | Al final de tu turno, si estás *Expuesta: +1 Fuerza (máx. 1) y +10 NP. Como *Protectora: 3 Bloqueo y +10 NP en su lugar | Fuerza; → Exp (parche 9: tope +2→+1) | no (Poder) |
 | 7 | Defensa del Storm Border | Storm Border Defense | 风暴边界防御 *(a confirmar)* | `StormBorderDefense` | Habilidad | 2 | 18 Bloqueo. **Retener.** Como *Protectora: 24 | 24 / 30 | defensa gorda (rider F3; A39: Retener la carta, keyword vanilla, NO Baluarte) | sí (como Protectora) |
 | 8 | Asegurar Posición | Securing My Position | 确保容身之处 *(a confirmar)* | `SecuringMyPosition` | Habilidad, Agotar | 2 | 1 Buffer, +10 NP | 2 Buffer | anti-pico enemigo; ← NP | no |
 | 9 | Nuevo Accesorio | New Accessory | 新饰品 *(a confirmar)* | `NewAccessory` | Ataque Buster | 2 | 20 daño; contra *Amenaza: +10 y +20 NP | 26 | → Amz; ← NP; finisher | sí |
@@ -467,9 +533,9 @@ de B (no lo cambia ningún parche) y va a la watch-list §19 como «mejora tope-
 | 11 | Presupuesto Total | Full Budget | 全额预算 | `FullBudget` | Habilidad, Agotar | 1 | +50 NP; en combate contra *Amenaza: +100 en su lugar | +70; contra Amenaza +100 (parche 8) | ← NP; → Amz | sí (combate con Amenaza) |
 | 12 | Reunión Matutina | Morning Briefing | 晨会 *(a confirmar)* | `MorningBriefing` | Poder | 1 | Robá 1 carta adicional cada turno | Y +10 NP al inicio de tu turno | consistencia | no (Poder) |
 | 13 | Custodia de la Directora | Director's Custody | 所长的保护 *(a confirmar)* | `DirectorsCustody` | Poder | 1 | La primera vez que perdés Vida cada turno: +10★ y 3 Bloqueo | +20★ y 5 | ← ★; → Exp (paga en ★, no en NP: no se apila con el starter) | no (Poder) |
-| 14 | Tres, Dos, Uno | Three, Two, One! | 三、二、一！ *(a confirmar)* | `ThreeTwoOne` | Poder | 1 | Dentro de 3 turnos: +100 NP (power con contador) | 2 turnos | ← NP diferido (plazo fijo) | no (Poder) |
+| 14 | Tres, Dos, Uno | Three, Two, One! | 三、二、一！ *(a confirmar)* | `ThreeTwoOne` | Poder | 1 | Al inicio del tercer turno siguiente: +100 NP; reloj independiente por copia | Al inicio del segundo turno siguiente | ← NP diferido (plazo fijo) | no (Poder) |
 | 15 | Trono de la Bestia VII | Throne of Beast VII | 兽Ⅶ之王座 *(a confirmar)* | `ThroneOfBeastVii` | Poder **Mal** | 2 ³ | Al inicio de tu turno: +1⚡. Como *Protectora: 3 Bloqueo en su lugar | Cuesta 1⚡ ³ | economía de ⚡ (parche 14: perder los Mal al levantarte DUELE) | no (Poder) |
-| 16 | Hora del Discurso | Speech Time | 演讲时间 *(a confirmar)* | `SpeechTime` | Habilidad, aliado, Agotar | 1 | Todos los jugadores roban 2; vos +20 NP | +30 | co-op; ← NP | no |
+| 16 | Hora del Discurso | Speech Time | 演讲时间 *(a confirmar)* | `SpeechTime` | Habilidad, aliado, Agotar | 1 | Todos los jugadores roban 2; vos +20 NP | 0⚡; mismos efectos | co-op; ← NP | no |
 | 17 | Ultra Bestia | Ultra Beast | 超兽 *(a confirmar)* | `UltraBeast` | Poder **Mal** | 1 | El primer impacto de cada Ataque tuyo contra una *Amenaza pega +!N!. Mal: 3 (Protectora 1) | Mal: 5 (Protectora 2) | → Amz (patrón `DivinityPower`; **no toca al Decreto**: no es Ataque, §14.4) | no (Poder) |
 | 18 | Cabeza de la Casa Animusphere | Head of House Animusphere | 阿尼姆斯菲亚家当主 *(a confirmar)* | `HeadOfHouseAnimusphere` | Poder (dual, NO Mal: cambia de función, no se quita) | 2 | Al inicio de tu turno: +10 NP. Como *Protectora: tus cartas Buster pegan +1 por impacto en su lugar | +20 / +2 | capstone dual | no (Poder) |
 | 19 | Licencia Paga | Paid Leave | 带薪休假 *(a confirmar)* | `PaidLeave` | Habilidad, Agotar | 1 | Curá 6, +10 NP | 9, +20 | **la única curación** (la exposición necesita UNA salida); ← NP | no |
@@ -488,10 +554,10 @@ Animusphere NO es Mal: sobrevive y cambia de función.
 
 | Necesidad | Cobertura |
 |---|---|
-| **Frontload** | Trámite Urgente, Salen Estrellas (0⚡ Agotar); Requisitoria, Salen Más Estrellas (+50, 0⚡ al mejorar); Presupuesto Total (+50/+100); Tres, Dos, Uno (+100 a plazo); Datos del Enemigo e Insignia de Chaldea (reliquias); Conmoción de Cielo y Tierra (jefe) |
+| **Frontload** | Trámite Urgente, Salen Estrellas (0⚡ Agotar); Requisitoria (0⚡, +1/2⚡ y +20 NP, Agotar); Salen Más Estrellas (+50★, 0⚡ al mejorar); Presupuesto Total (+50/+100 NP); Tres, Dos, Uno (+100 a plazo); Datos del Enemigo e Insignia de Chaldea (reliquias); Conmoción de Cielo y Tierra (jefe) |
 | **Defensa inmediata** | 9 cartas de Bloqueo (Cálculo Correcto, Partida de Defensa, Guardia a Desgano, Línea de Contención, Segunda Línea, Evacuación de Personal, Oficina de la Directora, Guardaespaldas Involuntaria, Defensa del Storm Border con Retener) + Buffer (Asegurar Posición) + 3 Poderes reactivos (Protocolo de Emergencia, Puesto de la Protectora, Custodia de la Directora) + Garantía de Cumplimiento (Bloqueo al firmar) |
 | **Consistencia / robo** | 7 fuentes: Presupuesto Auxiliar, Auditoría Relámpago, Reasignación de Fondos, Orden de Confiscación, Inspección Sorpresa, Reunión Matutina, Maná Tan Bien Guardado (+ Directiva a Chaldea y Hora del Discurso en co-op); Sin Precedentes EX como reset con demérito |
-| **Economía de energía** | 6 engranajes 0⚡ con gate o Agotar (Mandato Menor, Informe de Daños, Reasignación de Fondos, Orden de Confiscación, Anexo al Decreto, Parte de Batalla); Trono de la Bestia VII (+1⚡/turno, Mal); Requisitoria/Salen Más Estrellas a 0⚡ al mejorar; el Decreto es 0⚡ |
+| **Economía de energía** | Requisitoria (0⚡, +1/2⚡ inmediata y 20 NP, Agotar); Reasignación de Fondos (+1⚡/turno entre copias, pagando 20/10★); Evacuación, Discurso y Salen Más Estrellas a 0⚡ al mejorar; Trono de la Bestia VII (+1⚡/turno, Mal); NP en Protectora (+1⚡ al equipo en su próximo turno). Mandato Menor, Informe de Daños, Confiscación, Anexo y Parte de Batalla conservan sus pagos o límites; el Decreto es 0⚡ |
 | **Escalado** | 6 Poderes Mal + Autoridad Delegada + Cabeza de la Casa Animusphere + la magnitud del Decreto (crece con la Carga NP consumida) + nivel de NP (`INpLevelStore`) |
 | **AoE / multiobjetivo** | Lluvia de Plasma, Torre de Radio, Cañón Presidencial, Asimilación Planetaria + Planet Olga Marie (AoE, 5 impactos) + los Decretos como Protectora |
 | **Jefes que limpian buffs** | **La Autoridad es un tanque de cartas en mano, no un buff: el strip no la toca.** Un solo debuff en todo el pool (Conocé Tu Lugar). Respuestas: Ultra Manifiesto EX (Sello), Veda de Regeneración (Bloqueo de Curación), Buffer, multi-hit anti-Buffer (Olga Cutter, Doble Sanción, U.F.O., el NP) |
@@ -604,67 +670,81 @@ Comparable a Balmung (44-64) con la identidad desplazada al pasto: contra 3 Huma
 150 de sala. El special real es Humano (salas Monster por la convención de `FgoAttributes`): nadie
 más en el roster premia limpiar el pasto (acta §5).
 
+**Apoyo de la Protectora (2026-10-04, comentarios de Workshop):** la misma carta
+`PlanetOlgaMarieUnleashed` lee la forma al jugarse, incluso si quedó retenida desde Bestia.
+Conserva exactamente los cinco impactos, el daño, la mejora y la sobrecarga de la tabla. Después
+del ataque, cada jugador vivo, incluida U-Olga, gana **2 de Fuerza temporal este turno** y
+**1 Energía al inicio de su próximo turno**. El daño temporal usa el mismo power compartido que
+Buster, expira al terminar el turno de su dueño y no altera la Fuerza permanente. La Energía usa
+`EnergyNextTurnPower`, que se consume después del reset de Energía del destinatario. No beneficia
+a invocaciones ni enemigos y no se multiplica por cantidad de compañeros.
+
+Es una adaptación del apoyo ofensivo y de carga a aliados del NP original (datos japoneses de
+Atlas en `assets/reference/uolga_nice_servant.json`, corroborados en Mooncell), no un nuevo NP
+canónico exclusivo de tercera ascensión. Se conserva el ID, la pareja con conversión, Retener,
+Agotar y el gasto total de al menos 100 NP. La comprobación de pago también se hace al resolver:
+Eco/autoplay sin otro presupuesto no repiten daño ni apoyo. El apoyo va después de los impactos,
+por lo que no aumenta el mismo NP; la Energía diferida no permite financiar su propia recarga.
+La Protectora sigue pagando su transformación y perdiendo sus poderes Mal.
+
+**Evaluación acotada de los dos ajustes:**
+
+| Carta | Piso y conexión | Rendimiento / techo | Análogo y riesgo |
+|---|---|---|---|
+| Reasignación (común, Habilidad, 0, propia) | Con menos de 20★ (10 mejorada) no se juega; con recursos cambia estrellas por consistencia y tempo | Roba 1 y da 1⚡ en la primera resolución pagada de cada turno personal. Las siguientes siguen pagando y robando; no dan Energía, aun si son clones o repeticiones | Bloodletting (MAIN 0.107.1) da 2⚡ por 3 Vida sin robo; Adrenaline es rara, roba 2 y agota. Reasignación exige estrellas y limita su retorno compartido; no se potencia ese retorno mediante Card Upgrader |
+| NP en Protectora (Evento, Ataque Buster, 0, área) | Misma preparación y daño; no da apoyo en Bestia | A Lv1/100 conserva 35 de daño por enemigo (50 vs Humano). Tras resolver quedan 2 de Fuerza temporal y 1⚡ para el turno siguiente de cada jugador | EnergyNextTurnPower vanilla resuelve el reloj individual. El apoyo no añade defensa ni robo y mantiene la alternativa de Autoridad |
+
+Escenarios en papel, sin appends: desde 3⚡ y 30★, Quick seguida de Reasignación permite recuperar
+la Energía de esa jugada, a cambio de gastar estrellas que podían reservarse para críticos. Dos
+Reasignaciones con 40★ roban 2 y dan **1⚡ total**, no 2. Con 100 NP en Protectora, el NP ofrece
+frontload y apoyo; convertir todavía compra dos Decretos capaces de elegir Bloqueo. En co-op,
+cada receptor cobra su Energía en su próximo turno, aunque haya terminado de actuar antes del NP.
+Fuerza temporal sólo dura hasta que ese receptor termine su turno; no añade daño permanente.
+
+Pendiente de playtest: frecuencia de elegir Reasignación frente a otras comunes y si el apoyo del
+NP desplaza demasiado a la conversión en grupos de 3–4 jugadores. Los appends no se alteran.
+
 ### 14.2 Perfección Absoluta EX (天衣無縫 / Flawlessness EX / 天衣无缝 EX) — la conversión
 
-Clase `FlawlessnessEx` (una sola clase; **en Forma 3 se muestra como «Ultimate U EX» /
-アルテミット・U / 终极U EX**, nombre dinámico por forma — parches 15 y 29). Habilidad, 0⚡,
-`CardRarity.Event`, manifestada a 100+ junto con la carta-NP. Pasa por `ConsumeAllForNpCard` (el
-único embudo) y **no hace daño**. Marco de Habilidad y arte de documento/sello, no command card
-(parche 40): tiene que verse como contrato, no como segundo NP.
+`FlawlessnessEx` y `UltimateUEx` (forma Guardiana) son habilidades Event de coste 0, Retener y
+Agotar. Se manifiestan junto al NP al alcanzar 100 de carga. Gastan toda la carga y las
+preparaciones de sobrecarga mediante `ConsumeAllForNpCard`; también verifican el pago al
+resolver una repetición. Abren Autoridad, sin daño ni buffs automáticos al convertir.
 
-> Convertí TODA tu *Carga *NP (mín. 100) en *Autoridad.
+El texto muestra el presupuesto actual y las tres opciones de cada Decreto: daño, Bloqueo o
+2 de Fuerza y 2 de Destreza. Explica si la primera entrega ocurre ahora o al próximo turno,
+y cuántas entregas pendientes reemplazará. El tooltip detalla vencimiento y reconversión.
 
-(2 líneas: la keyword carga el resto — parche 38.)
-
-**Keyword Autoridad** (tooltip): «Por cada 50 de Carga NP consumida ganás 1 carga de Autoridad
-(máx. 5). Durante 5 turnos, al inicio de cada uno de tus turnos llega 1 Decreto a tu mano. El
-Decreto pega 10 + (Carga NP consumida ÷ 10), máx. 30. Re-convertir reemplaza la ventana: las cargas
-pendientes se pierden.»
-
-Reglas (acta §2 + parches 2, 5, 41 + hechos §20.2 y §20.4-5):
-
-- **Tasa** 1 carga por cada 50 consumidos (100 → 2, 150 → 3, 200 → 4, 250+ → 5). **Cap 5.**
-- **Entrega** 1 Decreto por turno durante 5 turnos, directo a la mano (`ManifestCards.ManifestToHand<Decree>`)
-  en `BeforeSideTurnStart` con `participants.Contains(Owner)` o en `AfterPlayerTurnStart` con
-  `player == Owner` (no existe `BeforeTurnStart` como hook de modelo). El primero llega al inicio
-  de tu turno siguiente *(ningún juez fijó entrega inmediata en el turno de conversión; si la ventana
-  se siente lenta en playtest, entregar el primero en el acto es un knob de UI, no de balance)*.
-- **Re-convertir REEMPLAZA la ventana (explícito, hecho §20.2)**: `StackType.Single` no lo da gratis.
-  En `OnPlay`, la carta reescribe las tres `PowerVar` con nombre («Charges», «Magnitude», «Turns»):
-  cargas = min(5, consumido ÷ 50), magnitud = min(30, 10 + consumido ÷ 10), turnos = 5, y **descarta
-  las cargas pendientes** de la ventana anterior. El Decreto que ya está en la mano no se toca (ya
-  fue entregado; sigue el tope de 1 entrega por turno). Restituye el «5 extras en 5 turnos»
-  auditable del acta §2 y cierra el doble-Decreto.
-- **La magnitud se hornea en el token** al convertir (parche 41): el Decreto en mano imprime su daño;
-  el power Autoridad muestra cargas como contador y turnos/daño en el tooltip. Un solo icono.
-- ⚠️ Las preparaciones de Overcharge suman Carga → suman Decretos. Se acepta (Carga es Carga) y
-  queda documentado (juez impl).
-- Garantía de Cumplimiento: 5 Bloqueo por carga al convertir (máx. 25). Maná Tan Bien Guardado
-  dispara en las dos salidas (NP o Autoridad).
+- Una carga por cada 50 NP consumidos, máximo cinco. El banco de NP1 sigue limitado a 100;
+  las preparaciones de sobrecarga pueden ampliar el presupuesto consumido.
+- Una entrega por turno personal. La primera es inmediata si todavía no hubo una ese turno;
+  las siguientes ocurren en `BeforeHandDraw` después del reset personal.
+- La ventana conserva los próximos cinco turnos propios. Cada Decreto entregado lleva su
+  propio reloj, lo muestra y se agota si vence sin usarse.
+- Reconversión reemplaza cargas pendientes, magnitud y reloj de Autoridad. No borra ni renueva
+  los Decretos ya entregados. El de emergencia de Alzarse queda fuera de este vencimiento.
+- La magnitud se hornea al entregar el token: base `min(30, 10 + NP consumido / 10)`.
+- Garantía de Cumplimiento concede 10 estrellas por carga al abrir Autoridad. Maná Tan Bien
+  Guardado se activa con ambas salidas. Refuerzo se cobra al jugar un Decreto, de modo que
+  repetir conversiones pagadas en un turno no entrega buffs sin nuevas firmas.
 
 ### 14.3 Decreto (Decree / 决裁) — el token
 
-Clase `Decree`. **`CardType.Skill`** que pega daño en `OnPlay` (I1; precedente vanilla
-`decompiled/MegaCrit.Sts2.Core.Models.Cards/CaptureSpirit.cs`: `CardType.Skill` +
-`TargetType.AnyEnemy` + `DamageVar`), `CardRarity.Event`, 0⚡, Agotar. No drafteable. Arte:
-`card_servant_1.png` como Bestia, `card_servant_3.png` como Protectora (parche 46).
+`Decree` y `AreaDecree` son habilidades Event de coste 0, Retener y Agotar, ajenas a las
+recompensas. Al jugar cualquiera, el selector ofrece tres cartas Event:
 
-> **Decreto** — Habilidad. Agotar. **Elegí:** inflige !D! de daño a un enemigo, **o** ganás !D! de
-> Bloqueo. No es un Ataque.
-> *(Como Protectora:)* **Elegí:** inflige !D! de daño a TODOS los enemigos, la mitad a cada uno
-> (entero si es único), **o** ganás !D! de Bloqueo entero.
-> Flavor: «La Directora no ataca. Firma.»
+| Firma | Efecto | Interacciones |
+|---|---|---|
+| Gasto (`DecreeDamageChoice`) | Daño al objetivo; como Guardiana, a todos, mitad por enemigo si hay varios | Consume Anexo; conserva fórmula, tope y appends existentes |
+| Reserva (`DecreeBlockChoice`) | Bloqueo por el total de base y bonos, más modificadores normales de Bloqueo | Entero en ambas formas; consume Anexo |
+| Refuerzo (`DecreeBuffChoice`) | 2 Fuerza y 2 Destreza hasta el final del combate | Valor fijo, sin escala por NP/bonos/appends; conserva Anexo |
 
-**Decreto dual (P1, 2026-09-05).** Cada Decreto es una decisión por turno: la Directora firma un
-presupuesto de gasto o uno de reserva. El Bloqueo usa **el mismo total** (base horneada + bonos con
-el cap +15 + append), sin mitades y sin cap propio; como Protectora el Bloqueo va entero aunque el
-daño se parta. Implementación: `CardSelectCmd.FromChooseACardScreen` con dos cartas-opción
-`CardRarity.Event` (`DecreeDamageChoice` / `DecreeBlockChoice`, patrón `ChooseQuickCaprice` de
-Astolfo), compartidas por `Decree` y `AreaDecree`. La decisión **muerde al Reactor**: firmar Bloqueo
-es no cobrar, así que el dial de exposición queda en la mano del jugador y no en la intención del
-enemigo. El pico §18 no cambia (el modo daño sigue siendo el de la tabla de arriba); el techo
-defensivo se autolimita porque bloquear con Decretos apaga el ingreso de la próxima conversión.
-**Knob si el modo Bloqueo domina en playtest: `!D!/2` de Bloqueo.**
+Todas las firmas activan las 10 estrellas de Autoridad Delegada mejorada. Ninguna genera NP por
+sí sola, consume crítico ni se convierte en Ataque. Los duplicadores vanilla pueden repetir
+las tres opciones; no hay un límite artificial por copia. Inagotable de Card Upgrader selecciona
+cartas del mazo de la run, no estos tokens de combate; además el puente excluye sus perfiles.
+Confiscación no recupera tokens del montón de agotadas. La comparación de números no sustituye
+la prueba de ritmo y balance en una partida, especialmente con motores ajenos y multijugador.
 
 **Fórmula dictada (parche 2): daño = 10 + (Carga NP consumida ÷ 10), tope 30.**
 
@@ -676,12 +756,9 @@ defensivo se autolimita porque bloquear con Decretos apaga el ingreso de la pró
 | 250 | 5 | 30 | **150** | 60 | 50 (75) | 150 |
 | 300 | 5 | 30 | **150** | 50 | 55 (80) | 165 |
 
-(La tabla del juez de balance usaba la base sin mejorar para la columna del NP; acá va Desatado+
-por coherencia con §14.1. La lectura no cambia.) Eficiencia en banda 40-60 (ratio 1,5:1): **el
-óptimo de la conversión es 200-250 y el 300 le pertenece al NP.** A 100 convertís contra un élite
-único y disparás contra sala múltiple; a 200-250 es la línea golosa contra jefe largo (120-150
-garantizados que sobreviven cualquier strip); a 300 no convertís, firmás el gasto. El reloj de 5
-turnos y el 1/turno son el descuento que impide que 250 domine en peleas cortas.
+La tabla compara únicamente la firma de daño y el NP mejorado, sin appends. Refuerzo cambia el
+valor de Autoridad en combates largos: su rendimiento depende de ataques y habilidades de
+Bloqueo posteriores. El reloj y una entrega por turno siguen penalizando la inversión lenta.
 
 **Cap +15 (parche 3, computado ADENTRO — I2):** daño = base + `min(15, Autoridad Delegada + Anexo
 Pendiente + Fuerza + cualquier otro bono que nombre al Decreto)`. El `DamageVar` lleva
@@ -778,8 +855,8 @@ Tooltips de referencia (loc `eng`/`esp`/`zhs`/`kor`/`rus`; los powers necesitan 
 | 12 | **Protectora del Orden Humano** | Guardian of the Human Order | 人理的防人 | `GuardianFormPower : FormPower` (ID `UOLGAMARIEBEAST-GUARDIAN_FORM_POWER`, ya acuñado por el scaffold), irreversible (`FormSwitch.Enter` + `IsPermanent = true`) | «Planta Atómica B: +10 Carga NP al inicio de tu turno. Ultimate U EX: tus Decretos golpean a TODOS los enemigos, la mitad a cada uno (entero si es único). Tus poderes Mal rinden disminuidos.» ⚠️ El scaffold imprime «Planta Atómica» / «Ultimate U» sin rango: se reescribe con B/EX (parche 44) |
 | 13 | **Contraluz EX** | Backlight EX | 逆光 EX | `BacklightPower` (ID `UOLGAMARIEBEAST-BACKLIGHT_POWER`; el «EX» va en el título, no en la clase), propio, contador de turnos (3) | «Tus cartas Buster pegan +2 por impacto. Quedan !N! turnos.» + lista al Invencible en el mismo tooltip (dos iconos, un tooltip — juez 3 §c) |
 | 14 | Planta Atómica B | Atomic Plant B | 核能设施 B | pasiva de la forma (`AfterPlayerTurnStart`, `player == Owner`) | Impresa en el tooltip de #12 (parche 44: rango) |
-| 15 | Anexo Pendiente | Pending Annex | 待办附件 | `PendingAnnexPower`, contador | «Tu próximo Decreto pega +!N! (máx. +15 entre todos los bonos).» |
-| 16 | Tres, Dos, Uno | Three, Two, One! | 三、二、一！ *(a confirmar)* | `ThreeTwoOnePower`, contador de turnos | «Dentro de !N! turnos: +100 Carga NP.» |
+| 15 | Anexo Pendiente | Pending Annex | 待办附件 | `PendingAnnexPower`, contador | «Tu próximo Decreto suma !N! al daño o Bloqueo, hasta un máximo de +15 entre Anexo, Autoridad Delegada y Fuerza.» |
+| 16 | Tres, Dos, Uno | Three, Two, One! | 三、二、一！ *(a confirmar)* | `ThreeTwoOnePower`, contador independiente por copia; `BeforeHandDraw`, sin contar el inicio en que se aplica por autoplay | «En !N! turnos, al inicio de tu turno: +100 Carga NP. Cada copia cuenta por separado.» |
 | 17 | Sello de Habilidad / Crítico Listo / Estrellas de Crítico / Carga NP / Vulnerable / Buffer / Retener | (FGOCore / vanilla) | 技能封印 / 暴击 / 暴击星 / 宝具值 / … | existentes | Sin cambios |
 
 **Estados que el jugador rastrea (juez 3 §c, tras las fusiones):** 8 núcleo en Bestia (Carga NP, ★,
@@ -793,10 +870,33 @@ con un solo modelo); ascensión 3 = **Protectora** (F3). El parche 46 hablaba de
 charaGraph oficiales»: queda superado — la ascensión 2 («Presidenta», 公務衣装) no se produce como
 modelo aparte.
 
+Identidad del rig verificada el 2026-09-13: **Bestia = 4000100**, **Protectora = 4000120**.
+Los índices visuales de esta sección son los de CharaGraph (1..4). No usarlos directamente
+como claves de `spriteModel.ascension`: ese objeto indexa `limitCount` 0..4; su clave 1
+apunta a 4000110, la segunda apariencia, fuera del par aprobado.
+
 | Forma | ES | EN | 中文 | Origen | Mecánica | Assets |
 |---|---|---|---|---|---|---|
-| Bestia (asc. 1; cubre F1-F2) | **Diosa Foránea** | Alien God | 异星之神 *(a confirmar)* | 「異星の神──オルガ・カルデアスである！」; traits 悪・巨大・宇宙 | `FormVisuals` sin `FormPower` (precedente Gilgamesh §3.5): cosmética | charaGraph asc. 1, spriteModel asc. 1, `card_servant_1.png` |
-| Protectora (asc. 3) | **Protectora** (Olga Marie Animusphere) | Guardian | 防人 | 人理の防人 EX; traits 善・人類・今を生きる人類 | `GuardianFormPower` irreversible = power «Protectora del Orden Humano» / Guardian of the Human Order / 人理的防人 (§15 #12; nombre de la forma ≠ nombre del power, tabla §4.8 #3 vs §4.7 #4 del juez 3) | charaGraph asc. 3, spriteModel asc. 3, `card_servant_3.png` |
+| Bestia (asc. 1; cubre F1-F2) | **Diosa Foránea** | Alien God | 异星之神 *(a confirmar)* | 「異星の神──オルガ・カルデアスである！」; traits 悪・巨大・宇宙 | `FormVisuals` sin `FormPower` (precedente Gilgamesh §3.5): cosmética | charaGraph asc. 1, rig `4000100` (`spriteModel.ascension[0]`), `card_servant_1.png` |
+| Protectora (asc. 3) | **Protectora** (Olga Marie Animusphere) | Guardian | 防人 | 人理の防人 EX; traits 善・人類・今を生きる人類 | `GuardianFormPower` irreversible = power «Protectora del Orden Humano» / Guardian of the Human Order / 人理的防人 (§15 #12; nombre de la forma ≠ nombre del power, tabla §4.8 #3 vs §4.7 #4 del juez 3) | charaGraph asc. 3, rig `4000120` (`spriteModel.ascension[3]`), `card_servant_3.png` |
+
+Animaciones oficiales integradas el 2026-09-13. Ventanas inclusivas de los clips originales,
+seleccionadas para el combate de cartas; conteos/velocidades en `tools/animation_manifest.json`:
+
+| Acción | Bestia | Protectora | Reproducción |
+|---|---|---|---|
+| Reposo | `wait` 0..154, 155 frames | `wait` 0..154, 155 frames | 30 fps, loop |
+| Ataque | `attack_q` 0..33, 34 frames | `attack_b` 0..33, 34 frames | 30 fps, vuelve a reposo |
+| Habilidad | `spell` 0..60 paso 2, 31 frames | `spell03` 0..33, 34 frames | 24 / 30 fps, vuelve a reposo |
+| Daño | `damage_01` 0..16, 17 frames | `damage_01` 0..16, 17 frames | 30 fps, vuelve a reposo |
+| Caída | reutiliza daño 0..6 | reutiliza daño 0..6 | 20 fps, mantiene el impacto; no existe clip de muerte en estos rigs |
+
+477 WebP fuente con copias HD idénticas; imports Balanced 768 / HD 1024. Se conserva completo
+el cuerpo y las armas flotantes dentro del crop común 2521×1500. El tamaño se calibra por el
+cuerpo (362 px), excluyendo los aros del cálculo; el intent queda por encima del aro de Protectora.
+Las tres escenas arrancan con un solo fotograma. En combate `FormVisuals` carga la forma visible
+y resuelve la Protectora persistida desde su reliquia; tienda/fogata cargan sólo su reposo por dueño.
+`olga_sprite.gd` devuelve ataque/habilidad/daño a reposo aun con el suavizado desactivado.
 
 `characters.json`: `titleObject` = «la Directora de Chaldea» / "the Director of Chaldea" / 迦勒底所长.
 
@@ -861,7 +961,7 @@ Buster ni `ICommandTyped`: no lo ve. El NP sí es Buster: +10 sobre sus 5 impact
   de segunda mitad: el ciclo medidor → decisión se acelera solo.
 - **Ultimate U EX (アルテミット・U):** la carta de conversión pasa a llamarse así (misma clase, nombre
   dinámico) y los Decretos pasan a área con la mitad por objetivo, entero si es único (§14.3).
-- **Riders «como Protectora»** (10 lugares del pool): Segunda Línea (12/16 Bloqueo), Puesto de la
+- **Riders «como Protectora»** (9 lugares del pool): Puesto de la
   Protectora (+5/+8), Defensa del Storm Border (24/30), Cabeza de la Casa Animusphere (Buster +1/+2 por
   impacto), Forcejeo Inútil (3 Bloqueo en vez de Fuerza), Trono de la Bestia VII (3 Bloqueo en vez de
   +1⚡), Regente del Planeta (pierde el bono al Crítico, conserva +10★), y los 3 Mal con número disminuido
@@ -918,9 +1018,15 @@ maxear. Primera metaprogresión del proyecto (acta §6, riesgos §8). **Sale en 
   **`ModDataStore.For(ModId).Register<OlgaAppendsData>("appends", "uolga_appends", SaveScope.Profile, …)`**
   (por perfil) en vez de `SimpleModConfig`. Dos reglas firmadas del acta §6: **(i)** el archivo es
   editable a mano y se acepta — cero anti-cheat; **(ii)** los appends **no se leen durante el
-  combate**: se materializan en **`ManaReactorCore.AppendMask`** (`[SavedProperty]`, copiado del
-  perfil en `AfterObtained` y con fallback en el primer combate si la reliquia entró sin pasar por
-  ahí), así que el combate lee la máscara de run —que ya viaja sincronizada— y no el disco.
+  combate**: se materializan en **`ManaReactorCore.AppendMask`**, junto a `AppendFreePoints` y
+  `AppendUnlockPoints` (tres `[SavedProperty]`). En solitario se leen en `AfterObtained`; en co-op,
+  `BeforeRoomEntered` de una sala no combativa o `AfterActEntered` sincroniza el perfil del dueño
+  mediante `PlayerChoiceSynchronizer`, después de `Launch`. El pool y las opciones del Informe leen
+  esa foto compartida; sólo el dueño modifica su perfil y transmite éxito/fallo y los nuevos valores.
+  No se espera red en `AfterObtained`: los mensajes siguen en buffer hasta `Launch` y bloquearía el
+  embarque. Tampoco se inicializa entrando directamente a combate: el replay ya tomó su foto y aún
+  no graba elecciones. Saves viejos/debug sin foto esperan la próxima sala no combativa; una máscara
+  ya guardada se conserva. El combate y los replays sólo leen el estado de run, nunca el perfil.
 - **Lo único que queda *(a confirmar en playtest)***: que `SerializableRun.StartTime` sea estable
   entre guardados de la misma run, y el comportamiento en co-op cuando el host no es U-Olga.
 - **El personaje base se balancea SIN appends.** Son añadido de recompensa por encima de la vara
@@ -1000,7 +1106,8 @@ sólo entran dos Ataques.
 **236-245: por encima del techo** (el juez tenía ~240 con ×2; sin el bonus de comando eran 224-233).
 Sigue como watch-list #1 sin parche preventivo, con los mismos knobs en orden: rider de Nuevo
 Accesorio +10 → +6; después Ultra Bestia +3 → +2. El tercer crítico con Trono de la Bestia VII (4⚡)
-exige además **1 Crítico Listo de Apuntar y Derribar** (Agotar, jugada un turno antes: con 100★ sólo
+exige además **1 Crítico Listo de Apuntar y Derribar** (Agotar sólo sin mejorar desde v0.1.7,
+jugada un turno antes: con 100★ sólo
 hay dos críticos): ~+30 y +5 al NP por el tercer Buster → **≈270**, 12 condiciones simultáneas y
 cuatro raras; se documenta, no se recorta.
 
@@ -1077,8 +1184,8 @@ riesgo, con el knob asignado.
 
 **Detectadas en la síntesis (no las fijó ningún juez):**
 
-20. **Anexo al Decreto+ (+20) bajo el cap +15**: mejora tope-a-tope (§12.2 nota ²). Si se confirma
-    muerta, la mejora pasa a «Retener» o a «+10 y +10★», sin tocar el cap.
+20. **Anexo al Decreto+ bajo el cap +15 — resuelto el 2026-09-13:** mejora aprobada
+    «+10 al Decreto y +10★», sin tocar el cap (§12.2 nota ²). Medir su atractivo en partida.
 21. **Balanza del Presupuesto vs. espejo mejorado a 40★** (§13 nota ⁴): decidir si el umbral baja a
     40 o si la reliquia cambia a «la primera carta que gasta Estrellas».
 22. **Conmoción en dos tramos (a 100 / a 300)** (§13.1): ⚠️ el árbol (d599519f) ya implementa el
@@ -1199,8 +1306,8 @@ verificado va *(a confirmar)*.
     `RunManager.Instance` quedó sin resolver y sin hacer falta. El personaje se identifica por
     `run.Players[*].CharacterId == ModelDb.GetId<Olga>()`. La elección se sirve con
     `DirectorateReport : CustomEventModel` en el pool del Acto 1 (`Acts => [ModelDb.Act<Overgrowth>()]`),
-    y la máscara se materializa en `ManaReactorCore.AppendMask` (`[SavedProperty]`, copiado del perfil
-    en `AfterObtained` y como fallback en el primer combate). Actualiza I7. Queda
+    y la máscara/puntos se materializan como tres `[SavedProperty]` de `ManaReactorCore` fuera del
+    combate, con sincronización del perfil dueño (§17, implementación 2026-09-11). Actualiza I7. Queda
     *(a confirmar en playtest)*: que `StartTime` sea estable entre guardados de la misma run, y el
     comportamiento en co-op cuando el host no es U-Olga.
 

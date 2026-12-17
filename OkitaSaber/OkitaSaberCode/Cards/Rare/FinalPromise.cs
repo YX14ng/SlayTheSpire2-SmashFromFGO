@@ -10,7 +10,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Rare;
 /// Última Promesa (最后的约定) — DESIGN-OKITA §5.4. 1⚡ Hab, Exhaust: +1 Alzarse (<see cref="GutsPower"/>);
 /// +20 Carga NP (up: +30 NP). "Luchar hasta el final" — el capstone del vínculo.
 /// </summary>
-public sealed class FinalPromise() : OkitaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class FinalPromise() : OkitaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

@@ -1,5 +1,4 @@
 using BaseLib.Extensions;
-using Godot;
 using KagetoraLancer.KagetoraLancerCode.Doctrine;
 using KagetoraLancer.KagetoraLancerCode.Extensions;
 using KagetoraLancer.KagetoraLancerCode.Powers;
@@ -9,7 +8,6 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rewards;
@@ -114,19 +112,10 @@ public sealed class GreatPagodaOfBishamonten : KagetoraRelic, IDoctrineAdvanceLi
 public sealed class OathOfEchigo : BondRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
-    private string CustomPackedPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
-    private string CustomOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
-    private string CustomBigPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
 
-    public override string PackedIconPath => ResourceLoader.Exists(CustomPackedPath)
-        ? CustomPackedPath
-        : ImageHelper.GetImagePath("atlases/relic_atlas.sprites/burning_blood.tres");
-    protected override string PackedIconOutlinePath => ResourceLoader.Exists(CustomOutlinePath)
-        ? CustomOutlinePath
-        : ImageHelper.GetImagePath("atlases/relic_outline_atlas.sprites/burning_blood.tres");
-    protected override string BigIconPath => ResourceLoader.Exists(CustomBigPath)
-        ? CustomBigPath
-        : ImageHelper.GetImagePath("relics/burning_blood.png");
+    public override string PackedIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
+    protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
+    protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<CritStarsPower>(), HoverTipFactory.FromPower<BishamontenBlessingPower>()];
 
@@ -189,7 +178,7 @@ public sealed class RecordOfEightFormations : KagetoraRelic, INpLevelStore
 /// <summary>Grial estándar del roster.</summary>
 public sealed class CommandersHolyGrail : KagetoraRelic, ILimitBreaker
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Event;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new MaxHpVar(15m)];
     public int ExtraBondLevels => 2;
     public int ExtraNpLevels => 1;

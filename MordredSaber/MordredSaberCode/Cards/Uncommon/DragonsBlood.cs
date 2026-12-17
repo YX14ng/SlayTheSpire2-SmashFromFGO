@@ -13,7 +13,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Uncommon;
 /// los hilos existentes (medidor + tanqueo). Aplica <see cref="DragonsBloodPower"/>; los valores por
 /// activación son campos settables que la carta fija desde sus DynamicVars. Patrón GoldenRule/MemoryOfTrifas.
 /// </summary>
-public sealed class DragonsBlood() : MordredCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class DragonsBlood() : MordredCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("NpCharge", 5), new DynamicVar("Block", 3)];

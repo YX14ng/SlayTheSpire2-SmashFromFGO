@@ -7,8 +7,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 
 /// <summary>
-/// Venganza de la Salvadora (救世妖精的复仇) — 6 de daño + tu HP perdida ÷ 5
-/// (máx. 20 total). Mejora: ÷4 (máx. 24).
+/// Venganza de la Salvadora — 8/11 de daño + Vida perdida ÷ 3, máximo 30/40.
+/// La mejora aumenta el daño incluso antes de alcanzar el tope.
 /// </summary>
 public sealed class SaviorsVengeance() : MorganCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
@@ -32,6 +32,7 @@ public sealed class SaviorsVengeance() : MorganCard(1, CardType.Attack, CardRari
 
     protected override void OnUpgrade()
     {
+        DynamicVars.Damage.UpgradeValueBy(3m);
         DynamicVars["Max"].UpgradeValueBy(10m);
     }
 }

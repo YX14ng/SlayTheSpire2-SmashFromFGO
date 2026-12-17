@@ -1,0 +1,37 @@
+[gd_resource type="SpriteFrames" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://UOlgaMarieBeast/character/frames/idle/000.webp" id="t"]
+
+[resource]
+animations = [
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("t")}],
+"loop": true,
+"name": &"idle",
+"speed": 30
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("t")}],
+"loop": false,
+"name": &"attack",
+"speed": 30
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("t")}],
+"loop": false,
+"name": &"cast",
+"speed": 30
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("t")}],
+"loop": false,
+"name": &"hurt",
+"speed": 30
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("t")}],
+"loop": false,
+"name": &"die",
+"speed": 30
+}
+]

@@ -8,10 +8,10 @@ using ArtoriaCaster.ArtoriaCasterCode.Powers;
 namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Rare;
 
 /// <summary>
-/// Guía del Bastón de Selección — Habilidad 2⚡: robás 3; ganás 2★.
+/// Guía del Bastón de Selección — Habilidad 1E: robás 3; ganás 20 estrellas.
 /// Mejora: robás 4.
 /// </summary>
-public sealed class SelectionStaffGuide() : ArtoriaCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class SelectionStaffGuide() : ArtoriaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

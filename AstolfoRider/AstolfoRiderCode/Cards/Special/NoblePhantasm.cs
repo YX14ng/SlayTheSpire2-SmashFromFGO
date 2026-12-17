@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -7,11 +8,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace AstolfoRider.AstolfoRiderCode.Cards.Special;
 
 public sealed class Hippogriff() : AstolfoCommandCard(
-    2, CardType.Attack, CardRarity.Event, TargetType.AllEnemies, CommandType.Quick)
+    2, CardType.Attack, CardRarity.Event, TargetType.AllEnemies, CommandType.Quick), INpChargeCard
 {
     public const int ChargeCost = 100;
     public override bool IsNoblePhantasm => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -30,8 +32,9 @@ public sealed class Hippogriff() : AstolfoCommandCard(
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        var tier = Math.Clamp(
-            await NpCharge.ConsumeAllForNpCard(context, Owner.Creature, ChargeCost, this), 100, 500);
+        if (await NpCharge.TryConsumeForPlay(context, cardPlay, this) is not int paid) return;
+        var tier = Math.Min(paid, 500);
+        await NpCinematics.BeforeImpact(cardPlay.Player, MainFile.ResPath + "/cinematics/hippogriff.ogv");
         await SureHit.Grant(context, Owner.Creature, 1, this);
         await DamageCmd.Attack(NpLevels.Scale(Owner, DynamicVars.Damage.BaseValue))
             .FromCardFgoCompatibility(this, cardPlay)

@@ -11,7 +11,7 @@ namespace OkitaSaber.OkitaSaberCode.Cards.Uncommon;
 /// <see cref="ShinsengumiWillPower"/> (al final de tu turno, si jugaste 3+ Ataques: 5 Bloqueo y
 /// +20 Carga NP) (up: coste 1⚡). Arquetipo Shukuchi defensivo.
 /// </summary>
-public sealed class ShinsengumiWill() : OkitaCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class ShinsengumiWill() : OkitaCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<NpChargePower>()];
 

@@ -7,15 +7,16 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 
 /// <summary>
-/// Meme: Mamá Boba (笨蛋妈妈) — retocada 2026-06-15 (swap Estrellas→Maldición): 0⚡, roba 1
-/// + Carga NP 10; mejorada: además aplica 2 de Maldición a TODOS (la nena reparte maldiciones).
+/// Mamá Boba — 0E, roba 1 y gana 20/30 NP. Agotar limita el ciclo gratuito de dos copias.
 /// </summary>
-public sealed class SillyMama() : MorganCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class SillyMama() : MorganCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CardsVar(1),
-        new DynamicVar("NpCharge", 10)
+        new DynamicVar("NpCharge", 20)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -29,8 +30,7 @@ public sealed class SillyMama() : MorganCard(0, CardType.Skill, CardRarity.Commo
         await NpCharge.Gain(choiceContext, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
     }
 
-    // RE-POOL V2 (parche J2-16): la mejora NO muta de rol — antes agregaba Maldición AoE, ahora
-    // solo engorda el cantrip (+10 NP). El meme queda como pegamento flex de la línea C.
+    // La mejora conserva el rol de carga NP; no añade Maldición ni otro motor de robo.
     protected override void OnUpgrade()
     {
         DynamicVars["NpCharge"].UpgradeValueBy(10m);

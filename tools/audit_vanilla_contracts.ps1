@@ -1,5 +1,7 @@
 param(
-    [string]$Root = (Split-Path $PSScriptRoot -Parent)
+    [string]$Root = (Split-Path $PSScriptRoot -Parent),
+    [ValidateSet('all', 'main', 'beta')]
+    [string]$Branch = 'all'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -112,6 +114,71 @@ foreach ($character in $characters) {
     $energyColorName = '{0}{1}{2}' -f 'CARD_POOL', [char]0x2234, $poolEntry
     $colorfulKeys.Add("COLORFUL_PHILOSOPHERS.pages.INITIAL.options.$energyColorName.title")
     $colorfulKeys.Add("COLORFUL_PHILOSOPHERS.pages.INITIAL.options.$energyColorName.description")
+
+    # Command names are proper terms in every language. Compare actual titles to English so
+    # names such as "Buster Command" retain their localized qualifier, but never lose Buster.
+    $locRoot = Join-Path $folder "$($character.Assembly)/localization"
+    $englishCards = Read-Utf8 (Join-Path $locRoot 'eng/cards.json') | ConvertFrom-Json -AsHashtable
+    $dupeIds = @([regex]::Matches($source, '"([A-Z][A-Z0-9_]*_DUPE)"') |
+        ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    foreach ($language in @('eng', 'esp', 'zhs', 'kor', 'rus')) {
+        $cardsPath = Join-Path $locRoot "$language/cards.json"
+        $cards = Read-Utf8 $cardsPath | ConvertFrom-Json -AsHashtable
+        foreach ($key in $englishCards.Keys | Where-Object { $_.EndsWith('.title') }) {
+            foreach ($term in [regex]::Matches($englishCards[$key], '\b(Buster|Arts|Quick)\b')) {
+                $script:checks++
+                if (-not $cards.ContainsKey($key) -or -not $cards[$key].Contains($term.Value)) {
+                    Add-Failure "${cardsPath}: '$key' debe conservar '$($term.Value)'"
+                }
+            }
+        }
+
+        # BaseLib parses attack controls as enum values. The game resolves a .next
+        # label for each speaker line that has another line in the same conversation.
+        $ancientsPath = Join-Path $locRoot "$language/ancients.json"
+        $ancients = Read-Utf8 $ancientsPath | ConvertFrom-Json -AsHashtable
+        foreach ($key in $ancients.Keys | Where-Object { $_.StartsWith('THE_ARCHITECT.talk.') }) {
+            if ($key -match '\.(?:\d+)-(?:startattack|endattack|attack)$') {
+                $script:checks++
+                if ($ancients[$key] -notin @('None', 'Player', 'Architect', 'Both')) {
+                    Add-Failure "${ancientsPath}: '$key' debe identificar quién ataca"
+                }
+            }
+            if ($key -match '^(?<dialogue>.+\.\d+-)(?<line>\d+)(?<repeat>r?)\.(ancient|char)$') {
+                $prefix = $Matches.dialogue
+                $line = [int]$Matches.line
+                $repeat = $Matches.repeat
+                $next = "$prefix$($line + 1)$repeat"
+                if ($ancients.ContainsKey("$next.ancient") -or $ancients.ContainsKey("$next.char")) {
+                    $button = "$prefix$line$repeat.next"
+                    $script:checks++
+                    if ([string]::IsNullOrWhiteSpace($ancients[$button])) {
+                        Add-Failure "${ancientsPath}: falta el botón '$button'"
+                    }
+                }
+            }
+        }
+
+        # CardRewardAlternative derives OPTION_<id>.name at runtime. Ordinary key parity misses
+        # a key absent from ALL languages, as happened with UOLGA_DUPE.
+        $rewardTexts = @{}
+        foreach ($rewardPath in @(
+            (Join-Path $Root "FGOCore/FGOCore/localization/$language/card_reward_ui.json"),
+            (Join-Path $locRoot "$language/card_reward_ui.json")
+        )) {
+            if (Test-Path -LiteralPath $rewardPath) {
+                $table = Read-Utf8 $rewardPath | ConvertFrom-Json -AsHashtable
+                foreach ($key in $table.Keys) { $rewardTexts[$key] = $table[$key] }
+            }
+        }
+        foreach ($optionId in $dupeIds) {
+            $key = "OPTION_$optionId.name"
+            $script:checks++
+            if (-not $rewardTexts.ContainsKey($key) -or [string]::IsNullOrWhiteSpace($rewardTexts[$key])) {
+                Add-Failure "$($character.Assembly)/${language}: falta card_reward_ui.$key"
+            }
+        }
+    }
 }
 
 $coreRoot = Join-Path $Root 'FGOCore'
@@ -128,8 +195,7 @@ $coreContracts = @(
     'FGO_CORE_SECONDARY_RESOURCE_NP_CHARGE',
     'FGO_CORE_SECONDARY_RESOURCE_CRIT_STARS',
     'CreatureCmdCompatibility',
-    'LegacyDamageHookCompatibility',
-    'FrameResourceSelection[] visible = [current]',
+    'IFgoDamageHooks',
     'ReleaseCombatFrames(NCombatRoom exitingRoom)',
     'Cache.Clear()',
     'HarmonyPatch(typeof(NCombatRoom), nameof(NCombatRoom._ExitTree))'
@@ -138,8 +204,15 @@ foreach ($token in $coreContracts) {
     Assert-Token $coreSource $token 'FGOCore'
 }
 
+$formVisuals = Read-Utf8 (Join-Path $coreRoot 'FGOCoreCode/Forms/FormVisuals.cs')
+Assert-Token $formVisuals 'ResourceLoader.LoadThreadedRequest(' 'FGOCore/FormVisuals'
 $script:checks++
-if ($coreSource.Contains('includeAlternates') -or $coreSource.Contains('ResolveGroup(')) {
+if ($formVisuals -match '\b(?:ResourceLoader|GD)\.Load\s*(?:<[^>]+>)?\s*\(') {
+    Add-Failure 'FGOCore: FormVisuals intenta cargar frames sincrónicamente'
+}
+
+$script:checks++
+if ($formVisuals.Contains('includeAlternates') -or $formVisuals.Contains('ResolveGroup(')) {
     Add-Failure 'FGOCore: FormVisuals volvió a incluir precarga de formas alternativas'
 }
 
@@ -158,6 +231,15 @@ foreach ($token in @(
 # Colorful Philosophers creates localization keys from EnergyColorName. The keys live in FGOCore
 # so every FGO pool receives all five languages without duplicating them in twelve PCKs.
 foreach ($language in @('eng', 'esp', 'zhs', 'kor', 'rus')) {
+    $commandCardsPath = Join-Path $Root "FGOCore/FGOCore/localization/$language/cards.json"
+    $commandCards = Read-Utf8 $commandCardsPath | ConvertFrom-Json -AsHashtable
+    foreach ($term in @('Buster', 'Arts', 'Quick')) {
+        $key = "FGOCORE-COMMAND_TYPE_$($term.ToUpperInvariant())"
+        $script:checks++
+        if (-not $commandCards.ContainsKey($key) -or -not $commandCards[$key].Contains($term)) {
+            Add-Failure "${commandCardsPath}: '$key' debe conservar '$term'"
+        }
+    }
     $eventsPath = Join-Path $Root "FGOCore\FGOCore\localization\$language\events.json"
     $script:checks++
     if (-not (Test-Path -LiteralPath $eventsPath -PathType Leaf)) {
@@ -182,11 +264,12 @@ foreach ($language in @('eng', 'esp', 'zhs', 'kor', 'rus')) {
 # empty rewards or silent UI for custom characters. If Mega Crit changes one, stop the matrix and
 # force a fresh review of the corresponding compatibility layer.
 [xml]$compatibility = Get-Content -Raw -LiteralPath (Join-Path $Root 'Sts2Compatibility.props')
-$betaVersion = [string]$compatibility.Project.PropertyGroup.BetaSts2Version
-$vanillaRoots = @(
-    @{ Name = 'MAIN'; Path = (Join-Path $Root 'decompiled') },
-    @{ Name = 'BETA'; Path = (Join-Path $Root ".compat\decompiled-beta-$betaVersion") }
-)
+$vanillaBranches = @(if ($Branch -eq 'all') { 'main'; 'beta' } else { $Branch })
+$vanillaRoots = @($vanillaBranches | ForEach-Object {
+    $versionProperty = if ($_ -eq 'main') { 'MainSts2Version' } else { 'BetaSts2Version' }
+    $version = [string]$compatibility.Project.PropertyGroup.$versionProperty
+    @{ Name = "$($_.ToUpperInvariant()) $version"; Path = (Join-Path $Root ".compat/decompiled-$_-$version") }
+})
 $vanillaContracts = @(
     @{ File = 'LargeCapsule.cs'; Tokens = @('CardTag.Strike', 'CardTag.Defend', '.First(') },
     @{ File = 'DustyTome.cs'; Tokens = @('CardRarity.Ancient', 'NextItem(items)') },
@@ -220,12 +303,22 @@ foreach ($runtime in $vanillaRoots) {
 # A new literal/reflection call bypasses compile-time checking. It must be placed in an audited
 # compatibility file and covered by the runtime probe before it is allowed into the matrix.
 $reflectionAllowList = @(
-    'FGOCore\FGOCoreCode\Compatibility\CardCmdCompatibility.cs',
+    'FGOCore\FGOCoreCode\Compatibility\HpLossCompatibility.cs',
     'FGOCore\FGOCoreCode\Compatibility\CreatureCmdCompatibility.cs',
-    'FGOCore\FGOCoreCode\Compatibility\LegacyDamageHookCompatibility.cs',
+    # compatibility_probe initializes these cached adapters against every selected runtime.
+    'FGOCore\FGOCoreCode\Compatibility\VfxCmdCompatibility.cs',
+    'FGOCore\FGOCoreCode\Compatibility\RunRulesCompatibility.cs',
     'FGOCore\FGOCoreCode\Compatibility\OrobasStarterUpgradeCompatibility.cs',
     'FGOCore\FGOCoreCode\SceneFactoryHardening.cs',
-    'FGOCore\FGOCoreCode\CardRewardHardening.cs'
+    'FGOCore\FGOCoreCode\CardRewardHardening.cs',
+    'FGOCore\FGOCoreCode\MerchantCardTypeHardening.cs',
+    'FGOCore\FGOCoreCode\Memes\ColorlessNpGating.cs',
+    'FGOCore\FGOCoreCode\Memes\InsufficientQp.cs',
+    'MashShielder\MashShielderCode\Powers\CoverDamage.cs',
+    # compatibility_probe initializes OlgaChoicePreview on each runtime to bind ModifyDamage.
+    'UOlgaMarieBeast\UOlgaMarieBeastCode\Cards\Special\ChoiceCards.cs',
+    # compatibility_probe binds the full optional ABI when FGO_CARD_UPGRADER_DLL is supplied.
+    'UOlgaMarieBeast\UOlgaMarieBeastCode\Compatibility\CardUpgraderCompatibility.cs'
 )
 $allSourceFiles = @(
     Get-SourceFiles $coreRoot

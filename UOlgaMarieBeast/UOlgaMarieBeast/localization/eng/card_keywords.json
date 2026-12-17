@@ -1,0 +1,12 @@
+{
+  "UOLGAMARIEBEAST-MAL.title": "Evil",
+  "UOLGAMARIEBEAST-MAL.description": "#A Beast power. When you rise as the *Guardian, your *Evil powers in play are removed and from then on they work in diminished mode.",
+  "UOLGAMARIEBEAST-PROTECTORA.title": "Guardian",
+  "UOLGAMARIEBEAST-PROTECTORA.description": "#Your form after rising, 人理の防人. The *Guardian riders turn on, *Evil powers work diminished and your *Decrees hit every enemy.",
+  "UOLGAMARIEBEAST-DECRETO.title": "Decree",
+  "UOLGAMARIEBEAST-DECRETO.description": "#A 0-cost Skill: choose damage, Block, or 2 Strength and 2 Dexterity for this combat. Damage and Block share Strength and Decree bonuses, capped at /+15; those bonuses do not increase the buffs. It cannot crit, spends no Crit Ready, generates no NP and triggers no Attack or command-type bonuses. Vulnerable does not affect its damage.",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.title": "Man attribute",
+  "UOLGAMARIEBEAST-ATRIBUTOHUMANO.description": "#Man: enemies from normal rooms.",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.title": "Star attribute",
+  "UOLGAMARIEBEAST-ATRIBUTOESTRELLA.description": "#Star: enemies from other mods."
+}

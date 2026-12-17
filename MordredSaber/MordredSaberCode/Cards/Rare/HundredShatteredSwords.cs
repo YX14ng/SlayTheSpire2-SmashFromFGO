@@ -3,6 +3,8 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MordredSaber.MordredSaberCode.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MordredSaber.MordredSaberCode.Cards.Rare;
@@ -25,18 +27,24 @@ public sealed class HundredShatteredSwords() : MordredCard(0, CardType.Attack, C
 
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
+    public override async Task AfterCardEnteredCombat(CardModel card)
+    {
+        if (card != this || Owner.Creature.HasPower<HundredShatteredSwordsPaymentPower>()) return;
+        // CardPileCmd dispatches this after inserting the card, so it is already a listener.
+        // Install before the critical resolver runs, including when another character obtains it.
+        await PowerCmd.Apply<HundredShatteredSwordsPaymentPower>(
+            new BlockingPlayerChoiceContext(), Owner.Creature, 1m, Owner.Creature, this, silent: true);
+    }
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        // REDESIGN-MORDRED-V2 D8 — es el ÚNICO Ataque del pool que además gasta Estrellas a mano, así
-        // que compite con el crítico por el mismo banco: `CriticalResolverPower.BeforeCardPlayed`
-        // (FGOCore/.../Stars/Criticals.cs) corre ANTES de este OnPlay y, si no había Crítico Listo, ya
-        // se llevó 50★ solo. Con 50-99★ el cobro doble dejaba la carta en CERO de daño después de
-        // haber quemado el banco, y su `IsPlayable` se había evaluado antes del cobro. Si el crítico
-        // ya pagó, el coste está cumplido con creces y la carta pega igual.
-        // Patrón textual de `StarlitCharge` (KagetoraLancer/.../Cards/Common/CommonCards.cs).
-        var paid = await CritStars.Spend(choiceContext, Owner.Creature, StarCost, this);
-        if (!paid && !Criticals.IsCritical(cardPlay)) return;
+        // Stars already paid for this exact CardPlay count toward the card's 50-star cost.
+        // Critical Ready pays no stars, so it still requires the full explicit payment.
+        var alreadyPaid = Owner.Creature.GetPower<HundredShatteredSwordsPaymentPower>()?
+            .StarsSpentFor(cardPlay) ?? 0;
+        var remaining = Math.Max(0, StarCost - alreadyPaid);
+        if (!await CritStars.Spend(choiceContext, Owner.Creature, remaining, this)) return;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCardFgoCompatibility(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);

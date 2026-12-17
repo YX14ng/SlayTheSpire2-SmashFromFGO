@@ -11,7 +11,7 @@ namespace MashShielder.MashShielderCode.Cards.Common;
 /// y ganá 50 de Carga NP. Mejora (parche P5 del juez): exige y consume solo 40.
 /// Par exacto de <see cref="CylinderVent"/> — fungibilidad total de los dos medidores.
 /// </summary>
-public sealed class CylinderSeal() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class CylinderSeal() : MashShielderCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

@@ -5,27 +5,26 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>AssetStudioAnimatorExport</AssemblyName>
+    <!-- The official portable distribution contains managed assemblies and native
+         libraries for Linux, macOS and Windows. Keep the previous Windows default. -->
+    <AssetStudioDir Condition="'$(AssetStudioDir)' == ''">$(MSBuildThisFileDirectory)../AssetStudioCLI/AssetStudioModCLI_net9_win64</AssetStudioDir>
+    <AssetStudioRuntimeIdentifier Condition="'$(AssetStudioRuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</AssetStudioRuntimeIdentifier>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="AssetStudio">
-      <HintPath>..\AssetStudioCLI\AssetStudioModCLI_net9_win64\AssetStudio.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="AssetStudioUtility">
-      <HintPath>..\AssetStudioCLI\AssetStudioModCLI_net9_win64\AssetStudioUtility.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="AssetStudioFBXWrapper">
-      <HintPath>..\AssetStudioCLI\AssetStudioModCLI_net9_win64\AssetStudioFBXWrapper.dll</HintPath>
+    <Reference Include="$(AssetStudioDir)/*.dll" Exclude="$(AssetStudioDir)/AssetStudioModCLI.dll;$(AssetStudioDir)/*Native.dll;$(AssetStudioDir)/fmod.dll;$(AssetStudioDir)/ooz.dll">
       <Private>true</Private>
     </Reference>
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\AssetStudioCLI\AssetStudioModCLI_net9_win64\*.dll">
+    <Content Include="$(AssetStudioDir)/*.dll;$(AssetStudioDir)/runtimes/$(AssetStudioRuntimeIdentifier)/native/*;$(AssetStudioDir)/*.so;$(AssetStudioDir)/*.dylib">
       <Link>%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <Target Name="CheckAssetStudioDependencies" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(AssetStudioDir)/AssetStudio.dll')" Text="AssetStudio.dll not found. Set -p:AssetStudioDir=/absolute/path/to/AssetStudioModCLI_net9_portable (official AssetStudioMod v0.19.0 release)." />
+  </Target>
 </Project>

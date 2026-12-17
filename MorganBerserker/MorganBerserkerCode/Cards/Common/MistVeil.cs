@@ -11,7 +11,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Common;
 /// enemigos (el maná se condensa en niebla maldita). Convierte el medidor en bomba sembrada.
 /// Glow cuando pagable. (up: consume 40 — neto +1 de Maldición eficaz; NO bajar a 30 sin playtest)
 /// </summary>
-public sealed class MistVeil() : MorganCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class MistVeil() : MorganCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

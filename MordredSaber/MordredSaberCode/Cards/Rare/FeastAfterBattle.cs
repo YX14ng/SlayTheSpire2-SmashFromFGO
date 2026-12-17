@@ -11,7 +11,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Rare;
 /// (up: 14/+20). La cena con Sisigou: el sustain conectado al hilo NP. Exhaust como cooldown. Patrón
 /// ChaldeaSandwich (HealVar) + NpCharge.Gain. Sube AMBOS con el up.
 /// </summary>
-public sealed class FeastAfterBattle() : MordredCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class FeastAfterBattle() : MordredCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

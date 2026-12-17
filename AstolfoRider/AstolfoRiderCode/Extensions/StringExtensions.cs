@@ -1,5 +1,3 @@
-using Godot;
-
 namespace AstolfoRider.AstolfoRiderCode.Extensions;
 
 public static class StringExtensions

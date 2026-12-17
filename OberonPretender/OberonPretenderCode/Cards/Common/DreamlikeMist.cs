@@ -13,7 +13,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Common;
 /// (consume 40 en vez de 50; las ★ quedan en 50 — P5: el up baja el costo, no infla el premio).
 /// Glow cuando es pagable.
 /// </summary>
-public sealed class DreamlikeMist() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class DreamlikeMist() : OberonCard(0, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     private const int Cost = 50;
     private const int Stars = 50;

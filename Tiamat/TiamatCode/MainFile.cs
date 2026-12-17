@@ -3,9 +3,9 @@ using STS2RitsuLib;
 using FGOCore.FGOCoreCode.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Modding;
 using TiamatBeast.TiamatCode.Cards.Special;
@@ -33,8 +33,6 @@ public partial class MainFile : Node
             Relics.SeaOfLifeGenesis,
             Cards.Basic.SpawnLahmu,
             Cards.Rare.ElevenBelLahmu>(ModId, "sea_of_life_womb");
-        Harmony harmony = new(ModId);
-        harmony.PatchAll();
 
         // Registra las 2 formas (humano / Bestia). FGOCore las precarga juntas solo en solitario.
         // pase de arte (ver DESIGN-TIAMAT.md / WORKFLOW-FGO §3).
@@ -57,21 +55,19 @@ public partial class MainFile : Node
     /// ventana Bestia activa y sin una copia ya en mano/robo/descarte. Idempotente.</summary>
     public static async Task EnsureGenesisInHand(Creature creature)
     {
-        if (creature.Player?.Character is not Character.Tiamat) return;
-        if (creature.CombatState == null || creature.Player == null) return;
+        if (creature.Player is not { Character: Character.Tiamat } player || creature.CombatState == null) return;
         // Dentro de la ventana no se re-abre (re-meteria el mazo Bestia, re-cleansearia, etc.).
         if (creature.HasPower<TiamatBeastWindowPower>()) return;
         if (!NpCharge.IsOvercharged(creature)) return;
-        if (HasGenesisInPiles(creature)) return;
+        if (HasGenesisInPiles(player)) return;
 
         await ManifestCards.ManifestToHand<NammuDuranki>(creature);
     }
 
-    private static bool HasGenesisInPiles(Creature creature)
+    private static bool HasGenesisInPiles(Player player)
     {
-        var player = creature.Player;
-        if (player == null) return false;
-        foreach (var pile in new[] { PileType.Hand, PileType.Draw, PileType.Discard })
+        ReadOnlySpan<PileType> piles = [PileType.Hand, PileType.Draw, PileType.Discard];
+        foreach (var pile in piles)
         {
             foreach (var c in pile.GetPile(player).Cards)
             {

@@ -44,8 +44,6 @@ public class Siegfried : PlaceholderCharacterModel
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<SiegfriedRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<SiegfriedPotionPool>();
 
-    // Visuales: placeholder por ahora (el modelo de batalla 100800 espera el export GUI del bundle;
-    // DESIGN-SIEGFRIED §11). El render directo (modelo único) vendrá tras el export.
     public override string CustomVisualPath => $"{MainFile.ResPath}/character/siegfried_visuals.tscn";
 
     // Robustez anti-conflicto: construye las visuals directo desde la factory de BaseLib, en vez

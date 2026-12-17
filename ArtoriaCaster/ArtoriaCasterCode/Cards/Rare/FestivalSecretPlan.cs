@@ -10,7 +10,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Rare;
 /// Plan Secreto del Festival — Habilidad 1⚡, Exhaust: ganás 3 de Bendición de
 /// Sobrecarga. Mejora: 4.
 /// </summary>
-public sealed class FestivalSecretPlan() : ArtoriaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class FestivalSecretPlan() : ArtoriaCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

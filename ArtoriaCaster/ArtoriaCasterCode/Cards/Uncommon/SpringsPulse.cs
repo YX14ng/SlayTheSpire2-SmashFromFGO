@@ -10,7 +10,7 @@ namespace ArtoriaCaster.ArtoriaCasterCode.Cards.Uncommon;
 /// Pulso de Primavera EX (skill real S1 del Berserker de verano) — Carga NP +40;
 /// ganás 2★. Exhaust.
 /// </summary>
-public sealed class SpringsPulse() : ArtoriaCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class SpringsPulse() : ArtoriaCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

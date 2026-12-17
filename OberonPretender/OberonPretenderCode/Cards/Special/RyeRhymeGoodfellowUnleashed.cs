@@ -1,3 +1,4 @@
+using FGOCore.FGOCoreCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,6 +9,7 @@ using FGOCore.FGOCoreCode.CardTypes;
 using OberonPretender.OberonPretenderCode.Cards;
 using OberonPretender.OberonPretenderCode.Extensions;
 using OberonPretender.OberonPretenderCode.Powers;
+using OberonPretender.OberonPretenderCode.Powers.Forms;
 
 namespace OberonPretender.OberonPretenderCode.Cards.Special;
 
@@ -27,7 +29,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Special;
 /// consumir Deuda → daño). El daño base ya NO es independiente de lo que el mazo construyó: cuanta más
 /// Deuda diferiste, más golpea la Desatada (y te la saca de encima antes del cobro de fin de turno).
 /// </summary>
-public sealed class RyeRhymeGoodfellowUnleashed() : OberonCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IOberonNpCard, ICommandTyped
+public sealed class RyeRhymeGoodfellowUnleashed() : OberonCard(0, CardType.Attack, CardRarity.Event, TargetType.AllEnemies), IOberonNpCard, ICommandTyped, INpChargeCard
 {
     public const int ChargeCost = 100;
 
@@ -52,12 +54,17 @@ public sealed class RyeRhymeGoodfellowUnleashed() : OberonCard(0, CardType.Attac
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<NpChargePower>(), HoverTipFactory.FromPower<DebtPower>()];
 
+    int INpChargeCard.MinimumCharge => ChargeCost;
     protected override bool IsPlayable => NpCharge.CanPay(Owner.Creature, ChargeCost, this);
     protected override bool ShouldGlowGoldInternal => IsPlayable;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var tier = await NpCharge.ConsumeAllForNpCard(choiceContext, Owner.Creature, ChargeCost, this);
+        if (await NpCharge.TryConsumeForPlay(choiceContext, cardPlay, this) is not int tier) return;
+        var cinematic = Owner.Creature.HasPower<WinterPrincePower>()
+            ? MainFile.ResPath + "/cinematics/rye_rhyme_goodfellow_winter.ogv"
+            : MainFile.ResPath + "/cinematics/rye_rhyme_goodfellow.ogv";
+        await NpCinematics.BeforeImpact(cardPlay.Player, cinematic);
         var overcharge = (tier - ChargeCost) / 10 * DynamicVars["PerTen"].IntValue;
 
         // P1: consume hasta 5 puntos de Deuda → +2 daño AoE por punto (el recurso de firma alimenta el
@@ -72,7 +79,7 @@ public sealed class RyeRhymeGoodfellowUnleashed() : OberonCard(0, CardType.Attac
             .WithHitFx("vfx/vfx_starry_impact")
             .Execute(choiceContext);
 
-        await OberonExtensions.StripPositiveStrengthFromAll(choiceContext, Owner.Creature.CombatState!, Owner.Creature);
+        await OberonExtensions.StripPositiveStrengthFromAll(choiceContext, Owner.Creature.CombatState!, Owner.Creature, this);
 
         // El sueño masivo vive en la sobrecarga (≥150): paga por FRECUENCIA, no por daño base.
         if (tier >= MassSleepTier)

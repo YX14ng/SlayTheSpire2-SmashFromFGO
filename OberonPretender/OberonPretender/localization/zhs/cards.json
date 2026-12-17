@@ -25,7 +25,7 @@
   "OBERONPRETENDER-FAE_TRIBUTE.title": "妖精的贡品",
   "OBERONPRETENDER-FAE_TRIBUTE.description": "#若你至少有 !Cost! 点暴击星，失去 !Cost! 点暴击星并获得 !Charge! 点*宝具值。",
   "OBERONPRETENDER-MOTH_FLIGHT.title": "飞蛾之翼",
-  "OBERONPRETENDER-MOTH_FLIGHT.description": "#造成 !D! 点伤害2次。获得 !Stars! 点暴击星。",
+  "OBERONPRETENDER-MOTH_FLIGHT.description": "#造成 !D! 点伤害2次。Quick 指令加成提供 !Stars! 点暴击星。",
   "OBERONPRETENDER-IRON_EYES.title": "铁色之眼",
   "OBERONPRETENDER-IRON_EYES.description": "#施加 !Vulnerable! 层易伤。获得 !Np! 点*宝具值。",
   "OBERONPRETENDER-EARLY_COLLECTION.title": "提前催收",

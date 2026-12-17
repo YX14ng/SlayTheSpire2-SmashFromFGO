@@ -39,6 +39,9 @@ public static class OlgaTurnBits
 
     /// <summary>La Balanza del Presupuesto ya cobró el primer gasto de 50★ de este turno.</summary>
     public const int BudgetScaleSpent = 11;
+
+    /// <summary>Reasignación de Fondos ya devolvió Energía este turno, entre todas las copias.</summary>
+    public const int FundReallocationEnergy = 12;
 }
 
 public static class OlgaCombatBits
@@ -54,4 +57,7 @@ public static class OlgaCombatBits
 
     /// <summary>El append 技能再装填 ya entregó su arranque en este combate.</summary>
     public const int AppendReloadFired = 3;
+
+    /// <summary>Forcejeo Inútil ya entregó su única Fuerza de este combate.</summary>
+    public const int FutileStrengthGranted = 4;
 }

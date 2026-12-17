@@ -14,7 +14,7 @@ namespace MordredSaber.MordredSaberCode.Cards.Common;
 /// <see cref="CritConsumedThisTurnPower"/> (lo aplica RedLightningChannelPower). Patrón ShieldRam (lectura
 /// del estado de crítico). El daño 0⚡ pequeño justifica el +NP condicional cuando el crítico ya cayó.
 /// </summary>
-public sealed class InsolentStrike() : MordredCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class InsolentStrike() : MordredCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(4m, ValueProp.Move), new DynamicVar("NpCharge", 10)];

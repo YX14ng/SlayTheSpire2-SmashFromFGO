@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Rare;
 /// NP +10 (rediseño 2026-06-15: swap Estrellas→Maldición; premia la danza Caster↔Berserker, el
 /// corazón del motor de siembra/cosecha). Mejora: coste 0⚡ (stack único).
 /// </summary>
-public sealed class SovereignOfTwoFaces() : MorganCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class SovereignOfTwoFaces() : MorganCard(1, CardType.Power, CardRarity.Rare, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<SovereignOfTwoFacesPower>("Stacks", 2m)];

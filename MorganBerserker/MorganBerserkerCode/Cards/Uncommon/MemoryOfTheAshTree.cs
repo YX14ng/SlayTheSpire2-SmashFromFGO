@@ -12,7 +12,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// grafo (§13); repetible sin Agotar porque GASTA un recurso real (riesgo 5, vigilado). Patrón
 /// de gate/glow calcado de Velo de Niebla (carga real, sin waiver).
 /// </summary>
-public sealed class MemoryOfTheAshTree() : MorganCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class MemoryOfTheAshTree() : MorganCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

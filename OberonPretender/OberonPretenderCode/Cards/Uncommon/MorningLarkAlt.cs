@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// El préstamo doble (NP + estrellas) de un solo uso. <see cref="ILoanCard"/> → endulzante del Rey +
 /// «Interés a Mi Favor»; crédito cortado a Deuda ≥ 5.
 /// </summary>
-public sealed class MorningLarkAlt() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ILoanCard
+public sealed class MorningLarkAlt() : OberonCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), ILoanCard, INpDependentCard
 {
     public const int Debt = 2;
 

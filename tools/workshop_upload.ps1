@@ -1,5 +1,5 @@
 ﻿# Sube los mods FGO a Steam Workshop de StS2 (appid 2868840) como ITEMS SEPARADOS
-# (FGOCore + 12 personajes = 13 items independientes). Requiere SteamCMD + login.
+# (FGOCore + 13 personajes = 14 items independientes). Requiere SteamCMD + login.
 # Todo el lote se envia dentro de UNA sesion de SteamCMD para no reconectar por cada item.
 #
 # StS2 carga mods de Workshop recursivamente; cada item contiene UNA carpeta de mod (dll+json+pck).
@@ -92,12 +92,16 @@ foreach ($m in $targets) {
 
     # contenido = una carpeta con la subcarpeta del mod (dll+json+pck)
     $content = Join-Path $stage "$m\content"
-    if (Test-Path $content) { Remove-Item -Recurse -Force $content }
-    $dst = Join-Path $content $m
-    New-Item -ItemType Directory -Force $dst | Out-Null
-    Copy-Item (Join-Path $src "$m.dll")  $dst
-    Copy-Item (Join-Path $src "$m.json") $dst
-    Copy-Item (Join-Path $src "$m.pck")  $dst
+    $candidate = Join-Path $stage "$m/.candidate-$([guid]::NewGuid().ToString('N'))"
+    try {
+        $dst = New-Item -ItemType Directory -Force (Join-Path $candidate $m)
+        foreach ($ext in 'dll', 'json', 'pck') { Copy-Item -LiteralPath (Join-Path $src "$m.$ext") -Destination $dst }
+        & (Join-Path $PSScriptRoot 'audit_pck_packages.ps1') -StagingPath $candidate -Mods $m
+        if (Test-Path -LiteralPath $content) { Remove-Item -LiteralPath $content -Recurse -Force }
+        [IO.Directory]::Move($candidate, $content)
+    } finally {
+        if ([IO.Directory]::Exists($candidate)) { [IO.Directory]::Delete($candidate, $true) }
+    }
 
     $previewLine = ""
     if ($previewSources.Contains($m)) {

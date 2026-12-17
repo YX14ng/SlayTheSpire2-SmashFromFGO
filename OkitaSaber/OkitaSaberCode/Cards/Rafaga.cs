@@ -73,11 +73,12 @@ public static class Rafaga
         // (paga HP) activos a la vez, FirstOrDefault decidia por orden de aplicacion y podia
         // cobrar HP innecesariamente.
         IRafagaCostModifier? best = null;
-        // foreach directo (audit 2026-07-05): PowersOf/OfType alocaba iteradores en cada evaluacion
-        // de IsPlayable/glow de la UI.
-        foreach (var p in creature.GetPowerInstances<MegaCrit.Sts2.Core.Models.PowerModel>())
+        // Read the live list by index: GetPowerInstances itself allocates an OfType iterator
+        // on every IsPlayable/glow evaluation. This synchronous scan cannot mutate powers.
+        var powers = creature.Powers;
+        for (var i = 0; i < powers.Count; i++)
         {
-            if (p is not IRafagaCostModifier m || !m.WaivesBreathCost) continue;
+            if (powers[i] is not IRafagaCostModifier m || !m.WaivesBreathCost) continue;
             if (best == null || m.HpPerBreathPoint < best.HpPerBreathPoint) best = m;
         }
         return best;

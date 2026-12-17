@@ -41,7 +41,7 @@ public sealed class MorganBond : BondRelic
         var curse = StartingCurse(Level);
         if (curse <= 0) return;
         if (Owner.Creature.CombatState is not { } combatState) return;
-        foreach (var enemy in combatState.GetOpponentsOf(Owner.Creature))
+        foreach (var enemy in combatState.GetOpponentsOf(Owner.Creature).ToArray())
         {
             if (!enemy.IsDead)
             {

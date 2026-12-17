@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FGOCore.FGOCoreCode.Cleanse;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -16,7 +17,7 @@ namespace FGOCore.FGOCoreCode.Np;
 /// reduced amount on any later one (<see cref="NpCharge.RefundAfterNpCard"/>) — a legitimate
 /// two-ult turn stays possible but costs a net ≥50 instead of free-doubling.
 /// </summary>
-public sealed class NpResolvedThisTurnPower : FGOCorePower
+public sealed class NpResolvedThisTurnPower : FGOCorePower, IResourcePower
 {
     public override PowerType Type => PowerType.Buff;
 

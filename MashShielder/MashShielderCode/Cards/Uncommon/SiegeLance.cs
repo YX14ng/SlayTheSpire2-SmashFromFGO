@@ -10,7 +10,7 @@ namespace MashShielder.MashShielderCode.Cards.Uncommon;
 
 /// <summary>Lanza de Asedio — heavy hit + big NP Charge.
 /// Rediseño v2: 24 daño (up +6) + 20 NP (up +10; antes +5 — denominación fija).</summary>
-public sealed class SiegeLance() : MashShielderCard(3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class SiegeLance() : MashShielderCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

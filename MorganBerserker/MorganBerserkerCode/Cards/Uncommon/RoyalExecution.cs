@@ -11,7 +11,7 @@ namespace MorganBerserker.MorganBerserkerCode.Cards.Uncommon;
 /// Ejecución Real (女王处刑) — 14 de daño; si mata: Carga NP +30 y 2 de Maldición
 /// a TODOS. Rediseño v2: NP 25→30 (denominación "básica Arts"). (up +4/+5)
 /// </summary>
-public sealed class RoyalExecution() : MorganCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class RoyalExecution() : MorganCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -32,7 +32,7 @@ public sealed class RoyalExecution() : MorganCard(1, CardType.Attack, CardRarity
         if (cardPlay.Target.IsDead)
         {
             await NpCharge.Gain(choiceContext, Owner.Creature, DynamicVars["NpCharge"].IntValue, this);
-            foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature))
+            foreach (var enemy in Owner.Creature.CombatState!.GetOpponentsOf(Owner.Creature).ToArray())
             {
                 if (!enemy.IsDead)
                 {

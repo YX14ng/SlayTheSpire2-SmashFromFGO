@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// una carta de Préstamo, +10 Carga NP (up: además +10 Estrellas). Aplica <see cref="InterestInMyFavorPower"/>
 /// y le fija los riders desde los DynamicVars (el up enciende el +Estrellas).
 /// </summary>
-public sealed class InterestInMyFavor() : OberonCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class InterestInMyFavor() : OberonCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 10), new DynamicVar("Stars", 0)];

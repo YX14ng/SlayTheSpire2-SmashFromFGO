@@ -21,7 +21,7 @@ public sealed class CourtOfInsectFaePower : OberonPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner.Player || Owner.Player == null || Owner.IsDead) return;
+        if (player != Owner.Player || Owner.IsDead) return;
         Flash();
         for (var i = 0; i < Amount; i++)
         {

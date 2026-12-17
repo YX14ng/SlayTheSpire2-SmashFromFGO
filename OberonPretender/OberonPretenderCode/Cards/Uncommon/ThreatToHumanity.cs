@@ -12,7 +12,7 @@ namespace OberonPretender.OberonPretenderCode.Cards.Uncommon;
 /// 2⚡ Poder: cuando un enemigo muere por tu mano, +20 Carga NP y +20 Estrellas (up +30/+30). Aplica
 /// <see cref="ThreatToHumanityPower"/> y le fija los riders.
 /// </summary>
-public sealed class ThreatToHumanity() : OberonCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class ThreatToHumanity() : OberonCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DynamicVar("Charge", 20), new DynamicVar("Stars", 20)];

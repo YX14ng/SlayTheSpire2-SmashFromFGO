@@ -9,7 +9,7 @@ namespace GilgameshArcher.GilgameshArcherCode.Cards.Common;
 
 /// <summary>Cierre de la Puerta (闭门) — DESIGN-GILGAMESH §5.2. 1⚡ Hab: 6 de Bloqueo + 10 Carga NP
 /// (up 9 / +15). Bloqueo→NP: hasta cerrar el portal carga el medidor. El up sube ambos.</summary>
-public sealed class CloseTheGate() : GilgameshCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class CloseTheGate() : GilgameshCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), INpDependentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(6m, ValueProp.Move), new DynamicVar("Np", 10)];

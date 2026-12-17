@@ -139,8 +139,8 @@ public sealed class CapriceControllerPower : AstolfoPower
     {
         if (cardPlay.Card.Owner?.Creature == Owner &&
             cardPlay.Card is AstolfoCommandCard { IsNoblePhantasm: false } command &&
-            Caprices.Matches(Owner, command.CommandType) &&
-            command.CommandType == CommandType.Buster)
+            command.CommandType == CommandType.Buster &&
+            Caprices.CanFulfill(Owner, command.CommandType))
         {
             command.CapriceDamageBonusTotal = BusterDamageTotal;
         }
@@ -160,8 +160,7 @@ public sealed class CapriceControllerPower : AstolfoPower
                     context, Owner, 1m, Owner, command, silent: true);
             if (!Caprices.Matches(Owner, command.CommandType)) return;
             var already = Caprices.FulfilledThisTurn(Owner);
-            var limit = Math.Max(1, Listeners.Of<ICapriceTurnLimit>(Owner)
-                .Select(rule => rule.MaxFulfillmentsPerTurn).DefaultIfEmpty(1).Max());
+            var limit = Caprices.FulfillmentLimit(Owner);
             if (already >= limit) return;
 
             Flash();
@@ -230,6 +229,21 @@ public static class Caprices
     public static bool Matches(Creature owner, CommandType type) => Current(owner) == type;
     public static int FulfilledThisTurn(Creature owner) =>
         (int)owner.GetPowerAmount<CapriceFulfilledThisTurnPower>();
+    internal static int FulfillmentLimit(Creature owner)
+    {
+        var limit = 1;
+        foreach (var rule in Listeners.Of<ICapriceTurnLimit>(owner))
+            limit = Math.Max(limit, rule.MaxFulfillmentsPerTurn);
+        return limit;
+    }
+
+    internal static bool CanFulfill(Creature owner, CommandType type)
+    {
+        if (!Matches(owner, type)) return false;
+        var count = FulfilledThisTurn(owner);
+        return count == 0 || count < FulfillmentLimit(owner);
+    }
+
     public static int QuicksPlayedThisTurn(Creature owner) =>
         (int)owner.GetPowerAmount<QuickPlayedThisTurnPower>();
 
